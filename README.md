@@ -18,56 +18,43 @@ Chinese translation manuscripts.
   `*.json`（OCR 转储）、`*.txt`、`tools/`、`_ocr_compare/`、`.workbuddy/`、
   以及构建产物（`*.aux`/`*.log` 和编译得到的整书 PDF 等）。正文实际引用的图片、矢量图和必需的索引处理辅助文件随源码保留。
 - 若某译本确需非 TeX Live 自带的矢量图（`*.pdf`/`*.svg`）或字体文件，单独白名单放行。
-- **许可证统一在顶层声明**：各书目录内不再单独附带 `LICENSE` 文件（见文末「许可 / License」）。
+- 各项目可能包含自己的 `LICENSE` 文件；请查看对应目录及文末许可说明。
 
 ## 书籍目录 / Books
 
-| 目录 / Directory | 书名 / Title | 原作者 / Authors | 翻译状态 / Status |
-|---|---|---|---|
-| [aluffi-algebra-chapter-0](aluffi-algebra-chapter-0/) | Algebra: Chapter 0 | Paolo Aluffi | 全本翻译完成 |
-| [hintz-microlocal-analysis](hintz-microlocal-analysis/) | An Introduction to Microlocal Analysis (GTM 304) | Peter Hintz | 翻译完成 |
-| `A Visual Introduction to Differential Forms and Calculation/` | A Visual Introduction to Differential Forms and Calculus | — | 翻译完成 |
-| `Breuil-Emerton-CN/` | Breuil–Emerton (CN) | Breuil, Emerton | 翻译完成 |
-| [brezis-functional-analysis](brezis-functional-analysis/) | Functional Analysis, Sobolev Spaces and Partial Differential Equations | H. Brézis | 翻译完成 |
-| `Hodge Theory and Complex Algebraic Geometry I (Claire Voisin)/` | Hodge Theory and Complex Algebraic Geometry I | Claire Voisin | 翻译完成 |
-| `LECTURE NOTES IN ANALYSIS (2011) Sergiu Klainerman/` | Lecture Notes in Analysis (2011) | Sergiu Klainerman | 翻译完成 |
-| `Lectures on Bochner-Riesz Means (Katherine Michelle Davis, Yang-Chun Chang)/` | Lectures on Bochner-Riesz Means | K. M. Davis, Y.-C. Chang | 翻译完成 |
-| `Lectures on etale cohomology(J.S. Milne)/` | Lectures on Étale Cohomology | J. S. Milne | 翻译完成 |
-| `Lieare_Algebra(Siegfried_Bosch)/` | Lineare Algebra | Siegfried Bosch | 翻译完成 |
-| `MAT 449-Representation Theory(Sophie Morel)/` | MAT 449 Representation Theory | Sophie Morel | 翻译完成 |
-| `Milne椭圆曲线/` | Elliptic Curves | J. S. Milne | 翻译完成 |
-| `Milne类域论/` | Class Field Theory | J. S. Milne | 翻译完成 |
-| `Numerical Linear Algebra and Its Applications (Second Edition)/` | Numerical Linear Algebra and Its Applications (2nd ed.) | Xiao-Qing Jin, Yi-Min Wei, Zhi Zhao | 翻译完成 |
-| `Profinite Groups and Galois Cohomology [thesis] (Rosalie Chevalley)/` | Profinite Groups and Galois Cohomology (thesis) | Rosalie Chevalley | 翻译完成 |
-| `SGA/` | Séminaire de Géométrie Algébrique (SGA) | Grothendieck et al. | 翻译完成 |
-| `Stacks and Moduli/` | Stacks and Moduli | — | 翻译完成 |
-| `Stein讲座/` | Stein 讲座 | Elias M. Stein | 翻译完成 |
-| `Suprematism in Harmonic Analysis (Antonio Córdoba)/` | Suprematism in Harmonic Analysis | Antonio Córdoba | 翻译完成 |
-| `Teonsor Product/` | Tensor Product | — | 翻译完成 |
-| `The Geometry of Fractal Sets (K. J. Falconer)/` | The Geometry of Fractal Sets | K. J. Falconer | 翻译完成 |
-| `dat-lectures/` | Dat 七册讲义中文译本 | Jean-François Dat | 翻译完成 |
-| `代数, 数论与几何导引(法语)/` | 代数、数论与几何导引 (法语) | — | 翻译完成 |
-| `古典调和分析/` | 古典调和分析 | — | 翻译完成 |
-| `张慧星Ordinary Differential Equations/` | Ordinary Differential Equations | 张慧星 | 翻译完成 |
-| `收获与播种/` | 收获与播种 | — | 翻译完成 |
-| `极小曲面教程/` | 极小曲面教程 | — | 翻译完成 |
-| `调和分析入门——为深入理解函数的性质(泽野嘉宏)/` | 调和分析入门——为深入理解函数的性质 | 澤野嘉宏 | 翻译完成 |
+| 书目 / Project | 仓库说明 / README |
+|---|---|
+| A Course in Minimal Surfaces（极小曲面教程） | [阅读项目说明](minimal-surfaces/README.md) |
+| A Visual Introduction to Differential Forms and Calculus on Manifolds（微分形式与流形上的微积分——可视化导引） | [阅读项目说明](visual-differential-forms/README.md) |
+| Algebra: Chapter 0 — 中文译本 | [阅读项目说明](aluffi-algebra-chapter-0/README.md) |
+| An Introduction to Microlocal Analysis (GTM 304) — 中文译本 | [阅读项目说明](hintz-microlocal-analysis/README.md) |
+| Class Field Theory | [阅读项目说明](milne-class-field-theory/README.md) |
+| Classical Harmonic Analysis（古典调和分析） | [阅读项目说明](classical-harmonic-analysis/README.md) |
+| Elliptic Curves | [阅读项目说明](milne-elliptic-curves/README.md) |
+| Functional Analysis, Sobolev Spaces and Partial Differential Equations — 中文译本 | [阅读项目说明](brezis-functional-analysis/README.md) |
+| Jean-François Dat 数学讲义（七册）中文译本 | [阅读项目说明](dat-lectures/README.md) |
+| Lecture Notes in Analysis (2011) | [阅读项目说明](klainerman-lecture-notes-analysis/README.md) |
+| Lectures on Bochner-Riesz Means | [阅读项目说明](bochner-riesz-means/README.md) |
+| Lectures on Étale Cohomology | [阅读项目说明](milne-etale-cohomology/README.md) |
+| Lineare Algebra | [阅读项目说明](bosch-linear-algebra/README.md) |
+| MAT 449 Representation Theory | [阅读项目说明](morel-representation-theory/README.md) |
+| Oscillatory Integrals in Fourier Analysis（傅里叶分析中的振动积分） | [阅读项目说明](stein-lectures/README.md) |
+| Profinite Groups and Galois Cohomology (thesis) | [阅读项目说明](chevalley-profinite-groups/README.md) |
+| Représentations p-adiques ordinaires de GL2(Qp) et compatibilité local-global（Breuil–Emerton 讲义） | [阅读项目说明](breuil-emerton/README.md) |
+| Stacks and Moduli | [阅读项目说明](stacks-and-moduli/README.md) |
+| Suprematism in Harmonic Analysis | [阅读项目说明](cordoba-suprematism-harmonic/README.md) |
+| Séminaire de Géométrie Algébrique (SGA) | [阅读项目说明](sga/README.md) |
+| Tensor Products (Part I) | [阅读项目说明](tensor-product/README.md) |
+| The Geometry of Fractal Sets | [阅读项目说明](fractal-sets-falconer/README.md) |
+| 收获与播种（Récoltes et Semailles） | [阅读项目说明](%E6%94%B6%E8%8E%B7%E4%B8%8E%E6%92%AD%E7%A7%8D/%E6%94%B6%E8%8E%B7%E4%B8%8E%E6%92%AD%E7%A7%8D/README.md) |
+| 数值线性代数及其应用 (Numerical Linear Algebra and Its Applications) | [阅读项目说明](Numerical%20Linear%20Algebra%20and%20Its%20Applications%20%28Second%20Edition%29/Numerical%20Linear%20Algebra%20and%20Its%20Applications%20%28Second%20Edition%29/README.md) |
+| 调和分析入门——为深入理解函数的性质 | [阅读项目说明](harmonic-analysis-intro-zeno/README.md) |
 
-> 全部译本均可独立编译；各书目录内附有各自的 `README`（含作者、目录、编译方法与项目结构）。
+书目链接指向仓库实际的项目说明；多册项目与嵌套目录的源码入口见各自 README。翻译状态和构建条件以各项目记录为准。
 
 ## 本地编译 / Building locally
 
-每本书为独立子目录，进入对应目录后按各自的 `main.tex` 编译即可，例如：
-
-```sh
-cd <book-directory>
-xelatex main.tex
-biber  main     # 若使用 biblatex/biber
-xelatex main.tex
-xelatex main.tex
-```
-
-多数译本也提供一键构建脚本（如 `bash tools/build.sh full`）；具体以各书 `README` 为准。
+请先查看对应项目 README，进入其所列源码入口所在目录；各书使用的编译器、索引工具和字体可能不同。
 
 ## 支持作者 / Support the Authors
 
@@ -95,18 +82,20 @@ If this collection helps your study or research, you may consider a small donati
 
 ## 许可 / License
 
-本合集（含全部中文翻译子项目）统一采用 **Creative Commons Attribution 4.0 International (CC BY 4.0)** 许可证。
+**许可说明待核实：** 本总说明原声明与部分子项目现有 `LICENSE` 内容不同。请同时查看对应项目的许可文件与原著权利信息；本次 README 整理未改变任何许可文件。
 
-This collection (including all Chinese-translation sub-projects) is uniformly licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** License.
+本仓库原总说明声明采用 **Creative Commons Attribution 4.0 International (CC BY 4.0)** 许可证。
+
+The prior repository-wide statement specifies **CC BY 4.0**; some subdirectories contain different license files. Please check the relevant project files and rights.
 
 [![CC BY 4.0](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)
 
 - 您可以自由地：**分享**（复制、发行、通过信息网络传播本作品）与 **改编**（二次创作、翻译、重排），包括商业用途。
 - 唯需遵守：**署名 (Attribution)**——以合理方式标明原作者与译者，提供许可证链接，并说明是否对作品进行了修改。
 - 不要求相同方式共享（无需 ShareAlike），亦无商业使用限制。
-- 各书目录内不再单独附带 `LICENSE` 文件；翻译稿版权归原作者与译者所有，转载与二次创作请遵守上述署名要求。
+- 部分书籍目录附有 `LICENSE` 文件；转载与二次创作前请查阅相关文件。
 
 - You are free to **Share** and **Adapt**, including commercially.
 - Only requirement: **Attribution** — give appropriate credit to the original authors and translators, provide a link to the license, and indicate if changes were made.
 - No ShareAlike or NonCommercial restriction applies.
-- Individual book directories no longer carry a separate `LICENSE` file; copyright of the translations remains with the original authors and translators.
+- Some book directories include a `LICENSE` file; consult the relevant project before reuse.

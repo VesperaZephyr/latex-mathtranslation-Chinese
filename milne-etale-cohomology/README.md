@@ -1,5 +1,7 @@
 # Lectures on Étale Cohomology
 
+**原作者：J. S. Milne**
+
 *中文翻译稿* — Chinese translation / LaTeX typeset
 
 本目录是 **latex-mathtranslation-Chinese（数学著作中文翻译合集）** 的一个子项目。
@@ -29,6 +31,12 @@ This directory is part of the **latex-mathtranslation-Chinese (Chinese translati
 - **Open source**: all LaTeX source is hosted under the CC BY-NC-SA 4.0 International License
 
 ---
+
+## 仓库源码入口 / Source entry points
+
+- [`main.tex`](main.tex)
+
+编译前请进入所选入口所在目录；下方命令是一般示例，参考文献、索引和字体步骤以该项目源码及实际环境为准。本次 README 整理核对了仓库路径，未重新验证每个项目的完整构建。
 
 ## 编译方法 / Compilation Instructions
 

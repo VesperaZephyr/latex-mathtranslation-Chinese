@@ -47,6 +47,18 @@ Chinese translations (typeset in LaTeX) of seven sets of lecture notes by
 
 ---
 
+## 仓库源码入口 / Source entry points
+
+- [`01-galois/main.tex`](01-galois/main.tex)
+- [`02-modular/main.tex`](02-modular/main.tex)
+- [`03-semisimple-lie/main.tex`](03-semisimple-lie/main.tex)
+- [`04-lie/main.tex`](04-lie/main.tex)
+- [`05-number-theory/main.tex`](05-number-theory/main.tex)
+- [`06-algebraic-geometry/main.tex`](06-algebraic-geometry/main.tex)
+- [`07-finite-groups/main.tex`](07-finite-groups/main.tex)
+
+编译前请进入所选入口所在目录；下方命令是一般示例，参考文献、索引和字体步骤以该项目源码及实际环境为准。本次 README 整理核对了仓库路径，未重新验证每个项目的完整构建。
+
 ## 编译方法 / Compilation Instructions
 
 每册为**独立自包含**的 LaTeX 工程（各自带 `mathtranslation.cls`、`translation-style.tex`
