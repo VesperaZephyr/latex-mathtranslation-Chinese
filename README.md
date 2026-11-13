@@ -16,7 +16,7 @@ Chinese translation manuscripts.
   `*.def`、`*.bst`、`*.ist`、`README*`。
 - **排除工程 / OCR 文件**（见 `.gitignore`）：`*.png`/`*.jpg`（扫描页）、`*.py`、
   `*.json`（OCR 转储）、`*.txt`、`tools/`、`_ocr_compare/`、`.workbuddy/`、
-  以及所有构建产物（`*.aux`/`*.log`/`*.pdf` 等）。
+  以及构建产物（`*.aux`/`*.log` 和编译得到的整书 PDF 等）。正文实际引用的图片、矢量图和必需的索引处理辅助文件随源码保留。
 - 若某译本确需非 TeX Live 自带的矢量图（`*.pdf`/`*.svg`）或字体文件，单独白名单放行。
 - **许可证统一在顶层声明**：各书目录内不再单独附带 `LICENSE` 文件（见文末「许可 / License」）。
 
@@ -24,11 +24,11 @@ Chinese translation manuscripts.
 
 | 目录 / Directory | 书名 / Title | 原作者 / Authors | 翻译状态 / Status |
 |---|---|---|---|
-| `Algebra Chapter 0/` | Algebra: Chapter 0 | Paolo Aluffi | 全本翻译完成 |
-| `(GTM 304) An Introduction to Microlocal Analysis (Peter Hintz)/` | An Introduction to Microlocal Analysis (GTM 304) | Peter Hintz | 翻译完成 |
+| [aluffi-algebra-chapter-0](aluffi-algebra-chapter-0/) | Algebra: Chapter 0 | Paolo Aluffi | 全本翻译完成 |
+| [hintz-microlocal-analysis](hintz-microlocal-analysis/) | An Introduction to Microlocal Analysis (GTM 304) | Peter Hintz | 翻译完成 |
 | `A Visual Introduction to Differential Forms and Calculation/` | A Visual Introduction to Differential Forms and Calculus | — | 翻译完成 |
 | `Breuil-Emerton-CN/` | Breuil–Emerton (CN) | Breuil, Emerton | 翻译完成 |
-| `Brezis泛函分析/` | 泛函分析 (Analyse fonctionnelle) | H. Brézis | 翻译完成 |
+| [brezis-functional-analysis](brezis-functional-analysis/) | Functional Analysis, Sobolev Spaces and Partial Differential Equations | H. Brézis | 翻译完成 |
 | `Hodge Theory and Complex Algebraic Geometry I (Claire Voisin)/` | Hodge Theory and Complex Algebraic Geometry I | Claire Voisin | 翻译完成 |
 | `LECTURE NOTES IN ANALYSIS (2011) Sergiu Klainerman/` | Lecture Notes in Analysis (2011) | Sergiu Klainerman | 翻译完成 |
 | `Lectures on Bochner-Riesz Means (Katherine Michelle Davis, Yang-Chun Chang)/` | Lectures on Bochner-Riesz Means | K. M. Davis, Y.-C. Chang | 翻译完成 |

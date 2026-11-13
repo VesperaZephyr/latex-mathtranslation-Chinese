@@ -1,229 +1,326 @@
 % chapters/tikz_ch06.tex - 第 6 章全部插图的高精度原生 TikZ 矢量代码
 
 % 1. 图 6.1: xi_0 的锥形邻域
+%    按原书 p172 矢量 1:1 重画 (1 单位 = 1pt). 原书此图为「题注左置、图形在右」版式,
+%    图形本体仅 71x45pt. 顶点处为空心白圆 r=1.385pt; 三条 0.385pt 射线;
+%    跨锥虚线弧为两段三次贝塞尔的精确转录; 无坐标轴/无填充/无 eps-球/无中文标注.
 \newcommand{\drawFigSixOne}{%
-\begin{tikzpicture}[scale=0.95, >=Stealth, line join=round]
-    \draw[->] (-0.45, 0) -- (4.30, 0) node[right] {$\xi_1$};
-    \draw[->] (0, -0.45) -- (0, 3.20) node[above] {$\xi_2$};
-    % 锥形邻域 (阴影)
-    \fill[gray!18] (0, 0) -- (3.95, 2.36) -- (3.95, 0.97) -- cycle;
-    \draw[gray!65] (0, 0) -- (3.95, 2.36);
-    \draw[gray!65] (0, 0) -- (3.95, 0.97);
-    \node[gray!70!black] at (3.05, 2.28) {\footnotesize 锥形邻域};
-    % xi_0
-    \draw[->, very thick] (0, 0) -- (2.60, 1.12);
-    \node[right] at (2.62, 1.14) {$\xi_0$};
-    % 小球 B(xi_0, eps)
-    \draw[dashed] (1.05, 0.45) circle (0.45);
-    \node[left, inner sep=2pt] at (0.58, 0.52) {\footnotesize $\epsilon$-球};
-    \fill (0, 0) circle (1.5pt) node[below left, inner sep=1pt] {$0$};
+\begin{tikzpicture}[x=1.42pt, y=1.42pt, line join=round]
+    % 三条射线 (原书 path[0..2], 顶点 (314.09,105.19))
+    \draw[line width=0.38pt] (0, 0) -- (35.64, 42.46);
+    \draw[line width=0.38pt] (0, 0) -- (54.59, 9.63);
+    \draw[line width=0.38pt] (0, 0) -- (59.95, 34.61);
+    % 中间射线的填充箭头 (尖端 376.50,69.16)
+    \fill (59.36, 35.63) -- (62.41, 36.03) -- (60.54, 33.59) -- cycle;
+    \node[right, inner sep=1pt, font=\small] at (64.92, 36.03) {$\xi_0$};
+    % 跨锥的虚线弧 (原书 path[6]: 两段三次贝塞尔, 虚线 2.31/2.31)
+    \draw[line width=0.38pt, dash pattern=on 2.31pt off 2.31pt]
+        (43.68, 7.70) .. controls (53.77, 9.48) and (35.10, 41.82) .. (28.51, 33.97)
+        .. controls (24.64, 29.36) and (37.74, 6.65) .. (43.68, 7.70);
+    % 顶点: 空心白圆 (最后绘制, 与原书 z-order 一致)
+    \fill[white] (0, 0) circle (1.385);
+    \draw[line width=0.38pt] (0, 0) circle (1.385);
 \end{tikzpicture}%
 }
 
 % 2. 图 6.2: H(x1)H(x2) 与 H(x1)delta(x2) 的波前集
+% 2. 图 6.2: H(x1)H(x2) 与 H(x1)delta(x2) 的波前集
+%    按原书 p182 矢量 1:1 重画. 标度 x=13.05pt, y=13.05pt (1 单位 = 网格间距 13.05pt).
+%    左面板原点 = 原书 (185.32,129.96), 右面板原点 (316.15,129.96), 平移 +10.0230.
+%    网格双向箭头: 中心距轴 1.5/2.5/3.5 单位, 半长 1.0; 原点 8 向放射束 (轴向尖端 1.004,
+%    对角 0.85). 红点 左 7 / 右 4, 共 11 个, 与原书一一对应.
+%    原书左图 x_2 轴无箭头 (上端止于 +4.80), 右图 x_2 轴有箭头; 两图内均无底部说明文字.
+\providecolor{gtmFig62Green}{rgb}{0.05,0.60,0.07}
+\providecolor{gtmFig62Red}{rgb}{0.60,0.11,0.07}
+\providecolor{gtmFig62Fill}{rgb}{0.851,0.847,0.949}
 \newcommand{\drawFigSixTwo}{%
-\begin{tikzpicture}[scale=0.90, >=Stealth, line join=round]
-    % 左图: WF(H(x1)H(x2))
+\begin{tikzpicture}[x=13.05pt, y=13.05pt, >=Stealth, line join=round,
+                    every node/.style={font=\small}, scale=1.4073]
+    % ===== 左图: WF(H(x_1)H(x_2)) =====
     \begin{scope}
-        \draw[->] (-2.05, 0) -- (2.45, 0) node[right] {$x_1$};
-        \draw[->] (0, -2.05) -- (0, 2.45) node[above] {$x_2$};
-        % 半轴 {x2 = 0, x1 > 0} 上的余法方向 (竖直)
-        \draw[<->, thick] (1.32, -0.50) -- (1.32, 0.50);
-        \draw[<->, thick] (1.75, -0.50) -- (1.75, 0.50);
-        % 半轴 {x1 = 0, x2 > 0} 上的余法方向 (水平)
-        \draw[<->, thick] (-0.50, 1.32) -- (0.50, 1.32);
-        \draw[<->, thick] (-0.50, 1.75) -- (0.50, 1.75);
-        % 角点处的方向锥
-        \fill[gray!25] (0, 0) -- (0.86, 0.10) -- (0.10, 0.86) -- cycle;
-        \node[right, inner sep=2pt] at (0.62, 0.62) {\footnotesize $N^*\{0\}$};
-        \node[below] at (0, -2.16) {\footnotesize $H(x_1)H(x_2)$};
+        % 支集象限 x_1 > 0, x_2 > 0 (原书浅蓝方块)
+        \fill[gtmFig62Fill] (0, 0) rectangle (4.51, 4.51);
+        % 坐标轴: x_1 有箭头; x_2 原书无箭头, 上端止于 +4.80
+        \draw[->, line width=0.38pt] (-1.504, 0) -- (5.01, 0);
+        \draw[line width=0.38pt] (0, -1.50) -- (0, 4.80);
+        \node at (4.99, -0.35) {$x_1$};
+        % 原点: 8 向放射箭头束
+        \foreach \dx/\dy in {1/0,-1/0,0/1,0/-1,0.85/0.85,0.85/-0.85,-0.85/0.85,-0.85/-0.85}
+            \draw[->, gtmFig62Green, line width=0.38pt] (0, 0) -- (\dx, \dy);
+        % 竖直半轴上的 3 支水平双向箭头
+        \foreach \yy in {1.51, 2.51, 3.51}
+            \draw[<->, gtmFig62Green, line width=0.38pt] (-1.005, \yy) -- (1.004, \yy);
+        % 水平半轴上的 3 支竖直双向箭头
+        \foreach \xx in {1.51, 2.51, 3.51}
+            \draw[<->, gtmFig62Green, line width=0.38pt] (\xx, -1.00) -- (\xx, 1.00);
+        % 7 个红点: 原点 + 竖直轴上 3 + 水平轴上 3
+        \fill[gtmFig62Red] (0, 0) circle (1.135pt);
+        \foreach \yy in {1.51, 2.51, 3.51}
+            \fill[gtmFig62Red] (0, \yy) circle (1.135pt);
+        \foreach \xx in {1.51, 2.51, 3.51}
+            \fill[gtmFig62Red] (\xx, 0) circle (1.135pt);
     \end{scope}
-    % 右图: WF(H(x1)delta(x2))
-    \begin{scope}[xshift=6.4cm]
-        \draw[->] (-2.05, 0) -- (2.45, 0) node[right] {$x_1$};
-        \draw[->] (0, -2.05) -- (0, 2.45) node[above] {$x_2$};
-        % 半轴 {x2 = 0, x1 > 0} 上的余法方向 (竖直)
-        \draw[<->, thick] (1.32, -0.50) -- (1.32, 0.50);
-        \draw[<->, thick] (1.75, -0.50) -- (1.75, 0.50);
-        % 原点处的全部方向
-        \fill[gray!25] (0, 0) circle (0.34);
-        \draw[<->, thick] (-0.92, 0) -- (0.92, 0);
-        \node[right, inner sep=2pt] at (0.42, 0.66) {\footnotesize $N^*\{0\}$};
-        \node[below] at (0, -2.16) {\footnotesize $H(x_1)\delta(x_2)$};
+    % ===== 右图: WF(H(x_1)delta(x_2)) =====
+    \begin{scope}[shift={(10.0230, 0)}]
+        \draw[->, line width=0.38pt] (-1.505, 0) -- (5.02, 0);
+        \draw[->, line width=0.38pt] (0, -1.50) -- (0, 1.51);
+        \node at (4.99, -0.35) {$x_1$};
+        \node at (-0.51, 1.51) {$x_2$};
+        % 原点: 8 向放射箭头束
+        \foreach \dx/\dy in {1/0,-1/0,0/1,0/-1,0.85/0.85,0.85/-0.85,-0.85/0.85,-0.85/-0.85}
+            \draw[->, gtmFig62Green, line width=0.38pt] (0, 0) -- (\dx, \dy);
+        % 水平半轴上的 3 支竖直双向箭头
+        \foreach \xx in {1.51, 2.51, 3.51}
+            \draw[<->, gtmFig62Green, line width=0.38pt] (\xx, -1.00) -- (\xx, 1.00);
+        % 4 个红点: 原点 + 水平轴上 3
+        \fill[gtmFig62Red] (0, 0) circle (1.135pt);
+        \foreach \xx in {1.51, 2.51, 3.51}
+            \fill[gtmFig62Red] (\xx, 0) circle (1.135pt);
     \end{scope}
 \end{tikzpicture}%
 }
 
 % 3. 图 6.3: 微局部椭圆正则性估计 (6.56) 的图示
+%    按原书 p186 矢量 1:1 重画 (1 单位 = 1pt, 原点 = 原书 (64.38,154.08)).
+%    左: 两个同尺寸椭圆 (rx=59.81, ry=37.66) + 正方形 WF'(B);
+%    右: M x M 平面, 浅灰/中灰块, 对角虚线, 点线引导, 粗刻度条 K (横轴) 与 K~ (竖轴).
 \newcommand{\drawFigSixThree}{%
-\begin{tikzpicture}[scale=0.92, >=Stealth, line join=round]
-    % 左图: 相空间中的示意
-    \begin{scope}
-        \draw[thick] (-0.10, 0) -- (4.60, 0);
-        \node[below left] at (0, -0.06) {\footnotesize $S^*M$};
-        % Ell(A)
-        \draw[line width=7pt, gray!30] (1.05, 0) -- (4.35, 0);
-        \draw[line width=3.2pt] (1.95, 0) -- (3.10, 0);
-        % 标注 (纵向分层, 互不重叠)
-        \node[above] at (2.52, 0.66) {\footnotesize $\|GAu\|_{H^{s-m}} \Rightarrow \|Bu\|_{H^s}$};
-        \node[above] at (2.52, 0.24) {\footnotesize $\Ell(A) \supset \Ell(GA)$};
-        \node[below] at (2.52, -0.20) {\footnotesize $\WF'(B)$};
-    \end{scope}
-    % 右图: 核的支集
-    \begin{scope}[xshift=7.0cm]
-        \draw[thick] (0, 0) rectangle (4.0, 3.4);
-        \node[below left] at (0, 0) {\footnotesize $M$};
-        \node[left, rotate=90] at (-0.10, 1.7) {\footnotesize $M$};
-        % 对角线
-        \draw[dashed, gray] (0, 0) -- (3.4, 3.4);
-        % K x K 深色方块
-        \fill[gray!45] (0.55, 0.55) rectangle (1.95, 1.95);
-        \node[below] at (1.25, 0.50) {\footnotesize $K$};
-        \node[left] at (0.52, 1.25) {\footnotesize $K$};
-        % 带状区域 K x M
-        \fill[gray!15] (0.55, 0.55) rectangle (1.95, 3.4);
-        % K x K~
-        \draw[densely dotted, thick] (0.55, 0.55) rectangle (2.55, 3.05);
-        \node[right] at (2.58, 3.05) {\footnotesize $\tilde{K}$};
-        \node[above] at (1.25, 2.10) {\footnotesize $K \times \tilde{K}$};
+\begin{tikzpicture}[x=1.42pt, y=1.42pt, line join=round]
+    % ================= 左: Ell(A), Ell(G) 与 WF'(B) =================
+    \draw[line width=0.38pt] (59.81, 44.31) ellipse [x radius=59.81, y radius=37.66];
+    \draw[line width=0.38pt] (95.25, 44.31) ellipse [x radius=59.81, y radius=37.66];
+    \draw[line width=0.38pt] (55.38, 22.16) rectangle (99.68, 66.46);
+    \node[font=\small] at (28.50, 86.25) {$\mathrm{Ell}(A)$};
+    \node[font=\small] at (126.00, 86.25) {$\mathrm{Ell}(G)$};
+    \node[font=\small] at (77.20, 44.10) {$\mathrm{WF}'(B)$};
+    % ================= 右: M x M =================
+    \begin{scope}[shift={(210.45, 0)}]
+        % 灰块 (先浅后中, 与原书 z-order 一致)
+        \fill[gray!11] (44.30, 35.45) rectangle (66.55, 75.32);
+        \fill[gray!27] (44.30, 44.31) rectangle (66.55, 66.46);
+        % 对角线 (虚)
+        \draw[line width=0.38pt, dash pattern=on 2.31pt off 2.31pt]
+            (8.86, 8.86) -- (79.74, 79.75);
+        % 坐标轴
+        \draw[line width=0.38pt] (0, 22.16) -- (88.60, 22.16);
+        \draw[line width=0.38pt] (22.15, 0) -- (22.15, 88.61);
+        % 点线引导
+        \draw[line width=0.38pt, dash pattern=on 0.10pt off 1.82pt]
+            (44.30, 0) -- (44.30, 88.61)
+            (66.55, 0) -- (66.55, 88.61)
+            (0, 44.31) -- (88.60, 44.31)
+            (0, 66.46) -- (88.60, 66.46);
+        % 粗刻度条 K (横轴) 与端帽
+        \draw[line width=1.54pt] (44.30, 22.16) -- (66.55, 22.16);
+        \draw[line width=1.54pt] (44.30, 19.94) -- (44.30, 24.37);
+        \draw[line width=1.54pt] (66.55, 19.94) -- (66.55, 24.37);
+        % 粗刻度条 K~ (竖轴) 与端帽
+        \draw[line width=1.54pt] (22.15, 35.45) -- (22.15, 75.32);
+        \draw[line width=1.54pt] (19.93, 75.32) -- (24.36, 75.32);
+        \draw[line width=1.54pt] (19.93, 35.45) -- (24.36, 35.45);
+        % 标签
+        \node[font=\small] at (95.45, 22.16) {$M$};
+        \node[font=\small] at (15.35, 88.60) {$M$};
+        \node[font=\small] at (55.40, 16.98) {$K$};
+        \node[font=\small] at (16.00, 54.40) {$\tilde{K}$};
     \end{scope}
 \end{tikzpicture}%
 }
 
 % 4. 图 6.4: 命题 6.41 中 WF(u), WF(v) 与 A 的微局部性质
 \newcommand{\drawFigSixFour}{%
-\begin{tikzpicture}[scale=0.98, >=Stealth, line join=round]
-    \draw[thick] (0, 0) -- (7.4, 0);
-    \node[below left] at (0, 0) {\footnotesize $S^*M$};
-    % WF'(A) 与 WF'(I - A) 的分界
-    \draw[densely dashed] (3.70, -1.25) -- (3.70, 1.25);
-    \node[above] at (3.70, 1.28) {\footnotesize 分界};
-    % 左侧: WF'(A) 覆盖, WF(u) 在其中
-    \draw[line width=7pt, gray!25] (0.55, 0) -- (3.30, 0);
-    \node[above] at (1.90, 0.60) {\footnotesize $\WF'(A)$};
-    \draw[line width=3.2pt] (1.10, 0) -- (2.05, 0);
-    \node[below] at (1.55, -0.62) {\footnotesize $\WF(u)$};
-    \draw[->, thick] (1.55, -0.52) -- (1.55, -0.14);
-    % 右侧: WF'(I - A) 覆盖, WF(v) 在其中
-    \draw[line width=7pt, gray!25] (4.10, 0) -- (6.85, 0);
-    \node[above] at (5.50, 0.60) {\footnotesize $\WF'(I - A)$};
-    \draw[line width=3.2pt] (5.30, 0) -- (6.25, 0);
-    \node[below] at (5.75, -0.62) {\footnotesize $\WF(v)$};
-    \draw[->, thick] (5.75, -0.52) -- (5.75, -0.14);
-\end{tikzpicture}%
+\begin{tikzpicture}[scale=0.98, line join=round, scale=1.17]
+    % 左框: 在 WF(u) 的某邻域内 A ≡ 0
+    \draw[thick] (0, 0) rectangle (2.6, 2.6);
+    \node[above] at (1.30, 2.15) {$A \equiv 0$};
+    \draw (0.65, 0.65) rectangle (1.95, 1.95);
+    \node at (1.30, 1.30) {$\WF(u)$};
+    % 右框: 在 WF(v) 的某邻域内 A ≡ I
+    \begin{scope}[xshift=4.3cm]
+        \draw[thick] (0, 0) rectangle (2.6, 2.6);
+        \node[above] at (1.30, 2.15) {$A \equiv I$};
+        \draw (0.65, 0.65) rectangle (1.95, 1.95);
+        \node at (1.30, 1.30) {$\WF(v)$};
+    \end{scope}
+\end{tikzpicture}%}
 }
 
 % 5. 图 6.5: 命题 6.44 证明中的若干锥 (n = 2, k = 1)
 \newcommand{\drawFigSixFive}{%
-\begin{tikzpicture}[scale=1.00, >=Stealth, line join=round]
-    \draw[->] (-2.05, 0) -- (4.85, 0) node[right] {$\xi$};
-    \draw[->] (0, -2.30) -- (0, 2.55) node[above] {$\eta$};
-    % C_infty: 竖直带状锥 {0} x R^{n-k}
-    \fill[gray!16] (-0.42, -2.30) rectangle (0.42, 2.55);
-    \node[left, inner sep=2pt] at (-0.46, 1.90) {\footnotesize $C_\infty$};
-    % 两个锥 C_{eta_1}, C_{eta_2}
-    \fill[gray!14] (0, 0) -- (4.20, 2.30) -- (4.20, 1.60) -- cycle;
-    \fill[gray!14] (0, 0) -- (4.20, -1.60) -- (4.20, -2.30) -- cycle;
-    \node[right, inner sep=2pt] at (4.24, 1.92) {\footnotesize $C_{\eta_1}$};
-    \node[right, inner sep=2pt] at (4.24, -1.92) {\footnotesize $C_{\eta_2}$};
-    % 直线 xi = xi_0 上位于 C_infty 之外的有界段
-    \draw[densely dashed] (2.62, -2.30) -- (2.62, 2.55);
-    \draw[<->, thick] (2.62, -0.94) -- (2.62, 0.94);
-    \node[right, inner sep=2pt] at (2.68, 0.10) {\footnotesize 有界};
-    \node[below, inner sep=1pt] at (2.62, -2.30) {\footnotesize $\xi = \xi_0$};
+\begin{tikzpicture}[scale=1.60, >=Stealth, line join=round, scale=0.937]
+    % 圆盘按原书实测角度切成 7 段扇形: 浅灰 (0.855) = 各锥的开邻域, 深灰 (0.702) = 锥本身
+    \fill[black!15] (0,0) -- (130.0:1.833) arc (130.0:59.9:1.833) -- cycle;
+    \fill[black!30] (0,0) -- (59.9:1.833) arc (59.9:49.9:1.833) -- cycle;
+    \fill[black!15] (0,0) -- (49.9:1.833) arc (49.9:20.0:1.833) -- cycle;
+    \fill[black!30] (0,0) -- (20.0:1.833) arc (20.0:10.0:1.833) -- cycle;
+    \fill[black!15] (0,0) -- (10.0:1.833) arc (10.0:-50.0:1.833) -- cycle;
+    \fill[black!30] (0,0) -- (-50.0:1.833) arc (-50.0:-60.0:1.833) -- cycle;
+    \fill[black!15] (0,0) -- (-60.0:1.833) arc (-60.0:-129.9:1.833) -- cycle;
+    % 各锥的边界 (原书配色: 红 = 外锥面, 蓝点线 = 内锥面, 绿 = C_eta 的锥面, 黑 = 对侧)
+    \draw[red!80!black, dashed] (0,0) -- (130.0:1.833);
+    \draw[blue!65!black, densely dotted] (0,0) -- (59.9:1.833);
+    \draw[red!80!black, dashed] (0,0) -- (49.9:1.833);
+    \draw[green!70!black, dashed] (0,0) -- (20.0:1.833);
+    \draw[blue!65!black, densely dotted] (0,0) -- (10.0:1.833);
+    \draw[dashed] (0,0) -- (-50.0:1.833);
+    \draw[green!70!black, dashed] (0,0) -- (-60.0:1.833);
+    \draw[dashed] (0,0) -- (-129.9:1.833);
+    % 坐标轴 (原书轴比圆盘略长)
+    \draw[->] (-2.035,0) -- (2.035,0) node[right] {$\xi$};
+    \draw[->] (0,-2.035) -- (0,2.035) node[above] {$\eta$};
+    % eta = eta_1, eta_2 的水平点线与 xi = xi_0 的竖直点线
+    \draw[densely dotted] (-2.035,0.5699) -- (2.035,0.5699);
+    \draw[densely dotted] (-2.035,-0.4699) -- (2.035,-0.4699);
+    \draw[densely dotted] (0.8139,2.035) -- (0.8139,-2.035);
+    % C_{eta_1}, C_{eta_2} 的方向箭头, 各自过点 (xi_0, eta_i)
+    \draw[->] (0,0) -- (1.0389,0.7275);
+    \draw[->] (0,0) -- (1.0984,-0.6342);
+    \fill (0.8139,0.5699) circle (1.4pt);
+    \fill (0.8139,-0.4699) circle (1.4pt);
+    % 标签
+    \node at (-0.494,1.365) {\footnotesize $C_\infty$};
+    \node at (-0.494,-1.363) {\footnotesize $C_\infty$};
+    \node at (1.304,0.926) {\footnotesize $C_{\eta_1}$};
+    \node at (1.367,-0.831) {\footnotesize $C_{\eta_2}$};
+    \node at (2.231,0.568) {\footnotesize $\eta_1$};
+    \node at (2.234,-0.471) {\footnotesize $\eta_2$};
+    \node at (0.982,-0.180) {\footnotesize $\xi_0$};
 \end{tikzpicture}%
 }
 
 % 6. 图 6.6: 径向紧化中边界点的邻域基 U_delta
 \newcommand{\drawFigSixSix}{%
-\begin{tikzpicture}[scale=0.92, >=Stealth, line join=round]
-    % 左图: 圆盘中的边界点 alpha 与 U_delta
+\begin{tikzpicture}[scale=1.60, >=Stealth, line join=round, scale=1.16]
+    % 左图: 圆盘中的边界点 alpha 与其贴边扇环邻域 (原书 22.5--67.5 度, 半径 0.775--1.293)
     \begin{scope}
-        \draw[thick] (0, 0) circle (2.05);
-        \fill[gray!18] (2.05, 0) arc (0:42:2.05) arc (42:0:1.62) -- cycle;
-        \fill (2.05, 0) circle (2.0pt) node[right, inner sep=1pt] {$\alpha$};
-        \node at (1.35, 0.42) {\footnotesize $U_\delta$};
-        \node[below] at (0, -2.20) {\footnotesize $\overline{\R^n}$};
+        \fill[black!11] (22.5:1.293) arc (22.5:67.5:1.293) -- (67.5:0.775) arc (67.5:22.5:0.775) -- cycle;
+        \draw (0,0) circle (1.293);
+        \draw[densely dashed] (22.5:0.775) -- (22.5:1.293);
+        \draw[densely dashed] (67.5:0.775) -- (67.5:1.293);
+        \draw[densely dashed] (22.5:0.775) arc (22.5:67.5:0.775);
+        \fill (45:1.293) circle (1.5pt);
+        \node[above right, inner sep=2pt] at (45:1.293) {\footnotesize $\alpha$};
+        \node at (47.4:0.983) {\footnotesize $U_\delta$};
+        \node at (0,-0.05) {\footnotesize $\overline{\R^n}$};
     \end{scope}
-    % 右图: U_delta 与 R^n 的交 (锥的远端)
-    \begin{scope}[xshift=6.6cm]
-        \draw[->] (-2.10, 0) -- (2.30, 0) node[right] {\footnotesize $x_1$};
-        \draw[->] (0, -1.95) -- (0, 1.95);
-        \fill[gray!18] (0, 0) -- (1.95, 1.32) -- (2.25, 1.32) -- (2.25, -1.32) -- (1.95, -1.32) -- cycle;
-        \fill[gray!28] (1.55, 0) -- (2.25, 0.72) -- (2.25, -0.72) -- cycle;
-        \node[right] at (2.28, 0.95) {\footnotesize $|x| > \delta^{-1}$};
-        \node[below] at (0.30, -1.98) {\footnotesize $U_\delta \cap \R^n$};
+    % 右图: U_delta 与 R^n 的交 = 锥的远端 (自 |x| = delta^{-1} 起, 至于示图边界)
+    \begin{scope}[xshift=4.38cm]
+        \draw[->] (-1.30,0) -- (1.31,0);
+        \draw[->] (0,-1.29) -- (0,1.30);
+        \fill[black!11] (22.35:1.82) arc (22.35:67.0:1.82) -- (67.0:0.783) arc (67.0:22.35:0.783) -- cycle;
+        \draw[densely dashed] (22.35:1.82) arc (22.35:67.0:1.82);
+        \draw[densely dashed] (22.35:0.783) -- (22.35:1.82);
+        \draw[densely dashed] (67.0:0.783) -- (67.0:1.82);
+        \draw[densely dashed] (22.35:0.783) arc (22.35:67.0:0.783);
+        \node at (-0.638,0.645) {\footnotesize $\R^n$};
+        \node at (0.977,0.863) {\footnotesize $U_\delta \cap \R^n$};
     \end{scope}
 \end{tikzpicture}%
 }
 
 % 7. 图 6.7: 径向紧化 R^n 与射影坐标的水平集 (n = 2)
 \newcommand{\drawFigSixSeven}{%
-\begin{tikzpicture}[scale=1.00, >=Stealth, line join=round]
-    \draw[thick] (0, 0) circle (2.15);
-    % 射影坐标 rho_1 = 1/x_1 的水平集: 竖直线
-    \foreach \t in {0.45, 1.05, 1.65}{
-        \pgfmathsetmacro{\h}{sqrt(2.15*2.15 - \t*\t)}
-        \draw[gray!70] (\t, -\h) -- (\t, \h);
-    }
-    % 射影坐标 xhat_2 = x_2/x_1 的水平集: 过原点的射线
-    \foreach \a in {30, 60, 120, 150}{
-        \draw[gray!70] (0, 0) -- (\a:2.15);
-    }
-    \draw[->] (-2.36, 0) -- (2.36, 0);
-    \draw[->] (0, -2.36) -- (0, 2.36);
-    \node[above right, inner sep=1pt] at (1.62, 1.48) {\footnotesize $\rho_1 = c$};
-    \node[above right, inner sep=1pt] at (0.62, 1.86) {\footnotesize $\hat{x}_2 = c$};
-    \node[below] at (0, -2.42) {\footnotesize $\partial\overline{\R^2} = \mathbb{S}^{1}$};
-    \fill (0, 0) circle (1.4pt) node[below left, inner sep=1pt] {$0$};
+\begin{tikzpicture}[scale=1.60, >=Stealth, line join=round, scale=0.941]
+    \draw (0,0) circle (1.477);
+    % 红色: rho_1 = c 的水平集 (球模型中过两极的弧)
+    \draw[red!80!black] (0.1056,1.1925) .. controls (0.2311,0.8081) and (0.2954,0.4057) .. (0.2954,0)
+        .. controls (0.2954,-0.4057) and (0.2311,-0.8081) .. (0.1056,-1.1925);
+    \draw[red!80!black] (0.2553,1.2454) .. controls (0.5634,0.9082) and (0.7385,0.4649) .. (0.7385,0)
+        .. controls (0.7385,-0.4650) and (0.5634,-0.9082) .. (0.2553,-1.2454);
+    \draw[red!80!black] (0.3881,1.3319) .. controls (0.8675,1.0725) and (1.1817,0.5665) .. (1.1817,0)
+        .. controls (1.1817,-0.5665) and (0.8675,-1.0725) .. (0.3881,-1.3319);
+    % 蓝色: xhat_2 = c 的水平集 (贴右侧边界的大弧 + 向内的直线族)
+    \draw[blue!65!black] (0.8478,-1.3861) .. controls (0.9563,-1.3198) and (1.0575,-1.2404) .. (1.1489,-1.1489)
+        .. controls (1.4536,-0.8442) and (1.6248,-0.4310) .. (1.6248,0)
+        .. controls (1.6248,0.4310) and (1.4536,0.8442) .. (1.1489,1.1489)
+        .. controls (1.0801,1.2177) and (1.0059,1.2796) .. (0.9272,1.3343);
+    \draw[blue!65!black] (0.0738,0.1279) -- (0.7385,1.2793);
+    \draw[blue!65!black] (0.1388,0.0505) -- (1.3881,0.5052);
+    \draw[blue!65!black] (0.1388,-0.0505) -- (1.3881,-0.5052);
+    \draw[blue!65!black] (0.0738,-0.1279) -- (0.7385,-1.2792);
+    % 方向箭头
+    \draw[->, blue!65!black] (0.990,1.310) -- (0.855,1.383);
+    \draw[->, red!80!black] (0.750,0) -- (0.580,0);
+    % 标签
+    \node at (-1.330,1.177) {\footnotesize $\partial\overline{\R^n}$};
+    \node at (0.454,0) {\footnotesize $\rho_1$};
+    \node at (1.024,1.547) {\footnotesize $\hat{x}_2$};
 \end{tikzpicture}%
 }
 
-% 8. 图 6.8: 带角流形 [0, 1) x R^N
+% 8. 图 6.8: 带角柄流形 [0, 1) x R^N
+%    按原书 p197 矢量 1:1 重画 (1 单位 = 1pt, 原点 = 原书 (291.70,578.35)).
+%    底椭圆浅灰填充 + 上半虚/下半实; 顶椭圆整圈虚线 (开顶); 两母线; 右侧 0->1 尺寸线.
 \newcommand{\drawFigSixEight}{%
-\begin{tikzpicture}[scale=0.94, >=Stealth, line join=round]
-    \fill[gray!10] (0, 0) rectangle (6.10, 2.30);
-    \draw[thick] (0, 0) rectangle (6.10, 2.30);
-    % 底边界 {0} x R^N
-    \draw[line width=3.0pt] (0, 0) -- (6.10, 0);
-    \node[below] at (3.05, -0.10) {\footnotesize $\{0\} \times \overline{\R^N}$ (半经典微局部对象所在)};
-    % 右边界 [0,1) x dR^N
-    \draw[line width=1.6pt, densely dashed] (6.10, 0) -- (6.10, 2.30);
-    \node[right, align=left] at (6.16, 1.15) {\footnotesize $[0,1) \times \partial\overline{\R^N}$};
-    % 坐标轴
-    \draw[->] (0, 0) -- (-0.55, 0);
-    \draw[->] (0, 0) -- (0, 2.72) node[above] {\footnotesize $h$};
-    \node[below left, inner sep=1pt] at (-0.02, -0.02) {\footnotesize $0$};
-    \node[above right, inner sep=1pt] at (0.12, 2.10) {\footnotesize $h \to 1$};
+\begin{tikzpicture}[x=1.42pt, y=1.42pt, line join=round]
+    % 底椭圆: 先整体填充, 再描边 (上半虚, 下半实)
+    \fill[gray!11] (38.78, 15.51) ellipse [x radius=38.78, y radius=15.51];
+    \draw[line width=0.38pt, dash pattern=on 2.31pt off 2.31pt]
+        (77.56, 15.51) arc (0:180:38.78 and 15.51);
+    \draw[line width=0.38pt] (0, 15.51) arc (180:360:38.78 and 15.51);
+    % 两母线
+    \draw[line width=0.38pt] (0, 15.51) -- (0, 73.68);
+    \draw[line width=0.38pt] (77.56, 15.51) -- (77.56, 73.68);
+    % 顶椭圆 (整圈虚线, 开顶)
+    \draw[line width=0.38pt, dash pattern=on 2.31pt off 2.31pt]
+        (38.78, 73.68) ellipse [x radius=38.78, y radius=19.39];
+    % 右侧尺寸线 h: 0 -> 1
+    \draw[->, line width=0.38pt, >=stealth] (85.32, 15.51) -- (85.32, 78.59);
+    \draw[line width=0.38pt] (83.38, 15.51) -- (87.26, 15.51);
+    \draw[line width=0.38pt] (83.38, 73.68) -- (87.26, 73.68);
+    % 标签
+    \node[font=\footnotesize] at (39.09, 14.51) {$\{0\} \times \overline{\R^N}$};
+    \node[font=\footnotesize] at (90.15, 81.39) {$h$};
+    \node[font=\footnotesize] at (91.70, 73.77) {$1$};
+    \node[font=\footnotesize] at (91.67, 15.50) {$0$};
 \end{tikzpicture}%
 }
 
-% 9. 图 6.9: 球极投影 (n = 1)
+% 9. 图 6.9: 球极投影的几何图示
+%    按原书 p206 矢量 1:1 重画 (1 单位 = 1pt, 原点 = 原书 (229.70,595.01)).
+%    平行四边形 R^n 平面 + 半球碗 (口沿椭圆实/虚两半) + 红色投影线 (三点两虚一实).
 \newcommand{\drawFigSixNine}{%
-\begin{tikzpicture}[scale=1.05, >=Stealth, line join=round]
-    \draw[thick] (0, 0) circle (1.85);
-    \fill[gray!12] (1.85, 0) arc (0:180:1.85) -- cycle;
-    % 坐标轴
-    \draw[->] (-2.45, 0) -- (3.10, 0) node[right] {\footnotesize $x_1$};
-    \draw[->] (0, -0.45) -- (0, 2.35) node[above] {\footnotesize $x_2$};
-    % 上半圆上的一点 x
-    \coordinate (P) at (45:1.85);
-    \draw[very thick] (0, 0) -- (P);
-    \fill (P) circle (2.0pt);
-    \node[right, inner sep=2pt] at (P) {\footnotesize $x$};
-    % x_1, x_2 两条直角边
-    \draw[densely dashed] (P) -- (1.308, 0);
-    \draw[densely dashed] (P) -- (0, 1.308);
-    \node[below, inner sep=2pt] at (0.90, 0) {\footnotesize $x_1$};
-    \node[left, inner sep=2pt] at (0, 0.95) {\footnotesize $x_2$};
-    % 赤道两端 (其像分别为 +infinity 与 -infinity)
-    \fill (1.85, 0) circle (2.2pt);
-    \node[right, inner sep=2pt] at (1.93, 0.10) {\footnotesize $+\infty$};
-    \fill (-1.85, 0) circle (2.2pt);
-    \node[left, inner sep=2pt] at (-1.93, 0.10) {\footnotesize $-\infty$};
-    % 像: phi(x) = x_1/x_2
-    \node[right, align=left, inner sep=2pt] at (2.05, 1.55) {\footnotesize $\varphi(x) = \dfrac{x_1}{x_2}$};
-    \draw[->, gray!70] (2.02, 1.38) -- (1.55, 0.95);
-    \node[below] at (0, -2.05) {\footnotesize $\mathbb{S}^1_{\ge}$};
+\begin{tikzpicture}[x=1.42pt, y=1.42pt, line join=round]
+    % 平面 \overline{R^n} (平行四边形)
+    \draw[line width=0.38pt]
+        (0.001, 27.659) -- (22.124, 55.313) -- (154.865, 55.313)
+        -- (132.742, 27.659) -- cycle;
+    % 碗口沿: 下半实线 / 上半虚线
+    \draw[line width=0.38pt]
+        (49.779, 11.067) .. controls (49.779, 8.133) and (52.693, 5.320) .. (57.879, 3.245)
+        .. controls (63.065, 1.171) and (70.099, 0.005) .. (77.433, 0.005)
+        .. controls (84.768, 0.005) and (91.801, 1.171) .. (96.987, 3.245)
+        .. controls (102.173, 5.320) and (105.087, 8.133) .. (105.087, 11.067);
+    \draw[line width=0.38pt, dash pattern=on 2.31pt off 2.31pt]
+        (105.087, 11.067) .. controls (105.087, 14.000) and (102.173, 16.814) .. (96.987, 18.888)
+        .. controls (91.801, 20.963) and (84.768, 22.128) .. (77.433, 22.128)
+        .. controls (70.098, 22.128) and (63.065, 20.963) .. (57.879, 18.888)
+        .. controls (52.693, 16.814) and (49.779, 14.000) .. (49.779, 11.067);
+    % 两条母线 (微弯)
+    \draw[line width=0.38pt]
+        (105.087, 11.067) .. controls (105.087, 17.086) and (103.125, 22.901) .. (99.556, 27.660);
+    \draw[line width=0.38pt]
+        (55.310, 27.660) .. controls (51.741, 22.901) and (49.779, 17.086) .. (49.779, 11.067);
+    % 与平面相交的圆: 仅后半虚弧
+    \draw[line width=0.38pt, dash pattern=on 2.31pt off 2.31pt]
+        (99.556, 27.660) .. controls (98.775, 28.700) and (97.918, 29.690) .. (96.987, 30.621)
+        .. controls (91.801, 35.807) and (84.768, 38.721) .. (77.433, 38.721)
+        .. controls (70.098, 38.721) and (63.065, 35.807) .. (57.879, 30.621)
+        .. controls (56.948, 29.690) and (56.091, 28.700) .. (55.310, 27.660);
+    % 红色投影线: 球心 -> x (虚线) -> 平面交点 (实线) -> phi(x) (虚线)
+    \draw[line width=0.38pt, gtmFig62Red, dash pattern=on 2.31pt off 2.31pt]
+        (77.433, 11.067) -- (94.026, 22.129);
+    \draw[line width=0.38pt, gtmFig62Red] (94.026, 22.129) -- (102.323, 27.659);
+    \draw[line width=0.38pt, gtmFig62Red, dash pattern=on 2.31pt off 2.31pt]
+        (102.323, 27.659) -- (110.619, 33.190);
+    % 三个红点
+    \fill[gtmFig62Red] (77.433, 11.067) circle (1.15pt);
+    \fill[gtmFig62Red] (94.026, 22.129) circle (1.15pt);
+    \fill[gtmFig62Red] (110.619, 33.190) circle (1.15pt);
+    % 标签
+    \node[font=\footnotesize] at (28.70, 50.80) {$\R^n$};
+    \node[font=\footnotesize] at (42.08, 16.65) {$\mathbb{S}^n_{\ge}$};
+    \node[font=\footnotesize, text=gtmFig62Red] at (98.66, 21.74) {$x$};
+    \node[font=\footnotesize, text=gtmFig62Red] at (110.40, 39.45) {$\phi(x)$};
 \end{tikzpicture}%
 }

@@ -265,6 +265,9 @@
 \newenvironment{problem}[1][]{%
 	\par\bigskip\noindent
 	\refstepcounter{bproblem}%
+	% 原书问题区的公式在每道题内从 (1) 重新编号；题号也写入锚点以保持超链接唯一。
+	\setcounter{equation}{0}%
+	\renewcommand{\theHequation}{\thechapter.problem.\arabic{bproblem}.\arabic{equation}}%
 	\hypertarget{prob:\thebproblem}{}%
 	\@ifundefined{r@hassolprob:\thebproblem}{%
 		{\sffamily\bfseries 问题~\thebproblem}%
@@ -341,8 +344,15 @@
 \include{chapters/references}
 
 \cleardoublepage
-\phantomsection
-\addcontentsline{toc}{chapter}{名词索引}
+\begingroup
+\addtolength{\textheight}{8pt}% 末页索引增补后，避免双栏末页出现轻微 overfull
+\widowpenalty=10000 \clubpenalty=10000
+\makeatletter
+\renewcommand{\imki@indexlevel}[1]{%
+  \par\addvspace{1.5em}%
+  \noindent{\large\bfseries #1}\par\nobreak\vspace{0.75em}}
+\makeatother
 \printindex
+\endgroup
 
 \end{document}

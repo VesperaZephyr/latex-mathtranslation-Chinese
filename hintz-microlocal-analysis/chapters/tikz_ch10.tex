@@ -1,35 +1,55 @@
+\providecolor{gtmFig102Blue}{rgb}{0.212,0.224,0.612}
+\providecolor{gtmFig102Red}{rgb}{0.600,0.110,0.067}
+\providecolor{gtmFig82Pink}{rgb}{0.960,0.900,0.900}
+\providecolor{gtmFig82Gray}{rgb}{0.890,0.890,0.890}
+\providecolor{gtmFig82Black}{rgb}{0.080,0.080,0.080}
 % chapters/tikz_ch10.tex - 第 10 章全部插图的高精度原生 TikZ 矢量代码
+\definecolor{gtmEllE}{rgb}{0.72,0.6,0.74}
 
 % 1. 图 10.1: 单个纤维内的径向集 R_pm 与 S*R^n 中的零双特征线
+% 1. 图 10.1: 单个纤维内的径向集 R_pm 与 S*R^n 中的零双特征线
+%    按原书 p310 矢量 1:1 重画. 标度 x=20pt,y=20pt; 左面板原点 = 原书 (132.49,496.72),
+%    右面板圆心 (302.02,496.72) 平移 +8.4765 (= 169.53pt/20pt), 圆周半径 2.4930 (= 49.86pt).
+%    四支圆周箭头方向经原书填充三角顶点几何判定: 上半圆 CCW、下半圆 CW,
+%    四支 travel direction 的 x 分量均为负 => 全部自 \partial R_+ 流向 \partial R_-.
 \newcommand{\drawFigTenOne}{%
-\begin{tikzpicture}[scale=0.92, >=Stealth, line join=round]
-    % 左图: T*_{(0,y)}R^n 的单个纤维
+\begin{tikzpicture}[x=20pt, y=20pt, >=Stealth, line join=round,
+                    every node/.style={font=\small}, scale=1.4073]
+    % ===== 左图: T*_{(0,y)}R^n 的单个纤维 =====
     \begin{scope}
-        \draw[->] (-2.75, 0) -- (2.75, 0) node[right] {$\xi$};
-        \draw[->] (0, -1.95) -- (0, 1.95) node[above] {$\eta$};
-        % 径向集 R_+
-        \draw[very thick] (0.22, 0) -- (2.40, 0);
-        % 径向集 R_-
-        \draw[very thick] (-2.40, 0) -- (-0.22, 0);
-        \node[above] at (1.55, 0.10) {$\mathcal{R}_+$};
-        \node[above] at (-1.55, 0.10) {$\mathcal{R}_-$};
-        % H_p = -d/dxi 的流 (箭头指向 xi 减小的方向)
-        \draw[->, thick, gray!75] (2.10, -0.32) -- (1.60, -0.32);
-        \draw[->, thick, gray!75] (-1.60, -0.32) -- (-2.10, -0.32);
-        \fill (0, 0) circle (1.6pt) node[above left, inner sep=1pt] {$o$};
-        \node[below] at (0, -0.62) {\footnotesize $H_p = -\partial_\xi$};
+        % 坐标轴: xi 半长 2.4930, eta 上下各 2.4930/2.4935
+        \draw[->, line width=0.38pt] (-2.4930, 0) -- (2.4930, 0);
+        \draw[->, line width=0.38pt] (0, -2.4935) -- (0, 2.4930);
+        \node at (2.4895, 0.3000) {$\xi$};
+        \node at (-0.2285, 2.4910) {$\eta$};
+        % 径向集 R_+ / R_-: 原书深红, line width 1.54pt, 自原点起半长 2.2935
+        \draw[gtmFig102Red, line width=1.54pt] (0, 0) -- (2.2935, 0);
+        \draw[gtmFig102Red, line width=1.54pt] (-2.2935, 0) -- (0, 0);
+        % o: 空心白圆 + 黑环 (半径 1.245pt), 原书无额外 "o" 文字标签
+        \draw[fill=white, line width=0.38pt] (0, 0) circle (1.245pt);
+        % H_p = -\partial_\xi: 四支左向蓝色箭头 (y=+-1.2465, 尾 1.2465 -> 尖 0.4985 / 1.9945)
+        \draw[->, gtmFig102Blue, line width=0.38pt] (1.2465, 1.2465) -- (0.4985, 1.2465);
+        \draw[->, gtmFig102Blue, line width=0.38pt] (1.2465, -1.2465) -- (0.4985, -1.2465);
+        \draw[->, gtmFig102Blue, line width=0.38pt] (-1.2465, 1.2465) -- (-1.9945, 1.2465);
+        \draw[->, gtmFig102Blue, line width=0.38pt] (-1.2465, -1.2465) -- (-1.9945, -1.2465);
+        \node[gtmFig102Red] at (2.2790, -0.3070) {$\mathcal{R}_+$};
+        \node[gtmFig102Red] at (-2.3125, -0.2650) {$\mathcal{R}_-$};
+        \node[gtmFig102Blue] at (1.2430, 1.5665) {$H_p$};
+        \node[anchor=west] at (-3.2645, 2.3025) {$T^*_{(0,y)}\R^n \setminus o$};
     \end{scope}
-    % 右图: S*_{(0,y)}R^n 中的零双特征线
-    \begin{scope}[xshift=7.3cm]
-        \draw[thick] (0, 0) circle (1.78);
-        \fill (1.78, 0) circle (2.4pt);
-        \fill (-1.78, 0) circle (2.4pt);
-        % 流: 沿圆周趋向左侧的边界点
-        \draw[->, thick] (0, 1.78) arc (90:137:1.78);
-        \draw[->, thick] (0, -1.78) arc (270:223:1.78);
-        \node[right] at (1.92, 0) {$\partial\mathcal{R}_+$};
-        \node[left] at (-1.92, 0) {$\partial\mathcal{R}_-$};
-        \node[below] at (0, -1.95) {\footnotesize $S^*_{(0,y)}\R^n$};
+    % ===== 右图: S*_{(0,y)}R^n 中的零双特征线 =====
+    \begin{scope}[shift={(8.4765, 0)}]
+        \draw[line width=0.38pt] (0, 0) circle (2.4930);
+        \fill[gtmFig102Red] (2.4930, 0) circle (1.9235pt);
+        \fill[gtmFig102Red] (-2.4930, 0) circle (1.9235pt);
+        % 流: 上半圆逆时针 (37.7->41.7, 127.7->131.7), 下半圆顺时针 (322.3->318.3, 232.3->228.3)
+        \draw[->, gtmFig102Blue, line width=0.38pt] (37.7:2.4930) arc (37.7:41.7:2.4930);
+        \draw[->, gtmFig102Blue, line width=0.38pt] (127.7:2.4930) arc (127.7:131.7:2.4930);
+        \draw[->, gtmFig102Blue, line width=0.38pt] (322.3:2.4930) arc (322.3:318.3:2.4930);
+        \draw[->, gtmFig102Blue, line width=0.38pt] (232.3:2.4930) arc (232.3:228.3:2.4930);
+        \node[anchor=west] at (-2.9610, 2.2435) {$S^*_{(0,y)}\R^n$};
+        \node[gtmFig102Red] at (3.0840, 0.0035) {$\partial\mathcal{R}_+$};
+        \node[gtmFig102Red] at (-3.1110, 0.0460) {$\partial\mathcal{R}_-$};
     \end{scope}
 \end{tikzpicture}%
 }
@@ -38,64 +58,88 @@
 %    Char(P) 在 R 处与 S*M 相切 (R 为 Char(P) cap S*M 的孤立点),
 %    H_p 沿 Char(P) 与沿纤维径向都从 R 出发 (法向源)
 \newcommand{\drawFigTenTwo}{%
-\begin{tikzpicture}[scale=1.0, >=Stealth, line join=round]
-    % 纤维径向内部
-    \fill[gray!8] (-3.15, 0) rectangle (3.15, -2.10);
-    % 余球面丛 (紧化余切丛的边界)
-    \draw[very thick] (-3.15, 0) -- (3.15, 0);
-    \node[right] at (3.15, 0) {$S^*M$};
-    \node at (-2.55, -1.76) {$\overline{T}^*M$};
-    % 特征集 Char(P): 与 S*M 切于 R 的弧 (远段)
-    \draw[thick] (1.55, -0.19) .. controls (2.20, -0.35) .. (2.75, -0.62);
-    \draw[thick] (-1.55, -0.19) .. controls (-2.20, -0.35) .. (-2.75, -0.62);
-    \node[right] at (2.78, -0.62) {$\Char(P)$};
-    % H_p 沿 Char(P) 自 R 流出的箭头 (即 Char(P) 的近段)
-    \draw[->, very thick] (0.05, -0.01) .. controls (0.55, -0.10) and (1.05, -0.14) .. (1.52, -0.18);
-    \draw[->, very thick] (-0.05, -0.01) .. controls (-0.55, -0.10) and (-1.05, -0.14) .. (-1.52, -0.18);
-    % H_p 沿纤维径向自 R 流出
-    \draw[->, very thick] (0.06, -0.26) -- (0.36, -1.68);
-    \node[right] at (0.42, -1.66) {$\tilde{H}_p$};
-    % 径向集 (单点)
-    \fill (0, 0) circle (2.8pt) node[above left, inner sep=3pt] {$\mathcal{R}$};
+\begin{tikzpicture}[x=20pt, y=20pt, >=Stealth, line join=round, scale=1.4073]
+    % 原书 10.2 (p315): S^*M 是虚线平行四边形; Char(P) 是其中过 R 的水平直线,
+    % 两个蓝箭头沿其自 R 向两侧流出; Htilde_p 是沿纤维径向向下的蓝色虚线箭头.
+    % 旧稿把 S^*M 画成一条水平实线、Char(P) 画成下方两条相切弧, 属整图性误读.
+
+    % S^*M_2: 黑色虚线平行四边形
+    \draw[gtmFig82Black, dashed, line width=0.38pt]
+        (0,0.9950) -- (1.9900,2.9850) -- (7.2950,2.9850)
+        -- (5.3050,0.9950) -- cycle;
+    % \overline{T}^*M 的纤维径向长方体: 蓝色虚线三边 (顶边即 Char(P) 实线)
+    \draw[gtmFig102Blue, dashed, line width=0.38pt]
+        (6.3000,1.9900) -- (6.3000,0) -- (0.9950,0) -- (0.9950,0.9950);
+    \draw[gtmFig102Blue, dotted, line width=0.38pt]
+        (0.9950,0.9950) -- (0.9950,1.9900);
+    % Char(P): 过 R 的水平蓝实线, 恰为平行四边形在 y=1.99 处的截线
+    \draw[gtmFig102Blue, line width=0.38pt] (0.9950,1.9900) -- (6.3000,1.9900);
+    % 两个自 R 向外的箭头
+    \draw[-{Stealth[length=1.5mm,width=1.1mm]}, gtmFig102Blue, line width=0.38pt]
+        (3.6500,1.9900) -- (2.5900,1.9900);
+    \draw[-{Stealth[length=1.5mm,width=1.1mm]}, gtmFig102Blue, line width=0.38pt]
+        (3.6500,1.9900) -- (4.7100,1.9900);
+    % 径向集 R (红点)
+    \fill[gtmFig102Red] (3.6500,1.9900) circle (1.9pt);
+    % \tilde H_p: 沿纤维径向向下
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, gtmFig102Blue, dashed, line width=0.38pt]
+        (3.6500,1.9900) -- (3.6500,1.3300);
+
+    \node[gtmFig82Black, font=\small] at (3.6400,3.3000) {$S^*M$};
+    \node[gtmFig102Red, font=\small] at (3.7200,2.4200) {$\mathcal{R}$};
+    \node[gtmFig102Blue, font=\small] at (5.4900,2.3300) {$\operatorname{Char}(P)$};
+    \node[gtmFig102Blue, font=\small] at (2.5900,2.3300) {$\tilde H_p$};
+    \node[gtmFig82Black, font=\small] at (0.3000,-0.3300) {$\overline{T}^*M$};
 \end{tikzpicture}%
 }
 
 % 3. 图 10.3: 定理 10.7 的图示 (流出 R / 流入 R)
 \newcommand{\drawFigTenThree}{%
-\begin{tikzpicture}[scale=0.88, >=Stealth, line join=round]
-    % 左图: 数据在 WF'(B), 后向流趋向 R
+\begin{tikzpicture}[scale=1.0, >=Stealth, line join=round]
+    % 左图: 流出 R 的传播 (H_p 的箭头背离 R)
     \begin{scope}
-        % Char(P) cap S*M 附近的特征带
-        \fill[gray!15] (0, -0.92) -- (3.05, -0.92) -- (3.05, 0.02) -- (0, 0.02) -- cycle;
-        \draw[thin] (0, -0.92) -- (3.05, -0.92);
-        \draw[very thick] (-3.10, 0.02) -- (3.10, 0.02);
-        \node[above] at (-2.55, 0.06) {\footnotesize $S^*M$};
-        % Ell(G)
-        \draw[dashed] (0.10, -1.00) rectangle (1.35, 0.10);
-        \node[below] at (0.72, -1.04) {\footnotesize $\Ell(G)$};
-        % WF'(B)
-        \draw[dashed] (2.10, -1.00) rectangle (3.02, 0.10);
-        \node[above] at (2.56, 0.14) {\footnotesize $\WF'(B)$};
-        % 后向流: 指向 R
-        \draw[->, very thick] (2.02, -0.45) -- (1.42, -0.45);
-        \draw[->, very thick] (1.05, -0.45) -- (0.32, -0.45);
-        % 径向集
-        \fill (0, 0.02) circle (2.6pt) node[above left, inner sep=2pt] {$\mathcal{R}$};
+        \fill[pink!60!red!55] (-0.95, -0.75) rectangle (0.95, 0.75);
+        \draw[blue!60!black, rounded corners=14pt] (-2.05, -1.55) rectangle (2.05, 1.55);
+        \draw[thick] (-2.95, 0) -- (2.95, 0);
+        \draw[thick] (0, -2.05) -- (0, 2.05);
+        \fill[green!60!black] (0, 0) circle (2.6pt);
+        \node[green!60!black, below left] at (-0.04, -0.10) {$\mathcal{R}$};
+        \node[blue!60!black] at (-1.40, 1.78) {$\Ell(G)$};
+        \node[red!60!black, below] at (-0.52, 0.79) {\footnotesize $\WF'(B)$};
+        % H_p: 每半轴两支箭头, 均背离 R (原书 p317: 尖点位于 |off| = 0.500 与 1.250,
+        % 以粉色方块半宽 1.0 为单位; 此处粉色半宽 0.95 => 0.475 与 1.1875)
+        \draw[->, thick] (0, 0) -- (0.475, 0);
+        \draw[->, thick] (0.475, 0) -- (1.1875, 0);
+        \draw[->, thick] (0, 0) -- (-0.475, 0);
+        \draw[->, thick] (-0.475, 0) -- (-1.1875, 0);
+        \draw[->, thick] (0, 0) -- (0, 0.475);
+        \draw[->, thick] (0, 0.475) -- (0, 1.1875);
+        \draw[->, thick] (0, 0) -- (0, -0.475);
+        \draw[->, thick] (0, -0.475) -- (0, -1.1875);
+        \node[above right] at (0.30, 0.12) {$H_p$};
     \end{scope}
-    % 右图: 前向流自 R 出发进入 Ell(E)
-    \begin{scope}[xshift=7.60cm]
-        \fill[gray!15] (0, -0.92) -- (3.05, -0.92) -- (3.05, 0.02) -- (0, 0.02) -- cycle;
-        \draw[thin] (0, -0.92) -- (3.05, -0.92);
-        \draw[very thick] (-3.10, 0.02) -- (3.10, 0.02);
-        \node[above] at (-2.55, 0.06) {\footnotesize $S^*M$};
-        \draw[dashed] (0.10, -1.00) rectangle (1.35, 0.10);
-        \node[below] at (0.72, -1.04) {\footnotesize $\Ell(B) \supset \WF'(B)$};
-        \draw[dashed] (2.10, -1.00) rectangle (3.02, 0.10);
-        \node[above] at (2.56, 0.14) {\footnotesize $\Ell(E)$};
-        % 前向流: 离开 R
-        \draw[->, very thick] (0.32, -0.45) -- (1.05, -0.45);
-        \draw[->, very thick] (1.42, -0.45) -- (2.02, -0.45);
-        \fill (0, 0.02) circle (2.6pt) node[above left, inner sep=2pt] {$\mathcal{R}$};
+    % 右图: 流入 R 的传播 (-H_p 的箭头指向 R)
+    \begin{scope}[xshift=6.9cm]
+        \fill[pink!60!red!55] (-0.95, -0.75) rectangle (0.95, 0.75);
+        \draw[blue!60!black, rounded corners=14pt] (-2.05, -1.55) rectangle (2.05, 1.55);
+        \draw[gtmEllE, line width=3.5pt, rounded corners=20pt] (-1.72, -1.26) rectangle (1.72, 1.26);
+        \draw[thick] (-3.35, 0) -- (3.35, 0);
+        \draw[thick] (0, -2.40) -- (0, 2.40);
+        \fill[green!60!black] (0, 0) circle (2.6pt);
+        \node[green!60!black, below left] at (-0.04, -0.10) {$\mathcal{R}$};
+        \node[blue!60!black] at (-1.40, 1.78) {$\Ell(G)$};
+        \node[gtmEllE!70!black] at (1.75, 2.18) {$\Ell(E)$};
+        \node[red!60!black, below] at (-0.52, 0.79) {\footnotesize $\WF'(B)$};
+        % -H_p: 每半轴两支箭头, 均指向 R (尖点同为 0.475 与 1.1875, 方向相反)
+        \draw[->, thick] (1.1875, 0) -- (0.475, 0);
+        \draw[->, thick] (0.475, 0) -- (0, 0);
+        \draw[->, thick] (-1.1875, 0) -- (-0.475, 0);
+        \draw[->, thick] (-0.475, 0) -- (0, 0);
+        \draw[->, thick] (0, 1.1875) -- (0, 0.475);
+        \draw[->, thick] (0, 0.475) -- (0, 0);
+        \draw[->, thick] (0, -1.1875) -- (0, -0.475);
+        \draw[->, thick] (0, -0.475) -- (0, 0);
+        \node[above right] at (0.30, 0.12) {$-H_p$};
     \end{scope}
-\end{tikzpicture}%
+\end{tikzpicture}%}
 }
