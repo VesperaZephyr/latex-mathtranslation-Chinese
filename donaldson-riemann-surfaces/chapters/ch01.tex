@@ -1,0 +1,202 @@
+% !TeX root = ../main.tex
+% 第1章 Holomorphic functions —— 书页 3-9,物理页 21-27
+\chapter{全纯函数}
+\section{简单例子:代数函数}
+
+本章是一章导论,我们回顾复分析中全纯函数的若干例子,并强调``解析延拓''的思想——它是 Riemann 面理论的一个基本动机.
+
+全纯函数以多种方式出现.一种方式是通过幂级数,例如 $f(z)=\sum a_{n}z^{n}$.常常有这样的情形:一个最初定义在某个开集 $U\subset\mathbf{C}$ 上的函数,结果却可以自然地延拓到更大的开集上.例如幂级数
+\begin{equation*}
+    f(z)=1+z+z^{2}+z^{3}+\dots
+\end{equation*}
+只在 $|z|<1$ 时收敛,但把它写成 $f(z)=1/(1-z)$ 之后,我们看到这个函数其实可以延拓到 $\mathbf{C}\setminus\{1\}$.一个更微妙的例子是 $\Gamma$ 函数.对 $\operatorname{Re}(z)>0$,写
+\begin{equation*}
+    \Gamma(z)=\int_{0}^{\infty}t^{z-1}e^{-t}\,dt.
+\end{equation*}
+该积分收敛,并在此半平面上定义了 $z$ 的一个全纯函数.分部积分表明,当 $n$ 为正整数时 $\Gamma(n)=(n-1)!$.显然当 $z$ 趋于 $0$ 时 $\Gamma(z)$ 趋于无穷,但让我们把积分写成
+\begin{equation*}
+    \Gamma(z)=\int_{0}^{1}t^{z-1}e^{-t}\,dt+\int_{1}^{\infty}t^{z-1}e^{-t}\,dt
+\end{equation*}
+来更仔细地考察这一点.第二个积分对所有 $z$ 都有定义,且关于 $z$ 全纯.把第一个积分写成
+\begin{equation*}
+    \int_{0}^{1}t^{z-1}(e^{-t}-1)\,dt+\int_{0}^{1}t^{z-1}\,dt.
+\end{equation*}
+其中
+\begin{equation*}
+    \int_{0}^{1}t^{z-1}(e^{-t}-1)\,dt
+\end{equation*}
+在 $\operatorname{Re}(z)>-1$ 时有定义且关于 $z$ 全纯.另一个积分可以显式求出:
+\begin{equation*}
+    \int_{0}^{1}t^{z-1}\,dt=\frac{1}{z}.
+\end{equation*}
+于是我们得到,对 $\operatorname{Re}(z)>0$,
+\begin{equation*}
+    \Gamma(z)=\frac{1}{z}+\Gamma_{1}(z),
+\end{equation*}
+其中 $\Gamma_{1}$ 可以延拓为较大半平面 $\{z:\operatorname{Re}(z)>-1\}$ 上的全纯函数.因此 $\Gamma$ 有到这个较大半平面的亚纯延拓.重复这一过程,考虑
+\begin{equation*}
+    e^{-t}-\Bigl(1-t+\frac{t^{2}}{2!}-\frac{t^{3}}{3!}+\dots+\frac{(-t)^{k}}{k!}\Bigr),
+\end{equation*}
+我们得到到 $\operatorname{Re}(z)>-(k+1)$ 的亚纯延拓,从而得到到整个 $\mathbf{C}$ 的亚纯延拓.
+
+在延拓一个函数时,常常会遇到``多值函数''.例如
+\begin{equation*}
+    f(z)=1+\frac{z}{2}-\frac{z^{2}}{2^{2}\,2!}+\frac{3z^{3}}{2^{3}\,3!}-\frac{5\cdot 3\,z^{4}}{2^{4}\,4!}\footnote{原书此处印作 $z^{5}$,据 $\sqrt{1+z}$ 的二项展开应为 $z^{4}$,疑为排印错误,今按数学订正.}+\dots
+\end{equation*}
+是圆盘 $|z|<1$ 上一个很好的全纯函数,我们认出它就是 $\sqrt{1+z}$.它不能全纯地延拓到 $z=-1$;更进一步,如果我们试图把这个函数延拓到 $\mathbf{C}\setminus\{-1\}$,就会发现绕原点一周后,函数变成了平方根的另一个分支.这类现象中特别重要的例子出现在``代数函数''中.
+
+设 $P(z,w)$ 是复变量 $z,w$ 的多项式.我们希望把方程 $P(z,w)=0$ 看作把 $w$ ``隐式地''定义为 $z$ 的函数.例如,若 $P(z,w)=w^{2}-(1+z)$,就得到上面的函数 $w=\sqrt{1+z}$;若 $P(z,w)=z^{3}+w^{2}-1$,则得到函数 $w=\sqrt{1-z^{3}}$.当然,由于多值性问题,这种说法并无确切意义.下一个定理(以后将是基础性的)精确地表达了这类函数被定义的方式.
+
+设 $X\subset\mathbf{C}^{2}$ 是满足 $P(z,w)=0$ 的点 $(z,w)$ 所成的集合.我们按通常方式定义偏导数
+\begin{equation*}
+    \frac{\partial P}{\partial z},\quad \frac{\partial P}{\partial w}.
+\end{equation*}
+它们仍是两个变量 $z,w$ 的多项式函数.
+
+\begin{theorem}\label{thm:1.1}
+设 $(z_{0},w_{0})$ 是 $X$ 中一点,且 $\partial P/\partial w$ 在 $(z_{0},w_{0})$ 处不为零.于是存在 $\mathbf{C}$ 中以 $z_{0}$ 为中心的圆盘 $D_{1}$,以 $w_{0}$ 为中心的圆盘 $D_{2}$,以及一个全纯映射 $\phi:D_{1}\to D_{2}$,满足 $\phi(z_{0})=w_{0}$,使得
+\begin{equation*}
+    X\cap(D_{1}\times D_{2})=\{(z,\phi(z)):z\in D_{1}\}.
+\end{equation*}
+\end{theorem}
+
+当然,这个陈述中出现的集合就是映射 $\phi$ 的``图像''.本质上,该定理说的是 $w=\phi(z)$ 给出方程 $P(z,w)=0$ 的唯一的局部解,这里``局部''意指``靠近 $(z_{0},w_{0})$''.
+
+\begin{remark*}
+定理~\ref{thm:1.1} 对两个变量的任意全纯函数 $P(z,w)$ 都成立,并不限于多项式.
+\end{remark*}
+
+为证明该定理,回顾如下事实:若 $f$ 是某个开集上的全纯函数,该开集包含圆盘 $D$ 的闭包,且 $f$ 在边界 $\partial D$ 上不为零,则方程 $f(w)=0$ 在 $D$ 中解的个数(计重数)由围道积分给出:
+\begin{equation*}
+    \frac{1}{2\pi i}\int_{\partial D}\frac{f'(w)}{f(w)}\,dw.
+\end{equation*}
+如果只有一个解 $w_{1}$,它由另一个围道积分给出:
+\begin{equation*}
+    w_{1}=\frac{1}{2\pi i}\int_{\partial D}\frac{w f'(w)}{f(w)}\,dw.
+\end{equation*}
+
+把这些公式应用于变量 $w$ 的函数族 $f_{z}(w)=P(z,w)$,其中把 $z$ 看作参数.先取 $z=z_{0}$.此时假设 $\partial P/\partial w\neq 0$ 意味着 $f_{z_{0}}'$ 在 $w_{0}$ 处不为零.因此我们可以找到以 $w_{0}$ 为中心的小圆盘 $D_{2}$,使得 $f_{z_{0}}$ 在 $D_{2}$ 的闭包中没有其他零点.由于 $D_{2}$ 的边界是紧的,存在某个 $\delta>0$,使得在 $\partial D_{2}$ 上 $|f_{z_{0}}|>2\delta$.由连续性,当 $z$ 充分靠近 $z_{0}$ 时,在 $\partial D_{2}$ 上我们仍有(比如说)$|f_{z}|>\delta$.于是可以应用上面的公式来计算方程 $f_{z}(w)=0$ 的根的个数.当 $z=z_{0}$ 时这个数必为 $1$,故由连续性,对靠近 $z_{0}$ 的 $z$ 也是如此.然后我们把 $\phi(z)$ 定义为这个唯一的根.第二个公式表明
+\begin{equation*}
+    \phi(z)=\frac{1}{2\pi i}\int_{\partial D_{2}}\frac{w}{P}\frac{\partial P}{\partial w}\,dw,
+\end{equation*}
+它显然关于变量 $z$ 全纯.证毕.
+
+\section{解析延拓:微分方程}
+
+接下来我们想给全纯函数那些可能多值的延拓赋予精确的含义.
+
+\begin{definition}\label{def:1.1}
+设 $\phi$ 是定义在点 $z_{0}\in\mathbf{C}$ 的某个邻域上的全纯函数.设 $\gamma:[0,1]\to\mathbf{C}$ 是满足 $\gamma(0)=z_{0}$ 的连续映射.$\phi$ 沿 $\gamma$ 的一个解析延拓,是指一族全纯函数 $\phi_{t}$($t\in[0,1]$),其中 $\phi_{t}$ 定义在 $\gamma(t)$ 的邻域 $U_{t}$ 上,且满足:
+\begin{enumerate}
+    \item 在 $z_{0}$ 的某个邻域上 $\phi_{0}=\phi$;
+    \item 对每个 $t_{0}\in[0,1]$,存在 $\delta_{t_{0}}>0$,使得当 $|t-t_{0}|<\delta_{t_{0}}$ 时,函数 $\phi_{t}$ 与 $\phi_{t_{0}}$ 在它们的公共定义域 $U_{t}\cap U_{t_{0}}$ 上相等.
+\end{enumerate}
+\end{definition}
+
+例如,设 $z_{0}=0$,$\phi$ 是由上面那个幂级数定义的函数,给出 $\sqrt{1+z}$ 的一个分支.设 $\gamma$ 是绕圆心 $-1$ 描绘圆周的路径,
+\begin{equation*}
+    \gamma(t)=-1+e^{2\pi i t}.
+\end{equation*}
+读者可以看出如何沿此路径构造 $\phi$ 的解析延拓,使得 $\phi_{1}$ 在 $0$ 的某个适当邻域上等于平方根的另一个分支,
+\begin{equation*}
+    \phi_{1}=-\phi.
+\end{equation*}
+
+除上面讨论的代数方程外,全纯函数出现的另一个非常重要的方式是作为微分方程的解.当然,这里最简单的例子是微分方程
+\begin{equation*}
+    \frac{du}{dz}=g,
+\end{equation*}
+其中 $g$ 是给定的函数,其解是 $g$ 的不定积分,由围道积分给出.我们知道这里可能再次遇到多值函数,例如当 $g$ 是函数 $1/z$ 时.用我们现在的语言,沿一条(光滑)路径 $\gamma$ 的围道积分,给出了一个局部解沿 $\gamma$ 的解析延拓.
+
+接下来考虑如下形式的二阶线性齐次方程
+\begin{equation*}\tag{1.1}\label{eq:1.1}
+    u''+Pu'+Qu=0,
+\end{equation*}
+其中 $P,Q$ 是 $z$ 的给定函数,$u$ 是待求函数.先设 $P,Q$ 在 $z=0$ 附近全纯.于是它们有幂级数展开
+\begin{equation*}
+    P(z)=\sum p_{n}z^{n},\qquad Q(z)=\sum q_{n}z^{n},
+\end{equation*}
+在某个公共区域 $|z|<R$ 内有效.我们寻求形如 $u(z)=\sum u_{n}z^{n}$ 的解.比较各项系数,对每个 $n\geq 0$ 得到
+\begin{equation*}
+    (n+2)(n+1)u_{n+2}+\sum_{i\geq 0}(n+1-i)p_{i}u_{n+1-i}+\sum_{j\geq 0}q_{j}u_{n-j}=0.
+\end{equation*}
+这两个和都是有限的,只含 $i<n+2$ 的项 $u_{i}$,因此这给出一个递推公式.任取 $u_{0},u_{1}$,都有唯一的方式定义所有满足这些方程的 $u_{i}$,且所得幂级数在 $|z|<R$ 内收敛(见下面的习题 4).我们断定,方程在圆盘 $|z|<R$ 上的解构成一个二维复向量空间.
+
+现在设 $P,Q$ 在某个开集 $\Omega\subset\mathbf{C}$ 上全纯,并设 $\gamma:[0,1]\to\Omega$ 是 $\Omega$ 中的一条路径.
+
+\begin{proposition}\label{prop:1.1}
+若 $u$ 是方程~\eqref{eq:1.1} 在 $\gamma(0)$ 的某个邻域上的解,则 $u$ 沿 $\gamma$ 有一个解析延拓,且延拓过程中始终是方程的解.
+\end{proposition}
+
+我们把这个证明留作练习.(事实上,可以把结果推广到 $P,Q$ 本身最初只定义在 $\gamma(0)$ 的邻域上,并且沿 $\gamma$ 有解析延拓的情形.)
+
+这引出了微分方程解的``单值''概念.设 $\gamma$ 是 $\Omega$ 中的一个回路,满足 $\gamma(0)=\gamma(1)$.设 $u_{1},u_{2}$ 是微分方程在 $\gamma(0)$ 的小邻域上解的一组基.把 $u_{1},u_{2}$ 沿 $\gamma$ 解析延拓,得到另一对解,记为 $\tilde u_{1},\tilde u_{2}$.它们是原来那对解的线性组合:
+\begin{equation*}
+    \tilde u_{1}=a u_{1}+b u_{2},\qquad \tilde u_{2}=c u_{1}+d u_{2}.
+\end{equation*}
+用更不变的语言说,设 $V$ 是局部解的二维向量空间,则沿 $\gamma$ 的解析延拓给出一个线性映射
+\begin{equation*}
+    M_{\gamma}:V\to V.
+\end{equation*}
+当 $\Omega$ 的余集是 $\mathbf{C}$ 的离散子集且 $P,Q$ 亚纯时,会出现有趣的例子.
+
+\begin{definition}\label{def:1.2}
+若 $P$ 在 $z_{0}$ 处至多有一阶\newterm{pole}{极点}{pole},$Q$ 在 $z_{0}$ 处至多有二阶极点,则称点 $z_{0}\in\mathbf{C}$ 是方程 $u''+Pu'+Qu=0$ 的\newterm{regular-singular-point}{正则奇点}{regular singular point}.
+\end{definition}
+
+考虑一个模型情形
+\begin{equation*}
+    u''+\frac{A}{z}u'+\frac{B}{z^{2}}u=0,
+\end{equation*}
+其中 $A,B$ 是复常数.我们尝试求一个(比如说定义在割平面上的)形如 $u=z^{\alpha}$ 的解.当
+\begin{equation*}
+    \alpha(\alpha-1)+A\alpha+B=0
+\end{equation*}
+时它满足方程.如果这个二次方程(\newterm{indicial-equation}{指标方程}{indicial equation})有两个不同的根 $\alpha_{1},\alpha_{2}$,我们就得到方程在割平面上的两个解 $z^{\alpha_{1}},z^{\alpha_{2}}$.若有一个二重根 $\alpha$,则第二个解是 $z^{\alpha}\log z$.一般情形与此类似.
+
+\begin{proposition}\label{prop:1.2}
+若 $P(z)=A/z+P_{0}(z)$,$Q(z)=B/z^{2}+C/z+Q_{0}(z)$,其中 $P_{0},Q_{0}$ 在 $0$ 附近全纯,并且指标方程的根 $\alpha_{1},\alpha_{2}$ 满足 $\alpha_{1}-\alpha_{2}\notin\mathbf{Z}$,则方程 $u''+Pu'+Qu=0$ 有解
+\begin{equation*}
+    u_{1}(z)=z^{\alpha_{1}}w_{1}(z),\qquad u_{2}(z)=z^{\alpha_{2}}w_{2}(z),
+\end{equation*}
+其中 $w_{1},w_{2}$ 在 $0$ 的邻域内全纯.
+\end{proposition}
+
+证明与前面一样,用幂级数展开进行.若 $\alpha_{1}-\alpha_{2}\in\mathbf{Z}$,第二个解可能含对数项.用单值来表述:若 $z_{0}$ 是方程 $u''+Pu'+Qu=0$ 的正则奇点\footnote{原书此处的方程印作 $u''+Pu'+Q=0$,$Q$ 后脱漏 $u$,今按数学补全.},$\gamma$ 是绕 $z_{0}$ 的回路,则在 $\alpha_{1}-\alpha_{2}\notin\mathbf{Z}$ 的情形下,绕 $\gamma$ 的单值(在适当的基下)是对角元为 $e^{2\pi i\alpha_{1}},e^{2\pi i\alpha_{2}}$ 的对角矩阵.在另一种情形下,我们可能得到非平凡的 Jordan 形.
+
+这一讨论可以推广到如下形式的高阶方程
+\begin{equation*}
+    u^{(r)}+P_{1}u^{(r-1)}+\dots+P_{r}u'+P_{r+1}u=0\footnote{原书末项印作 $P_{r+1}$,脱漏 $u$,今按数学补全.}.
+\end{equation*}
+若 $P_{j}$ 在该点至多有 $j$ 阶极点,则称 $z_{0}\in\mathbf{C}$ 是正则奇点.我们得到一个 $r$ 次指标方程,一切照旧进行.若 $P_{j}$ 对 $|z|>R$ 有定义,我们就有``无穷远处的正则奇点''这一概念,即 $P_{j}$ 对大的 $z$ 是 $O(z^{-j})$.当此条件成立时,可以对大的 $z$ 构造形如
+\begin{equation*}
+    u=z^{\alpha}\bigl(1+a_{1}z^{-1}+a_{2}z^{-2}+\dots\bigr)
+\end{equation*}
+的幂解.
+
+一个非常重要的例子(我们以后还会回到它)是超几何方程
+\begin{equation*}
+    z(1-z)u''+\bigl(c-(a+b+1)z\bigr)u'-ab\,u=0,
+\end{equation*}
+它在 $0,1,\infty$ 处有正则奇点.这里 $a,b,c$ 是固定的参数.不难证明,任何具有三个正则奇点的二阶方程,都可以通过改变自变量的 Möbius 变换 $\tilde z=(az+b)/(cz+d)$ 与形如 $\tilde u=L(z)u(z)$($L$ 为固定函数)的乘法运算的组合,化为超几何方程.(例如,可以把因变量 $u$ 换成 $z^{2}u$,此时 $L(z)=z^{2}$.)
+
+\begin{exercises}
+    \item 证明 $\Gamma$ 函数在 $z=-k$($k$ 为正整数)处有一阶极点,留数为 $(-1)^{k}/k!$.
+    \item Riemann zeta 函数对 $\operatorname{Re}(s)>1$ 由
+    \begin{equation*}
+        \zeta(s)=\sum_{n=1}^{\infty}n^{-s}
+    \end{equation*}
+    定义.通过写出
+    \begin{equation*}
+        \zeta(s)\Gamma(s)=\int_{0}^{\infty}\frac{x^{s-1}e^{-x}}{1-e^{-x}}\,dx,
+    \end{equation*}
+    得到 $\zeta$ 在 $\mathbf{C}$ 上的亚纯延拓.
+    \item 设 $P(z,w)=w^{3}-(z^{2}+1)$,令 $w=\phi_{0}(z)$ 是 $P(z,\phi_{0}(z))$ 在 $z=0,w=1$ 附近的局部解.求两条以 $z=0$ 为起点和终点的路径,沿之 $\phi_{0}$ 可以解析延拓,并导出 $z=0$ 附近另外两个不同的解.
+    \item 证明:若 $P,Q$ 在 $|z|<R$ 内全纯,则微分方程 $u''+Pu'+Qu=0$ 的幂级数解在 $|z|<R$ 内收敛.
+    \item 证明超几何方程在 $z=0$ 处的指标方程有根 $0,1-c$\footnote{原书印作 $0,c^{c-1}$,显系排印错误;超几何方程在 $z=0$ 处的指标根为 $0$ 与 $1-c$,今按数学订正.},并证明对应于根 $0$ 的解是超几何函数
+    \begin{equation*}
+        F(z)=1+\frac{ab}{c}z+\frac{a(a+1)b(b+1)}{c(c+1)\,2!}z^{2}+\frac{a(a+1)(a+2)b(b+1)(b+2)}{c(c+1)(c+2)\,3!}z^{3}\footnote{原书第三项分子印作 $a(a+1)a+2)b(b+1)(b+2)$,缺左括号,今按数学订正.}+\dots,
+    \end{equation*}
+    在 $|z|<1$ 内.
+    \item 证明断言:任何具有三个正则奇点的二阶常微分方程都可以化为超几何方程.
+\end{exercises}

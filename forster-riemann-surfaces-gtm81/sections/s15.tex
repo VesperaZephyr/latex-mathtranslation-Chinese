@@ -1,0 +1,538 @@
+% !TeX root = ../main.tex
+% 源: 印刷页 118--125; 第二 OCR: source/ocr_second/pages/p127.md 起, 至 p134.md.
+% §15 全节译文. 定理类编号 15.1--15.15 与习题 15.1--15.4 均与页面图像核对.
+% 本节无插图; 交换图 2 幅 (15.1 的方形交换图与 15.12 的长正合序列), 均以 tikzcd 重绘.
+% 原书本节带编号的公式仅 15.11 中的 (1), (2), (3).
+% OCR 校正: p129 "sheaves of ... groups" 乱码 -> Abel 群; p131 \alpha_{\mathfrak{U}}(\check{\zeta}) -> \alpha_{\mathfrak{U}}(\xi);
+%   p132 第三式的编号 "(15.6)" -> "(3)"; p133 "f|V_i=f_j" -> "f|V_i=f_i";
+%   p134 "\omega\in\delta^{(1)}(X)" -> "\omega\in\mathcal{E}^{(1)}(X)"; 习题 15.3 中的 "2" -> "\mathcal{Q}".
+\clearpage
+\section{正合上同调序列}\label{sec:15}
+
+本节讨论层同态, 层的正合序列以及上同调长正合序列. 这些工具在计算各种上同调群时
+十分有用.
+
+\begin{definition}\label{def:15-1}
+设 $\mathcal{F}$ 与 $\mathcal{G}$ 是拓扑空间 $X$ 上 Abel 群的层. 一个
+\newterm{sheaf-homomorphism}{层同态}{sheaf homomorphism}
+$\alpha\colon\mathcal{F}\to\mathcal{G}$ 是一族群同态
+\[
+  \alpha_U\colon\mathcal{F}(U)\to\mathcal{G}(U),\qquad
+  U \text{ 为 } X \text{ 中的开集},
+\]
+它们与限制同态相容, 即对任意一对满足 $V\subset U$ 的开集 $U,V\subset X$,
+下图交换:
+\[
+  \begin{tikzcd}
+    \mathcal{F}(U) \arrow[r, "\alpha_U"] \arrow[d, "\text{限制}"']
+      & \mathcal{G}(U) \arrow[d, "\text{限制}"] \\
+    \mathcal{F}(V) \arrow[r, "\alpha_V"']
+      & \mathcal{G}(V)
+  \end{tikzcd}
+\]
+若所有 $\alpha_U$ 都是同构, 则称 $\alpha$ 为
+\newterm{isomorphism}{同构}{isomorphism}.
+\end{definition}
+
+同样可以定义向量空间的层之间的同态. 通常人们不区分 $\alpha_U$ 与 $\alpha$,
+干脆把 $\alpha_U\colon\mathcal{F}(U)\to\mathcal{G}(U)$ 简写成
+$\alpha\colon\mathcal{F}(U)\to\mathcal{G}(U)$.
+
+\begin{example}\label{ex:15-2}
+(a) 设 $\mathcal{E}$ (相应地 $\mathcal{E}^{(1)}$, $\mathcal{E}^{(2)}$) 是
+Riemann 面 $X$ 上可微函数 (相应地 1-形式, 2-形式) 的层. 函数 (相应地微分
+形式) 上的外微分 $d$ 诱导层同态
+\[
+  d\colon\mathcal{E}\to\mathcal{E}^{(1)},\qquad
+  d\colon\mathcal{E}^{(1)}\to\mathcal{E}^{(2)}.
+\]
+类似地, 映射 $d'$ 与 $d''$ 也诱导层同态.
+
+(b) 在 Riemann 面 $X$ 上, 自然包含
+$\mathcal{O}\to\mathcal{E}$, $\C\to\mathcal{E}$, $\Z\to\mathcal{O}$,
+$\Omega\to\mathcal{E}^{1,0}$ 等都是层同态.
+
+(c) 在 Riemann 面 $X$ 上可以定义从全纯函数层到取值于 $\C^*$ 的可乘全纯
+函数层的层同态 $\operatorname{ex}\colon\mathcal{O}\to\mathcal{O}^*$. 对 $X$
+的开子集 $U$ 与 $f\in\mathcal{O}(U)$, 令
+$\operatorname{ex}_U(f):=\exp(2\pi if)$.
+\end{example}
+
+\mtnumberedheading{层同态的核}\label{par:15-3}
+设 $\mathcal{F}$ 与 $\mathcal{G}$ 是拓扑空间 $X$ 上的层,
+$\alpha\colon\mathcal{F}\to\mathcal{G}$ 是层同态. 对 $X$ 中的开集 $U$ 令
+\[
+  \mathcal{K}(U):=\operatorname{Ker}\bigl(
+    \mathcal{F}(U)\xrightarrow{\alpha}\mathcal{G}(U)\bigr).
+\]
+容易证明, 群族 $\mathcal{K}(U)$ 连同由层 $\mathcal{F}$ 诱导的限制同态又
+构成一个层. 它称为 $\alpha$ 的\newterm{kernel}{核}{kernel}, 记作
+$\mathcal{K}=\operatorname{Ker}\alpha$.
+
+\textbf{例.} 在任意 Riemann 面上有
+\[
+  \text{(a)}\quad
+  \mathcal{O}=\operatorname{Ker}\bigl(
+    \mathcal{E}\xrightarrow{d''}\mathcal{E}^{0,1}\bigr)
+  \quad\text{(参看 \ref{par:9-1})},
+\]
+\[
+  \text{(b)}\quad
+  \Omega=\operatorname{Ker}\bigl(
+    \mathcal{E}^{1,0}\xrightarrow{d}\mathcal{E}^{(2)}\bigr)
+  \quad\text{(参看 \ref{thm:9-16})},
+\]
+(c) $\Z=\operatorname{Ker}\bigl(
+\mathcal{O}\xrightarrow{\operatorname{ex}}\mathcal{O}^*\bigr)$
+(参看 \ref{ex:15-2}.c).
+
+\begin{remark}\label{rem:15-4}
+设给定了拓扑空间 $X$ 上层之间的同态
+$\alpha\colon\mathcal{F}\to\mathcal{G}$, 则可定义
+\[
+  \mathcal{B}(U):=\operatorname{Im}\bigl(
+    \mathcal{F}(U)\xrightarrow{\alpha}\mathcal{G}(U)\bigr)
+  \quad\text{对 } X \text{ 的每个开集 } U.
+\]
+这样得到的预层 $\mathcal{B}$ 一般并不满足层公理 II. 作为反例, 考虑 $\C^*$
+上的层同态
+\[
+  \operatorname{ex}\colon\mathcal{O}\to\mathcal{O}^*,\qquad
+  f\mapsto\exp(2\pi if).
+\]
+令 $U_1=\C^*\setminus\R_-$, $U_2=\C^*\setminus\R_+$. 对 $k=1,2$ 定义
+$f_k\in\mathcal{O}^*(U_k)$ 为 $f_k(z)=z$ ($z\in U_k$). 由于 $U_k$ 单连通,
+\[
+  f_k\in\operatorname{Im}\bigl(
+    \mathcal{O}(U_k)\xrightarrow{\operatorname{ex}}
+    \mathcal{O}^*(U_k)\bigr).
+\]
+此外 $f_1\vert_{U_1\cap U_2}=f_2\vert_{U_1\cap U_2}$. 但不存在
+\[
+  f\in\operatorname{Im}\bigl(
+    \mathcal{O}(\C^*)\xrightarrow{\operatorname{ex}}
+    \mathcal{O}^*(\C^*)\bigr)
+\]
+使 $f\vert_{U_k}=f_k$, 因为函数 $z\mapsto z$ 在整个 $\C^*$ 上没有单值对数.
+\end{remark}
+
+\mtnumberedrunin{正合序列}\label{par:15-5}
+设 $\alpha\colon\mathcal{F}\to\mathcal{G}$ 是拓扑空间 $X$ 上的层同态. 则对
+每个 $x\in X$ 诱导出茎的同态
+\[
+  \alpha_x\colon\mathcal{F}_x\to\mathcal{G}_x.
+\]
+层同态的序列 $\mathcal{F}\xrightarrow{\alpha}\mathcal{G}
+\xrightarrow{\beta}\mathcal{H}$ 称为
+\newterm{exact-sequence}{正合序列}{exact sequence}, 如果对每个 $x\in X$,
+序列
+\[
+  \mathcal{F}_x\xrightarrow{\alpha_x}\mathcal{G}_x
+  \xrightarrow{\beta_x}\mathcal{H}_x
+\]
+正合, 即 $\operatorname{Ker}\beta_x=\operatorname{Im}\alpha_x$. 层同态的
+序列
+\[
+  \mathcal{F}_1\xrightarrow{\alpha_1}\mathcal{F}_2
+  \xrightarrow{\alpha_2}\cdots\longrightarrow\mathcal{F}_{n-1}
+  \xrightarrow{\alpha_{n-1}}\mathcal{F}_n,\qquad (n>3),
+\]
+称为正合的, 如果对每个 $1\le k\le n-2$, 序列
+\[
+  \mathcal{F}_k\xrightarrow{\alpha_k}\mathcal{F}_{k+1}
+  \xrightarrow{\alpha_{k+1}}\mathcal{F}_{k+2}
+\]
+正合. 层同态 $\alpha\colon\mathcal{F}\to\mathcal{G}$ 称为
+\newterm{monomorphism}{单同态}{monomorphism}, 若
+$0\to\mathcal{F}\xrightarrow{\alpha}\mathcal{G}$ 正合; 称为
+\newterm{epimorphism}{满同态}{epimorphism}, 若
+$\mathcal{F}\xrightarrow{\alpha}\mathcal{G}\to 0$ 正合. 形如
+$0\to\mathcal{F}\to\mathcal{G}\to\mathcal{H}\to 0$ 的正合序列称为
+\newterm{short-exact-sequence}{短正合序列}{short exact sequence}.
+
+\begin{lemma}\label{lem:15-6}
+设 $\alpha\colon\mathcal{F}\to\mathcal{G}$ 是拓扑空间 $X$ 上的层单同态. 则
+对每个开子集 $U\subset X$, 映射
+$\alpha_U\colon\mathcal{F}(U)\to\mathcal{G}(U)$ 是单射.
+\end{lemma}
+
+\begin{proof}
+设 $f\in\mathcal{F}(U)$ 且 $\alpha_U(f)=0$. 由于
+$\alpha_x\colon\mathcal{F}_x\to\mathcal{G}_x$ 对每个 $x\in X$ 是单射, 每个
+$x\in U$ 都有开邻域 $V_x\subset U$ 使 $f\vert_{V_x}=0$. 由层公理 I (参看定义~\ref{def:6-3}) 得 $f=0$.
+\end{proof}
+
+\begin{remark}\label{rem:15-7}
+若 $\alpha\colon\mathcal{F}\to\mathcal{G}$ 是层满同态, 则未必对每个开集
+$U$, 映射 $\alpha_U\colon\mathcal{F}(U)\to\mathcal{G}(U)$ 都是满射.
+\ref{rem:15-4} 中 $\operatorname{ex}\colon\mathcal{O}\to\mathcal{O}^*$ 的例子说明
+了这一点. 对每个 $x$, 映射
+$\operatorname{ex}\colon\mathcal{O}_x\to\mathcal{O}_x^*$ 是满射, 因为每个
+处处非零的函数局部都有对数. 但
+$\operatorname{ex}\colon\mathcal{O}(\C^*)\to\mathcal{O}^*(\C^*)$ 不是满射.
+\end{remark}
+
+\begin{lemma}\label{lem:15-8}
+设 $0\to\mathcal{F}\xrightarrow{\alpha}\mathcal{G}\xrightarrow{\beta}
+\mathcal{H}$ 是拓扑空间 $X$ 上层组成的正合序列. 则对每个开集 $U\subset X$,
+序列
+\[
+  0\to\mathcal{F}(U)\xrightarrow{\alpha}\mathcal{G}(U)
+  \xrightarrow{\beta}\mathcal{H}(U)
+\]
+正合.
+\end{lemma}
+
+\begin{proof}
+(a) 序列 $0\to\mathcal{F}(U)\xrightarrow{\alpha}\mathcal{G}(U)$ 的正合性
+已在引理~\ref{lem:15-6} 中证明.
+
+(b) $\operatorname{Im}\alpha\subset\operatorname{Ker}\beta$. 设
+$f\in\mathcal{F}(U)$, $g:=\alpha(f)$. 由于茎的序列
+$\mathcal{F}_x\to\mathcal{G}_x\to\mathcal{H}_x$ 对每个 $x\in U$ 正合,
+每一点 $x\in U$ 都有邻域 $V_x\subset U$ 使 $\beta(g)\vert_{V_x}=0$. 于是由层公理
+I 得 $\beta(g)=0$.
+
+(c) 为证包含关系
+$\operatorname{Ker}\beta\subset\operatorname{Im}\alpha$, 设
+$g\in\mathcal{G}(U)$ 且 $\beta(g)=0$. 由于对每个 $x\in U$ 有
+$\operatorname{Ker}\beta_x=\operatorname{Im}\alpha_x$, 存在 $U$ 的开覆盖
+$(V_i)_{i\in I}$ 与元素 $f_i\in\mathcal{F}(V_i)$ 使
+$\alpha(f_i)=g\vert_{V_i}$ 对每个 $i\in I$ 成立. 于是在交 $V_i\cap V_j$ 上有
+$\alpha(f_i-f_j)=0$, 故由引理~\ref{lem:15-6} 得 $f_i=f_j$ 在 $V_i\cap V_j$ 上. 现在由
+层公理 II, 存在 $f\in\mathcal{F}(U)$ 使 $f\vert_{V_i}=f_i$ 对每个 $i\in I$ 成立.
+由于 $\alpha(f)\vert_{V_i}=\alpha(f\vert_{V_i})=g\vert_{V_i}$, 对层 $\mathcal{G}$ 应用层公理 I
+即得 $\alpha(f)=g$.
+\end{proof}
+
+\begin{example}\label{ex:15-9}
+下面给出 Riemann 面 $X$ 上短正合序列
+\[
+  0\to\mathcal{F}\to\mathcal{G}\to\mathcal{H}\to 0
+\]
+的几个例子.
+
+\[
+  \text{(a)}\quad 0\to\mathcal{O}\to\mathcal{E}
+  \xrightarrow{d''}\mathcal{E}^{0,1}\to 0.
+\]
+这里 $\mathcal{O}\to\mathcal{E}$ 是自然包含. 其正合性由 Dolbeault 引理~\ref{thm:13-2} 推出.
+
+(b) 令
+\[
+  \mathcal{Z}:=\operatorname{Ker}\bigl(
+    \mathcal{E}^{(1)}\xrightarrow{d}\mathcal{E}^{(2)}\bigr)
+\]
+为闭微分形式的层. 序列
+\[
+  0\to\C\to\mathcal{E}\xrightarrow{d}\mathcal{Z}\to 0
+\]
+正合. $d\colon\mathcal{E}\to\mathcal{Z}$ 是满同态, 这由局部每个闭微分形式
+都是恰当的这一事实推出, 参看~\ref{par:10-4}.
+
+(c)
+\[
+  0\to\C\to\mathcal{O}\xrightarrow{d}\Omega\to 0.
+\]
+此正合序列是 (b) 的全纯类似物.
+
+(d) 由于
+\[
+  \Omega=\operatorname{Ker}\bigl(
+    \mathcal{E}^{1,0}\xrightarrow{d}\mathcal{E}^{(2)}\bigr),
+\]
+为证
+\[
+  0\to\Omega\to\mathcal{E}^{1,0}\xrightarrow{d}\mathcal{E}^{(2)}\to 0
+\]
+正合, 只须证明 $d\colon\mathcal{E}^{1,0}\to\mathcal{E}^{(2)}$ 是满射. 关于
+局部坐标卡 $(U,z)$ 有
+\[
+  d(f\,dz)=\frac{\partial f}{\partial\bar z}\,d\bar z\wedge dz.
+\]
+于是对每个使 $z(V)\subset\C$ 成为圆盘的开集 $V\subset U$, 利用 Dolbeault
+引理可知 $d\colon\mathcal{E}^{1,0}(V)\to\mathcal{E}^{(2)}(V)$ 是满射. 因此
+$d\colon\mathcal{E}_a^{1,0}\to\mathcal{E}_a^{(2)}$ 对每个点 $a\in X$ 都是
+满射.
+
+(e) 序列
+\[
+  0\to\Z\to\mathcal{O}\xrightarrow{\operatorname{ex}}\mathcal{O}^*\to 0
+\]
+的正合性由 \ref{par:15-3}(c) 与注~\ref{rem:15-7} 推出.
+\end{example}
+
+\mtnumberedrunin{}\label{par:15-10}
+拓扑空间 $X$ 上层之间的任一同态
+$\alpha\colon\mathcal{F}\to\mathcal{G}$ 都诱导同态
+\[
+  \alpha^0\colon H^0(X,\mathcal{F})\to H^0(X,\mathcal{G}),\qquad
+  \alpha^1\colon H^1(X,\mathcal{F})\to H^1(X,\mathcal{G}).
+\]
+同态 $\alpha^0$ 不过是映射
+$\alpha_X\colon\mathcal{F}(X)\to\mathcal{G}(X)$. 同态 $\alpha^1$ 的构造
+如下. 设 $\mathfrak{U}=(U_i)_{i\in I}$ 是 $X$ 的开覆盖. 考虑映射
+\[
+  \alpha_{\mathfrak{U}}\colon
+  C^1(\mathfrak{U},\mathcal{F})\to C^1(\mathfrak{U},\mathcal{G}),
+\]
+它把每个上链 $\xi=(f_{ij})\in C^1(\mathfrak{U},\mathcal{F})$ 对应到上链
+\[
+  \alpha_{\mathfrak{U}}(\xi):=\bigl(\alpha(f_{ij})\bigr)
+  \in C^1(\mathfrak{U},\mathcal{G}).
+\]
+此映射把上闭链映为上闭链, 把上边界映为上边界, 因而诱导同态
+\[
+  \bar\alpha_{\mathfrak{U}}\colon
+  H^1(\mathfrak{U},\mathcal{F})\to H^1(\mathfrak{U},\mathcal{G}).
+\]
+当 $\mathfrak{U}$ 取遍 $X$ 的所有开覆盖时, 这些
+$\bar\alpha_{\mathfrak{U}}$ 便诱导出同态 $\alpha^1$.
+
+\mtnumberedrunin{连接同态}\label{par:15-11}
+设
+\[
+  0\to\mathcal{F}\xrightarrow{\alpha}\mathcal{G}
+  \xrightarrow{\beta}\mathcal{H}\to 0
+\]
+是拓扑空间 $X$ 上层组成的正合序列. 如下定义一个``连接同态''
+\[
+  \delta^*\colon H^0(X,\mathcal{H})\to H^1(X,\mathcal{F}).
+\]
+设
+\[
+  h\in H^0(X,\mathcal{H})=\mathcal{H}(X).
+\]
+由于所有同态 $\beta_x\colon\mathcal{G}_x\to\mathcal{H}_x$ 都是满射, 存在
+$X$ 的开覆盖 $\mathfrak{U}=(U_i)_{i\in I}$ 与上链
+$(g_i)\in C^0(\mathfrak{U},\mathcal{G})$ 使
+\begin{equation}\label{eq:15-1}
+  \beta(g_i)=h\vert_{U_i}\quad\text{对每个 } i\in I.
+\end{equation}
+于是在 $U_i\cap U_j$ 上有 $\beta(g_j-g_i)=0$. 由引理~\ref{lem:15-8}
+存在 $f_{ij}\in\mathcal{F}(U_i\cap U_j)$ 使
+\begin{equation}\label{eq:15-2}
+  \alpha(f_{ij})=g_j-g_i.
+\end{equation}
+在 $U_i\cap U_j\cap U_k$ 上有
+$\alpha(f_{ij}+f_{jk}-f_{ik})=0$, 从而由引理~\ref{lem:15-6} 得
+$f_{ij}+f_{jk}=f_{ik}$, 即
+\begin{equation}\label{eq:15-3}
+  (f_{ij})\in Z^1(\mathfrak{U},\mathcal{F}).
+\end{equation}
+现在令 $\delta^*h\in H^1(X,\mathcal{F})$ 为上闭链 $(f_{ij})$ 所代表的上
+同调类. 容易验证, 此定义与所作的各种选取无关.
+
+\begin{theorem}\label{thm:15-12}
+设 $X$ 是拓扑空间,
+\[
+  0\to\mathcal{F}\xrightarrow{\alpha}\mathcal{G}
+  \xrightarrow{\beta}\mathcal{H}\to 0
+\]
+是 $X$ 上层组成的短正合序列. 则诱导出的上同调群序列
+\[
+  \begin{tikzcd}[column sep=0.9em, row sep=2.4em]
+    0 \arrow[r]
+      & H^0(X,\mathcal{F}) \arrow[r, "\alpha^0"]
+      & H^0(X,\mathcal{G}) \arrow[r, "\beta^0"]
+      & H^0(X,\mathcal{H}) \arrow[dll, "\delta^*" description] \\
+    & H^1(X,\mathcal{F}) \arrow[r, "\alpha^1"]
+      & H^1(X,\mathcal{G}) \arrow[r, "\beta^1"]
+      & H^1(X,\mathcal{H})
+  \end{tikzcd}
+\]
+正合.
+\end{theorem}
+
+\begin{proof}
+(a) 在 $H^0(X,\mathcal{F})$ 与 $H^0(X,\mathcal{G})$ 处的正合性由引理~\ref{lem:15-8} 推出.
+
+(b) $\operatorname{Im}\beta^0\subset\operatorname{Ker}\delta^*$. 设
+$g\in H^0(X,\mathcal{G})$, $h:=\beta^0(g)$. 在 (\ref{par:15-11}) 所描述
+的 $\delta^*h$ 的构造中可以选取 $g_i=g\vert_{U_i}$. 但此时 $f_{ij}=0$, 故
+$\delta^*h=0$.
+
+(c) $\operatorname{Ker}\delta^*\subset\operatorname{Im}\beta^0$. 设
+$h\in\operatorname{Ker}\delta^*$. 采用 (\ref{par:15-11}) 的记号,
+$\delta^*h$ 可由上闭链 $(f_{ij})\in Z^1(\mathfrak{U},\mathcal{F})$ 代表.
+由于 $\delta^*h=0$, 存在上链 $(f_i)\in C^0(\mathfrak{U},\mathcal{F})$ 使
+$f_{ij}=f_j-f_i$ 在 $U_i\cap U_j$ 上成立. 令
+$\tilde g_i:=g_i-\alpha(f_i)$. 由于 $\alpha(f_{ij})=g_j-g_i$, 在
+$U_i\cap U_j$ 上有 $\tilde g_i=\tilde g_j$. 于是诸 $\tilde g_i$ 是某个整体
+元素 $g\in H^0(X,\mathcal{G})$ 的限制. 在 $U_i$ 上有
+\[
+  \beta(g)=\beta(\tilde g_i)
+  =\beta\bigl(g_i-\alpha(f_i)\bigr)=\beta(g_i)=h,
+\]
+即 $h\in\operatorname{Im}\beta^0$.
+
+(d) $\operatorname{Im}\delta^*\subset\operatorname{Ker}\alpha^1$. 这由
+(\ref{par:15-11}) 中的条件 \eqref{eq:15-2} 推出.
+
+(e) $\operatorname{Ker}\alpha^1\subset\operatorname{Im}\delta^*$. 设
+$\xi\in\operatorname{Ker}\alpha^1$ 由上闭链
+$(f_{ij})\in Z^1(\mathfrak{U},\mathcal{F})$ 代表. 由于
+$\alpha^1(\xi)=0$, 存在上链
+$(g_i)\in C^0(\mathfrak{U},\mathcal{G})$ 使
+$\alpha(f_{ij})=g_j-g_i$ 在 $U_i\cap U_j$ 上成立. 由此推出
+\[
+  0=\beta\bigl(\alpha(f_{ij})\bigr)=\beta(g_j)-\beta(g_i)
+  \quad\text{在 } U_i\cap U_j \text{ 上}.
+\]
+于是存在 $h\in\mathcal{H}(X)=H^0(X,\mathcal{H})$ 使
+$h\vert_{U_i}=\beta(g_i)$. 现在 (\ref{par:15-11}) 中给出的构造表明
+$\delta^*h=\xi$.
+
+(f) $\operatorname{Im}\alpha^1\subset\operatorname{Ker}\beta^1$. 这由
+\[
+  \mathcal{F}(U_i\cap U_j)\xrightarrow{\alpha}
+  \mathcal{G}(U_i\cap U_j)\xrightarrow{\beta}
+  \mathcal{H}(U_i\cap U_j)
+\]
+由引理~\ref{lem:15-8} 正合这一事实推出.
+
+(g) $\operatorname{Ker}\beta^1\subset\operatorname{Im}\alpha^1$. 设
+$\eta\in\operatorname{Ker}\beta^1$ 由上闭链
+$(g_{ij})\in Z^1(\mathfrak{U},\mathcal{G})$ 代表, 其中
+$\mathfrak{U}=(U_i)_{i\in I}$. 则存在上链
+$(h_i)\in C^0(\mathfrak{U},\mathcal{H})$ 使 $\beta(g_{ij})=h_j-h_i$. 对
+每个 $x\in X$ 选取 $\tau x\in I$ 使 $x\in U_{\tau x}$. 由于
+$\beta_x\colon\mathcal{G}_x\to\mathcal{H}_x$ 是满射, 存在 $x$ 的开邻域
+$V_x\subset U_{\tau x}$ 与元素 $g_x\in\mathcal{G}(V_x)$ 使
+$\beta(g_x)=h_{\tau x}\vert_{V_x}$. 令 $\mathfrak{B}=(V_x)_{x\in X}$, 并令
+$\tilde g_{xy}:=g_{\tau x,\tau y}\vert_{V_x\cap V_y}$. 则
+$(\tilde g_{xy})\in Z^1(\mathfrak{B},\mathcal{G})$ 是上闭链, 它也代表上同
+调类 $\eta$. 令 $\psi_{xy}:=\tilde g_{xy}-g_y+g_x$. 上闭链
+$(\psi_{xy})$ 与 $(\tilde g_{xy})$ 上同调, 且 $\beta(\psi_{xy})=0$. 于是
+存在 $f_{xy}\in\mathcal{F}(V_x\cap V_y)$ 使
+$\alpha(f_{xy})=\psi_{xy}$. 由于
+\[
+  \alpha\colon\mathcal{F}(V_x\cap V_y\cap V_z)\to
+  \mathcal{G}(V_x\cap V_y\cap V_z)
+\]
+由引理~\ref{lem:15-6} 是单射, 可知
+$(f_{xy})\in Z^1(\mathfrak{B},\mathcal{F})$. 于是 $(f_{xy})$ 的上同调类
+$\xi\in H^1(X,\mathcal{F})$ 满足 $\alpha^1(\xi)=\eta$. 这就完成了证明.
+\end{proof}
+
+\begin{theorem}\label{thm:15-13}
+设 $0\to\mathcal{F}\xrightarrow{\alpha}\mathcal{G}
+\xrightarrow{\beta}\mathcal{H}\to 0$ 是拓扑空间 $X$ 上层组成的正合序列,
+且 $H^1(X,\mathcal{G})=0$. 则
+\[
+  H^1(X,\mathcal{F})\cong\mathcal{H}(X)/\beta\mathcal{G}(X).
+\]
+\end{theorem}
+
+\begin{proof}
+由于 $H^1(X,\mathcal{G})=0$, 由定理~\ref{thm:15-12} 得到正合序列
+\[
+  \mathcal{G}(X)\xrightarrow{\beta}\mathcal{H}(X)
+  \xrightarrow{\delta^*}H^1(X,\mathcal{F})\to 0.
+\]
+结论随之显然.
+\end{proof}
+
+许多应用中重要的是能显式描述同构
+\[
+  \Phi\colon H^1(X,\mathcal{F})\simeq
+  \mathcal{H}(X)/\beta\mathcal{G}(X).
+\]
+由引理~\ref{lem:15-8} 总可假定 $\mathcal{F}=\operatorname{Ker}\beta$,
+且 $\alpha\colon\mathcal{F}\to\mathcal{G}$ 是包含映射.
+
+设 $\xi\in H^1(X,\mathcal{F})$ 由上闭链
+$(f_{ij})\in Z^1(\mathfrak{U},\mathcal{F})\subset
+Z^1(\mathfrak{U},\mathcal{G})$ 代表的上同调类. 由于
+$H^1(\mathfrak{U},\mathcal{G})=0$, 存在上链
+$(g_i)\in C^0(\mathfrak{U},\mathcal{G})$ 使 $f_{ij}=g_j-g_i$ 在
+$U_i\cap U_j$ 上成立. 由于 $\beta(f_{ij})=0$, $\beta(g_j)$ 与
+$\beta(g_i)$ 在 $U_i\cap U_j$ 上一致. 于是存在整体元素
+$h\in\mathcal{H}(X)$ 使 $h\vert_{U_i}=\beta(g_i)$. 则 $\Phi(\xi)$ 就是 $h$ 模
+$\beta\mathcal{G}(X)$ 的陪集. 上面描述的映射 $\Phi$ 恰是由正合上同调序列
+诱导的同构
+\[
+  \mathcal{H}(X)/\beta\mathcal{G}(X)\simeq H^1(X,\mathcal{F})
+\]
+的逆映射,
+这一点由定理~\ref{thm:15-12} 证明中的 (e) 部分推出.
+
+\begin{theorem}[Dolbeault 定理]\label{thm:15-14}
+设 $X$ 是 Riemann 面. 则有以下同构:
+\begin{enumerate}[label=(\alph*)]
+  \item $H^1(X,\mathcal{O})\cong
+        \mathcal{E}^{0,1}(X)/d''\mathcal{E}(X)$,
+  \item $H^1(X,\Omega)\cong
+        \mathcal{E}^{(2)}(X)/d\mathcal{E}^{1,0}(X)$.
+\end{enumerate}
+由于 $H^1(X,\mathcal{E})=H^1(X,\mathcal{E}^{1,0})=0$, 可以对
+\ref{ex:15-9}(a) 与 \ref{ex:15-9}(d) 中给出的正合序列分别应用定理~\ref{thm:15-13}.
+\end{theorem}
+
+\begin{freeremark}
+定理~\ref{thm:13-4} 是 Dolbeault 定理的特例.
+\end{freeremark}
+
+\mtnumberedrunin{de Rham 群}\label{par:15-15}
+在任意 Riemann 面 $X$ 上, 每个恰当 1-形式都是闭的, 但并非每个闭形式都是
+恰当的. 因此人们关心商群
+\[
+  \mathrm{Rh}^1(X):=
+  \frac{\operatorname{Ker}\bigl(
+    \mathcal{E}^{(1)}(X)\xrightarrow{d}\mathcal{E}^{(2)}(X)\bigr)}
+  {\operatorname{Im}\bigl(
+    \mathcal{E}(X)\xrightarrow{d}\mathcal{E}^{(1)}(X)\bigr)},
+\]
+即闭 1-形式模恰当 1-形式. 两个闭微分形式若在 $\mathrm{Rh}^1(X)$ 中确定同
+一个元素, 即其差是恰当的, 则称它们上同调. $\mathrm{Rh}^1(X)$ 称为 $X$ 的
+1 次\newterm{derham-group}{de Rham 群}{de Rham group}. 注意
+$\mathrm{Rh}^1(X)=0$ 当且仅当每个闭 1-形式
+$\omega\in\mathcal{E}^{(1)}(X)$ 都有原函数. 若 $X$ 单连通, 则由推论~\ref{cor:10-7} 得 $\mathrm{Rh}^1(X)=0$.
+
+\textbf{de Rham 定理.} 设 $X$ 是 Riemann 面. 则
+\[
+  H^1(X,\C)\cong\mathrm{Rh}^1(X).
+\]
+这由对 \ref{ex:15-9}(b) 中的正合序列应用定理~\ref{thm:15-13} 推出. 定理~\ref{thm:12-7}(a) 是 de Rham 定理的特例.
+
+\begin{freeremark}
+de Rham 与 Dolbeault 的定理在此只对 Riemann 面作了证明. 但它们在任意维数的
+可微 (相应地复) 流形上也以更一般的形式成立. 更详细的论述可见任何一本多复
+变函数论的书, 例如 \cite{ref30}, \cite{ref31}, \cite{ref32}, \cite{ref33}, \cite{ref34}, \cite{ref35}. 在 §6, §12 与 §15
+中, 我们只讨论了关于层与层上同调的最基本的思想. 系统的介绍可见 \cite{ref41}.
+\end{freeremark}
+
+\begin{exercises}
+\item 设 $X$ 是 Riemann 面, $\mathcal{H}$ 是 $X$ 上调和函数的层. 验证
+序列
+\[
+  0\longrightarrow\mathcal{H}\longrightarrow\mathcal{E}
+  \xrightarrow{d'd''}\mathcal{E}^{(2)}\longrightarrow 0
+\]
+正合.
+
+\item 证明在任意 Riemann 面上序列
+\[
+  0\longrightarrow\C^*\longrightarrow\mathcal{O}^*
+  \xrightarrow{d\log}\Omega\longrightarrow 0
+\]
+正合, 其中 $(d\log)f:=f^{-1}df$.
+
+\item 在 Riemann 面 $X$ 上, 设
+$\mathcal{Q}\subset\mathcal{M}^{(1)}$ 是在每一点留数均为 $0$ 的亚纯
+1-形式的层. 证明序列
+\[
+  0\longrightarrow\C\longrightarrow\mathcal{M}
+  \xrightarrow{d}\mathcal{Q}\longrightarrow 0
+\]
+正合.
+
+\item 设 $X=\C/\Gamma$ 是环面. 证明
+\[
+  H^1(X,\C)\cong\mathrm{Rh}^1(X)\cong\C^2,
+\]
+并且 $dz$ 与 $d\bar z$ 的类构成 $\mathrm{Rh}^1(X)$ 的一组基.
+
+[提示: 设 $\omega\in\mathcal{E}^{(1)}(X)$ 是闭 1-形式. 证明对适当的
+$c_1,c_2\in\C$, $\omega-c_1dz-c_2d\bar z$ 的所有周期都为零.]
+\end{exercises}

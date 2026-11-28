@@ -1,0 +1,2304 @@
+% 第 IX 章 层与 Čech 上同调 (原书 pp.269-308)
+\chapter{层与 Čech 上同调}\label{chap:sheaves}
+
+层的思想在现代几何学中已经无处不在. 尽管层的语言需要花一些时间来
+习惯, 但只要把层 (sheaf) 看作一种组织满足局部性质的函数与形式的
+方式, 就能走得很远. 从这一观点出发, 我们将会看到, 本节中将引入的
+几乎所有层, 其实在此前都已经在未使用层语言的情况下引入过了.
+
+\section{预层与层}\label{sec:IX-1}
+
+层最自然地被定义为一种叫做预层的东西, 再附加一个稍后解释的
+条件.
+
+\parahead{预层}
+
+如果想要把满足某个局部性质的函数或形式组织到一起, 第一步是对每个
+开集 $U$ 定义满足该性质的对象. 最方便的做法是采用
+\newterm{presheaf}{预层}{presheaf}的语言, 它是层的定义中的第一个
+要素.
+
+\begin{definition}\label{def:IX-presheaf}
+设 $X$ 是一个拓扑空间. $X$ 上群的一个预层
+$\mathcal{F}$ 是: 对每个开集 $U$ 给定一个群 $\mathcal{F}(U)$, 并且
+每当 $V\subseteq U$ 时给定一个群同态 $\rho_V^U:\mathcal{F}(U)\to\mathcal{F}(V)$,
+使得:
+\begin{itemize}
+\item $\mathcal{F}(\emptyset)$ 是只有一个元素的平凡群;
+\item $\rho_U^U$ 是 $\mathcal{F}(U)$ 上的恒等映射;
+\item 若 $W\subseteq V\subseteq U$, 则 $\rho_W^U=\rho_W^V\circ\rho_V^U$.
+\end{itemize}
+\end{definition}
+
+诸同态 $\rho_V^U$ 称为该预层的\newterm{restriction-map}{限制映射}{restriction maps}.
+
+也有环的预层的概念: 此时每个群 $\mathcal{F}(U)$ 实际上是一个环,
+而限制映射是环同态.
+
+$\mathcal{F}(U)$ 的元素通常称为 $\mathcal{F}$ 在 $U$ 上的
+\newterm{section-of-sheaf}{截面}{sections}.
+
+$\mathcal{F}(X)$ 的元素, 即 $\mathcal{F}$ 在整个空间 $X$ 上的截面,
+称为 $\mathcal{F}$ 的\newterm{global-section}{整体截面}{global sections}.
+
+\parahead{预层的例子}
+
+空间 $X$ 上预层的基本例子是: 取一个群 $G$, 定义 $X$ 上的预层
+$G^X$: 对任何非空开集 $U$ 令 $G^X(U)$ 为从 $U$ 到 $G$ 的全部函数
+之集:
+\[
+G^X(U)=G^U=\{f:U\to G\}\quad(U\neq\emptyset).
+\]
+这里对函数没有任何条件. 集合 $G^X(U)$ 赋予由逐点乘法给出的群结构:
+$(f\cdot g)(x)=f(x)\cdot g(x)$. 限制映射由通常的函数限制给出. 若
+直接规定 $G^X(\emptyset)=\{0\}$, 则预层的条件显然满足.
+
+若取一个环 $R$ 代替群 $G$, 则同样的构造给出 $X$ 上环的一个预层
+$R^X$.
+
+进入群的任意函数在几何上通常并不很有趣; 毕竟这里完全没有试图尊重
+$X$ 的拓扑. 人们通常通过要求函数至少连续来把拓扑纳入进来; 这当然
+需要给群 $G$ (或环 $R$) 赋予一个拓扑.
+
+我们最喜欢的带拓扑的环的例子是复数 $\C$, 那么就从它出发. 为了在
+空间 $X$ 上定义复值函数的预层, 只须指定你希望函数满足的附加性质,
+并检验这些性质在限制下保持. 这时预层公理自动成立, 于是预层就
+定义好了.
+
+除了连续性之外, 哪些附加性质会引起我们的兴趣? 正如你可能已经
+猜到的, 可微性与解析性是首要关心的. 所有这些性质都可以在一点处
+定义; 然后它们在一个开集 $U$ 上成立, 当且仅当它们在 $U$ 的每一点
+处成立.
+
+设 $\mathcal{P}$ 是函数的一个性质, 它最初是在点处定义的; 也就是说,
+定义在点 $p$ 的邻域上的函数 $f$ 在 $p$ 处有性质 $\mathcal{P}$, 当且
+仅当某个条件在点 $p$ 处成立. 我们通常把定义扩展到开集上: 声明函数
+$f$ 在 $U$ 上有性质 $\mathcal{P}$, 当且仅当 $f$ 在 $U$ 的每一点处
+有性质 $\mathcal{P}$.
+
+如果是这种情形, 那么显然这样的性质在限制到更小的开集下保持: 若
+性质在 $U$ 的所有点处成立, 而 $V\subset U$, 则显然性质在 $V$ 的
+所有点处成立. 于是在这种情形下, 我们总得到一个函数的预层
+$\mathcal{F}_\mathcal{P}$: 令 $\mathcal{F}_\mathcal{P}(U)$ 为定义在
+$U$ 上并在 $U$ 上满足性质 $\mathcal{P}$ 的那些函数.
+
+读者容易检验, 下面许多例子都属于这种类型.
+
+\begin{example}\label{ex:IX-cinf}
+设 $\mathcal{C}^\infty_X(U)$ 是全部 $C^\infty$ 函数 $f:U\to\C$ 之集.
+这是 $X$ 上环的一个预层 $\mathcal{C}^\infty_X$ (或简单地记作
+$\mathcal{C}^\infty$).
+\end{example}
+
+\begin{example}\label{ex:IX-O}
+设 $X$ 是 Riemann 面. 设 $\mathcal{O}_X(U)$ 是全部全纯函数
+$f:U\to\C$ 之集. 这是 $X$ 上环的一个预层 $\mathcal{O}_X$ (或简单地
+记作 $\mathcal{O}$).
+\end{example}
+
+\begin{example}\label{ex:IX-Ostar}
+设 $X$ 是 Riemann 面. 设 $\mathcal{O}_X^*(U)$ 是全部无处为零的
+全纯函数 $f:U\to\C^*$ 之集. 这是 $X$ 上群的一个预层 $\mathcal{O}_X^*$
+(或简单地记作 $\mathcal{O}^*$); 群运算为逐点乘法.
+\end{example}
+
+\begin{example}\label{ex:IX-M}
+设 $X$ 是 Riemann 面. 设 $\mathcal{M}_X(U)$ 是 $U$ 上全部亚纯函数
+之集. 这是 $X$ 上环的一个预层 $\mathcal{M}_X$ (或简单地记作
+$\mathcal{M}$). 注意若 $U$ 连通, 则 $\mathcal{M}(U)$ 实际上是一个域.
+\end{example}
+
+\begin{example}\label{ex:IX-Mstar}
+设 $X$ 是 Riemann 面. 设 $\mathcal{M}_X^*(U)$ 是 $U$ 上在 $U$ 的任何
+连通分支上都不恒为零的亚纯函数之集. 这是 $X$ 上群的一个预层
+$\mathcal{M}_X^*$ (或简单地记作 $\mathcal{M}^*$), 运算为乘法. 若
+$U$ 连通, 则 $\mathcal{M}^*(U)$ 恰是域 $\mathcal{M}(U)$ 的乘法群.
+\end{example}
+
+\begin{example}\label{ex:IX-H}
+设 $X$ 是 Riemann 面. 设 $\mathcal{H}_X(U)$ 是 $U$ 上全部调和函数
+之集. 这是 $X$ 上群的一个预层 $\mathcal{H}_X$ (或简单地记作
+$\mathcal{H}$).
+\end{example}
+
+\begin{example}\label{ex:IX-OD}
+设 $X$ 是 Riemann 面, $D$ 是 $X$ 上的除子. 设 $\mathcal{O}_X[D](U)$
+是 $U$ 上满足条件
+\[
+\mathrm{ord}_p(f)\geq-D(p)\quad(\text{对一切 } p\in U)
+\]
+的亚纯函数之集. 这是 $X$ 上群的一个预层 $\mathcal{O}_X[D]$ (或简单地
+记作 $\mathcal{O}[D]$). 注意 $\mathcal{O}_X[0]$ 恰是 $X$ 上全纯函数
+的预层 $\mathcal{O}_X$.
+\end{example}
+
+\begin{example}\label{ex:IX-constant-presheaf}
+设 $X$ 是拓扑空间, $G$ 是群. 对每个非空开集 $U\subseteq X$, 令
+$G_X(U)$ 为群 $G$. 沿用函数的术语, 我们可以把 $G_X(U)$ 看作从 $U$
+到 $G$ 的全部常值函数之集. 每个限制映射都是恒等映射, 除非子集为
+空集, 此时限制映射为零映射. 这是 $X$ 上群的一个预层, 称为
+\newterm{constant-presheaf}{常值预层}{constant presheaf}.
+\end{example}
+
+所有这些都可以立即推广到形式而不是函数. 本质上, 已引入的形式的
+一切性质在限制下都保持, 因此我们立即得到预层. 这些包括:
+\begin{itemize}
+\item $\mathcal{E}^1_X$: $\mathcal{E}^1(U)=\{U \text{ 上的 }
+C^\infty \text{ 1-形式}\}$;
+\item $\mathcal{E}^{1,0}_X$: $\mathcal{E}^{1,0}(U)=\{U \text{ 上的 }
+C^\infty \text{ }(1,0) \text{-形式}\}$;
+\item $\mathcal{E}^{0,1}_X$: $\mathcal{E}^{0,1}(U)=\{U \text{ 上的 }
+C^\infty \text{ }(0,1) \text{-形式}\}$;
+\item $\Omega^1_X$: $\Omega^1(U)=\{U \text{ 上的全纯 1-形式}\}$;
+\item $\overline{\Omega}^1_X$: $\overline{\Omega}^1(U)=\{U \text{ 上的
+全纯 1-形式的复共轭}\}$ (它们局部形如 $\overline{f(z)}\,\mathrm{d}\overline{z}$,
+其中 $f$ 关于 $z$ 全纯);
+\item $\mathcal{M}^{(1)}_X$: $\mathcal{M}^{(1)}(U)=\{U \text{ 上的亚纯
+1-形式}\}$;
+\item $\Omega^1_X[D]$: $\Omega^1[D](U)=\{U \text{ 上的极点受 }
+D \text{ 限制的亚纯 1-形式}\}$, 也就是说, 要求
+$\mathrm{ord}_p(\omega)\geq-D(p)$ 对一切 $p\in U$ 成立;
+\item $\mathcal{E}^2_X$: $\mathcal{E}^2(U)=\{U \text{ 上的 }
+C^\infty \text{ 2-形式}\}$.
+\end{itemize}
+
+正如上面所做的, 若不存在混淆的可能, 通常省去标示曲面的下标.
+
+\parahead{层公理}
+
+我们已经看到, 只要函数或形式的一个性质定义在开集上, 并且在限制到
+任何开子集下保持, 就得到一个预层. 换言之, 若只要性质对开集 $U$
+成立它就对任何开子集 $V\subset U$ 成立, 我们就得到函数或形式的
+预层.
+
+层公理陈述的本质是其逆命题: 一个性质应当成立当且仅当它在子集上
+成立. 精确地说, 若每当 $\{U_i\}$ 是开集 $U$ 的开覆盖时, 性质在 $U$
+上成立当且仅当它在每个 $U_i$ 上成立, 则称性质 $\mathcal{P}$ 是
+局部的. 下面的公理把这一思想推广到一般预层.
+
+\begin{definition}[层公理]\label{def:IX-sheaf-axiom}
+设 $\mathcal{F}$ 是 $X$ 上的预层, $U$ 是 $X$ 的开子集, $\{U_i\}$
+是 $U$ 的开覆盖. 若每当有元素 $s_i\in\mathcal{F}(U_i)$ 在下述意义下
+``在交上相容'', 即限制到交上相等:
+\[
+\rho_{U_i\cap U_j}^{U_i}(s_i)=\rho_{U_i\cap U_j}^{U_j}(s_j)
+\quad(\text{对每对 } i \text{ 与 } j),
+\]
+这些截影就唯一地拼合成 $U$ 上的一个截影; 也就是说, 存在唯一的
+$s\in\mathcal{F}(U)$ 使
+\[
+\rho_{U_i}^U(s)=s_i\quad(\text{对每个 } i),
+\]
+则称 $\mathcal{F}$ 对 $U$ 和 $\{U_i\}$ 满足
+\newterm{sheaf-axiom}{层公理}{sheaf axiom}. 若 $\mathcal{F}$ 对每个
+开集 $U$ 及其每个开覆盖 $\{U_i\}$ 都满足层公理, 则称 $\mathcal{F}$
+是一个 \newterm{sheaf}{层}{sheaf}.
+\end{definition}
+
+层公理所保证的截影 $s\in\mathcal{F}(U)$ 的唯一性可以表述得相当
+有用. 设 $s$ 与 $t$ 是 $\mathcal{F}(U)$ 中在诸开集 $U_i$ 上都相等的
+两个截影, 即
+\[
+\rho_{U_i}^U(s)=\rho_{U_i}^U(t)\quad(\text{对每个 } i).
+\]
+那么用层公理我们得到 $s=t$.
+
+这常常只是用来断言层的一个截影 $s$ 为零: 若它对一个开覆盖的限制在
+每个子集上为零, 则它为零.
+
+若 $X$ 上函数或形式的预层由某个在上述意义下为局部性质的性质
+$\mathcal{P}$ 定义, 则该预层自动是层. 这是因为函数或形式在交叠区域
+上相容, 自动给出开集 $U$ 上适定且唯一的函数或形式, 而只须检验它
+满足性质 $\mathcal{P}$. 这正是性质 $\mathcal{P}$ 的``局部''性所
+保证的.
+
+上面定义的所有预层都是层, 只有``常值''预层除外. 这是因为定义这些
+预层中函数或形式的诸性质都是上述意义下的局部性质. 具体地说, 函数
+或形式为 $C^\infty$、调和、全纯或亚纯, 显然都是局部的. 1-形式的
+类型是局部性质. 最后, 极点受给定除子 $D$ 限制, 对亚纯函数或
+1-形式而言也是局部性质.
+
+\parahead{局部常值层}
+
+然而注意, 函数为常值并不是局部性质. 具体地说, 若一个开集不连通而
+分成两个不相交的开子集, 则函数可以在每个子集上为常值但取值不同;
+这时它在整个集合上不是常值. 因此常值预层永远不会是层, 除非群平凡
+或者空间具有任何两个开集都相交的性质.
+
+我们能通过考虑局部常值的函数来补救这一点, 这并不奇怪. 设
+$U\subseteq X$ 是空间 $X$ 的开子集, $G$ 是任意群, 则函数 $f:U\to G$
+称为\newterm{locally-constant}{局部常值的}{locally constant}, 若对
+每一点 $p\in U$ 都有 $p$ 的邻域 $V$ (取 $V\subset U$) 使 $f$ 在 $V$
+上为常值. 注意这等价于要求 $U$ 有一个开覆盖 $\{U_i\}$ 使 $f$ 在每个
+$U_i$ 上为常值.
+
+局部常值这一性质在上述意义下是局部的, 这一点是立即的. 因此取值于
+群 $G$ 的局部常值函数构成一个层, 通常记作 $\underline{G}$. 最常用的
+群其实都是环: 整数、实数与复数. 相应的局部常值函数层分别记作
+\[
+\underline{\Z},\quad \underline{\R}\quad\text{与}\quad \underline{\C}.
+\]
+
+人们常把这些层简单地称为\newterm{constant-sheaf}{常值层}{constant
+sheaves}; 读者应当记住, 常值层实际上由局部常值函数组成.
+
+\parahead{摩天楼层}
+
+设对 $X$ 的每一点 $p\in X$ 给定一个(可能不同的)群 $G_p$. 那么对
+$X$ 的任何开集 $U$, 可以把所有群 $G_p$ ($p\in U$) 的直积指定给
+$U$:
+\[
+\mathcal{S}(U)=\prod_{p\in U}G_p.
+\]
+限制映射由自然投影给出. 检验这给出 $X$ 上的一个层是初等的. 由于
+完全不要求不同点处的群之间有任何联系, 我们不妨把这样的层称为
+\newterm{totally-discontinuous-sheaf}{全不连续层}{totally
+discontinuous sheaf}.
+
+一个例子是在 $X$ 的每一点都用同一个群 $G$. 这时我们恰好得到从
+$X$ 到 $G$ 的全部函数的层, 即前面见过的 $G^X$.
+
+最常见的一类全不连续层是这样得到的: 只在一个点 $p$ 给定一个群
+$G$, 而给 $X$ 的其他所有点指定平凡群 $\{0\}$. 这样的层也称为
+\newterm{skyscraper-sheaf}{摩天楼层}{skyscraper sheaf}——在单调
+乏味的地平线上, 群 $G$ 在所选的点 $p$ 处巍然耸立. 这样的摩天楼层
+记作 $G_p$. 注意这类摩天楼层满足
+\[
+G_p(U)=\begin{cases}\{0\} & \text{若 } p\notin U,\\ G &
+\text{若 } p\in U.\end{cases}
+\]
+例如, 摩天楼层 $\C_p$ 是在点 $p$ 处为复数而在所有其他点处为
+$\{0\}$ 的层.
+
+给定一个全不连续层 $\mathcal{S}$, 截影 $s\in\mathcal{S}(U)$ 可以在
+点 $p\in U$ 处``求值'': 令 $s(p)$ 等于 $s$ 的与点 $p$ 相关联的第
+$p$ 个坐标 (它是群 $G_p$ 的一个元素). 截影 $s\in\mathcal{S}(U)$ 的
+支集是使 $s(p)\neq0$ 的点 $p\in U$ 之集. 一般地, 全不连续层可以有
+任意支集的截影.
+
+注意, 摩天楼层 $G_p$ 的截影只能有支集 $\{p\}$ (或空集).
+
+$G_p$ 构造的一个微小变体在许多情形下其实更为有用, 它也同样被称为
+摩天楼层. 仍旧对每一点 $p\in X$ 给定群 $G_p$, 但对每个开集 $U$ 只
+指定上述直积中由具离散支集的截影组成的子群. 也就是说, 这些截影是
+那些 $U$ 元组 $(g_p\in G_p: p\in U)$, 其中使 $g_p\neq0$ 的
+$p\in U$ 构成一个离散集. 这也构成一个层, 而且这种情形在实践中更为
+常见.
+
+这里倒不是层本身像风景中的摩天大楼, 而是层的每一条截影都像!
+
+注意, 全不连续层是 (第二种意义的) 摩天楼层, 当且仅当在 $X$ 的除
+一个离散点集之外的所有点都使用平凡群. 特别地, 摩天楼层 $G_p$ 是
+第二种意义的摩天楼层.
+
+一个更复杂的例子是把整数群指定给 Riemann 面的每一点. 于是对每个
+开集 $U$ 我们得到从 $U$ 到 $\Z$ 的具离散支集的函数之群. 这样的函数
+恰是 $U$ 上的一个除子! 因此我们得到
+\newterm{sheaf-of-divisors}{除子层}{sheaf of divisors}
+$\mathcal{D}iv_X$.
+
+摩天楼层还有一个特别情形, 由 Laurent 尾项除子构造给出. 取定
+Riemann 面 $X$ 上一个通常的除子 $D$, 并在每一点 $p\in X$ 选取局部
+坐标 $z_p$. 对每个 $p$ 指定截断于 $-D(p)$ 的 Laurent 尾项群, 即
+$z_p$ 的那些最高次项次数严格小于 $-D(p)$ 的 Laurent 多项式之群.
+我们把带有这些点群的摩天楼层记作 $\mathcal{T}_X[D]$.
+
+当有两个通常除子 $D_1$ 与 $D_2$ 且 $D_1\leq D_2$ 时, 可以作一个
+相对版本. 这时对每个 $p$ 指定 $z_p$ 的那些最高次项次数严格小于
+$-D_1(p)$ 且最低次项次数至少为 $-D_2(p)$ 的 Laurent 多项式之群.
+与每点这一取法相对应的摩天楼层记作 $\mathcal{T}_X[D_1/D_2]$.
+
+\parahead{紧 Riemann 面上的整体截面}
+
+设 $X$ 是紧 Riemann 面. 此时上面引入的许多层都有十分清楚的整体
+截面群.
+
+若 $G$ 是任何群, 则 $G^X(X)$ 是从 $X$ 到 $G$ 的全部函数之群.
+类似地, $\mathcal{C}^\infty(X)$ 是 $X$ 上全部 $C^\infty$ 复值函数
+的环. 其他 $C^\infty$ 形式层也类似. (这些例子没有用到 $X$ 的
+紧性.)
+
+由于紧 Riemann 面上的全纯函数与调和函数都是常值, 我们有
+\[
+\mathcal{O}_X(X)=\mathcal{H}_X(X)=\C
+\qquad\text{与}\qquad
+\mathcal{O}_X^*(X)=\C^*.
+\]
+
+由于 $X$ 连通, 亚纯函数层 $\mathcal{M}_X$ 的整体截面构成一个域:
+这恰是 $X$ 上的亚纯函数域, 即我们一直记作 $\mathcal{M}(X)$ 的域.
+$\mathcal{M}_X^*$ 的整体截面是这个域的乘法群.
+
+若取定 $X$ 上的除子 $D$, 则极点受 $D$ 限制的亚纯函数层
+$\mathcal{O}_X[D]$ 的整体截面恰是空间 $L(D)$:
+\[
+\mathcal{O}_X[D](X)=L(D).
+\]
+
+$X$ 的连通性保证任何局部常值层的整体截面就是这个群本身. 于是
+\[
+\underline{\Z}(X)=\Z,\quad \underline{\R}(X)=\R,\quad
+\underline{\C}(X)=\C.
+\]
+
+转向 1-形式, 我们看到全纯 1-形式层 $\Omega^1_X$ 的整体截面是整体
+全纯 1-形式空间, 即我们一直记作 $\Omega^1(X)$ 的空间. 类似地, 若
+$D$ 是 $X$ 上的除子, 则
+\[
+\Omega^1_X[D](X)=L^{(1)}(D)
+\]
+是极点受 $D$ 限制的整体亚纯 1-形式空间.
+
+每点带有群 $G_p$ 的全不连续层 $\mathcal{S}$, 其整体截面群是所有
+这些群的直积:
+\[
+\mathcal{S}(X)=\prod_{p\in X}G_p.
+\]
+特别地, 在点 $p$ 处用单个群 $G$ 而在所有其他点用群 $\{0\}$ 构造的
+摩天楼层 $G_p$, 其整体截面等于群 $G$. 例如
+\[
+\C_p(X)=\C.
+\]
+
+对由全不连续层中具离散支集的截影组成的摩天楼层 $\mathcal{T}$
+而言, 其整体截面群是那些具离散支集的 $X$ 元组. 若 $X$ 紧, 则支集
+必为有限集; 因此这时的整体截面群是点群的直和:
+\[
+\mathcal{T}(X)=\bigoplus_{p\in X}G_p
+\quad(\text{当 } X \text{ 紧}).
+\]
+
+除子层 $\mathcal{D}iv_X$ 的整体截面简单地就是 $X$ 上的除子群
+$\mathrm{Div}(X)$.
+
+对 Laurent 尾项除子的离散摩天楼层 $\mathcal{T}_X[D]$ 而言, 紧
+Riemann 面上的整体截面空间简单地就是
+\hyperref[sec:VI-2]{第 VI 章第 2 节}中引入的空间 $\mathcal{T}[D](X)$.
+相对版本 $\mathcal{T}_X[D_1/D_2]$ 的整体截面空间是那些 Laurent
+多项式: 在每一点 $p$ 处有次数至少为 $-D_2(p)$ 且严格小于
+$-D_1(p)$ 的项. 这只留下 $D_2(p)-D_1(p)$ 个可能的单项式; 因此在
+紧 Riemann 面上, 该层的整体截面空间是一个维数为
+$\deg(D_2)-\deg(D_1)$ 的向量空间.
+
+\parahead{限制到开子集}
+
+设 $\mathcal{F}$ 是空间 $X$ 上的层, $Y\subset X$ 是开集. 只取 $Y$
+内部的开子集, 容易检验我们得到 $Y$ 上的一个层 $\mathcal{F}|_Y$;
+若 $U\subset Y$ 是开集, 则 $U$ 在 $X$ 中也是开集, 我们令
+\[
+\mathcal{F}|_Y(U)=\mathcal{F}(U).
+\]
+
+我们只指出: 若把 $X$ 上的全纯函数层 $\mathcal{O}_X$ 限制到开子集
+$Y$, 我们得到 $Y$ 的全纯函数层; 也就是说,
+\[
+\mathcal{O}_X|_Y=\mathcal{O}_Y.
+\]
+
+\begin{problems}
+\item 检验: 函数的预层 $\mathcal{C}^\infty_X$、$\mathcal{O}_X$、
+$\mathcal{O}_X^*$、$\mathcal{M}_X$、$\mathcal{M}_X^*$、$\mathcal{H}_X$
+与 $\mathcal{O}_X[D]$ 在 Riemann 面 $X$ 上的确都是层.
+\item 检验: 形式的预层 $\mathcal{E}^1_X$、$\mathcal{E}^{1,0}_X$、
+$\mathcal{E}^{0,1}_X$、$\Omega^1_X$、$\overline{\Omega}^1_X$、
+$\mathcal{M}^1_X$、$\Omega^1_X[D]$ 与 $\mathcal{E}^2_X$ 在 Riemann
+面 $X$ 上的确都是层.
+\item 设 $S$ 与 $T$ 是两个集合, 并且对每个指标 $i$ 给定函数
+$f_i:S\to T$. 再设给定一个集合 $R$ 与函数 $g:R\to S$. 我们称图表
+\[
+\begin{tikzcd}[column sep=2.6em, row sep=0.4em]
+R \arrow[r, "g"] & S \arrow[r, shift left=1.6em, "f_1"]
+\arrow[r, "f_2"'] & T \\
+& & \vdots
+\end{tikzcd}
+\]
+是\textbf{正合}的 (exact), 若 $f_i\circ g=f_j\circ g$ 对每对指标
+$i$ 与 $j$ 成立, 并且若 $s\in S$ 满足 $f_i(s)=f_j(s)$ 对每对指标
+$i$ 与 $j$ 成立, 则 $s=g(r)$ 对某个 $r\in R$ 成立. 用这种集合图表的
+正合性表述层公理.
+\item 证明: 若 $G$ 是群, 而 $X$ 是任何一对非空开集都相交的拓扑
+空间, 则常值预层 $G_X$ (定义为对每个非空开子集 $U\subseteq X$ 令
+$G_X(U)=G$) 的确是 $X$ 上的层.
+\item 检验一般的摩天大楼构造给出一个层.
+\item 证明: 全不连续层是摩天楼层, 当且仅当在 $X$ 的除一个离散点集
+之外的所有点都使用平凡群.
+\item 设 $\mathcal{F}$ 与 $\mathcal{G}$ 是 $X$ 上两个 Abel 群的层.
+定义\newterm{direct-sum-sheaf}{直和层}{direct sum sheaf}
+$\mathcal{F}\oplus\mathcal{G}$: 对开集 $U\subseteq X$ 令
+\[
+\mathcal{F}\oplus\mathcal{G}(U)=\mathcal{F}(U)\oplus\mathcal{G}(U).
+\]
+用 $\mathcal{F}$ 与 $\mathcal{G}$ 的限制映射定义 $\mathcal{F}\oplus\mathcal{G}$
+的限制映射, 并证明 $\mathcal{F}\oplus\mathcal{G}$ 是 $X$ 上的层.
+\item 证明: 若 $X$ 是 Riemann 面, $Y$ 是开子集, 则
+\[
+\mathcal{O}_X|_Y=\mathcal{O}_Y.
+\]
+一般地, 证明: 若 $Z$ 与 $Y$ 都是开子集, 且 $Z\subset Y\subset X$,
+而 $\mathcal{F}$ 是 $X$ 上的层, 则
+\[
+(\mathcal{F}|_Y)|_Z=\mathcal{F}|_Z.
+\]
+\item 设 $\mathcal{F}$ 是 $X$ 上的层, 取定点 $p\in X$. 考虑不交并集
+$D=\bigsqcup_{U\ni p}\mathcal{F}(U)$ (注意这个并只对 $p$ 的开邻域
+取). 在 $D$ 上如下定义等价关系: 若 $f\in\mathcal{F}(U)$ 且
+$g\in\mathcal{F}(V)$, 则声明 $f\sim g$, 如果存在含于 $U\cap V$ 的
+$p$ 的开邻域 $W$ 使 $\rho_W^U(f)=\rho_W^V(g)$. 证明这是 $D$ 上的
+等价关系. 等价类之集称为 $\mathcal{F}$ 在 $p$ 处的
+\newterm{stalk}{茎}{stalk}, 记作 $\mathcal{F}_p$. 注意, 对任何 $p$
+的开邻域 $U$ 有自然映射 $\pi:\mathcal{F}(U)\to\mathcal{F}_p$, 把
+$\mathcal{F}$ 在 $U$ 上的截影送到它在茎中的等价类.
+\item 证明: 给定茎 $\mathcal{F}_p$ 中任意两个元素 $s_1$ 与 $s_2$,
+存在 $p$ 的开邻域 $U$ 使两者都由 $\mathcal{F}$ 在 $U$ 上的截影
+代表.
+\item 证明: 若 $\mathcal{F}$ 是群的层, 则茎 $\mathcal{F}_p$ 按下述
+方式继承群结构: 若 $s_1$ 与 $s_2$ 是 $\mathcal{F}_p$ 的两个元素,
+则取 $p$ 的开邻域 $U$ 与 $\mathcal{F}(U)$ 中分别代表 $s_1$ 与 $s_2$
+的截影 $f_1$ 与 $f_2$; 然后令 $s_1+s_2$ 为 $f_1+f_2$ 在
+$\mathcal{F}(U)$ 中的等价类. 证明这是适定的, 并给出茎上的一个群
+结构. 证明对任何 $U$, 映射 $\pi:\mathcal{F}(U)\to\mathcal{F}_p$ 是
+同态.
+\item 证明: 局部常值层 $\underline{G}$ 的茎都同构于群 $G$.
+\item 若 $X$ 是 Riemann 面, 证明 $X$ 上全纯函数层 $\mathcal{O}_X$
+的茎都 (在选取局部坐标之后) 同构于 $\C$ 上单变量的收敛幂级数环
+$\C\{z\}$.
+\item 全不连续层的茎是什么? 摩天楼层的茎是什么?
+\item 定义 Riemann 面 $X$ 上亚纯 $n$ 重微分的层.
+\end{problems}
+
+% ================================================================
+\section{层映射}\label{sec:IX-2}
+
+层的概念把代数对象指派给几何对象. 在描述了代数对象之间的映射之前,
+任何代数构造都不能算是完整的. 就层而言, 这些映射称为
+\newterm{sheaf-map}{层映射}{sheaf maps}或
+\newterm{sheaf-homomorphism}{层同态}{sheaf homomorphisms}.
+
+\parahead{层之间映射的定义}
+
+设 $\mathcal{F}$ 与 $\mathcal{G}$ 是空间 $X$ 上的两个层.
+
+\begin{definition}\label{def:IX-sheaf-map}
+从 $\mathcal{F}$ 到 $\mathcal{G}$ 的一个
+层映射或层同态, 是一个同态族
+\[
+\phi_U:\mathcal{F}(U)\to\mathcal{G}(U)
+\]
+(对每个开集 $U\subset X$), 它与两个层的限制映射 $\rho$ 交换, 即每当
+$V\subset U$ 是开子集时, 图表
+\[
+\begin{tikzcd}[row sep=2.2em]
+\mathcal{F}(U) \arrow[r, "\phi_U"] \arrow[d, "\rho_V^U"'] &
+\mathcal{G}(U) \arrow[d, "\rho_V^U"'] \\
+\mathcal{F}(V) \arrow[r, "\phi_V"'] & \mathcal{G}(V)
+\end{tikzcd}
+\]
+交换. (注意左边的限制映射是层 $\mathcal{F}$ 的, 而右边的限制映射是
+层 $\mathcal{G}$ 的.) 这个层映射记作 $\phi$.
+\end{definition}
+
+若 $\mathcal{F}$ 与 $\mathcal{G}$ 是群的层, 则诸映射 $\phi_U$ 必须是
+群同态. 若它们是环的层, 则这些映射必须是环同态. 我们指出, 恒等映射
+$\mathrm{id}:\mathcal{F}\to\mathcal{F}$ 总是层映射, 并且层映射的
+复合是层映射.
+
+\parahead{包含映射}
+
+最先遇到的层映射是包含. 它们简单地产生于: 对每个开集 $U$, 群
+$\mathcal{F}(U)$ 是群 $\mathcal{G}(U)$ 的子群. 与限制映射交换的
+要求在这种情形下通常是立即的.
+
+我们只是把目前引入的诸层之间的包含罗列如下.
+\begin{itemize}
+\item 常值层: $\underline{\Z}\subset\underline{\R}\subset\underline{\C}$;
+\item 全纯/亚纯层: $\underline{\C}\subset\mathcal{O}_X\subset\mathcal{M}_X$;
+\item 非零全纯/亚纯层: $\mathcal{O}_X^*\subset\mathcal{M}_X^*$;
+\item 极点受限制的函数层: 若 $D_1\leq D_2$ 是 $X$ 上的除子, 则
+$\mathcal{O}_X[D_1]\subset\mathcal{O}_X[D_2]$;
+\item $C^\infty$ 函数层: $\mathcal{O}_X\subset\mathcal{H}_X\subset\mathcal{C}^\infty_X$;
+\item $C^\infty$ 1-形式层: $\Omega^1_X\subset\mathcal{E}^{1,0}_X\subset\mathcal{E}^1_X$
+与 $\overline{\Omega}^1_X\subset\mathcal{E}^{0,1}_X\subset\mathcal{E}^1_X$;
+\item 亚纯 1-形式层: $\Omega^1_X\subset\mathcal{M}^{(1)}_X$;
+对任何除子 $D$ 有 $\Omega^1_X[D]\subset\mathcal{M}^{(1)}_X$; 而当
+$D_1\leq D_2$ 时有 $\Omega^1_X[D_1]\subset\Omega^1_X[D_2]$;
+\item Laurent 尾项除子层: 若 $D_1\leq D_2$, 则
+$\mathcal{T}[D_2]\subset\mathcal{T}[D_1]$ 且
+$\mathcal{T}[D_1/D_2]\subset\mathcal{T}[D_1]$.
+\end{itemize}
+
+\parahead{微分映射}
+
+立即出现的第二类映射由各种形式的微分诱导. 这样的映射总与限制
+交换, 从而给出层映射. 所有这些映射我们以前都遇到过, 只是没有用层
+的术语. 我们有:
+\begin{itemize}
+\item 函数的微分:
+\[
+d:\mathcal{C}^\infty_X\to\mathcal{E}^1_X,
+\]
+\[
+\partial:\mathcal{C}^\infty_X\to\mathcal{E}^{1,0}_X,
+\qquad
+\overline{\partial}:\mathcal{C}^\infty_X\to\mathcal{E}^{0,1}_X,
+\]
+\[
+\partial\overline{\partial}:\mathcal{C}^\infty_X\to\mathcal{E}^2_X,
+\qquad
+d(=\partial):\mathcal{O}_X\to\Omega^1_X,
+\]
+\[
+d:\mathcal{H}_X\to\Omega^1_X\oplus\overline{\Omega}^1_X,
+\qquad
+d(=\partial):\mathcal{M}_X\to\mathcal{M}^{(1)}_X.
+\]
+\item 1-形式的微分:
+\[
+d:\mathcal{E}^1_X\to\mathcal{E}^2_X,
+\qquad
+\partial(=d):\mathcal{E}^{0,1}_X\to\mathcal{E}^2_X,
+\qquad
+\overline{\partial}(=d):\mathcal{E}^{1,0}_X\to\mathcal{E}^2_X.
+\]
+\end{itemize}
+
+\parahead{限制或求值映射}
+
+最一般类型的限制映射取 $X$ 上的一个函数或形式, 并把它适当地限制到
+一个闭子集上. 就 Riemann 面而言, 最自然的闭子集就是单个点. 这时
+限制映射往往表现为某种形式的求值映射.
+
+最简单的限制是取 Riemann 面 $X$ 上一个非零的亚纯函数, 并在每一点
+赋予它的阶. 这给出每点一个整数, 它在一个离散集之外为零; 因此我们
+得到从非零亚纯函数层到除子层的一个层映射 $\mathrm{div}$:
+\[
+\mathrm{div}:\mathcal{M}_X^*\to\mathcal{D}iv_X.
+\]
+
+取定 Riemann 面 $X$ 上一点 $p$, 并用 $\C_p$ 记支撑在 $p$ 处的摩天
+楼层, 它在 $p$ 处的环是复数 $\C$, 而在所有其他点处是 $\{0\}$.
+
+第一种求值形式简单地取函数 $f$ 并在 $p$ 处求值. 这给出层映射
+\[
+\mathrm{eval}_p:\mathcal{C}^\infty_X\to\C_p,
+\]
+它在任何含 $p$ 的开集 $U$ 上把定义在 $U$ 上的 $C^\infty$ 函数 $f$
+送到常值 $f(p)$. 在不含 $p$ 的开集上, 这个层映射恒为零.
+
+更一般地, 取定 $X$ 上的除子 $D$. 在点 $p$ 附近, $\mathcal{O}_X[D]$
+的截影是在 $p$ 处阶至少为 $-D(p)$ 的亚纯函数. 因此这样的函数关于
+$p$ 处局部坐标 $z$ 的 Laurent 级数的项不会低于 $z^{-D(p)}$ 项.
+于是我们可以给这样的函数指定其最低可能项的系数, 得到层映射
+\[
+\mathrm{eval}_p:\mathcal{O}_X[D]\to\C_p,
+\]
+它把 $f=\sum_{n\geq-D(p)}c_nz^n$ 送到系数 $c_{-D(p)}$. 注意这个
+映射依赖于局部坐标的选取, 除非 $D(p)=0$; 当 $D(p)=0$ 时它就是
+上面的求值映射.
+
+最后, 亚纯 1-形式在一点 $p$ 处的留数也可以表述为层映射. 具体地,
+我们有
+\[
+\mathrm{Res}:\mathcal{M}^{(1)}_X\to\C_p,
+\]
+在含 $p$ 的开集 $U$ 上定义为把 $U$ 上的亚纯 1-形式 $\omega$ 送到
+留数 $\mathrm{Res}_p(\omega)$. 这个留数映射也可以在层 $\Omega^1[D]$
+中的任何一个上定义.
+
+\parahead{乘法映射}
+
+层之间有若干映射是通过取定一个整体函数或形式并乘以它来定义的.
+这类映射就其本性而言总与限制交换, 从而给出层的映射.
+
+例如, 取定 Riemann 面 $X$ 上一个整体亚纯函数 $f$. 那么对任何开集
+$U\subset X$, 用 $f$ 乘给出从 $\mathcal{M}(U)$ 到自身的群同态, 它
+与限制交换; 我们得到层映射
+\[
+\mu_f:\mathcal{M}_X\to\mathcal{M}_X.
+\]
+
+这个乘法映射可以用于 $\mathcal{M}$ 的各种子层. 取定除子 $D$; 若
+在开集 $U$ 上 $\mathrm{div}(g)\geq-D$, 则在 $U$ 上将有
+$\mathrm{div}(fg)=\mathrm{div}(f)+\mathrm{div}(g)\geq\mathrm{div}(f)-D$.
+于是用 $f$ 乘给出自然映射
+\[
+\mu_f:\mathcal{O}_X[D]\to\mathcal{O}_X[D-\mathrm{div}(f)].
+\]
+
+我们也可以用 $f$ 乘形式; 若对亚纯 1-形式这样做, 我们得到层映射
+\[
+\mu_f:\mathcal{M}^{(1)}_X\to\mathcal{M}^{(1)}_X,
+\]
+而若 $D$ 是 $X$ 上任何除子, 我们类似地有层映射
+\[
+\mu_f:\Omega^1_X[D]\to\Omega^1_X[D-\mathrm{div}(f)].
+\]
+
+现在取定 $X$ 上一个整体亚纯 1-形式 $\omega$. 显然把亚纯函数 $f$
+送到 $f\omega$ 给出层映射
+\[
+\mu_\omega:\mathcal{M}_X\to\mathcal{M}^{(1)}_X.
+\]
+
+我们同样可以看子层; 取定除子 $D$, 我们看到有
+\[
+\mu_\omega:\mathcal{O}_X[D]\to\Omega^1_X[D-\mathrm{div}(\omega)],
+\]
+所用计算与上面给出的完全相同.
+
+\parahead{截断映射}
+
+设 $D$ 是 Riemann 面 $X$ 上一个通常的除子. 在每点 $p$ 选取局部坐标
+$z_p$, 我们有 $X$ 上 Laurent 尾项除子的离散摩天楼层 $\mathcal{T}_X[D]$,
+它在每个 $p$ 处取 $z_p$ 的那些最高次项次数严格小于 $-D(p)$ 的
+Laurent 多项式之群. 若 $f$ 在开集 $U$ 上亚纯, 则在每个点 $p$ 处
+我们可以按 $z_p$ 写出 $f$ 的 Laurent 级数, 并把这个级数在 $-D(p)$
+项及更高的项处截断. 这给出一个 Laurent 尾项除子, 而这个指定给出
+层映射
+\[
+\alpha_D:\mathcal{M}_X\to\mathcal{T}_X[D]
+\]
+(对每个 $D$).
+
+若 $D_1\leq D_2$, 我们可以对每个 $p$ 把 $\mathcal{T}_X[D_1]$ 中的
+Laurent 尾项除子在 $-D_2(p)$ 层截断; 这给出层映射
+\[
+t_{D_2}^{D_1}:\mathcal{T}_X[D_1]\to\mathcal{T}_X[D_2].
+\]
+
+最后, 若 $D_1\leq D_2$, 我们可以取任何极点受 $D_2$ 限制的亚纯
+函数, 并把它的 Laurent 级数在 $-D_1$ 层及更高的项处截断; 这给出
+层映射
+\[
+\alpha_{D_1/D_2}:\mathcal{O}_X[D_2]\to\mathcal{T}_X[D_1/D_2].
+\]
+
+\parahead{指数映射}
+
+设 $f$ 是 Riemann 面 $X$ 的开集 $U$ 上的全纯函数, 则函数
+$\exp(2\pi if)$ 也全纯, 且在 $U$ 上无处为零. 这个指数化与限制
+交换, 并且是从加法群 $\mathcal{O}_X(U)$ 到乘法群 $\mathcal{O}_X^*(U)$
+的同态; 因此我们得到层的\newterm{exponential-map}{指数映射}{exponential map}
+\[
+\exp(2\pi i-):\mathcal{O}_X\to\mathcal{O}_X^*.
+\]
+
+\parahead{层映射的核}
+
+设 $\phi:\mathcal{F}\to\mathcal{G}$ 是 $X$ 上两个群的层之间的层
+映射. 定义 $\mathcal{F}$ 的一个子层 $\mathcal{K}\subset\mathcal{F}$,
+称为 $\phi$ 的\newterm{kernel-sheaf}{核层}{kernel}, 由
+\[
+\mathcal{K}(U)=\ker(\phi_U)
+\]
+给出; 也就是说, 对应于开集 $U$ 的群恰好是群同态
+$\phi_U:\mathcal{F}(U)\to\mathcal{G}(U)$ 的核. 注意, 若 $\rho$ 记
+$\mathcal{F}$ 的限制映射, 而 $f\in\mathcal{K}(U)$, 则对任何开子集
+$V\subset U$, 限制 $\rho_V^U(f)$ 落在群 $\mathcal{K}(V)$ 中, 因为
+\[
+\phi_V(\rho_V^U(f))=\rho_V^U(\phi_U(f))=\rho_V^U(0)=0.
+\]
+立即得到: 用 $\mathcal{F}$ 的限制映射, 核 $\mathcal{K}$ 是 $X$ 上
+的一个预层.
+
+\begin{lemma}\label{lem:IX-kernel-sheaf}
+核预层是一个层.
+\end{lemma}
+
+\begin{proof}
+我们必须检验层公理成立. 设 $\{U_i\}$ 是 $X$ 的一族开集, 并设
+$U=\cup_iU_i$ 是它们的并. 设给定 $s_i\in\mathcal{K}(U_i)$, 使对每对
+$i$ 与 $j$, 限制在交上相容:
+\[
+\rho_{U_i\cap U_j}^{U_i}(s_i)=\rho_{U_i\cap U_j}^{U_j}(s_j).
+\]
+由于 $\mathcal{F}$ 是层, 存在唯一的元素 $s\in\mathcal{F}(U)$ 使
+$\rho_{U_i}^U(s)=s_i$ 对每个 $i$ 成立. 我们必须证明这个元素 $s$
+实际上落在核 $\mathcal{K}(U)$ 中. 为此必须检验在 $\mathcal{G}(U)$
+中 $\phi_U(s)=0$.
+
+设 $t_i=\rho_{U_i}^U(\phi_U(s))$ 是 $\mathcal{G}(U)$ 的这个截影
+$\phi_U(s)$ 限制到 $U_i$ 的结果. 由 $\phi$ 与限制映射的交换性,
+我们有
+\[
+t_i=\phi_{U_i}(\rho_{U_i}^U(s))=\phi_{U_i}(s_i)=0
+\quad(\text{对每个 } i),
+\]
+因为诸 $s_i$ 是核层的截影. 现在我们对 $\mathcal{G}$ 使用层公理得到:
+由于 $t_i$ 对每个 $i$ 都是零, 原来的截影 $\phi_U(s)$ 也是零.
+\end{proof}
+
+\parahead{单的与满的层映射}
+
+由于层本来就是为编码函数与形式的局部性质而设计的, 层映射的各种
+性质也只用局部思想来定义. 单射性与满射性就属于这种类型. 设
+$\phi:\mathcal{F}\to\mathcal{G}$ 是层映射.
+
+\begin{definition}\label{def:IX-1-1-onto}
+我们称 $\phi$ 是\textbf{单的} (1-1) 或\textbf{单射}的 (injective),
+若对每一点 $p$ 和每个含 $p$ 的开集 $U$, 都有含 $p$ 的开子集
+$V\subset U$ 使 $\phi_V$ 是单的.
+
+我们称 $\phi$ 是\textbf{满的} (onto) 或\textbf{满射}的 (surjective),
+若对每一点 $p$ 和每个含 $p$ 的开集 $U$, 都有含 $p$ 的开子集
+$V\subset U$ 使 $\phi_V$ 是满的.
+\end{definition}
+
+注意我们并不要求所有映射 $\phi_U$ 都单或都满, 而只要求它们按上述
+意义``终究''单或满.
+
+实际上, 单的定义可以大大缩短:
+
+\begin{lemma}\label{lem:IX-1-1-equiv}
+对一个层映射 $\phi:\mathcal{F}\to\mathcal{G}$, 下述命题等价:
+\begin{enumerate}[label=(\roman*), leftmargin=2.5em, itemsep=1pt]
+\item $\phi$ 是单的;
+\item 对每个开子集 $U\subset X$, $\phi_U$ 是单的;
+\item $\phi$ 的核层是恒为零的层.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+显然 (ii) 与 (iii) 等价, 且 (ii) 蕴涵 (i); 因此只须证明 (i) 蕴涵
+(ii). 设 $U$ 是任意开集, 并设 $s\in\mathcal{F}(U)$ 在 $\mathcal{G}(U)$
+中满足 $\phi_U(s)=0$. 我们必须证明 $s=0$.
+
+为此只须证明: 对 $U$ 的一个开覆盖的每个子集 $V$, $\rho_V^U(s)$ 在
+$\mathcal{F}(V)$ 中为零; 这由层公理保证.
+
+对每一点 $p\in U$, 由于 $\phi$ 单, 按定义有含 $p$ 的开子集
+$V_p\subset U$ 使 $\phi_{V_p}$ 单. 设 $s_p=\rho_{V_p}^U(s)$ 是 $s$
+限制到 $V_p$ 的结果. 由于诸 $V_p$ 覆盖 $U$, 只须证明每个 $s_p$ 为
+零. 由于 $\phi_{V_p}$ 单, 进一步只须证明 $\phi_{V_p}(s_p)=0$. 但
+\[
+\phi_{V_p}(s_p)=\phi_{V_p}(\rho_{V_p}^U(s))
+=\rho_{V_p}^U(\phi_U(s))=\rho_{V_p}^U(0)=0,
+\]
+这就证明了结论.
+\end{proof}
+
+对满的层映射, 类似的引理不成立. 把层映射 $\phi:\mathcal{F}\to\mathcal{G}$
+想象为定义在函数或形式上的某个算子 (例如微分). 说 $\phi_U$ 对某个
+特定开集 $U$ 满, 是说对任何 $g\in\mathcal{G}(U)$ 总能解方程
+$\phi_U(f)=g$, 解为某个 $f\in\mathcal{F}(U)$ (当然依赖于 $g$).
+
+然而, 说层映射 $\phi$ 满, 则意味着在开集 $U$ 上未必能解出所有这类
+方程; 它恰好意味着: 在 $U$ 的任何一点 $p$ 的某个可能更小的邻域上
+能解出这个方程.
+
+这一概念的原型是 Riemann 面 $X$ 上的指数映射
+\[
+\exp(2\pi i-):\mathcal{O}_X\to\mathcal{O}_X^*.
+\]
+例如设 $X$ 是去掉原点的复平面, 即 $X=\C^*$. 考虑函数 $g(z)=1/z$,
+它在 $X$ 上无处为零, 因而是 $\mathcal{O}^*(X)$ 的元素. 不存在
+全纯函数 $f(z)$ 使 $\exp(2\pi if)=1/z$; 因此指数映射对开集 $X$ 不
+满. 然而, 在任何点 $p\in\C^*$ 处, 有定义在 $p$ 附近的对数分支
+$\ln(z)$, 而 $f(z)=(-1/2\pi i)\ln(z)$ 在 $p$ 附近是所求方程的
+解.
+
+我们刚刚所证明的是: 在这种情形下指数层映射是满的. 的确, 由于对数
+分支在任何非零点都存在, 指数层映射对任何 Riemann 面都是满的.
+
+满层映射的其他例子在下面给出.
+
+\begin{example}\label{ex:IX-d-onto}
+局部地, 任何全纯 1-形式都可以写成 $df$, 其中 $f$ 是全纯函数. 因此
+层映射 $d:\mathcal{O}\to\Omega^1$ 是满的.
+\end{example}
+
+\begin{example}\label{ex:IX-poincare}
+设 $\mathcal{K}$ 是层映射 $d:\mathcal{E}^1\to\mathcal{E}^2$ 的核,
+也就是说, $\mathcal{K}$ 是 $d$-闭 1-形式的层. 那么由于对任何
+$C^\infty$ 函数 $f$ 有 $\mathrm{d}\mathrm{d}f=0$, 我们看到 $d$ 把
+$C^\infty$ 函数层映入 $\mathcal{K}$. 由 Poincaré 引理, 这个映射
+是满的.
+\end{example}
+
+\begin{example}\label{ex:IX-dolbeault-lemma}
+局部地, 任何 $C^\infty$ 函数 $g$ 都可以写成 $\overline{\partial}f$;
+这就是 Dolbeault 引理. 因此层映射
+$\overline{\partial}:\mathcal{C}^\infty\to\mathcal{E}^{0,1}$ 是满的.
+取共轭得到层映射 $\partial:\mathcal{C}^\infty\to\mathcal{E}^{1,0}$
+是满的. 在 1-形式的层面上, 这蕴涵映射
+$\overline{\partial}:\mathcal{E}^{1,0}\to\mathcal{E}^{2}$ 与
+$\partial:\mathcal{E}^{0,1}\to\mathcal{E}^{2}$ 都满. 因而
+$d:\mathcal{E}^{1}\to\mathcal{E}^{2}$ 也满, 并且
+$\partial\overline{\partial}:\mathcal{C}^\infty\to\mathcal{E}^{2}$
+也满.
+\end{example}
+
+\begin{example}\label{ex:IX-eval-onto}
+人们总能写出一个具有任意给定阶与任意给定最低项系数的收敛 Laurent
+级数. 因此对任何除子 $D$ 与任何点 $p$, 层映射
+$\mathrm{eval}_p:\mathcal{O}[D]\to\C_p$ 是满的.
+\end{example}
+
+\begin{example}\label{ex:IX-res-onto}
+类似地, 局部地总可以写出在给定点具有任意留数的亚纯 1-形式. 因此
+对任何点 $p$, 层映射 $\mathrm{Res}:\mathcal{M}^{(1)}\to\C_p$ 是满
+的. 若 $D$ 是满足 $D(p)\geq1$ 的任何除子, 则层映射
+$\mathrm{Res}:\Omega^{1}[D]\to\C_p$ 是满的. 若 $D(p)\leq0$, 则它
+是恒为零的映射: 此时不容许 1-形式在 $p$ 处有任何极点, 因而 $p$ 处
+的留数当然为零.
+\end{example}
+
+\begin{example}\label{ex:IX-truncate-onto}
+由于任何 Laurent 多项式都可以局部地由亚纯函数实现, 对 Riemann 面
+$X$, 层映射 $\alpha_D:\mathcal{M}_X\to\mathcal{T}_X[D]$ 是满的.
+基于同样的理由, 若 $D_1\leq D_2$, 层映射
+$\alpha_{D_1/D_2}:\mathcal{O}_X[D_2]\to\mathcal{T}_X[D_1/D_2]$ 是
+满的. 特别地, 亚纯函数的任何可能的阶都可以局部地实现; 因此从非零
+亚纯函数层 $\mathcal{M}_X^*$ 到除子层 $\mathcal{D}iv_X$ 的除子映射
+$\mathrm{div}$ 是满的.
+\end{example}
+
+\begin{example}\label{ex:IX-t-onto}
+若 $D_1\leq D_2$ 是 Riemann 面 $X$ 上的两个通常除子, 则截断映射
+$t_{D_2}^{D_1}:\mathcal{T}_X[D_1]\to\mathcal{T}_X[D_2]$ 是满的层
+映射.
+\end{example}
+
+\parahead{层的短正合列}
+
+与向量空间及一般模的理论一样, 层的短正合列的概念非常有用. 回忆
+Abel 群的短正合列是一个序列
+\[
+0\to A\to B\xrightarrow{\phi}C\to 0,
+\]
+其中从 $B$ 到 $C$ 的映射 $\phi$ 满, 而从 $A$ 到 $B$ 的映射是把 $A$
+同构地映到 $\phi$ 的核上. 事实上我们可以取 $A$ 就是 $\phi$ 的核,
+此时从 $A$ 到 $B$ 的映射是包含. 这种表述对本概念的层化已经足够.
+
+\begin{definition}\label{def:IX-ses}
+我们称层映射的序列
+\[
+0\to\mathcal{K}\to\mathcal{F}\xrightarrow{\phi}\mathcal{G}\to 0
+\]
+为层的短正合列,
+若层映射 $\phi$ 满, 而层 $\mathcal{K}$ 是 $\phi$ 的核层.
+\end{definition}
+
+于是, 每当有一个满层映射且能识别其核时, 就得到层的一个短正合列.
+
+\begin{example}\label{ex:IX-ses-c}
+在 Riemann 面上, 序列
+\[
+0\to\underline{\C}\to\mathcal{O}\xrightarrow{d(=\partial)}\Omega^1\to 0
+\]
+正合, 因为此时 $d$ 的核恰是常值函数.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-exp}
+序列
+\[
+0\to\underline{\Z}\to\mathcal{O}\xrightarrow{\exp(2\pi i-)}\mathcal{O}^*\to 0
+\]
+正合, 因为指数映射的核恰是取整数值的函数.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-dbar}
+序列
+\[
+0\to\mathcal{O}\to\mathcal{C}^\infty\xrightarrow{\overline{\partial}}\mathcal{E}^{0,1}\to 0
+\]
+正合, 因为函数 $f$ 全纯当且仅当 Cauchy-Riemann 方程成立, 而这恰好
+就是 $\overline{\partial}f=0$.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-omega}
+类似地, 序列
+\[
+0\to\Omega^1\to\mathcal{E}^{1,0}\xrightarrow{\overline{\partial}}\mathcal{E}^2\to 0
+\]
+正合.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-harmonic}
+序列
+\[
+0\to\mathcal{H}\to\mathcal{C}^\infty\xrightarrow{\partial\overline{\partial}}\mathcal{E}^2\to 0
+\]
+正合, 这由调和函数的定义得到.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-h-d}
+序列
+\[
+0\to\underline{\C}\to\mathcal{H}\xrightarrow{d}\Omega^1\oplus\overline{\Omega}^1\to 0
+\]
+正合.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-cinf}
+序列
+\[
+0\to\underline{\C}\to\mathcal{C}^\infty\xrightarrow{d}
+\ker(d:\mathcal{E}^1\to\mathcal{E}^2)\to 0
+\]
+正合, 因为此时 $d$ 的核恰是常值函数.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-eval}
+对任何除子 $D$ 与任何点 $p$, 序列
+\[
+0\to\mathcal{O}[D-p]\to\mathcal{O}[D]\xrightarrow{\mathrm{eval}_p}\C_p\to 0
+\]
+正合.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-res}
+对任何除子 $D$ 与任何满足 $D(p)=1$ 的点 $p$, 序列
+\[
+0\to\Omega^1[D-p]\to\Omega^1[D]\xrightarrow{\mathrm{Res}}\C_p\to 0
+\]
+正合.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-div}
+由于除子平凡的亚纯函数既无零点也无极点, 序列
+\[
+0\to\mathcal{O}_X^*\to\mathcal{M}_X^*\xrightarrow{\mathrm{div}}\mathcal{D}iv_X\to 0
+\]
+正合.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-alpha}
+对任何除子 $D$, 序列
+\[
+0\to\mathcal{O}_X[D]\to\mathcal{M}_X\xrightarrow{\alpha_D}\mathcal{T}_X[D]\to 0
+\]
+正合. 若 $D_1\leq D_2$, 则序列
+\[
+0\to\mathcal{O}_X[D_1]\to\mathcal{O}_X[D_2]\xrightarrow{\alpha_{D_1/D_2}}\mathcal{T}_X[D_1/D_2]\to 0
+\]
+正合.
+\end{example}
+
+\begin{example}\label{ex:IX-ses-t}
+对任意两个除子 $D_1\leq D_2$, 序列
+\[
+0\to\mathcal{T}_X[D_1/D_2]\to\mathcal{T}_X[D_1]\xrightarrow{t}\mathcal{T}_X[D_2]\to 0
+\]
+正合.
+\end{example}
+
+\parahead{层的正合列}
+
+层的正合列的一般定义其实不会经常出现, 但值得一提. 我们从单或满的
+层映射的定义中取法.
+
+\begin{definition}\label{def:IX-exact-at}
+设 $\mathcal{A}\xrightarrow{\alpha}\mathcal{B}\xrightarrow{\beta}\mathcal{C}$
+是层映射的序列. 我们称这个序列在 $\mathcal{B}$ 处\textbf{正合}, 若
+首先, 映射的复合为零; 其次, 对每个开集 $U$、每一点 $p\in U$ 及每个
+属于 $\beta_U$ 之核的截影 $b\in\mathcal{B}(U)$, 有含 $p$ 的开子集
+$V\subset U$ 使 $\rho_V^U(b)$ 落在 $\alpha_V$ 的像中.
+\end{definition}
+
+读者应当检验: 层映射的短正合列在三个可能的位置处都正合.
+
+\parahead{层同构}
+
+在离开层映射这个主题之前, 我们必须弄清楚这一范畴中的同构是什么.
+设 $\phi:\mathcal{F}\to\mathcal{G}$ 是层映射. 从代数中取法, 我们
+会宣称: 若 $\phi$ 既单又满, 则它是同构; 从范畴论中取法, 我们会
+要求 $\phi$ 有逆层映射 $\psi:\mathcal{G}\to\mathcal{F}$ (使任一
+方向的复合都是恒等层映射).
+
+幸运的是, 这两种定义等价.
+
+\begin{lemma}\label{lem:IX-iso}
+层映射 $\phi:\mathcal{F}\to\mathcal{G}$ 既单又满, 当且仅当它有逆层
+映射.
+\end{lemma}
+
+\begin{proof}
+设逆层映射 $\psi$ 存在. 那么对每个开集 $U$, $\psi_U$ 是 $\phi_U$
+的逆; 从而每个 $\phi_U$ 都是同构, 显然 $\phi$ 既单又满.
+
+设 $\phi$ 既单又满. 只须证明对每个开集, $\phi_U$ 都是同构; 那么诸
+逆映射之族就定义了 $\phi$ 的逆层映射 $\psi$. 由于 $\phi$ 单, 由
+引理~\ref{lem:IX-1-1-equiv} 每个 $\phi_U$ 都单.
+
+取定开集 $U$. 现在必须证明 $\phi_U$ 满. 为此取定截影 $g\in\mathcal{G}(U)$.
+由于层映射 $\phi$ 满, 对每一点 $p\in U$, 有含于 $U$ 的 $p$ 的开
+邻域 $V_p$ 使 $g_p=\rho_{V_p}^U(g)$ 落在 $\phi_{V_p}$ 的像中. 对
+每个 $p$, 设 $f_p\in\mathcal{F}(V_p)$ 是 $g_p$ 的一个原像.
+
+诸开子集 $\{V_p\}$ 覆盖 $U$. 我们将用层公理把局部截影 $\{f_p\}$
+拼合成截影 $f$, 它映射到原来的截影 $g$. 第一步是检验不同的 $f_p$
+的限制在交上相容. 为此取定 $p\neq q$, 并设 $W=V_p\cap V_q$; 我们
+必须证明 $\rho_W^{V_p}(f_p)=\rho_W^{V_q}(f_q)$. 由于 $\phi$ 单,
+$\phi_W$ 也单; 因此检验这个等式, 只须在应用 $\phi_W$ 之后检验. 但
+\[
+\phi_W(\rho_W^{V_p}(f_p))=\rho_W^{V_p}(\phi_{V_p}(f_p))
+=\rho_W^{V_p}(g_p)=\rho_W^{V_p}(\rho_{V_p}^U(g))=\rho_W^U(g),
+\]
+且对 $q$ 类似地有 $\phi_W(\rho_W^{V_q}(f_q))=\rho_W^U(g)$. 于是
+二者彼此相等, 从而截影族 $\{f_p\}$ (用 $\mathcal{F}$ 的层公理)
+拼合成一个截影 $f\in\mathcal{F}(U)$.
+
+最后我们必须检验 $\phi_U(f)=g$. 同样由层公理, 这可以局部地在每个
+$V_p$ 上检验. 作计算
+\[
+\rho_{V_p}^U(\phi_U(f))=\phi_{V_p}(f_p)=g_p=\rho_{V_p}^U(g),
+\]
+可见 $\phi_U(f)$ 与 $g$ 在开覆盖 $\{V_p\}$ 的每个成员上都相等,
+于是由层公理二者相等.
+\end{proof}
+
+注意在上面 $\phi_U$ 满性的证明中, 我们需要用到 $\phi$ 的单性;
+正如前面所指出的, 一般而言层映射为满并不意味着所有同态 $\phi_U$
+都满.
+
+\begin{definition}\label{def:IX-isomorphism}
+层映射 $\phi:\mathcal{F}\to\mathcal{G}$ 称为
+\newterm{sheaf-isomorphism}{同构}{isomorphism}, 若它既单又满, 或者
+等价地, 若它有逆层映射.
+\end{definition}
+
+对目前已引入的诸层, 有几个自然的同构. 它们通常由乘法诱导. 特别地,
+若 $f$ 是 Riemann 面 $X$ 上不恒为零的整体亚纯函数, 则
+\[
+\mu_f:\mathcal{M}_X\to\mathcal{M}_X,\qquad
+\mu_f:\mathcal{M}^{(1)}_X\to\mathcal{M}^{(1)}_X,
+\]
+以及对固定的除子 $D$,
+\[
+\mu_f:\mathcal{O}_X[D]\to\mathcal{O}_X[D-\mathrm{div}(f)]
+\qquad\text{与}\qquad
+\mu_f:\Omega^1_X[D]\to\Omega^1_X[D-\mathrm{div}(f)]
+\]
+都是层同构; 每种情形下的逆都由乘以 $1/f$ 给出.
+
+若 $\omega$ 是 $X$ 上一个非零的整体亚纯 1-形式, 则层映射
+\[
+\mu_\omega:\mathcal{M}_X\to\mathcal{M}^{(1)}_X
+\]
+以及 (对任何除子 $D$) 层映射
+\[
+\mu_\omega:\mathcal{O}_X[D]\to\Omega^1_X[D-\mathrm{div}(\omega)]
+\]
+都是层同构. 注意第一个映射 $\mu_\omega:\mathcal{M}_X\to\mathcal{M}^{(1)}_X$
+只是 Abel 群的层的同构; 层 $\mathcal{M}_X$ 还是环的层, 而
+$\mathcal{M}^{(1)}_X$ 不是.
+
+\parahead{用层来定义范畴}
+
+层语言的第一个应用, 是用层来定义 Riemann 面. 回忆 Riemann 面是
+什么: 它是一个第二可数的连通 Hausdorff 拓扑空间, 带有相容复坐标
+卡的图册. 我们在上面已经看到, 若 $X$ 是 Riemann 面, 则 $X$ 上有
+一个自然的环的层, 即全纯函数层 $\mathcal{O}_X$.
+
+现在设 $X$ 是任何一个第二可数的连通 Hausdorff 拓扑空间, 带有 $X$
+上一个复值函数的环的层 $\mathcal{R}$ (也就是说, 对每个开子集
+$U\subset X$, 环 $\mathcal{R}(U)$ 由从 $U$ 到 $\C$ 的函数组成的
+一个环构成).
+
+取定任何开集 $U\subset X$ 及函数 $f:U\to V$, 其中 $V\subset\C$ 是
+复平面的开子集. 与 $f$ 复合给出环同态
+\[
+\{\text{取 }\C\text{ 值的函数于 } A\}
+\xrightarrow{\ -\circ f\ }
+\{\text{取 }\C\text{ 值的函数于 } f^{-1}(A)\}
+\]
+对任何开子集 $A\subset V$ 成立. 注意
+\[
+\mathcal{O}_V(A)\subset\{\text{取 }\C\text{ 值的函数于 } A\},
+\]
+而由假设
+\[
+\mathcal{R}(f^{-1}(A))\subset\{\text{取 }\C\text{ 值的函数于 }
+f^{-1}(A)\}.
+\]
+正是在这个设置下, 我们能用层来表述 Riemann 面的定义.
+
+\begin{proposition}\label{prop:IX-sheaf-rs}
+设 $X$ 是第二可数的连通 Hausdorff 拓扑空间, 带有 $X$ 上复值函数的
+一个环的层 $\mathcal{R}$. 设给定 $X$ 的开覆盖 $\{U_i\}$ 以及对每个
+$i$ 的同胚 $f_i:U_i\to V_i\subset\C$, 满足以下两个条件:
+\begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt]
+\item 作为 $U_i$ 上的复值函数, 每个 $f_i$ 都是层 $\mathcal{R}$ 的
+截影: $f_i\in\mathcal{R}(U_i)$ 对每个 $i$ 成立;
+\item 与 $f_i$ 复合把 $\mathcal{O}_{V_i}$ 作为层同构地映满
+$\mathcal{R}|_{U_i}$, 意即
+\[
+-\circ f_i:\mathcal{O}_{V_i}(A)\xrightarrow{\ \cong\ }\mathcal{R}(f_i^{-1}(A))
+\]
+对每个开集 $A\subset V_i$ 都是环同构.
+\end{enumerate}
+那么诸同胚 $f_i$ 是空间 $X$ 上相容的坐标卡映射, 并在 $X$ 上定义
+复结构, 使 $X$ 成为 Riemann 面.
+\end{proposition}
+
+\begin{proof}
+由于诸 $f_i$ 已经是同胚, 它们当然是坐标卡映射; 唯一要检验的是
+相容性. 取定两个这样的, 比如 $f_1:U_1\to V_1$ 与 $f_2:U_2\to V_2$.
+设 $W=U_1\cap U_2$. 我们必须证明 $h=f_2\circ f_1^{-1}:f_1(W)\to f_2(W)$
+全纯. 函数 $h$ 定义在 $f_1(W)$ 上, 它是 $V_1$ 的子集. 因此为检验
+它全纯, 必须证明它落在 $\mathcal{O}_{V_1}(f_1(W))$ 中; 由上面的
+条件 (b), 只须检验与 $f_1$ 复合之后得到 $\mathcal{R}(W)$ 中的
+函数即可. 但 $h\circ f_1=f_2|_W$, 由条件 (a) 它是 $\mathcal{R}(W)$
+的截影.
+\end{proof}
+
+于是我们看到, Riemann 面可以定义为某种类型的、带有特殊函数层的
+空间. 很难说这种做法比原来的更简单. 然而, 同样的做法可以推广到
+许多其他范畴, 并且如今是定义众多几何范畴的``高级''做法, 其中包括
+拓扑流形、微分流形、射影簇与概形. 我们不会在这一观点上走得更远,
+但值得知道它的存在.
+
+\begin{problems}
+\item 证明恒等映射是层映射, 并且两个层映射的复合是层映射.
+\item 检验例 2.5 至例 2.11 中描述的层映射确实如所述是满的.
+\item 检验例 2.13 至例 2.24 中描述的层映射序列确实如所述是层的短
+正合列.
+\item 检验层的短正合列在三个可能的位置处都正合. 检验层映射
+$\phi:\mathcal{F}\to\mathcal{G}$ 是单的, 当且仅当序列
+\[
+0\to\mathcal{F}\xrightarrow{\phi}\mathcal{G}
+\]
+在 $\mathcal{F}$ 处正合; 检验 $\phi$ 是满的, 当且仅当序列
+\[
+\mathcal{F}\xrightarrow{\phi}\mathcal{G}\to 0
+\]
+在 $\mathcal{G}$ 处正合.
+\item 设在 Riemann 面 $X$ 上给定一个整体 $C^\infty$ 2-形式 $\eta$.
+证明用 $\eta$ 乘是从 $X$ 上 $C^\infty$ 函数层 $\mathcal{C}^\infty_X$
+到 $X$ 上 $C^\infty$ 2-形式层 $\mathcal{E}^2_X$ 的层映射. 证明这个
+乘法映射是同构, 当且仅当 $\eta$ 无处为零.
+\item 设 $\omega$ 是 $X$ 上不恒为零的整体亚纯 1-形式. 证明对 $X$
+上任何除子 $D$, 用 $\omega$ 乘
+\[
+\mu_\omega:\mathcal{O}_X[D]\to\Omega^1_X[D-\mathrm{div}(\omega)]
+\]
+是层同构.
+\item 设 $\phi:\mathcal{F}\to\mathcal{G}$ 是层映射, 取定点 $p\in X$.
+在茎上如下定义映射 $\phi_p:\mathcal{F}_p\to\mathcal{G}_p$. 对元素
+$f\in\mathcal{F}_p$, 用 $p$ 的某个邻域 $U$ 上的截影 $s\in\mathcal{F}(U)$
+代表 $f$, 并定义 $\phi_p(f)=g$, 其中 $g$ 由 $\phi_U(s)\in\mathcal{G}(U)$
+代表. 证明映射 $\phi_p$ 适定, 并且是同态.
+\item 证明: 层映射 $\phi$ 满, 当且仅当每个茎映射 $\phi_p$ 都满.
+对单的层映射证明同样的结论. 叙述并证明: 用茎映射表述层映射序列
+正合的一个判据.
+\end{problems}
+
+% ================================================================
+\section{层的 Čech 上同调}\label{sec:IX-3}
+
+上同调是一种把普通的群附丽到群的层上 (或者把环附丽到环的层上,
+等等) 的办法, 用以度量层更加整体的方面. 层的设计使得所有局部性
+的陈述都容易表述, 这是因为在许多情形下局部性的陈述本来就不难
+得到. 然而在几何学中, 人们感兴趣的通常是整体信息.
+
+这一现象的原型是 Riemann 面 $X$ 上的层 $\mathcal{O}_X[D]$. 局部地,
+找极点受除子 $D$ 限制的亚纯函数是平凡的; 若 $D(p)=k$, 而 $z$ 是
+以 $p$ 为中心的局部坐标, 则对任何全纯函数 $h$, $z^{-k}h(z)$ 就是
+$\mathcal{O}_X[D]$ 的一个局部截影. 然而, 要求具有这一性质的整体
+亚纯函数就是另一回事了; 我们已经看到, 这恰好就是 Riemann-Roch
+问题的内容, 而其求解可能相当棘手.
+
+于是一般地我们面对如下的局面: 我们能够通过寻找某个层的截影而
+轻易地局部解决问题; 但我们真正想要的是通过寻找该层的整体截影来
+整体地解决问题. 层的构造在这个方向上确实提供了一些帮助, 因为层
+公理本身保证: 若存在在交叠区域上相容的局部截影, 整体截影就存在.
+
+上同调构造把相容条件变成代数条件, 办法是写出一个合适的同态, 其
+核就是在交叠区域上相容的那些截影. 它不仅提供解的空间, 在许多情形
+下还提供找不到解的障碍的空间.
+
+在初次接触这一理论时, 不必过于认真地对待恰当地构造层的上同调群
+所涉及的技术细节以及其中相当繁难的记号. 对许多几何学而言, 上同调
+理论是应用数学: 它是值得欣赏并积极使用的东西, 而不是要就其本身加
+以研究与剖析的东西. 对它的使用可以比作开车: 你可以轻松地拿到驾驶
+执照 (大多数人也确实如此), 而不必会造发动机.
+
+基于这个理由, 我们将对上同调采取一种简略的处理方式, 检验完整理论
+所必需的诸论断中的一部分而非全部.
+
+\parahead{Čech 上链}
+
+设 $\mathcal{F}$ 是拓扑空间 $X$ 上 Abel 群的一个层. 设
+$\mathcal{U}=\{U_i\}$ 是 $X$ 的开覆盖, 并取定整数 $n\geq0$. 对每
+个指标组 $(i_0,i_1,\ldots,i_n)$, 我们把相应开集的交记为
+\[
+U_{i_0,i_1,\ldots,i_n}=U_{i_0}\cap U_{i_1}\cap\cdots\cap U_{i_n}.
+\]
+删去一个指标用记号``$\widehat{i_k}$''表示: 开集
+$U_{i_0,i_1,\ldots,\widehat{i_k},\ldots,i_n}$ 恰是
+$U_{i_0,i_1,\ldots,i_{k-1},i_{k+1},\ldots,i_n}$. 注意我们总有
+\[
+U_{i_0,i_1,\ldots,i_n}\subseteq
+U_{i_0,i_1,\ldots,\widehat{i_k},\ldots,i_n}.
+\]
+
+\begin{definition}\label{def:IX-cochain}
+层 $\mathcal{F}$ 在开覆盖 $\mathcal{U}$ 上的一个
+\newterm{cech-cochain}{Čech $n$-上链}{Čech $n$-cochain} (或简单地
+称为 $n$-上链) 是 $\mathcal{F}$ 的一族截影, 每个开集
+$U_{i_0,i_1,\ldots,i_n}$ 上一个. 层 $\mathcal{F}$ 在 $\mathcal{U}$
+上的 Čech $n$-上链空间记作 $\check{C}^n(\mathcal{U},\mathcal{F})$;
+即
+\[
+\check{C}^n(\mathcal{U},\mathcal{F})
+=\prod_{(i_0,i_1,\ldots,i_n)}\mathcal{F}(U_{i_0,i_1,\ldots,i_n}).
+\]
+\end{definition}
+
+于是, Čech 0-上链简单地说是一族 $(f_i\in\mathcal{F}(U_i))$; 也就是
+说, 对覆盖中的每个开集给出 $\mathcal{F}$ 的一个截影. 类似地,
+1-上链是 $\mathcal{F}$ 在覆盖中诸开集的每个二重交上的截影之族;
+1-上链的典型记号是 $(f_{ij})$, 其中 $f_{ij}\in\mathcal{F}(U_i\cap U_j)$
+对每对指标 $i$ 与 $j$ 成立.
+
+一般地, $n$-上链记作 $(f_{i_0,\ldots,i_n})$.
+
+我们注意, 若 $\phi:\mathcal{F}\to\mathcal{G}$ 是层映射, 则对任何开
+覆盖 $\mathcal{U}$ 有诱导映射
+\[
+\phi:\check{C}^n(\mathcal{U},\mathcal{F})\to\check{C}^n(\mathcal{U},\mathcal{G}),
+\]
+把上链 $(f_{i_0,\ldots,i_n})$ 送到 $(\phi(f_{i_0,\ldots,i_n}))$.
+
+\parahead{Čech 上链复形}
+
+定义一个``\newterm{coboundary-operator}{上边缘算子}{coboundary
+operator}''
+\[
+d:\check{C}^n(\mathcal{U},\mathcal{F})\to\check{C}^{n+1}(\mathcal{U},\mathcal{F})
+\]
+如下: 令
+\[
+d((f_{i_0,\ldots,i_n}))=(g_{i_0,\ldots,i_{n+1}}),
+\]
+其中
+\[
+g_{i_0,\ldots,i_{n+1}}=\sum_{k=0}^{n+1}(-1)^k
+\rho(f_{i_0,i_1,\ldots,\widehat{i_k},\ldots,i_{n+1}}).
+\]
+在上面的公式中, $\rho$ 记层 $\mathcal{F}$ 相应于子集包含关系
+$U_{i_0,\ldots,i_{n+1}}\subset U_{i_0,i_1,\ldots,\widehat{i_k},\ldots,i_{n+1}}$
+的限制映射.
+
+在 0 层面, $d$ 把 0-上链 $(f_i)$ 送到 1-上链 $(g_{ij})$, 其中
+\[
+g_{ij}=f_j-f_i,
+\]
+当然还要适当地限制. (我们常常滥用记号, 省去对适当的限制映射
+$\rho$ 的明确提及.) 我们在这里看到代数化的拼合条件: 若作为
+1-上链有 $d(f_i)=0$, 即若每个 $g_{ij}=f_j-f_i$ 为零, 则诸 $f_i$
+在其定义域的交上相容, 于是由层公理拼合给出层的一个整体截影.
+
+在 1 层面, $d$ 把 1-上链 $(f_{ij})$ 送到 2-上链 $(g_{ijk})$, 其中
+\[
+g_{ijk}=f_{jk}-f_{ik}+f_{ij}.
+\]
+
+任何满足 $dc=0$ 的 $n$-上链 $c$ 称为 $n$-\newterm{cocycle}{上闭链}{cocycle};
+$n$-上闭链的空间记作 $\check{Z}^n(\mathcal{U},\mathcal{F})$. 这恰好
+就是 $d$ 在第 $n$ 层面的核.
+
+任何落在 $d$ 的像中 (来自 $(n-1)$-上链空间) 的 $n$-上链称为
+$n$-\newterm{coboundary}{上边缘}{coboundary}; $n$-上边缘的空间记作
+$\check{B}^n(\mathcal{U},\mathcal{F})$. 注意由于没有 $(-1)$-上链,
+0-上边缘不存在; 也就是说, 总有 $\check{B}^0(\mathcal{U},\mathcal{F})=0$.
+
+检验 $d\circ d=0$ 是初等的; 你至少应当在 0 层面检验一下. 于是我们
+有一个 Čech 上链复形
+\[
+0\to\check{C}^0(\mathcal{U},\mathcal{F})\xrightarrow{d}
+\check{C}^1(\mathcal{U},\mathcal{F})\xrightarrow{d}
+\check{C}^2(\mathcal{U},\mathcal{F})\xrightarrow{d}\cdots
+\]
+(一般地, 复形是这样的一个同态序列: 其中任何相邻两个的复合都是零
+映射.)
+
+上边缘算子与由层映射诱导的上链映射交换.
+
+\parahead{关于覆盖的上同调}
+
+事实 $d\circ d=0$ 蕴涵每个 $n$-上边缘都是 $n$-上闭链:
+\[
+\check{B}^n(\mathcal{U},\mathcal{F})\subseteq\check{Z}^n(\mathcal{U},\mathcal{F}).
+\]
+
+\begin{definition}\label{def:IX-cover-cohomology}
+$\mathcal{F}$ 关于开覆盖 $\mathcal{U}$ 的第 $n$ 个
+\newterm{cover-cohomology}{上同调群}{cohomology group}
+$\check{H}^n(\mathcal{U},\mathcal{F})$ 是 $n$-上闭链模 $n$-上边缘
+的商群
+\[
+\check{H}^n(\mathcal{U},\mathcal{F})
+=\check{Z}^n(\mathcal{U},\mathcal{F})/\check{B}^n(\mathcal{U},\mathcal{F}).
+\]
+\end{definition}
+
+我们对 $\check{H}^0$ 有一个立即的解释:
+
+\begin{lemma}\label{lem:IX-H0}
+对任何开覆盖 $\mathcal{U}$, 层 $\mathcal{F}$ 的第 0 个上同调群
+同构于 $\mathcal{F}$ 的整体截面群:
+\[
+\check{H}^0(\mathcal{U},\mathcal{F})\cong\mathcal{F}(X).
+\]
+\end{lemma}
+
+\begin{proof}
+由于没有 0-上边缘, $\check{H}^0$ 就是 $\check{Z}^0$, 即 0-上闭链
+的空间. 定义映射 $\alpha:\mathcal{F}(X)\to\check{C}^0$: 把整体截影
+$f$ 送到 0-上链 $(f_i)$, 其中 $f_i=\rho_{U_i}^X(f)$ 是 $f$ 限制到
+$U_i$ 的结果. 那么 $d(f_i)=(g_{ij})$, 其中 $g_{ij}=f_j-f_i$; 由于
+$f_i$ 与 $f_j$ 都只是 $f$ 的限制, 它对每对 $i$ 与 $j$ 都是零. 因此
+$\alpha$ 把 $\mathcal{F}(X)$ 映入 0-上闭链空间 $\check{Z}^0$, 从而
+映入 $\check{H}^0$.
+
+$\alpha$ 单且满, 这恰好就是层公理的内容.
+\end{proof}
+
+由于上边缘算子与任何由层映射诱导的映射交换, 这样的映射把上闭链
+送到上闭链, 把上边缘送到上边缘; 因此有上同调群上的诱导映射:
+\[
+\phi:\mathcal{F}\to\mathcal{G}\ \text{诱导}\
+\phi_*:\check{H}^n(\mathcal{U},\mathcal{F})\to\check{H}^n(\mathcal{U},\mathcal{G}).
+\]
+
+\parahead{加细}
+
+我们希望对每个层 $\mathcal{F}$, 配一个不依赖于任何开覆盖取法的
+上同调群. 为此需要比较上面用不同覆盖定义的上同调群; 这需要下述
+概念.
+
+\begin{definition}\label{def:IX-refinement}
+设 $\mathcal{U}=\{U_i\}_{i\in I}$ 与 $\mathcal{V}=\{V_j\}_{j\in J}$
+是 $X$ 的两个开覆盖. 若对覆盖 $\mathcal{V}$ 的每个开集 $V_j$, 都有
+覆盖 $\mathcal{U}$ 中的开集 $U_i$ 使 $V_j\subseteq U_i$, 则称
+$\mathcal{V}$ 是 $\mathcal{U}$ 的
+\newterm{refinement}{加细}{refinement}, 记作 $\mathcal{V}\prec\mathcal{U}$.
+\end{definition}
+
+若 $\mathcal{V}$ 是加细, 也称 $\mathcal{V}$ 比 $\mathcal{U}$ 更细.
+对每个 $V_j$ 选取这样一个 $U_i$ 的任何取法, 都可以看作两个覆盖的
+指标集上的函数 $r:J\to I$, 使 $V_j\subset U_{r(j)}$ 对每个 $j$
+成立. 这样的函数称为这两个覆盖的\newterm{refining-map}{加细映射}{refining map}.
+加细映射不唯一.
+
+注意, 加细的概念在 $X$ 的所有覆盖之集上给出一个偏序.
+
+下面的例子留给读者检验.
+
+\begin{example}\label{ex:IX-subcover}
+开覆盖的任何子覆盖都是加细. 特别地, 注意若取一个开覆盖并简单地
+添加更多开集, 原来的覆盖比添加后的更细. 这有点违反直觉, 要当心.
+\end{example}
+
+\begin{example}\label{ex:IX-single-point}
+设 $X$ 是任何点都为闭集的拓扑空间, $\mathcal{U}$ 是 $X$ 的开覆盖.
+那么对任何点 $p\in X$, 有 $\mathcal{U}$ 的加细 $\mathcal{V}$ 使
+$p$ 只落在 $\mathcal{V}$ 的一个开集中.
+\end{example}
+
+\begin{example}\label{ex:IX-chart-refinement}
+设 $X$ 是任何 Riemann 面. 那么任何开覆盖都有完全由坐标卡域组成的
+加细.
+\end{example}
+
+\begin{example}\label{ex:IX-common-refinement}
+任何两个开覆盖都有公共加细.
+\end{example}
+
+现在设 $\mathcal{V}=\{V_j\}_{j\in J}$ 是 $\mathcal{U}=\{U_i\}_{i\in I}$
+的加细, 并设 $r:J\to I$ 是加细映射. 那么 $r$ 诱导 $n$-上链上的映射
+$\check{r}:\check{C}^n(\mathcal{U},\mathcal{F})\to\check{C}^n(\mathcal{V},\mathcal{F})$,
+公式为
+\[
+\check{r}((f_{i_0,\ldots,i_n}))=(g_{j_0,\ldots,j_n}),
+\]
+其中
+\[
+g_{j_0,\ldots,j_n}=f_{r(j_0),\ldots,r(j_n)},
+\]
+再限制到 $V_{j_0,\ldots,j_n}$ 上.
+
+下面是一个立即可验的检验, 我们留给读者.
+
+\begin{lemma}\label{lem:IX-refine-cohom}
+在上述记号下, $n$-上链上的映射 $\check{r}$ 把 $n$-上闭链送到
+$n$-上闭链, 把 $n$-上边缘送到 $n$-上边缘. 因此 $\check{r}$ 诱导
+映射
+\[
+H(r):\check{H}^n(\mathcal{U},\mathcal{F})\to\check{H}^n(\mathcal{V},\mathcal{F})
+\]
+对每个 $n$ 成立.
+\end{lemma}
+
+我们指出, 一旦把 $\check{H}^0(\mathcal{U},\mathcal{F})$ 与
+$\check{H}^0(\mathcal{V},\mathcal{F})$ 都等同于整体截面空间
+$\mathcal{F}(X)$, 0 层面上的 $H(r)$ 就是恒等映射.
+
+我们看到, 有加细映射 $r$ 就给出比较两个覆盖 (其一比另一更细) 的
+上同调空间的方法. 实际上, 具体选取哪个加细映射无关紧要:
+
+\begin{lemma}\label{lem:IX-refine-independent}
+上同调群上的映射 $H(r)$ 不依赖于加细映射 $r$, 而只依赖于两个覆盖
+$\mathcal{U}$ 与 $\mathcal{V}$.
+\end{lemma}
+
+\begin{proof}
+设 $r$ 与 $r'$ 都是加细 $\mathcal{V}\prec\mathcal{U}$ 的加细映射.
+我们必须证明 $H(r)=H(r')$. 这对 $n=0$ 是清楚的, 故设 $n\geq1$.
+
+取定上同调类 $h\in\check{H}^n(\mathcal{U},\mathcal{F})$, 并用
+$n$-上闭链 $(f_{i_0,\ldots,i_n})$ 代表 $h$. 那么 $H(r)(h)$ 由
+$n$-上闭链 $(g_{j_0,\ldots,j_n})$ 代表, $H(r')(h)$ 由 $(g'_{j_0,\ldots,j_n})$
+代表, 其中对每 $n+1$ 个指标 $j_0,\ldots,j_n$ 有
+\[
+g_{j_0,\ldots,j_n}=f_{r(j_0),\ldots,r(j_n)}
+\qquad\text{与}\qquad
+g'_{j_0,\ldots,j_n}=f_{r'(j_0),\ldots,r'(j_n)}.
+\]
+我们必须证明差 $(g'_{j_0,\ldots,j_n}-g_{j_0,\ldots,j_n})$ 在上同调
+中为零, 即它是一个上边缘.
+
+构造 $(n-1)$-上链 $(h_{\ell_0,\ldots,\ell_{n-1}})$:
+\[
+h_{\ell_0,\ldots,\ell_{n-1}}
+=\sum_{k=0}^{n-1}(-1)^k
+f_{r(\ell_0),\ldots,r(\ell_k),r'(\ell_k),\ldots,r'(\ell_{n-1})}.
+\]
+一个计算 (利用 $(f_{i_0,\ldots,i_n})$ 是上闭链这一事实) 得到
+\[
+d((h_{\ell_0,\ldots,\ell_{n-1}}))=(g'_{j_0,\ldots,j_n}-g_{j_0,\ldots,j_n});
+\]
+因此这两个上闭链相差一个上边缘, 从而 $H(r)(h)=H(r')(h)$.
+\end{proof}
+
+于是我们把上同调层面上的这个加细映射简单地记作 $H_V^U$.
+
+注意, 若 $\mathcal{W}\prec\mathcal{V}\prec\mathcal{U}$ 是三个覆盖,
+每个都比后一个更细, 则
+\[
+H_W^V\circ H_V^U=H_W^U.
+\]
+
+而且这些加细映射与任何由层映射诱导的映射 $\phi_*$ 交换.
+
+\begin{lemma}\label{lem:IX-H1-refine-1-1}
+上同调群上的映射 $H_V^U$ 在 $\check{H}^1$ 层面上是单的.
+\end{lemma}
+
+\begin{proof}
+设 $(f_{ab})\in\check{Z}^1(\mathcal{U},\mathcal{F})$ 代表
+$\check{H}^1(\mathcal{U},\mathcal{F})$ 中的一个类, 它在映射 $H_V^U$
+下映到 $\check{H}^1(\mathcal{V},\mathcal{F})$ 中的零. 这意味着
+1-上闭链 $(f_{r(i)r(j)})$ 是上边缘; 于是有 0-链 $(g_k)\in\check{C}^0(\mathcal{V},\mathcal{F})$
+使 $f_{r(i)r(j)}=g_j-g_i$ 对 $\mathcal{V}$ 覆盖的每对指标 $i$ 与
+$j$ 成立. 为证 $H_V^U$ 单, 我们必须证明 $(f_{ab})$ 其实是上边缘.
+
+取定 $\mathcal{U}$ 覆盖的一个指标 $k$, 并注意由于 $(f_{ab})$ 是
+上闭链,
+\[
+g_j-g_i=f_{r(i)r(j)}=f_{kr(j)}-f_{kr(i)}
+\quad\text{于 } V_i\cap V_j\cap U_k;
+\]
+因此对每对 $i$ 与 $j$ 有
+\[
+g_j-f_{kr(j)}=g_i-f_{kr(i)}
+\quad\text{于 } V_i\cap V_j\cap U_k.
+\]
+让 $i$ 变化, 我们得到用集合 $V_i\cap U_k$ 对 $U_k$ 的一个覆盖.
+于是 $\mathcal{F}$ 的层公理蕴涵: 存在唯一的截影 $h_k\in\mathcal{F}(U_k)$
+使 $h_k=g_i-f_{kr(i)}$ 于 $V_i\cap U_k$.
+
+我们断言 $d((h_k))=(f_{ab})$, 从而 $(f_{ab})$ 其实是上边缘, 其上
+同调类为零. 为此必须证明: 对 $\mathcal{U}$ 覆盖的每对指标 $a,b$
+有 $f_{ab}=h_b-h_a$ 于 $U_a\cap U_b$.
+
+取定 $\mathcal{V}$ 覆盖的指标 $k$, 我们看到在 $U_a\cap U_b\cap V_k$
+上
+\[
+f_{ab}=f_{ar(k)}-f_{br(k)}=f_{ar(k)}-g_k-f_{br(k)}+g_k=h_b-h_a.
+\]
+让 $k$ 变化, 我们得到用集合 $U_a\cap U_b\cap V_k$ 对 $U_a\cap U_b$
+的覆盖; 于是层公理使我们得以断言 $f_{ab}=h_b-h_a$, 如所要求.
+\end{proof}
+
+\parahead{Čech 上同调群}
+
+现在我们能够定义一系列不依赖于覆盖的上同调群了. 这涉及正向极限
+概念. 设给定一个偏序指标集 $A$, 并且对每个 $a\in A$ 给定群 $G_a$.
+(在我们的应用中, 指标集是所有覆盖之集, 而对每个覆盖 $\mathcal{U}$
+我们配以群 $\check{H}^n(\mathcal{U},\mathcal{F})$.) 设对每对可比较
+的指标 $a<b$ 给定映射 $H_a^b:G_b\to G_a$, 满足若 $a<b<c$ 则
+$H_a^b\circ H_b^c=H_a^c$. 最后假设对每对指标 $a$ 与 $b$, 有指标
+$c$ 使 $c<a$ 且 $c<b$. (这样的群与映射的集合称为一个
+\newterm{direct-system}{正向系}{direct system of groups}.)
+
+在这种情形下, 群系 $\{G_a\mid a\in A\}$ 的
+\newterm{direct-limit}{正向极限}{direct limit}存在; 这是一个群,
+记作
+\[
+L=\lim_{\overrightarrow{a\in A}}G_a,
+\]
+并且对每个 $a$ 有映射 $h_a:G_a\to L$, 使 $h_a\circ H_a^b=h_b$ 对
+每个 $a<b$ 成立. 而且 $L$ 关于这一性质是泛的, 意义是: 若任何其他
+群 $L'$ 从每个群 $G_a$ 接收映射 $h_a':G_a\to L'$, 使 $h_a'\circ H_a^b=h_b'$
+对每个 $a<b$ 成立, 则存在唯一的同态 $f:L\to L'$ 使 $f\circ h_a=h_a'$
+对每个 $a$ 成立.
+
+若所有的群 $G_a$ 都是某个固定大群 $G$ 的子群, 且所有的映射都是
+包含, 则正向极限简单地就是子群 $G_a$ 的并.
+
+\begin{definition}\label{def:IX-cech-group}
+取定 $X$ 上的层 $\mathcal{F}$ 与整数 $n\geq0$. $\mathcal{F}$ 在
+$X$ 上的第 $n$ 个 \newterm{cech-cohomology}{Čech 上同调群}{Čech
+cohomology group} 是群
+\[
+\check{H}^n(X,\mathcal{F})=\lim_{\overrightarrow{\mathcal{U}}}
+\check{H}^n(\mathcal{U},\mathcal{F}).
+\]
+\end{definition}
+
+由于在 $\check{H}^0$ 层面, 所有的群都同构于 $\mathcal{F}(X)$, 而
+所有的映射 $H_V^U$ 都是相容的同构, 正向极限也同构于 $\mathcal{F}(X)$:
+\[
+\check{H}^0(X,\mathcal{F})\cong\mathcal{F}(X).
+\]
+
+在 $\check{H}^1$ 层面, 我们已经看到所有的映射都是单的; 此时可以
+设想所有上同调群都是某个固定空间的子群而映射是包含. 若果真如此,
+则
+\[
+\check{H}^1(X,\mathcal{F})=\bigcup_{\mathcal{U}}\check{H}^1(\mathcal{U},\mathcal{F}).
+\]
+
+我们可以用一点集合论的技巧实现这一点, 办法如下. 构造所有 Čech
+上同调群的不交并 $A$:
+\[
+A=\bigcup_{\mathcal{U}}\check{H}^1(\mathcal{U},\mathcal{F}).
+\]
+在 $A$ 上定义等价关系 $\approx$: 声明 $h_1\in\check{H}^1(\mathcal{U}_1,\mathcal{F})$
+等价于 $h_2\in\check{H}^1(\mathcal{U}_2,\mathcal{F})$, 如果存在
+$\mathcal{U}_1$ 与 $\mathcal{U}_2$ 的公共加细 $\mathcal{V}$ 使
+$\check{H}_V^{\mathcal{U}_1}(h_1)=H_V^{\mathcal{U}_2}(h_2)$ 于
+$\check{H}^1(\mathcal{V},\mathcal{F})$ 中. 等价类之集 $B=A/\approx$
+以群 $\check{H}^1(\mathcal{U},\mathcal{F})$ 的同构像 $B_U$ 为其自然
+子集, 并从它们继承群结构; 而且 $B$ 是它们的并. 于是我们人为地
+构造出了单个的群 $B$, 以诸上同调群为子群, 而且不难看出 $B$ 就是
+正向极限.
+
+在这种情形下, 下述结论是清楚的:
+
+\begin{corollary}\label{cor:IX-H1-vanish}
+对 $X$ 上任何层 $\mathcal{F}$, $\check{H}^1(X,\mathcal{F})=0$
+当且仅当 $\check{H}^1(\mathcal{U},\mathcal{F})=0$ 对每个开覆盖
+$\mathcal{U}$ 成立.
+\end{corollary}
+
+利用正向极限中给出的映射, 我们有从每个 $\check{H}^n(\mathcal{U},\mathcal{F})$
+到 $\check{H}^n(X,\mathcal{F})$ 的自然映射. 于是任何覆盖的任何
+$n$-上闭链都给出 $\check{H}^n(X,\mathcal{F})$ 中的一个类. 这个类
+为零, 当且仅当该覆盖有一个加细使这个类在加细的上同调群中为零;
+也就是说, 它为零当且仅当在某个加细之后它是一个上边缘.
+
+由正向极限的泛性质, 若 $\phi:\mathcal{F}\to\mathcal{G}$ 是层映射,
+则诸映射 $\phi_*$ (在各覆盖的上同调群上) 诱导极限群上的映射, 它也
+称为 $\phi_*$:
+\[
+\phi_*:\check{H}^n(X,\mathcal{F})\to\check{H}^n(X,\mathcal{G}).
+\]
+这个映射是函子性的, 意义是 $\mathrm{id}_*=\mathrm{id}$ 且
+$(\phi\circ\psi)_*=\phi_*\circ\psi_*$.
+
+要进一步阅读正向极限构造, 见 \cite{AM69} 或 \cite{Lang84}.
+
+\parahead{连接同态}
+
+设 $\phi:\mathcal{F}\to\mathcal{G}$ 是满的层映射. 设 $\mathcal{K}$
+是 $\phi$ 的核层. 我们如下定义一个映射, 称为
+\newterm{connecting-homomorphism}{连接同态}{connecting homomorphism}:
+\[
+\Delta:\check{H}^0(X,\mathcal{G})(\cong\mathcal{G}(X))\to\check{H}^1(X,\mathcal{K}).
+\]
+取 $g\in\mathcal{G}(X)$. 由于 $\phi$ 满, 对每一点 $p$ 有 $p$ 的
+邻域 $U_p$ 使 $g=\phi(f_p)$ 于 $U_p$ 上, 其中 $f_p\in\mathcal{F}(U_p)$.
+注意集合 $\mathcal{U}=\{U_p\}$ 是 $X$ 的开覆盖; 令
+$h_{pq}=f_q-f_p\in\mathcal{F}(U_p\cap U_q)$. 显然 $(h_{pq})$ 是层
+$\mathcal{F}$ 的 1-上闭链; 而且 $\phi(h_{pq})=0$, 因为这个差本质上
+就是 $g-g$. 因此 $(h_{pq})$ 是核层 $\mathcal{K}$ 的 1-上闭链, 并
+代表 $\check{H}^1(\mathcal{U},\mathcal{K})$ 中的一个上同调类. 它
+在 $\check{H}^1(X,\mathcal{K})$ 中的像将记作 $\Delta(g)$.
+
+\begin{lemma}\label{lem:IX-connecting-independent}
+$\Delta(g)$ 的这个构造不依赖于覆盖 $\mathcal{U}$ 的取法, 也不依赖
+于原像 $f_p$ 的取法.
+\end{lemma}
+
+\begin{proof}
+取定开覆盖 $\mathcal{U}=\{U_i\}$, 先检验对原像取法的无关性. 设在
+每个 $U_i$ 上有两个截影 $f_i$ 与 $f_i'\in\mathcal{F}(U_i)$ 使
+$\phi(f_i)=\phi(f_i')=g|_{U_i}$ 对每个 $i$ 成立. 令 $h_{pq}=f_q-f_p$
+与 $h_{pq}'=f_q'-f_p'$; 我们必须证明 $(h_{pq})$ 与 $(h_{pq}')$ ——
+它们都是核层 $\mathcal{K}$ 的 1-上闭链 —— 相差一个 1-上边缘.
+定义 $k_i=f_i-f_i'\in\mathcal{F}(U_i)$; 注意事实上 $k_i\in\mathcal{K}(U_i)$
+对每个 $i$ 成立, 从而 $(k_i)$ 是核层 $\mathcal{K}$ 的 0-上链. 而且
+$d(k_i)=(\ell_{pq})$, 其中
+\[
+\ell_{pq}=k_q-k_p=(f_q-f_q')-(f_p-f_p')=h_{pq}-h_{pq}'.
+\]
+因此差 $(h_{pq})-(h_{pq}')=(\ell_{pq})$ 是上边缘, 于是我们在上同调
+群 $\check{H}^1(\mathcal{U},\mathcal{K})$ 中得到了同一个元素;
+特别地, 在正向极限群 $\check{H}^1(X,\mathcal{K})$ 中我们得到同一个
+元素.
+
+为检验对覆盖取法的无关性, 我们可以假设其中一个覆盖比另一个更细
+(因为任何两个覆盖都有公共加细). 于是设 $\mathcal{V}\prec\mathcal{U}$,
+并设 $f_i\in\mathcal{F}(U_i)$ 是 $g|_{U_i}$ 的原像 (对每个 $i$).
+若 $r$ 是比较 $\mathcal{V}$ 与 $\mathcal{U}$ 的加细映射, 则注意
+在 $V_j$ 上我们可以令 $f_j'=f_{r(j)}|_{V_j}$ 而得到 $g$ 在诸集合
+$V_j$ 上的原像. 既然我们已经证明了对固定的覆盖, $\Delta(g)$ 的
+构造不依赖于原像的取法, 我们就可以用原像 $f_i$ 与 $f_j'$ 来比较
+覆盖 $\mathcal{U}$ 与 $\mathcal{V}$ 的使用.
+
+但在这种情形下, 1-上闭链 $(f_i)$ 在映射 $H(r)$ 下恰好映到 1-上闭链
+$(f_j')$, 而 $H(r)$ 在上同调中诱导映射 $H_V^U$. 因此在正向极限群
+$\check{H}^1(X,\mathcal{K})$ 中, 这两个上闭链相同.
+\end{proof}
+
+连接同态 $\Delta$ 的目的是给出一个判据, 用以判断给定的整体截影
+$g\in\mathcal{G}(X)$ 何时被 $\mathcal{F}$ 的整体截影打到:
+
+\begin{lemma}\label{lem:IX-connecting-criterion}
+设 $g\in\mathcal{G}(X)$ 是 $\mathcal{G}$ 的整体截影. 那么存在
+$\mathcal{F}$ 的整体截影 $s\in\mathcal{F}(X)$ 使 $\phi(s)=g$, 当且
+仅当 $\Delta(g)=0$.
+\end{lemma}
+
+\begin{proof}
+设 $\phi(s)=g$, 其中 $s\in\mathcal{F}(X)$. 那么, 在上面给出的连接
+同态的定义中, 我们可以对每点 $p$ 取 $U_p=X$, 并取 $f_p=s$. 用上面
+的记号, 我们便有 $h_{pq}=0$ 对每对 $p$ 与 $q$ 成立, 于是这是恒为
+零的 1-上闭链, 它当然在上同调中诱导 0 元素.
+
+反之, 设在 $\check{H}^1(X,\mathcal{K})$ 中 $\Delta(g)=0$. 用上面
+的记号, 这意味着 1-上闭链 $(h_{pq})$ 是上边缘, 于是可以写
+$h_{pq}=k_q-k_p$, 其中 $(k_p)$ 是核层 $\mathcal{K}$ 的 0-上链.
+令 $s_p=f_p-k_p$, 其中 $f_p$ 是 $g$ 在集合 $U_p$ 上局部地于 $\phi$
+之下的原像.
+
+在交 $U_p\cap U_q$ 上, 我们有
+\[
+s_p-s_q=(f_p-k_p)-(f_q-k_q)=(k_q-k_p)-(f_q-f_p)=k_q-k_p-h_{pq}=0,
+\]
+于是由层公理, 诸截影 $\{s_p\}$ 拼合给出整体截影 $s\in\mathcal{F}(X)$.
+
+我们断言 $\phi(s)=g$. 由层公理, 只须在每个 $U_p$ 上局部地看清
+这一点. 但在每个 $U_p$ 上我们有
+\[
+g|_{U_p}=\phi(f_p)=\phi(f_p-k_p)=\phi(s_p)=\phi(s|_{U_p})=\phi(s)|_{U_p},
+\]
+证毕.
+\end{proof}
+
+\begin{corollary}\label{cor:IX-solve-globally}
+设 $\phi:\mathcal{F}\to\mathcal{G}$ 是满的层映射, 核层为 $\mathcal{K}$.
+若 $\check{H}^1(X,\mathcal{K})=0$, 则整体截面上的映射
+$\phi:\mathcal{F}(X)\to\mathcal{G}(X)$ 是满的.
+\end{corollary}
+
+对此可以这样理解: 若这个 $\check{H}^1$ 为零, 则我们能在 $X$ 上
+整体地解出一个方程. 这总是十分重要的信息.
+
+\parahead{上同调的长正合列}
+
+引理~\ref{lem:IX-connecting-criterion} 表达的性质可以看作是说,
+映射序列
+\[
+\mathcal{F}(X)\xrightarrow{\ \phi_X\ }\mathcal{G}(X)
+\xrightarrow{\ \Delta\ }\check{H}^1(X,\mathcal{K})
+\]
+是群的正合列. 这个小小的正合列是上同调群的长正合列的一部分:
+
+\begin{proposition}[上同调中的长正合列]\label{prop:IX-LES}
+设 $\phi:\mathcal{F}\to\mathcal{G}$ 是满的层映射, 核层为 $\mathcal{K}$.
+那么序列
+\[
+0\to\mathcal{K}(X)\xrightarrow{\ \mathrm{inc}\ }\mathcal{F}(X)
+\xrightarrow{\ \phi_X\ }\mathcal{G}(X)
+\xrightarrow{\ \Delta\ }\check{H}^1(X,\mathcal{K})
+\xrightarrow{\ \mathrm{inc}\ }\check{H}^1(X,\mathcal{F})
+\xrightarrow{\ \phi_*\ }\check{H}^1(X,\mathcal{G})
+\]
+在每一步都正合.
+\end{proposition}
+
+这里``inc''是核层 $\mathcal{K}$ 到 $\mathcal{F}$ 的包含映射.
+
+\begin{proof}
+在 $\mathcal{K}(X)$ 与 $\mathcal{F}(X)$ 处的正合性就是核层的定义.
+在 $\mathcal{G}(X)$ 处的正合性, 如上所述, 恰是
+引理~\ref{lem:IX-connecting-criterion} 的内容.
+
+为看清 $\mathrm{image}(\Delta)\subset\ker(\mathrm{inc}_*)$, 设
+$g\in\mathcal{G}(X)$. 定义 $\Delta(g)$ 的第一步是选取开覆盖
+$\{U_i\}$ 并找元素 $f_i\in\mathcal{F}(U_i)$ 使
+$\phi_{U_i}(f_i)=g|_{U_i}$; 那么 $\Delta(g)$ 由层 $\mathcal{K}$ 的
+1-上闭链 $f_i-f_j$ 定义. 但这个上闭链显然是层 $\mathcal{F}$ 中的
+上边缘.
+
+为完成在 $\check{H}^1(X,\mathcal{K})$ 处的正合性, 我们必须检验
+$\ker(\mathrm{inc}_*)\subset\mathrm{image}(\Delta)$. 设 $(k_{ij})$
+是层 $\mathcal{K}$ 的 1-上闭链, 它代表 $\mathrm{inc}_*$ 的核中的
+一个类. 那么 $(k_{ij})$ 在视为层 $\mathcal{F}$ 的 1-上闭链时是
+上边缘, 于是有 0-上链 $(f_i)$ 使 $k_{ij}=f_j-f_i$ 于 $U_i\cap U_j$
+对每对 $i$ 与 $j$ 成立. 考虑 $\mathcal{G}$ 的 0-上链 $(g_i)$, 其中
+$g_i=\phi(f_i)$. 注意
+\[
+g_i-g_j=\phi(f_i-f_j)=\phi(k_{ij})=0
+\]
+于 $U_i\cap U_j$, 于是由 $\mathcal{G}$ 的层公理有整体截影
+$g\in\mathcal{G}(X)$ 使 $g|_{U_i}=g_i$ 对每个 $i$ 成立. 由 $\Delta$
+的定义显然 $\Delta(g)$ 是 $(k_{ij})$ 的类.
+
+最后我们必须检验在 $\check{H}^1(X,\mathcal{F})$ 处的正合性. 显然
+$\mathrm{inc}_*\circ\phi_*=0$, 因此只须检验
+$\ker(\phi_*)\subset\mathrm{image}(\mathrm{inc}_*)$. 设 $c$ 是
+$\ker(\phi_*)$ 中的一个类, 并用关于某个开覆盖 $\mathcal{U}$ 的
+1-上闭链 $(f_{ij})$ 代表 $c$. 由于 $\phi_*(c)=0$, 1-上闭链
+$(\phi(f_{ij}))$ 在 $\check{H}^1(X,\mathcal{G})$ 中代表 0. 因此
+它是一个上边缘; 有关于覆盖 $\mathcal{U}$ 的 0-上链 $(g_i)$ 使
+$\phi(f_{ij})=g_j-g_i$ 对指标集 $J$ 中的每对 $i$ 与 $j$ 成立. 把
+$\mathcal{U}$ 进一步加细后, 由于 $\phi$ 是满层映射, 我们可以假设
+每个 $g_i$ 都等于 $\phi(f_i)$, 其中 $f_i\in\mathcal{F}(U_i)$ 是
+某个元素.
+
+令 $h_{ij}=f_{ij}-f_j+f_i\in\mathcal{F}(U_i\cap U_j)$; 由于
+$(f_{ij})$ 是 1-上闭链, 这显然也是 1-上闭链. 应用 $\phi$, 我们看到
+\[
+\phi(h_{ij})=\phi(f_{ij})-g_j+g_i=0,
+\]
+从而 $(h_{ij})$ 实际上是核层 $\mathcal{K}$ 的 1-上闭链. 由于它与
+上闭链 $(f_{ij})$ 相差 0-上链 $(f_i)$ 的上边缘, 它也给出原来的
+上同调类 $c$. 于是 $c$ 落在 $\mathrm{inc}_*$ 的像中.
+\end{proof}
+
+上面的命题通常表述为: ``层的短正合列给出上同调中的长正合列''.
+序列在某些假设下还能继续. 空间的开覆盖称为
+\newterm{locally-finite}{局部有限的}{locally finite}, 若每一点都有
+一个邻域, 它只与覆盖中有限多个开集相交. 空间称为
+\newterm{paracompact}{仿紧的}{paracompact}, 若它是 Hausdorff 的且
+每个开覆盖都有局部有限的加细. 每个 Riemann 面都是仿紧的; 事实上
+任何流形都是仿紧的 (见 \cite{Munkres75}). 仿紧性正是保证上同调的
+长正合列能越过 $\check{H}^1$ 继续下去的性质. 我们不在这里证明
+这一点; 见 \cite{Serre55} 第 25 节.
+
+\begin{theorem}\label{thm:IX-paracompact-LES}
+设 $X$ 是仿紧空间 (例如 Riemann 面), 并设
+\[
+0\to\mathcal{K}\to\mathcal{F}\to\mathcal{G}\to 0
+\]
+是 $X$ 上层的一个短正合列. 那么存在连接同态
+$\Delta:\check{H}^n(X,\mathcal{G})\to\check{H}^{n+1}(X,\mathcal{K})$
+(对每个 $n\geq0$), 使上同调群的序列
+\[
+0\to\check{H}^0(X,\mathcal{K})\xrightarrow{\ \mathrm{inc}\ }
+\check{H}^0(X,\mathcal{F})\xrightarrow{\ \phi\ }
+\check{H}^0(X,\mathcal{G})\xrightarrow{\ \Delta\ }
+\]
+\[
+\to\check{H}^1(X,\mathcal{K})\xrightarrow{\ \mathrm{inc}\ }
+\check{H}^1(X,\mathcal{F})\xrightarrow{\ \phi\ }
+\check{H}^1(X,\mathcal{G})\xrightarrow{\ \Delta\ }
+\]
+\[
+\to\check{H}^2(X,\mathcal{K})\xrightarrow{\ \mathrm{inc}\ }
+\check{H}^2(X,\mathcal{F})\xrightarrow{\ \phi\ }
+\check{H}^2(X,\mathcal{G})\xrightarrow{\ \Delta\ }\cdots
+\]
+正合.
+\end{theorem}
+
+\begin{problems}
+\item 证明: 上边缘算子 $d$ 与由层映射诱导的上链映射交换.
+\item 检验: 把层 $\mathcal{F}$ 的整体截影 $f$ 送到 0-上闭链 $(f_i)$
+(其中每个 $f_i$ 简单地是 $f$ 限制到 $U_i$ 的结果) 而定义的映射
+$\alpha:\mathcal{F}(X)\to\check{Z}^0$ 是双射, 证明中用 $\mathcal{F}$
+的层公理.
+\item 证明: 加细给出空间 $X$ 的所有开覆盖之集上的一个偏序.
+\item 检验例 3.6: 对任何点皆为闭集的空间 $X$ 及 $X$ 的任何开覆盖
+$\mathcal{U}$, 以及 $X$ 中的任何点 $p$, 存在 $\mathcal{U}$ 的加细
+$\mathcal{V}$ 使 $p$ 只落在 $\mathcal{V}$ 的一个开集中.
+\item 检验例 3.7: Riemann 面 $X$ 的任何开覆盖都有完全由坐标卡域
+组成的加细.
+\item 证明: 空间 $X$ 的任何两个开覆盖都有公共加细, 办法是取交.
+\item 证明: 用于比较两个覆盖的加细映射 $r$ 诱导上链上的映射
+$\check{r}$, 它把上闭链送到上闭链, 把上边缘送到上边缘. 从而得到
+$H(r)$ 是上同调上的适定映射. 检验在 0 层面, $H(r)$ 总是同构,
+并且在把两个 $\check{H}^0$ 都等同于整体截面群之后它是恒等映射.
+\item 证明: 引理 3.10 的证明中定义的 $(n-1)$-上链
+$(h_{i_0,\ldots,i_{n-1}})$ 确实满足
+\[
+d((h_{i_0,\ldots,i_{n-1}}))=(g'_{j_0,\ldots,j_n}-g_{j_0,\ldots,j_n}),
+\]
+如所声称.
+\item 证明: 若 $\mathcal{W}\prec\mathcal{V}\prec\mathcal{U}$ 是
+三个覆盖, 每个都比后一个更细, 则
+\[
+H_W^V\circ H_V^U=H_W^U.
+\]
+\item 证明: 加细映射 $H_V^U$ 与任何由层映射诱导的映射 $\phi_*$
+交换: 于是对任何 $n$, 图表
+\[
+\begin{tikzcd}[row sep=2.2em]
+\check{H}^n(\mathcal{U},\mathcal{F})
+\arrow[r, "\phi_*"] \arrow[d, "H_V^U"'] &
+\check{H}^n(\mathcal{U},\mathcal{G}) \arrow[d, "H_V^U"'] \\
+\check{H}^n(\mathcal{V},\mathcal{F})
+\arrow[r, "\phi_*"'] &
+\check{H}^n(\mathcal{V},\mathcal{G})
+\end{tikzcd}
+\]
+交换.
+\item 证明: 若给定固定群 $G$ 的子群族 $\{G_a\}$, 具有性质: 任何两个
+都同含于第三个之中, 则并 $L=\cup_aG_a$ 是 $G$ 的子群, 并且满足
+子群正向极限的泛性质. (这里子群之间的映射取为: 当一个含于另一个
+时为包含映射.)
+\item 证明: 若给定群的正向系 $\{G_a\}$ 与映射 $H_a^b$, 使每个映射
+$H_a^b$ 都是同构, 则这个群系的正向极限 $L$ 也同构于其中每一个,
+而且事实上自然映射 $h_a:G_a\to L$ 是同构. (利用正向极限的泛
+性质.)
+\item 设 $X$ 是 Riemann 球面 $\C_\infty$, 并设 $U_0=X-\{0\}$ 与
+$U_1=X-\{\infty\}$ 构成 $X$ 的标准开覆盖 $\mathcal{U}$. 显式计算
+$\check{H}^1(\mathcal{U},\mathcal{O}_X[n\cdot\infty])$ (对所有的
+$n$), 办法是写出相关的上链空间, 计算其 1-上闭链与 1-上边缘, 然后
+取商群. 证明这个上同调群是复向量空间.
+\item 设 $(f_{i_0,\ldots,i_n})$ 是层 $\mathcal{F}$ 的一个 $n$-上
+闭链. 证明: 若诸指标中有任何两个相等, 则 $f_{i_0,\ldots,i_n}=0$.
+证明: 若所有指标互不相同, 而 $\sigma$ 是诸指标的一个置换, 则
+$f_{\sigma(i_0),\ldots,\sigma(i_n)}=\mathrm{sign}(\sigma)\,f_{i_0,\ldots,i_n}$.
+\end{problems}
+
+% ================================================================
+\section{上同调的计算}\label{sec:IX-4}
+
+正如本章前面各节所指出的, 大多数时候人们主要感兴趣的是计算满足
+某些局部条件的整体函数或形式之群. 从上同调的语言来说, 这总是所论
+空间上某个层的某个 $\check{H}^0$.
+
+层的短正合列给出不同层之间的精确关系; 而通过诉诸上同调的长正合列,
+整体截面的计算常常可以化归为某个 $\check{H}^1$ 的计算. 这些又可以
+与 $\check{H}^2$ 等联系起来. 于是最终所有的上同调群都会参与进来.
+
+最有用的是这样的一般性命题: 对某些层或某些类型的层, 高阶上同调群
+自动为零. 若果真如此, 则每当这样的层出现在层的短正合列中, 长正合
+列的每三项就有一项为零, 这是关联另外两个层的上同调的极好信息.
+
+我们将从证明 $C^\infty$ 层与摩天楼层的高阶上同调确实为零开始,
+然后利用长正合列继续推出关于其他层的上同调的结论.
+
+利用上同调群的消失来推断其他上同调群的结论, 至少有三种基本方法,
+都用长正合列. 最平凡的: 若在长正合列中有两个消失的群 $A$ 与 $C$
+被单个群 $B$ 隔开:
+\[
+0=A\to B\to C=0,
+\]
+则在这种情形下我们得到 $B=0$.
+
+第二种: 若有两个消失的群 $A$ 与 $D$, 中间隔着两个群 $B$ 与 $C$:
+\[
+0=A\to B\to C\to D=0.
+\]
+这时我们得到从 $B$ 到 $C$ 的映射是同构, 特别地 $B\cong C$.
+
+第三种: 若在层的一个短正合列
+\[
+0\to\mathcal{K}\to\mathcal{F}\xrightarrow{\phi}\mathcal{G}\to 0
+\]
+中, 中间层的 $\check{H}^1(X,\mathcal{F})$ 为零. 那么我们得到
+\[
+\check{H}^1(X,\mathcal{K})\cong
+\frac{\mathcal{G}(X)}{\phi(\mathcal{F}(X))}.
+\]
+
+关于记号的说明: 当空间 $X$ 由上下文显然时, 人们常把层 $\mathcal{F}$
+在空间 $X$ 上的上同调群简单地写作 $\check{H}^n(\mathcal{F})$.
+
+\parahead{$\mathcal{C}^\infty$ 层的 $\check{H}^1$ 的消失}
+
+回忆拓扑空间 $X$ 上连续函数 $\phi$ 的支集是子集
+$\{x\in X\mid\phi(x)\neq0\}$ 的闭包. 在任何仿紧空间 (例如 Riemann
+面) 上, 对任何开覆盖 $\mathcal{U}=\{U_i\}$ 都有单位分解. 这是
+$C^\infty$ 函数的一个族 $\{\varphi_i\}$, 满足:
+\begin{itemize}
+\item $X$ 中的每一点都有邻域, 它只与诸 $\varphi_i$ 的支集集中
+有限多个相交;
+\item 对每一点 $p\in X$ 有 $\sum_i\varphi_i(p)=1$;
+\item 对每个 $i$ 有 $\mathrm{Supp}(\varphi_i)\subseteq U_i$.
+\end{itemize}
+
+单位分解的存在性是证明下述消失结果的关键要素.
+
+\begin{proposition}\label{prop:IX-cinf-vanish}
+设 $X$ 是 Riemann 面. 那么对任何 $n\geq1$:
+\begin{enumerate}[label=\alph*., leftmargin=2em, itemsep=1pt]
+\item $\check{H}^n(X,\mathcal{C}^\infty)=0$;
+\item $\check{H}^n(X,\mathcal{E}^1)=0$;
+\item $\check{H}^n(X,\mathcal{E}^{1,0})=0$;
+\item $\check{H}^n(X,\mathcal{E}^{0,1})=0$; 且
+\item $\check{H}^n(X,\mathcal{E}^2)=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+我们只证明对 $X$ 上每个开覆盖 $\mathcal{U}=\{U_i\}$ 都有
+$\check{H}^1(\mathcal{U},\mathcal{C}^\infty)=0$, 办法是证明每个
+1-上闭链都是上边缘. 由推论~\ref{cor:IX-H1-vanish}, 这将蕴涵
+$\check{H}^1(X,\mathcal{C}^\infty)=0$. 其他 $C^\infty$ 层的
+$\check{H}^1$ 的消失用完全相同的方式证明. 高阶上同调群的证明只在
+需要跟踪的指标更多这一点上有所不同.
+
+取定覆盖 $\mathcal{U}$, 并设 $(f_{ij})$ 是层 $\mathcal{C}^\infty$
+在这个覆盖上的 1-上闭链. 考虑 $C^\infty$ 函数 $\varphi_jf_{ij}$;
+把它在 $\mathrm{Supp}(\varphi_j)$ 之外用零延拓, 并视为定义在
+$U_i$ 全体上的 $C^\infty$ 函数. 令 $g_i=-\sum_j\varphi_jf_{ij}$;
+这也是定义在 $U_i$ 上的 $C^\infty$ 函数. (由单位分解的局部有限性,
+和在任何一点处都是有限的.) 然后, 利用 $(f_{ij})$ 是 1-上闭链,
+我们有
+\[
+g_j-g_i=-\sum_k\varphi_kf_{jk}+\sum_k\varphi_kf_{ik}
+=\sum_k\varphi_k(f_{ik}-f_{jk})=\sum_k\varphi_kf_{ij}=f_{ij},
+\]
+于是 $(f_{ij})=d(g_i)$ 是上边缘.
+\end{proof}
+
+\parahead{摩天楼层的 $\check{H}^1$ 的消失}
+
+上面针对 $C^\infty$ 层给出的单位分解论证的一个变体, 可以用来证明
+任何摩天楼层都有消失的 $\check{H}^1$.
+
+这基于单位分解的一个取整数值的版本:
+
+\begin{lemma}\label{lem:IX-int-partition}
+设 $X$ 是空间, $\mathcal{U}=\{U_i\}$ 是 $X$ 的开覆盖. 那么存在
+$X$ 上取整数值的函数族 $\{\varphi_i\}$, 满足:
+\begin{itemize}
+\item $X$ 中的每一点只落在诸 $\varphi_i$ 的支集中的有限多个内;
+\item 对每一点 $p\in X$ 有 $\sum_i\varphi_i(p)=1$;
+\item 对每个 $i$ 有 $\mathrm{Supp}(\varphi_i)\subseteq U_i$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+取开覆盖 $\{U_i\}$ 并把指标集全序化. 然后定义
+\[
+\varphi_i(p)=\begin{cases}
+1 & \text{若 } p\in U_i-\cup_{j<i}U_j,\\
+0 & \text{其他情形}.
+\end{cases}
+\]
+这族函数满足要求.
+\end{proof}
+
+当然这些函数一般是不连续的. 但若 $f$ 是摩天楼层 $\mathcal{F}$ 在
+开集 $U$ 上的截影, 而 $\varphi$ 是 $U$ 上任何 $\Z$ 值函数, 则
+$\varphi f$ 也是 $\mathcal{F}$ 在 $U$ 上的截影. 因此在涉及摩天
+楼层的单位分解论证中, 这些是可以使用的函数.
+
+\begin{proposition}\label{prop:IX-skyscraper-vanish}
+设 $X$ 是空间, $\mathcal{F}$ 是 $X$ 上的摩天楼层. 那么对任何
+$n\geq1$, $\check{H}^n(X,\mathcal{F})=0$.
+\end{proposition}
+
+\begin{proof}
+我们仍然只给出 $\check{H}^1$ 的证明. 只须证明对 $X$ 上每个开覆盖
+$\mathcal{U}=\{U_i\}$ 有 $\check{H}^1(\mathcal{U},\mathcal{F})=0$.
+我们在每个细节上模仿命题~\ref{prop:IX-cinf-vanish} 的证明.
+
+取定覆盖 $\mathcal{U}$, 并设 $\{\varphi_i\}$ 是如上针对 $\mathcal{U}$
+描述的取整数值的单位分解. 设 $(f_{ij})$ 是层 $\mathcal{F}$ 在这个
+覆盖上的 1-上闭链. 考虑截影 $\varphi_jf_{ij}$; 把它在
+$\mathrm{Supp}(\varphi_i)$ 之外用零延拓 (译注: 原书如此; 参照
+命题~\ref{prop:IX-cinf-vanish} 的平行证明, 此处应为
+$\mathrm{Supp}(\varphi_j)$, 见 issues.md), 并视为定义在 $U_i$ 全体上
+的 $\mathcal{F}$ 的截影. 令 $g_i=-\sum_j\varphi_jf_{ij}$; 这也是
+定义在 $U_i$ 上的 $\mathcal{F}$ 的截影. 然后, 利用 $(f_{ij})$ 是
+1-上闭链, 我们恰好像前面一样得到 $g_j-g_i=f_{ij}$, 于是
+$(f_{ij})=d(g_i)$ 是上边缘.
+\end{proof}
+
+\begin{corollary}\label{cor:IX-skyscraper-vanish}
+设 $X$ 是 Riemann 面. 那么:
+\begin{enumerate}[label=\alph*., leftmargin=2em, itemsep=1pt]
+\item 对任何点 $p\in X$, 当 $n\geq1$ 时 $\check{H}^n(X,\C_p)=0$;
+\item 当 $n\geq1$ 时 $\check{H}^n(X,\mathcal{D}iv_X)=0$;
+\item 对 $X$ 上任何除子 $D$, 当 $n\geq1$ 时
+$\check{H}^n(X,\mathcal{T}_X[D])=0$;
+\item 对任何一对除子 $D_1\leq D_2$, 当 $n\geq1$ 时
+$\check{H}^n(X,\mathcal{T}_X[D_1/D_2])=0$.
+\end{enumerate}
+\end{corollary}
+
+\parahead{局部常值层的上同调}
+
+设有一个群 $G$, 考虑从 $X$ 到 $G$ 的局部常值函数层 $\underline{G}$.
+显然, 对这个层所作的一切上同调构造只依赖于 $X$ 的拓扑; 若 $X$ 是
+Riemann 面, 则 $X$ 的 $C^\infty$ 结构乃至复结构都是无关的.
+
+代数拓扑的一个基本结果是: 对任何可三角剖分的空间, 局部常值层的
+Čech 上同调群与单纯上同调一致. (见 \cite{Munkres84} 第 73 节.)
+对可缩空间, 这些群大多为零; 对紧 Riemann 面, 它们无论如何都是
+众所周知的群. 于是我们从代数拓扑得到下述计算:
+
+\begin{proposition}\label{prop:IX-contractible}
+设 $X$ 是可缩的 Riemann 面 (例如圆盘或平面 $\C$), $G$ 是 Abel 群.
+那么:
+\begin{enumerate}[label=\alph*., leftmargin=2em, itemsep=1pt]
+\item $\check{H}^0(X,\underline{G})\cong G$; 且
+\item 当 $n\geq1$ 时 $\check{H}^n(X,\underline{G})=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}\label{prop:IX-compact-loc-const}
+设 $X$ 是亏格为 $g$ 的紧 Riemann 面, $G$ 是 Abel 群. 那么:
+\begin{enumerate}[label=\alph*., leftmargin=2em, itemsep=1pt]
+\item $\check{H}^0(X,\underline{G})\cong G$;
+\item $\check{H}^1(X,\underline{G})\cong G^{2g}$;
+\item $\check{H}^2(X,\underline{G})\cong G$; 且
+\item 当 $n\geq3$ 时 $\check{H}^n(X,\underline{G})=0$.
+\end{enumerate}
+\end{proposition}
+
+\parahead{$\check{H}^2(X,\mathcal{O}_X[D])$ 的消失}
+
+我们可以利用上同调的长正合列以及上面的消失结果来证明下述命题.
+
+\begin{proposition}\label{prop:IX-OX-D-H2}
+设 $X$ 是 Riemann 面, $D$ 是 $X$ 上的除子. 那么当 $n\geq2$ 时
+$\check{H}^n(X,\mathcal{O}_X[D])=0$.
+\end{proposition}
+
+\begin{proof}
+先对 $D=0$ 检验. 短正合列
+\[
+0\to\mathcal{O}\to\mathcal{C}^\infty\xrightarrow{\overline{\partial}}\mathcal{E}^{0,1}\to 0
+\]
+给出正合列
+\[
+\check{H}^n(\mathcal{E}^{0,1})\xrightarrow{\Delta}
+\check{H}^{n+1}(\mathcal{O})\to\check{H}^{n+1}(\mathcal{C}^\infty)
+\]
+对每个 $n\geq0$ 成立. 由于当 $n\geq1$ 时两端的两个空间都为零,
+结论得证.
+
+一般情形利用序列
+\[
+0\to\mathcal{O}_X[D_1]\to\mathcal{O}_X[D_2]
+\xrightarrow{\alpha_{D_1/D_2}}\mathcal{T}_X[D_1/D_2]\to 0
+\]
+得到, 只要 $D_1\leq D_2$, 这个序列就存在且正合. 它在长正合列中
+诱导
+\[
+\check{H}^{n-1}(\mathcal{T}_X[D_1/D_2])\to\check{H}^n(\mathcal{O}_X[D_1])
+\to\check{H}^n(\mathcal{O}_X[D_2])\to\check{H}^n(\mathcal{T}_X[D_1/D_2]),
+\]
+而由于层 $\mathcal{T}_X[D_1/D_2]$ 是离散摩天楼层, 两端的两个空间
+当 $n\geq2$ 时为零. 因此
+\[
+\check{H}^n(\mathcal{O}_X[D_1])\cong\check{H}^n(\mathcal{O}_X[D_2])
+\quad(\text{当 } n\geq2 \text{ 且 } D_1\leq D_2).
+\]
+把除子 $D$ 写成 $D=P-N$ (其中 $P,N\geq0$), 我们看到
+\[
+\check{H}^n(\mathcal{O}_X[D])\cong\check{H}^n(\mathcal{O}_X[P])
+\quad(\text{因为 } D\leq P),
+\]
+\[
+\cong\check{H}^n(\mathcal{O}_X)
+\quad(\text{因为 } 0\leq P),
+\]
+\[
+=0
+\]
+最后一步用的是 $D=0$ 的结果, 即 $\mathcal{O}_X$ 的情形.
+\end{proof}
+
+设 $\omega$ 是 Riemann 面上的亚纯 1-形式, 其典范除子为 $K$. 那么
+对 $X$ 上任何除子 $D$, 我们有层的同构
+\[
+\mathcal{O}_X[K+D]\to\Omega^1_X[D],
+\]
+由乘以 $\omega$ 给出. 这一注记连同上面的命题给出:
+
+\begin{corollary}\label{cor:IX-Omega-D-H2}
+设 $X$ 是 Riemann 面, $D$ 是 $X$ 上的除子. 那么当 $n\geq2$ 时
+$\check{H}^n(X,\Omega^1_X[D])=0$.
+\end{corollary}
+
+\parahead{De Rham 上同调}
+
+De Rham 上同调群用 $C^\infty$ 形式定义, 并注意到算子 $d$ 满足
+$d\circ d=0$. 因此, 任何 $d$-正合 (即形如 $\mathrm{d}\eta$,
+$\eta$ 为某个 $C^\infty$ $(k-1)$-形式) 的 $C^\infty$ $k$-形式
+$\omega$ 当然是 $d$-闭的: $d\omega=0$.
+
+\begin{definition}\label{def:IX-de-rham}
+设 $X$ 是可微流形. 第 $k$ 个 \newterm{de-rham}{De Rham 上同调群}{De
+Rham cohomology group}, 记作 $H_d^k(X)$, 是 $d$-闭的 $C^\infty$
+$k$-形式模 $d$ 的像所得的商空间:
+\[
+H_d^k(X)=\frac{\{C^\infty \text{ $k$-形式 } \omega\mid d\omega=0\}}
+{\{d\eta\mid \eta \text{ 是 } C^\infty \text{ $(k-1)$-形式}\}}.
+\]
+\end{definition}
+
+注意 $H_d^0(X)\cong\C$ 是 $X$ 上常值函数的空间.
+
+\begin{proposition}\label{prop:IX-de-rham-cech}
+设 $X$ 是 Riemann 面. 那么对任何 $n\geq0$,
+\[
+H_d^n(X)\cong\check{H}^n(X,\underline{\C}).
+\]
+\end{proposition}
+
+\begin{proof}
+结果对 $n=0$ (两者都是 $X$ 上常值函数的空间) 与 $n\geq3$ (两个空间
+都是 0) 是清楚的.
+
+为理解 $H_d^1(X)$, 回忆短正合列
+\begin{equation}\label{eq:IX-de-rham}
+0\to\underline{\C}\to\mathcal{C}^\infty\xrightarrow{d}\mathcal{K}\to 0,
+\end{equation}
+其中 $\mathcal{K}$ 是层映射 $d:\mathcal{E}^1\to\mathcal{E}^2$ 的核
+层. 我们看到 $H_d^1(X)$ 恰好是整体截面上映射 $d$ 的余核:
+\[
+H_d^1(X)\cong\mathcal{K}(X)/d(\mathcal{C}^\infty(X)).
+\]
+由于 $\check{H}^1(X,\mathcal{C}^\infty)=0$, 利用长正合列, 这个余核
+同构于 $\check{H}^1(X,\underline{\C})$. 还要注意
+\[
+\check{H}^n(X,\mathcal{K})\cong\check{H}^{n+1}(X,\underline{\C})
+\]
+对每个 $n\geq1$ 成立, 因为层 $\mathcal{C}^\infty$ 的高阶上同调群
+为零.
+
+对 $H_d^2$ 的分析类似. 由 Poincaré 引理, 层映射
+$d:\mathcal{E}^1\to\mathcal{E}^2$ 满而核为 $\mathcal{K}$. 于是我们
+有上同调的长正合列; 由此得到
+\[
+\check{H}^n(X,\mathcal{K})=0\quad(\text{当 } n\geq2)
+\]
+以及
+\[
+0\to\mathcal{K}(X)\to\mathcal{E}^1(X)\xrightarrow{d}\mathcal{E}^2(X)
+\to\check{H}^1(X,\mathcal{K})\to 0,
+\]
+这是因为两个 $C^\infty$ 层的高阶上同调群都是 0. 于是我们有
+\[
+H_d^2(X)\cong\check{H}^1(X,\mathcal{K})\cong\check{H}^2(X,\underline{\C}).
+\]
+\end{proof}
+
+注意由命题~\ref{prop:IX-contractible} 与
+命题~\ref{prop:IX-compact-loc-const}, 若 $X$ 可缩, 则 $H_d^1(X)$ 与
+$H_d^2(X)$ 都是零; 若 $X$ 是亏格为 $g$ 的紧 Riemann 面, 则
+$\dim H_d^1(X)=2g$ 而 $\dim H_d^2(X)=1$.
+
+\parahead{Dolbeault 上同调}
+
+设 $X$ 是 Riemann 面. Dolbeault 上同调群与 De Rham 群的定义方式
+类似, 只是把算子 $d$ 换成 $\overline{\partial}$.
+
+\begin{definition}\label{def:IX-dolbeault}
+$X$ 的 \newterm{dolbeault}{Dolbeault 上同调群}{Dolbeault cohomology
+group} (型为 $(p,q)$ 的) 是群 $H_{\overline{\partial}}^{p,q}(X)$,
+定义为
+\[
+H_{\overline{\partial}}^{p,q}(X)
+=\frac{\ker\bigl(\overline{\partial}:\mathcal{E}^{p,q}(X)\to\mathcal{E}^{p,q+1}(X)\bigr)}
+{\mathrm{image}\bigl(\overline{\partial}:\mathcal{E}^{p,q-1}(X)\to\mathcal{E}^{p,q}(X)\bigr)}.
+\]
+\end{definition}
+
+在上面的定义中, 我们取 $\mathcal{E}^{0,0}$ 为 $C^\infty$ 函数层
+$\mathcal{C}^\infty$, 取 $\mathcal{E}^{1,1}=\mathcal{E}^2$ 为
+$C^\infty$ 2-形式层, 并且当 $p+q>2$ 或 $p=2$ 或 $q=2$ 时取
+$\mathcal{E}^{p,q}=0$. 我们这里只有 4 个可能的群:
+\[
+\begin{aligned}
+H_{\overline{\partial}}^{0,0}(X)&=\mathcal{O}(X),\\
+H_{\overline{\partial}}^{1,0}(X)&=\Omega^1(X),\\
+H_{\overline{\partial}}^{0,1}(X)&=\frac{\mathcal{E}^{0,1}(X)}
+{\mathrm{image}\ \overline{\partial}:\mathcal{C}^\infty(X)\to\mathcal{E}^{0,1}(X)},
+\qquad\text{以及}\\
+H_{\overline{\partial}}^{1,1}(X)&=\frac{\mathcal{E}^{2}(X)}
+{\mathrm{image}\ \overline{\partial}:\mathcal{E}^{1,0}(X)\to\mathcal{E}^{2}(X)}.
+\end{aligned}
+\]
+
+前两个群在上面已有充分的描述. 后两个可以用 Čech 上同调来解释.
+考虑短正合列
+\[
+0\to\mathcal{O}\to\mathcal{C}^\infty\xrightarrow{\overline{\partial}}\mathcal{E}^{0,1}\to 0,
+\]
+它给出长正合列
+\[
+0\to\mathcal{O}(X)\to\mathcal{C}^\infty(X)\xrightarrow{\overline{\partial}}
+\mathcal{E}^{0,1}(X)\to\check{H}^1(X,\mathcal{O})\to 0.
+\]
+我们立即看到
+\[
+H_{\overline{\partial}}^{0,1}(X)\cong\check{H}^1(X,\mathcal{O}).
+\]
+
+类似地, 考虑短正合列
+\[
+0\to\Omega^1\to\mathcal{E}^{1,0}\xrightarrow{\overline{\partial}}\mathcal{E}^2\to 0,
+\]
+它给出长正合列
+\[
+0\to\Omega^1(X)\to\mathcal{E}^{1,0}(X)\xrightarrow{\overline{\partial}}
+\mathcal{E}^2(X)\to\check{H}^1(X,\Omega^1)\to 0.
+\]
+因此我们有
+\[
+H_{\overline{\partial}}^{1,1}(X)\cong\check{H}^1(X,\Omega^1).
+\]
+
+如果我们采用函数是 0-形式的记号, 并用 $\Omega^0_X$ 记全纯函数层
+$\mathcal{O}_X$, 则全部四个 Dolbeault 群都可以通过 Čech 上同调
+表示为
+\begin{equation}\label{eq:IX-dolbeault}
+H_{\overline{\partial}}^{p,q}(X)\cong\check{H}^q(X,\Omega^p_X).
+\end{equation}
+
+\begin{problems}
+\item 证明: 若 $\mathcal{F}$ 是 $X$ 上的摩天楼层, $U$ 是 $X$ 中的
+开集, 而 $\varphi$ 是 $U$ 上任何取整数值的函数, 则对每个
+$f\in\mathcal{F}(U)$, 也有 $\varphi f\in\mathcal{F}(U)$.
+\item 设 $X$ 是 Riemann 面. 分析短正合列
+\[
+0\to\underline{\C}\to\mathcal{O}\xrightarrow{d(=\partial)}\Omega^1\to 0
+\]
+的上同调长正合列, 并尽可能多地说明其中出现的各项.
+\item 证明: 在 Riemann 面 $X$ 上有
+\[
+\check{H}^1(X,\mathcal{H})\cong
+\frac{\mathcal{E}^2(X)}{\partial\overline{\partial}(\mathcal{C}^\infty(X))}.
+\]
+证明当 $n\geq2$ 时 $\check{H}^n(X,\mathcal{H})=0$.
+\item 设 $D$ 是 Riemann 面 $X$ 上的除子, $p$ 是 $X$ 上一点. 证明:
+若 $\check{H}^1(X,\mathcal{O}_X[D-p])=0$, 则
+$\check{H}^1(X,\mathcal{O}_X[D])=0$. 用归纳法证明: 若 $D_1\leq D_2$
+且 $\check{H}^1(X,\mathcal{O}_X[D_1])=0$, 则
+$\check{H}^1(X,\mathcal{O}_X[D_2])=0$.
+\end{problems}
+
+\furtherreading
+关于层与 Čech 上同调理论更完整的论述见 \cite{Hirzebruch66},
+\cite{Warner71} 与 \cite{G-H78}. Serre 的专著 \cite{Serre55} 至今
+仍难以超越, 书中突出了 étale 空间的观点. 在 \cite{Hartshorne77}
+中讲解了导函子上同调理论的构造. 读者也可以从 \cite{Gomez-Mont89}
+与 \cite{Godement58} (它可能是最完备的) 中受益.
+
+关于 De Rham 与 Dolbeault 上同调, 读者可查阅 \cite{K-M71},
+\cite{Warner71}, \cite{B-T82}, \cite{Wells73}, \cite{Hartshorne76}
+与 \cite{G-H78}.

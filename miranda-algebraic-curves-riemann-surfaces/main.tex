@@ -1,0 +1,273 @@
+% !TeX program = xelatex
+% 《代数曲线与 Riemann 面》中文译本主文件
+% 原书: Rick Miranda, Algebraic Curves and Riemann Surfaces, AMS GSM 5, 1995
+\documentclass[
+  BookTitleCN={代数曲线与 Riemann 面},
+  BookTitleEN={Algebraic Curves and Riemann Surfaces},
+  OriginalAuthor={Rick Miranda},
+  OriginalEdition={Graduate Studies in Mathematics, Volume 5},
+  OriginalPublisher={American Mathematical Society},
+  OriginalYear={1995},
+  Translator={Fingolfin},
+  ModelUsed={GLM-5.3-Flash},
+  ShowCompileDate=true,
+  BibStyle=alphabetic
+]{mathtranslation}
+
+\addbibresource{references.bib}
+
+% ================================================================
+%   标点体例: 正文一律使用半角(英文)句读标点.
+%   注意: ctex 的 punct 默认为 quanjiao —— 即使源文件写 ASCII 的「, . ; :」,
+%   也会被替换成全角字形. 必须显式改为 plain 才能按拉丁字体半角排印.
+% ================================================================
+\ctexset{punct=plain}
+
+% openright 换章时插入的空白页沿用上一页页眉页码, 重定义 \cleardoublepage
+% 使空白页使用 empty 样式.
+\makeatletter
+\renewcommand{\cleardoublepage}{%
+  \clearpage
+  \if@twoside
+    \ifodd\c@page\else
+      \hbox{}\thispagestyle{empty}\newpage
+      \if@twocolumn\hbox{}\newpage\fi
+    \fi
+  \fi}
+\makeatother
+
+% 允许版心稍微拉伸以避免孤立过宽行
+\setlength{\emergencystretch}{3em}
+
+\usepackage{needspace}
+
+% \newterm 的中英对照括注用半角括号(与正文标点体例一致),
+% 其余机制与 mathtranslation.cls v3.3 逐字相同.
+\makeatletter
+\renewcommand{\newterm}[3]{%
+  \@ifundefined{MT@seen@#1}{%
+    \expandafter\gdef\csname MT@seen@#1\endcsname{}%
+    \phantomsection
+    \label{term:#1}%
+    \protected@write\@auxout{}{%
+      \string\MTRegisterTerm{\unexpanded{#2}}{\unexpanded{#3}}{term:#1}%
+    }%
+  }{}%
+  {\termfont #2} (#3)%
+}
+\makeatother
+
+% 证明标题分隔符: 原书为 "Proof." 样式, 故用半角句点
+\renewcommand{\proofSeparator}{.\enspace}
+
+% ================================================================
+%   biblatex 定制: 还原原书参考文献版式
+%   原书引用形如 [Armstrong83] (作者+年份标签); 参考文献按第一作者姓氏
+%   字母序, 同作者按标签序排列. alphabetic 样式 + 每条目的 shorthand 字段
+%   使正文引用与书目标签均还原为原书 [Tag] 形式; sorting=none + \nocite{*}
+%   使书目条目按 .bib 文件顺序(=原书顺序)输出.
+% ================================================================
+\ExecuteBibliographyOptions{sorting=none}
+\nocite{*}
+% 作者名: 名缩写在前, 姓在后 (L.V. Ahlfors), 名后冒号接标题
+\DeclareNameAlias{default}{given-family}
+\DeclareNameAlias{sortname}{given-family}
+\renewcommand*{\labelnamepunct}{\addcolon\addspace}
+\renewcommand*{\bibinitdelim}{}% 首字母间不加空格: L.V. 而非 L. V.
+% 页码不加 "p." 前缀; 期刊卷号加 Vol. (Grothendieck 多卷合刊用 Vols.);
+% 期刊期号加 No.; @book 卷号加 Vol.; 版次按原书文字逐条照录 (如 "2nd edition").
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat[article,periodical]{volume}{\iffieldequalstr{entrykey}{Grothendieck}{Vols.~#1}{Vol.~#1}}
+\DeclareFieldFormat[article,periodical]{number}{No.~#1}
+\DeclareFieldFormat[book]{volume}{Vol.~#1}
+\DeclareFieldFormat{edition}{#1}
+% 原书版次前用逗号 ("... Variable, 2nd edition."), 而 biblatex 书目驱动
+% 默认在 edition 前使用 \newunit 句点; 对 @book 驱动就地打补丁.
+\makeatletter
+\patchcmd{\blx@bbx@book}{\printfield{edition}}{\setunit{\addcomma\addspace}\printfield{edition}}{}{}
+\makeatother
+% 书目版式贴近原书 (参照原书 pp.371-376 逐条核对):
+%   - 图书: "作者: 书名[, 版次]. [系列, No./Vol. n,] 出版社[, 地点] (年份)".
+%   - 无出版社的条目: 年份直接以 "(年份)" 跟在系列号之后 (如 [Artin76]).
+%   - 期刊论文: "篇名". 刊名, Vol. n (年份), 页码.  (无 "In:" 前缀).
+%   - 论文集内文章: "In: 书名, Edited by 编者; 注记; 出版社 (年份), 页码".
+%   - number 字段直接存放原书印出的形态 ("No. 133" / "Vol. 91" / "vol. 76" /
+%     裸数字); 版次字段存放原书文字 ("2nd edition" / "3rd Edition").
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat[article,periodical]{volume}{\iffieldequalstr{entrykey}{Grothendieck}{Vols.~#1}{Vol.~#1}}
+\DeclareFieldFormat[article,periodical]{number}{No.~#1}
+\DeclareFieldFormat[book]{volume}{Vol.~#1}
+\DeclareFieldFormat{edition}{#1}
+\DefineBibliographyStrings{english}{byeditor = {Edited by}}
+% 对 biblatex 标准驱动做就地修补 (仅当补丁失败时静默跳过):
+%  book: 版次前用逗号;  article: 去掉 "In:" 前缀, 刊名与卷号间用逗号;
+%  incollection: "Edited by" 前用逗号, 注记前用分号, 页码前用逗号.
+\makeatletter
+\patchcmd{\blx@bbx@book}{\printfield{edition}}{\setunit{\addcomma\addspace}\printfield{edition}}{}{}
+\patchcmd{\blx@bbx@article}{\usebibmacro{in:}\usebibmacro{journal+issuetitle}}{\usebibmacro{journal+issuetitle}}{}{}
+% 刊名与卷号间用逗号 (原书 "Publ. Math. IHES, Vol. 36"): 整体重定义该
+% bibmacro, 与 standard.bbx 原文一致, 仅把卷号前的 \setunit*{\addspace}
+% 改为 \setunit*{\addcomma\addspace}.
+\renewbibmacro*{journal+issuetitle}{%
+  \usebibmacro{journal}%
+  \setunit*{\addcomma\addspace}%
+  \iffieldundef{series}
+    {}
+    {\newunit
+     \printfield{series}%
+     \setunit{\addspace}}%
+  \usebibmacro{volume+number+eid}%
+  \setunit{\addspace}%
+  \usebibmacro{issue+date}%
+  \setunit{\addcolon\space}%
+  \usebibmacro{issue}%
+  \newunit}
+\patchcmd{\blx@bbx@incollection}{\newunit\newblock\usebibmacro{byeditor+others}}{\setunit{\addcomma\addspace}\usebibmacro{byeditor+others}}{}{}
+\patchcmd{\blx@bbx@incollection}{\newunit\newblock\printfield{note}}{\setunit{\addsemicolon\addspace}\printfield{note}}{}{}
+\patchcmd{\blx@bbx@incollection}{\newunit\newblock\usebibmacro{chapter+pages}}{\setunit{\addcomma\addspace}\usebibmacro{chapter+pages}}{}{}
+\makeatother
+% 书目区放宽断行容差与紧急伸展, 消除个别超宽行 (仅作用于参考文献, 不影响正文断行)
+\AtBeginBibliography{\sloppy\tolerance=9999\emergencystretch=6em\hyphenpenalty=100\hbadness=10000}
+% publisher+location+date 会在 \printtext 落版时冲刷队列.
+\renewbibmacro*{series+number}{%
+  \ifboolexpr{test{\iffieldundef{series}} and test{\iffieldundef{number}}}
+    {}
+    {\printfield{series}%
+     \iffieldundef{number}
+       {}
+       {\iffieldundef{series}{}{\addcomma\addspace}%
+        \printfield{number}}}}
+% 出版项+年份块: 全部为空时彻底不输出; 年份加圆括号, 其前恒为空格
+% (无出版社条目如 [Artin76] 得 "…Vol. 54 (1976)"); 其前的分隔符:
+%   图书: 有系列号用逗号, 否则保留驱动排队的句点;
+%   论文集: 有注记用分号, 无注记用逗号 (均按原书).
+\renewbibmacro*{publisher+location+date}{%
+  \ifboolexpr
+    {test{\iflistundef{publisher}} and test{\iflistundef{location}}
+     and test{\iffieldundef{date}} and test{\iffieldundef{year}}}
+    {\setunit{}}
+    {\ifboolexpr
+       {test{\iflistundef{publisher}} and test{\iflistundef{location}}}
+       {\setunit{\addspace}}
+       {\ifentrytype{incollection}
+          {\iffieldundef{note}
+             {\setunit{\addcomma\addspace}}
+             {\setunit{\addsemicolon\addspace}}}
+          {\ifboolexpr{test{\iffieldundef{series}} and test{\iffieldundef{number}}}
+             {}
+             {\setunit{\addcomma\addspace}}}}%
+     \printtext{%
+       \printlist{publisher}%
+       \iflistundef{location}
+         {}
+         {\addcomma\addspace\printlist{location}}%
+       \ifboolexpr{test{\iffieldundef{date}} and test{\iffieldundef{year}}}
+         {}
+         {\addspace\mkbibparens{\printdate}}}%
+     \newunit}}
+
+% ================================================================
+%        Miranda 编号体系(原书实证，见 glossary.md)
+%  章: 罗马数字 I-XI;  节: 阿拉伯数字 1,2,3...
+%  定义/引理/定理/推论/命题/例/编号公式共享同一计数器,
+%  每节重置, 显示为 节.项 (如 定理 2.3, 公式 (3.4))
+% ================================================================
+\makeatletter
+% 章号用罗马数字; 节号用纯阿拉伯数字(目录, 页眉与原书一致)
+\renewcommand{\thechapter}{\Roman{chapter}}
+\ctexset{chapter/number={\Roman{chapter}}}
+\renewcommand{\thesection}{\arabic{section}}
+% 定理类环境共享 theorem 计数器: 定义/引理/推论/命题/例 均指向 \c@theorem
+\let\c@definition\c@theorem
+\let\c@lemma\c@theorem
+\let\c@corollary\c@theorem
+\let\c@proposition\c@theorem
+\let\c@example\c@theorem
+% 编号公式使用同一计数器, 显示 (节.项)
+\let\c@equation\c@theorem
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+% hyperref 锚点去重(共享计数器时锚点必须带类型前缀)
+\renewcommand{\theHsection}{\thechapter.\arabic{section}}
+\renewcommand{\theHtheorem}{theorem.\thechapter.\arabic{section}.\arabic{theorem}}
+\renewcommand{\theHdefinition}{definition.\thechapter.\arabic{section}.\arabic{definition}}
+\renewcommand{\theHlemma}{lemma.\thechapter.\arabic{section}.\arabic{lemma}}
+\renewcommand{\theHcorollary}{corollary.\thechapter.\arabic{section}.\arabic{corollary}}
+\renewcommand{\theHproposition}{proposition.\thechapter.\arabic{section}.\arabic{proposition}}
+\renewcommand{\theHexample}{example.\thechapter.\arabic{section}.\arabic{example}}
+\renewcommand{\theHequation}{equation.\thechapter.\arabic{section}.\arabic{equation}}
+\makeatother
+
+% ================================================================
+%                     Miranda 习题与延伸阅读
+%  原书每节末为 "Problems I.1"(入目录), 题目以字母 A. B. C. 编号;
+%  每章末为 "Further Reading"(入目录).
+% ================================================================
+\usepackage{enumitem}
+
+% 常用数学记号(与原书一致)
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+
+% 习题节: 无编号小节标题 + 字母编号题目
+\newenvironment{problems}{%
+  \par\medskip
+  \subsection*{习题 \thechapter.\thesection}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{习题 \thechapter.\thesection}%
+  \hypertarget{probset:\thechapter.\thesection}{}%
+  \begin{enumerate}[label=\Alph*., ref=\Alph*, leftmargin=2.2em, itemsep=3pt]}%
+ {\end{enumerate}}
+
+% 习题节引用: \problink{I}{1} -> 链接文本 "习题 I.1"
+\newcommand{\problink}[2]{\hyperlink{probset:#1.#2}{习题~#1.#2}}
+
+% 延伸阅读节
+\newcommand{\furtherreading}{%
+  \par\medskip
+  \subsection*{进一步阅读}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{进一步阅读}}
+
+% 段内小标题(原书 run-in 标题, 如 "Complex Charts."): 无编号, 入目录
+% (subsubsection 级), 标题加粗后接排正文.
+\newcommand{\parahead}[1]{%
+  \par\nopagebreak\medskip\noindent
+  \phantomsection
+  \addcontentsline{toc}{subsubsection}{#1}%
+  \textbf{#1.}\quad\ignorespaces}
+
+\begin{document}
+
+\makecover
+
+\frontmatter
+\input{preface}
+
+\makecontents
+
+\mainmatter
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\input{chapters/ch10}
+\input{chapters/ch11}
+
+\makebibliography
+
+% 原书记号索引的中文译本; 放在参考文献之后、自动术语索引之前.
+\input{notation-index}
+
+% 所有通过 \newterm 首次引入的术语自动进入术语索引并记录首次出现页码;
+% 放在全文最后.
+\printterminology
+
+\end{document}

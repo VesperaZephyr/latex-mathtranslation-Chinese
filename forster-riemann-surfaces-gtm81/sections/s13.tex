@@ -1,0 +1,317 @@
+% !TeX root = ../main.tex
+% 源: 印刷页 104--108; 第二 OCR: source/ocr_second/pages/p113.md 起, 至 p117.md.
+% §13 全节译文. 定理类编号 13.1--13.5, 习题编号 13.1--13.3, 均与两路 OCR 交叉核对.
+% 本节无插图, 无交换图; 原书 §13 无 (1), (2) 形式的编号公式,
+%   正文中的 (13.1), (13.2), (13.4), (12.8) 都是定理类对象的交叉引用, 用 \ref 实现.
+% OCR 校正 (详见交付报告):
+%   p113 末式 d/d\zeta -> d/d\bar\zeta (据 p114 首式与上下文);
+%   p115 "0<R_0<R_1<\cdots<R_n" 的截断按原书续为 "<\cdots";
+%   p115 与 p116 中脱去横杠的 \partial 实为 \bar\partial;
+%   p116 定理 13.5 陈述末的逗号按句号处理;
+%   独立见证 (paddle p113) 把 H^1(X,\mathcal{O}) 误作 H^1(X,\C), 以第二 OCR 为准.
+\clearpage
+\section{Dolbeault 引理}\label{sec:13}
+
+本节将求解\newterm{inhomogeneous-cr-equation}{非齐次 Cauchy--Riemann 微分方程}
+{inhomogeneous Cauchy--Riemann differential equation}
+$(\partial f/\partial\bar z)=g$, 其中 $g$ 是圆盘 $X$ 上给定的可微函数.
+随后用此结果证明上同调群 $H^1(X,\mathcal{O})$ 为零.
+
+\begin{lemma}\label{lem:13-1}
+设 $g\in\mathcal{E}(\C)$ 具有紧支集. 则存在函数 $f\in\mathcal{E}(\C)$ 使
+\[
+  \frac{\partial f}{\partial\bar z}=g.
+\]
+\end{lemma}
+
+\begin{proof}
+用
+\[
+  f(\zeta):=\frac{1}{2\pi i}\iint_{\C}\frac{g(z)}{z-\zeta}\,dz\wedge d\bar z
+\]
+定义函数 $f\colon\C\to\C$.
+
+由于被积函数在 $z=\zeta$ 处有奇点, 须证明此积分存在, 并且可微地依赖于
+$\zeta$. 最简单的做法是作平移变换, 再引入极坐标 $r,\theta$, 即令
+\[
+  z=\zeta+re^{i\theta}.
+\]
+就积分而言 $\zeta$ 是常数, 故有
+\[
+  dz\wedge d\bar z=-2i\,dx\wedge dy=-2i\,r\,dr\wedge d\theta.
+\]
+于是
+\[
+  \begin{aligned}
+  f(\zeta)&=-\frac{1}{\pi}\iint\frac{g(\zeta+re^{i\theta})}{re^{i\theta}}
+    \,r\,dr\,d\theta\\
+  &=-\frac{1}{\pi}\iint g(\zeta+re^{i\theta})e^{-i\theta}\,dr\,d\theta.
+  \end{aligned}
+\]
+由于 $g$ 具有紧支集, 只要 $R$ 取得足够大, 就只需在矩形
+$0\le r\le R$, $0\le\theta\le2\pi$ 上积分. 可以在积分号下求导, 即
+$f\in\mathcal{E}(\C)$, 并且
+\[
+  \frac{\partial f}{\partial\bar\zeta}(\zeta)
+  =-\frac{1}{\pi}\iint
+    \frac{\partial g(\zeta+re^{i\theta})}{\partial\bar\zeta}
+    e^{-i\theta}\,dr\,d\theta.
+\]
+换回原来的坐标, 得
+\[
+  \frac{\partial f}{\partial\bar\zeta}(\zeta)
+  =\frac{1}{2\pi i}\lim_{\varepsilon\to0}
+    \iint_{B_\varepsilon}
+    \frac{\partial g(\zeta+z)}{\partial\bar\zeta}\frac{1}{z}
+    \,dz\wedge d\bar z,
+\]
+其中
+$B_\varepsilon:=\{z\in\C:\varepsilon\le|z|\le R\}$. 由于当 $z\ne0$ 时
+\[
+  \frac{\partial g(\zeta+z)}{\partial\bar\zeta}\frac{1}{z}
+  =\frac{\partial g(\zeta+z)}{\partial\bar z}\frac{1}{z}
+  =\frac{\partial}{\partial\bar z}\left(\frac{g(\zeta+z)}{z}\right),
+\]
+故
+\[
+  \frac{\partial f}{\partial\bar\zeta}(\zeta)
+  =\frac{1}{2\pi i}\lim_{\varepsilon\to0}
+    \iint_{B_\varepsilon}
+    \frac{\partial}{\partial\bar z}\left(\frac{g(\zeta+z)}{z}\right)
+    dz\wedge d\bar z
+  =-\lim_{\varepsilon\to0}\iint_{B_\varepsilon}d\omega,
+\]
+其中微分形式 $\omega$ 为
+\[
+  \omega(z)=\frac{1}{2\pi i}\frac{g(\zeta+z)}{z}\,dz
+\]
+(这里把 $z$ 看作变量, 把 $\zeta$ 看作常数). 由 Stokes 定理,
+\[
+  \frac{\partial f}{\partial\bar\zeta}(\zeta)
+  =-\lim_{\varepsilon\to0}\iint_{B_\varepsilon}d\omega
+  =-\lim_{\varepsilon\to0}\int_{\partial B_\varepsilon}\omega
+  =\lim_{\varepsilon\to0}\int_{|z|=\varepsilon}\omega.
+\]
+用 $z=\varepsilon e^{i\theta}$, $0\le\theta\le2\pi$ 参数化圆周
+$|z|=\varepsilon$, 得
+\[
+  \frac{\partial f}{\partial\bar\zeta}(\zeta)
+  =\lim_{\varepsilon\to0}\frac{1}{2\pi}
+    \int_0^{2\pi}g(\zeta+\varepsilon e^{i\theta})\,d\theta.
+\]
+现在此积分给出函数 $g$ 在圆周 $\zeta+\varepsilon e^{i\theta}$
+($0\le\theta\le2\pi$) 上的平均值. 由于 $g$ 连续, 当 $\varepsilon\to0$ 时它收敛到
+$g(\zeta)$, 即
+\[
+  \frac{\partial f}{\partial\bar\zeta}(\zeta)=g(\zeta).
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:13-2}
+设 $X:=\{z\in\C:|z|<R\}$, $0<R\le\infty$, 且 $g\in\mathcal{E}(X)$. 则存在
+$f\in\mathcal{E}(X)$ 使
+\[
+  \frac{\partial f}{\partial\bar z}=g.
+\]
+\end{theorem}
+
+此定理是多复变数中所谓 \newterm{dolbeault-lemma}{Dolbeault 引理}{Dolbeault lemma}
+的一个特例, 参看 \cite{ref32}.
+
+\begin{proof}
+此时解不能像引理~\ref{lem:13-1} 中那样简单地用积分给出, 因为该积分一般不再收敛.
+为此我们使用\newterm{exhaustion-process}{穷竭过程}{exhaustion process},
+它使得引理~\ref{lem:13-1} 可应用于当前情形.
+
+设 $0<R_0<R_1<\cdots$ 是一列半径, 满足 $\lim_{n\to\infty}R_n=R$, 并令
+\[
+  X_n:=\{z\in\C:|z|<R_n\}.
+\]
+存在函数 $\psi_n\in\mathcal{E}(X)$, 它们具有紧支集
+$\Supp(\psi_n)\subset X_{n+1}$, 并且 $\psi_n\vert_{X_n}=1$. 函数 $\psi_ng$ 在
+$X_{n+1}$ 之外为零, 因而将其零延拓后便成为 $\C$ 上的函数. 由引理~\ref{lem:13-1},
+存在函数 $f_n\in\mathcal{E}(X)$ 使
+\[
+  \bar\partial f_n=\psi_ng\quad\text{在 }X\text{ 上}.
+\]
+这里以及下文中我们使用缩写 $\bar\partial:=(\partial/\partial\bar z)$.
+
+我们用归纳法把序列 $(f_n)$ 改为另一个序列 $(\tilde f_n)$, 使它对所有
+$n\ge1$ 满足
+\begin{enumerate}[label=(\roman*)]
+  \item $\bar\partial\tilde f_n=g$ 在 $X_n$ 上,
+  \item $\|\tilde f_{n+1}-\tilde f_n\|_{X_{n-1}}\le2^{-n}$.
+\end{enumerate}
+(照例用 $\|f\|_K:=\sup_{x\in K}|f(x)|$ 表示
+\newterm{sup-norm}{上确界范数}{supremum norm}.) 令 $\tilde f_1:=f_1$.
+设 $\tilde f_1,\ldots,\tilde f_n$ 已构造好. 则
+\[
+  \bar\partial(f_{n+1}-\tilde f_n)=0\quad\text{在 }X_n\text{ 上},
+\]
+从而 $f_{n+1}-\tilde f_n$ 在 $X_n$ 上全纯. 于是存在多项式 $P$ (例如取
+$f_{n+1}-\tilde f_n$ 的 Taylor 级数的有限多项), 使
+\[
+  \|f_{n+1}-\tilde f_n-P\|_{X_{n-1}}\le2^{-n}.
+\]
+若令 $\tilde f_{n+1}:=f_{n+1}-P$, 则 (ii) 得到满足. 此外在 $X_{n+1}$ 上有
+\[
+  \bar\partial\tilde f_{n+1}
+  =\bar\partial f_{n+1}-\bar\partial P
+  =\bar\partial f_{n+1}=\psi_{n+1}g=g,
+\]
+即 (i) 也成立. 由于每一点 $z\in X$ 都含于几乎所有的 $X_n$ 中, 极限
+\[
+  f(z):=\lim_{n\to\infty}\tilde f_n(z)
+\]
+存在. 在 $X_n$ 上可写
+\[
+  f=\tilde f_n+\sum_{k=n}^{\infty}(\tilde f_{k+1}-\tilde f_k).
+\]
+对 $k\ge n$, 函数 $\tilde f_{k+1}-\tilde f_k$ 在 $X_n$ 上全纯, 因为
+$\bar\partial(\tilde f_{k+1}-\tilde f_k)=0$.
+
+由于 (ii), 级数
+\[
+  F_n:=\sum_{k=n}^{\infty}(\tilde f_{k+1}-\tilde f_k)
+\]
+在 $X_n$ 上一致收敛, 因而在 $X_n$ 上全纯. 于是 $f=\tilde f_n+F_n$ 在每个
+$X_n$ 上无限次可微, 从而 $f\in\mathcal{E}(X)$. 同时
+\[
+  \bar\partial f=\bar\partial\tilde f_n=g\quad\text{在 }X_n\text{ 上}
+\]
+对每个 $n$ 成立, 从而在整个 $X$ 上 $\bar\partial f=g$.
+\end{proof}
+
+\begin{freeremark}
+当然, 方程 $\bar\partial f=g$ 的解并不唯一确定, 它只确定到相差一个任意的
+全纯函数.
+\end{freeremark}
+
+\begin{corollary}\label{cor:13-3}
+设 $X:=\{z\in\C:|z|<R\}$, $0<R\le\infty$. 则对任意给定的
+$g\in\mathcal{E}(X)$, 存在 $f\in\mathcal{E}(X)$ 使
+\[
+  \Delta f=g.
+\]
+\end{corollary}
+
+这里
+\[
+  \Delta=\frac{\partial^2}{\partial x^2}
+    +\frac{\partial^2}{\partial y^2}
+  =4\frac{\partial^2}{\partial z\partial\bar z}
+\]
+是 \newterm{laplace-operator}{Laplace 算子}{Laplace operator}.
+
+\begin{proof}
+选取 $f_1\in\mathcal{E}(X)$ 使 $\bar\partial f_1=g$, 再选取
+$f_2\in\mathcal{E}(X)$ 使 $\bar\partial f_2=\bar f_1$. 则
+$f:=\frac14\bar f_2$ 满足 $\Delta f=g$, 因为
+\[
+  \Delta f
+  =\frac{\partial^2\bar f_2}{\partial z\partial\bar z}
+  =\frac{\partial}{\partial\bar z}
+    \left(\frac{\partial\bar f_2}{\partial z}\right)
+  =\frac{\partial}{\partial\bar z}
+    \left(\overline{\frac{\partial f_2}{\partial\bar z}}\right)
+  =\frac{\partial f_1}{\partial\bar z}=g.
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:13-4}
+设 $X:=\{z\in\C:|z|<R\}$, $0<R\le\infty$. 则
+\[
+  H^1(X,\mathcal{O})=0.
+\]
+\end{theorem}
+
+\begin{proof}
+设 $\mathfrak{U}=(U_i)$ 是 $X$ 的开覆盖,
+$(f_{ij})\in Z^1(\mathfrak{U},\mathcal{O})$ 是上闭链. 由于
+$Z^1(\mathfrak{U},\mathcal{O})\subset Z^1(\mathfrak{U},\mathcal{E})$ 且
+$H^1(X,\mathcal{E})=0$, 存在上链
+$(g_i)\in C^0(\mathfrak{U},\mathcal{E})$ 使
+\[
+  f_{ij}=g_i-g_j\quad\text{在 }U_i\cap U_j\text{ 上}.
+\]
+由于 $\bar\partial f_{ij}=0$, 在 $U_i\cap U_j$ 上有
+$\bar\partial g_i=\bar\partial g_j$, 因而存在整体函数
+$h\in\mathcal{E}(X)$ 使 $h\vert_{U_i}=\bar\partial g_i$. 由定理~\ref{thm:13-2}, 可找到
+函数 $g\in\mathcal{E}(X)$ 使 $\bar\partial g=h$. 令
+\[
+  f_i:=g_i-g.
+\]
+现在 $f_i$ 全纯, 因为
+$\bar\partial f_i=\bar\partial g_i-\bar\partial g=0$, 从而
+$(f_i)\in C^0(\mathfrak{U},\mathcal{O})$. 并且在 $U_i\cap U_j$ 上有
+\[
+  f_i-f_j=g_i-g_j=f_{ij},
+\]
+即上闭链 $(f_{ij})$ 分裂.
+\end{proof}
+
+\begin{theorem}\label{thm:13-5}
+对 Riemann 球面有
+\[
+  H^1(\PP^1,\mathcal{O})=0.
+\]
+\end{theorem}
+
+\begin{proof}
+令 $U_1:=\PP^1\setminus\infty$ 与 $U_2:=\PP^1\setminus0$. 由于
+$U_1=\C$, 且 $U_2$ 与 $\C$ 双全纯同构, 由定理~\ref{thm:13-4} 得
+$H^1(U_i,\mathcal{O})=0$. 于是 $\mathfrak{U}=(U_1,U_2)$ 是 $\PP^1$ 的
+Leray 覆盖, 并由定理~\ref{thm:12-8} 得
+$H^1(\PP^1,\mathcal{O})=H^1(\mathfrak{U},\mathcal{O})$. 因此, 一旦证明了
+每个上闭链 $(f_{ij})\in Z^1(\mathfrak{U},\mathcal{O})$ 都分裂, 证明便完成.
+为此显然只需找到函数 $f_i\in\mathcal{O}(U_i)$ 使
+\[
+  f_{12}=f_1-f_2\quad\text{在 }U_1\cap U_2=\C^*\text{ 上}.
+\]
+设
+\[
+  f_{12}(z)=\sum_{n=-\infty}^{\infty}c_nz^n
+\]
+是 $f_{12}$ 在 $\C^*$ 上的 Laurent 展开. 令
+\[
+  f_1(z):=\sum_{n=0}^{\infty}c_nz^n,\qquad
+  f_2(z):=-\sum_{n=-\infty}^{-1}c_nz^n.
+\]
+则 $f_i\in\mathcal{O}(U_i)$, 且 $f_1-f_2=f_{12}$.
+\end{proof}
+
+\begin{exercises}
+\item 设 $X=\{z\in\C:|z|<R\}$, 其中 $0<R\le\infty$. 用 $\mathcal{H}$ 表示
+$X$ 上的调和函数层, 即对 $X$ 的每个开子集 $U$,
+\[
+  \mathcal{H}(U)=\{f\colon U\to\C: f\text{ 是调和函数}\}.
+\]
+证明
+\[
+  H^1(X,\mathcal{H})=0.
+\]
+
+\item (a) 证明
+$\mathfrak{U}=(\PP^1\setminus\infty,\PP^1\setminus0)$ 是 $\PP^1$ 上全纯
+1-形式层 $\Omega$ 的 Leray 覆盖.
+
+(b) 证明
+\[
+  H^1(\PP^1,\Omega)\cong H^1(\mathfrak{U},\Omega)\cong\C,
+\]
+并且
+\[
+  \frac{dz}{z}\in\Omega(U_1\cap U_2)\cong Z^1(\mathfrak{U},\Omega)
+\]
+的上同调类是 $H^1(\PP^1,\Omega)$ 的一组基.
+
+\item 设 $g\in\mathcal{E}(\C)$ 是具有紧支集的函数. 证明方程
+\[
+  \frac{\partial f}{\partial\bar z}=g
+\]
+具有紧支集的解 $f\in\mathcal{E}(\C)$ 存在, 当且仅当
+\[
+  \iint_{\C}z^ng(z)\,dz\wedge d\bar z=0
+  \quad\text{对每个 }n\in\N.
+\]
+\end{exercises}

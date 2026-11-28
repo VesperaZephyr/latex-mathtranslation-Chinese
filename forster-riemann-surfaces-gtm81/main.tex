@@ -1,0 +1,155 @@
+% !TeX program = xelatex
+% ================================================================
+%  Otto Forster, Lectures on Riemann Surfaces (GTM 81)
+%  中文译本 —— 项目主文件（mathtranslation.cls v3.3）
+% ================================================================
+\documentclass[
+  BookTitleCN={Riemann 面讲义},
+  BookTitleEN={Lectures on Riemann Surfaces},
+  OriginalAuthor={Otto Forster},
+  OriginalEdition={Corrected 4th printing},
+  OriginalPublisher={Springer},
+  OriginalYear={1999},
+  TranslationDate={2026 年 11 月},
+  Translator={数译},
+  ModelUsed={DeepSeek-V4.1},
+  ShowCompileDate=true,
+  Biblatex=false
+]{mathtranslation}
+
+% ----------------------------------------------------------------
+% 编号模型：严格对齐原书
+%   · 节号全书连续（§1--§31），不随章重置；
+%   · 定理类（定义/定理/引理/推论/命题/注/例）共用同一计数器，
+%     按节编号为 “节号.序号”，与原书 1.1, 1.2, ... 一致；
+%   · 公式每节重编号，显示为 (1), (2), ...；
+%   · 图全书连续编号 Figure 1--6；
+%   · 习题按节编号 “节号.序号”。
+% ----------------------------------------------------------------
+\counterwithout{section}{chapter}
+\renewcommand{\thesection}{\arabic{section}}
+
+\counterwithout{equation}{chapter}
+\counterwithin{equation}{section}
+\renewcommand{\theequation}{\arabic{equation}}
+
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\arabic{figure}}
+\counterwithout{table}{chapter}
+\renewcommand{\thetable}{\arabic{table}}
+
+\makeatletter
+% 所有定理类环境共享 theorem 计数器（Forster 原书的编号方式）。
+\let\c@definition\c@theorem
+\let\c@lemma\c@theorem
+\let\c@corollary\c@theorem
+\let\c@proposition\c@theorem
+\let\c@remark\c@theorem
+\let\c@example\c@theorem
+\let\c@problem\c@theorem
+\makeatother
+
+% 原书中无编号的 “Convention.” 与 “Remark.”
+% 原书的 Remark/Example 没有结束符；模板默认的菱形会多出一个源书没有的符号。
+\makeatletter
+\renewcommand{\diamondqed}{}
+\makeatother
+
+\theoremstyle{mtfang}
+% 原书 3.8 为 “Theorem and Definition.”，与定理类共用计数器。
+\newtheorem{thmdef}[theorem]{定理与定义}
+\newtheorem*{convention}{约定}
+\theoremstyle{mtsong}
+\newtheorem*{freeremark}{注}
+\newtheorem*{freelemma}{引理}
+% 原书无编号的 “Example.” 与 “Consequence.”（5.5 后、5.7 末）。
+\newtheorem*{freeexample}{例}
+\newtheorem*{consequence}{推论}
+
+% 原书若干带编号的粗体段首标题（如 3.9、4.5、4.20）不属于定理环境；
+% 用共享定理计数器步进，保持“节号.序号”连续。
+\newcommand{\mtnumberedrunin}[1]{%
+  \par\refstepcounter{theorem}\noindent\textbf{\thetheorem.\ #1}\hspace{0.6em}}
+\newcommand{\mtnumberedheading}[1]{%
+  \par\refstepcounter{theorem}\noindent\textbf{\thetheorem.\ #1}\par\nobreak}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\setlist[enumerate]{topsep=2pt,itemsep=0pt,parsep=0pt,partopsep=0pt}
+\usepackage{float}
+\makeatletter
+\let\mtstandarditem\item
+% 术语括注改用半角括号，遵守正文半角标点规则。
+\renewcommand{\newterm}[3]{%
+  \@ifundefined{MT@seen@#1}{%
+    \expandafter\gdef\csname MT@seen@#1\endcsname{}%
+    \phantomsection
+    \label{term:#1}%
+    \protected@write\@auxout{}{%
+      \string\MTRegisterTerm{\unexpanded{#2}}{\unexpanded{#3}}{term:#1}%
+    }%
+  }{}%
+  {\termfont #2}(#3)%
+}
+% 原书图题只有 “Figure N”，没有冒号；空图题时省略分隔冒号。
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \def\mt@captiontext{#1}%
+  \sbox\@tempboxa{#2}%
+  \ifdim\wd\@tempboxa>\z@ \def\mt@captiontext{#1:\space#2}\fi
+  \sbox\@tempboxa{\mt@captiontext}%
+  \ifdim\wd\@tempboxa>\hsize
+    \mt@captiontext\par
+  \else
+    \global\@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\makeatother
+\usetikzlibrary{patterns,arrows.meta,positioning,decorations.markings}
+
+% 常用记号（随翻译推进补充）
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\DeclareMathOperator{\Harm}{Harm}
+\newcommand{\hull}{\mathfrak{h}}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Vol}{Vol}
+
+% 索引页码：显示原书印刷页码，链接到译本对应节/附录。
+\newcommand{\ip}[2]{\hyperref[#1]{#2}}
+
+\raggedbottom
+\begin{document}
+
+\maketitle
+
+\frontmatter
+\input{frontmatter/translator-note}
+\input{frontmatter/preface}
+
+\makecontents
+
+\mainmatter
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+
+\appendix
+\input{appendices/appA}
+\input{appendices/appB}
+
+\backmatter
+\input{frontmatter/bibliography}
+
+\printterminology
+
+% 原书后置索引：符号索引、人名与主题索引（均为无编号章，页码沿用原书印刷页）。
+\input{backmatter/symbols}
+\input{backmatter/subject-index}
+
+\end{document}

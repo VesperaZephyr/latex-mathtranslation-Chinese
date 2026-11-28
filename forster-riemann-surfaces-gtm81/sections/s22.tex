@@ -1,0 +1,494 @@
+% !TeX root = ../main.tex
+% 源: 印刷页 175--184; 第二 OCR: source/ocr_second/pages/p184.md 至 p193.md;
+%     独立见证: source/ocr_paddle/pages/p184.md 至 p193.md.
+% §22 全节译文; 编号对象 22.1--22.18 与习题 22.1--22.4 与原书一致.
+% 本节含原书 Figure 6 (印刷页 184), 以 TikZ 重绘, 标签 fig:6, 正文用 \ref{fig:6}.
+% OCR 校正: p189 证明中 "\lim_{u\to0}u_n(a)" 依页面图像改为 "\lim_{n\to\infty}u_n(a)";
+%   p191 22.14(ii) "U\{x}" 明确为 "U\setminus\{x\}"; 22.15(iii) "\vec{Y}" 改为 "\bar Y";
+%   p192 22.16 证明中 "\operatorname*{liminf}" 规范为 "\liminf"; 22.13 行内 "u^*" 定义按上下文补足.
+% 原书本节公式均无编号, (*) 为原文标记, 用 equation* + \tag*{(*)} 排印.
+\clearpage
+\section{Dirichlet 边值问题}\label{sec:22}
+
+迄今为止我们考虑过的 Riemann 面上全纯函数与亚纯函数的存在性定理, 本质上都依赖于 Dolbeault 引理~\ref{thm:13-2} 与有限性定理~\ref{thm:14-9}. 现在我们来证明 Riemann 面上另一个完全独立于上述结果的存在性定理, 即用 Perron 方法解调和函数的 Dirichlet 问题.
+
+\mtnumberedrunin{}\label{par:22-1}
+设 $Y$ 是 Riemann 面 $X$ 的开子集. 若可微函数 $u\in\mathcal{E}(Y)$ 满足 $d'd''u=0$, 则称 $u$ 为调和的, 参看~\ref{par:9-14}. 关于局部坐标 $z=x+iy$, 这等价于
+\[
+  \Delta u=\Bigl(\frac{\partial^2}{\partial x^2}
+    +\frac{\partial^2}{\partial y^2}\Bigr)u=0.
+\]
+单连通域 $G\subset X$ 上每个实值调和函数都是某个全纯函数 $f\in\mathcal{O}(G)$ 的实部. 事实上, 由定理~\ref{thm:19-4} 可知, 调和微分形式 $du$ 可写成 $du=\operatorname{Re}(dg)$, 其中 $g\in\mathcal{O}(G)$. 这意味着 $u=\operatorname{Re}(g)+\text{常数}$.
+
+这一观察使得调和函数\newterm{maximum-principle}{最大值原理}{Maximum Principle}的推导相当容易. 若域 $Y$ 上的调和函数 $u\colon Y\to\R$ 在点 $x_0\in Y$ 取得最大值, 则 $u$ 为常数. 事实上, 设 $u=\operatorname{Re}(f)$, 其中 $f$ 在 $x_0$ 的某个邻域上全纯. 由于 $|e^f|=e^u$, 全纯函数 $e^f$ 在 $x_0$ 取得最大模. 于是全纯函数的最大值原理表明 $u$ 在 $x_0$ 的某个邻域上为常数. 因 $Y$ 连通, $u$ 在整个 $Y$ 上也为常数.
+
+\mtnumberedrunin{}\label{par:22-2}
+所谓 Riemann 面 $X$ 上的\newterm{dirichlet-problem}{Dirichlet 问题}{Dirichlet problem}, 指的是下述问题:
+
+设 $Y$ 是 $X$ 的开子集, $f\colon\partial Y\to\R$ 是连续函数. 求连续函数 $u\colon\bar Y\to\R$, 使之在 $Y$ 内调和, 并满足 $u\vert_{\partial Y}=f$. 设 $\bar Y$ 紧且 $\partial Y\ne\emptyset$, 即 $Y\ne X$. 若解存在, 则它唯一. 事实上, 两个解 $u_i$ 之差 $u_1-u_2$ 的边界值为零. 由调和函数的最大值原理, 在 $Y$ 上有 $0\le u_1-u_2\le0$. 故 $u_1=u_2$.
+
+对圆盘
+\[
+  D(R):=\{z\in\C:|z|<R\},\qquad \text{其中 } R>0,
+\]
+Dirichlet 问题可用 \newterm{poisson-integral}{Poisson 积分}{Poisson integral} 容易地解出.
+
+\begin{theorem}\label{thm:22-3}
+设 $f\colon\partial D(R)\to\R$ 连续, 并令
+\begin{equation*}\tag*{(*)}\label{eq:22-star}
+  u(z):=\frac{1}{2\pi}\int_0^{2\pi}
+    \frac{R^2-|z|^2}{|Re^{i\theta}-z|^2}
+    f\bigl(Re^{i\theta}\bigr)\,d\theta
+  \qquad\text{对 } |z|<R,
+\end{equation*}
+而对 $|z|=R$ 令 $u(z):=f(z)$. 则 $u$ 在 $\overline{D(R)}$ 上连续, 且在 $D(R)$ 上调和.
+\end{theorem}
+
+\begin{proof}
+对 $z\ne\zeta$ 令
+\[
+  P(z,\zeta):=\frac{|\zeta|^2-|z|^2}{|\zeta-z|^2},
+  \qquad
+  F(z,\zeta):=\frac{\zeta+z}{\zeta-z}.
+\]
+则 $P(z,\zeta)=\operatorname{Re}F(z,\zeta)$. 因此 (*) 可写成
+\[
+  \begin{aligned}
+    u(z)&=\frac{1}{2\pi}\int_0^{2\pi}
+      P\bigl(z,Re^{i\theta}\bigr)f\bigl(Re^{i\theta}\bigr)\,d\theta\\
+    &=\operatorname{Re}\Bigl(\frac{1}{2\pi}\int_0^{2\pi}
+      F\bigl(z,Re^{i\theta}\bigr)f\bigl(Re^{i\theta}\bigr)\,d\theta\Bigr)\\
+    &=\operatorname{Re}\Bigl(\frac{1}{2\pi i}\int_{|\zeta|=R}
+      F(z,\zeta)f(\zeta)\,\frac{d\zeta}{\zeta}\Bigr).
+  \end{aligned}
+\]
+由于 $F(z,\zeta)$ 作为 $z$ 的函数全纯, 可见 $u$ 是 $D(R)$ 上某个全纯函数的实部, 因而调和.
+
+剩下的点是验证边界处的连续性. 利用留数定理, 有
+\[
+  \frac{1}{2\pi}\int_0^{2\pi}P\bigl(z,Re^{i\theta}\bigr)\,d\theta
+  =\operatorname{Re}\Bigl(\frac{1}{2\pi i}\int_{|\zeta|=R}
+    \frac{\zeta+z}{\zeta-z}\cdot\frac{d\zeta}{\zeta}\Bigr)=1.
+\]
+于是对 $\zeta_0\in\partial D(R)$, $z\in D(R)$, 令 $\zeta=Re^{i\theta}$, 有
+\[
+  u(z)-f(\zeta_0)=\frac{1}{2\pi}\int_0^{2\pi}
+    P(z,\zeta)\bigl(f(\zeta)-f(\zeta_0)\bigr)\,d\theta.
+\]
+设 $\varepsilon>0$ 给定. 因 $f$ 连续, 存在 $\delta_0>0$, 使得当 $|\zeta-\zeta_0|\le\delta_0$ 时 $|f(\zeta)-f(\zeta_0)|\le\varepsilon/2$. 又存在常数 $M>0$, 使得对每个 $\zeta\in\partial D(R)$ 都有 $|f(\zeta)|\le M$. 现在把区间 $[0,2\pi]$ 分成两部分. 具体地说, 令 $\alpha$ 为所有满足 $|Re^{i\theta}-\zeta_0|\le\delta_0$ 的 $\theta\in[0,2\pi]$ 组成的子集, 并令 $\beta$ 为其余部分. 则
+\[
+  \begin{aligned}
+    |u(z)-f(\zeta_0)|
+    &\le\frac{1}{2\pi}\int_\alpha P(z,\zeta)\frac{\varepsilon}{2}\,d\theta
+      +\frac{1}{2\pi}\int_\beta P(z,\zeta)\,2M\,d\theta\\
+    &\le\frac{\varepsilon}{2}+\frac{M}{\pi}\int_\beta
+      P\bigl(z,Re^{i\theta}\bigr)\,d\theta.
+  \end{aligned}
+\]
+若 $|z-\zeta_0|=:\delta\le\delta_0/2$, 则对 $\theta\in\beta$ 有
+\[
+  \bigl|Re^{i\theta}-z\bigr|
+  \ge\bigl|Re^{i\theta}-\zeta_0\bigr|-|z-\zeta_0|
+  \ge\delta_0/2,
+\]
+并且
+\[
+  P\bigl(z,Re^{i\theta}\bigr)
+  =\frac{(R+|z|)(R-|z|)}{|Re^{i\theta}-z|^2}
+  \le\frac{2R\delta}{(\delta_0/2)^2}
+  =\frac{8R}{\delta_0^2}\,\delta.
+\]
+因此, 只要 $|z-\zeta_0|$ 取得足够小, 就有
+\[
+  |u(z)-f(\zeta_0)|<\frac{\varepsilon}{2}
+    +\frac{16RM}{\delta_0^2}\,\delta\le\varepsilon .
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:22-4}
+设 $u\colon D(R)\to\R$ 是调和函数. 则
+\[
+  u(z)=\frac{1}{2\pi}\int_0^{2\pi}
+    \frac{r^2-|z|^2}{|re^{i\theta}-z|^2}
+    u\bigl(re^{i\theta}\bigr)\,d\theta
+\]
+对每个 $r<R$ 与 $|z|<r$ 成立. 特别地, $u$ 满足\newterm{mean-value-principle}{平均值原理}{Mean Value Principle}
+\[
+  u(0)=\frac{1}{2\pi}\int_0^{2\pi}u\bigl(re^{i\theta}\bigr)\,d\theta .
+\]
+由于 Dirichlet 边值问题解的唯一性, 这可由定理~\ref{thm:22-3} 推出.
+\end{corollary}
+
+\begin{corollary}\label{cor:22-5}
+设 $u_n\colon D(R)\to\R$, $n\in\N$, 是一列调和函数, 它们在紧子集上一致收敛于函数 $u\colon D(R)\to\R$. 则 $u$ 也是调和的.
+\end{corollary}
+
+\begin{proof}
+由推论~\ref{cor:22-4}, 对每个 $r<R$ 与所有 $|z|<r$ 有
+\[
+  u_n(z)=\frac{1}{2\pi}\int_0^{2\pi}
+    P\bigl(z,re^{i\theta}\bigr)u_n\bigl(re^{i\theta}\bigr)\,d\theta,
+\]
+其中 $P(z,\zeta)$ 是定理~\ref{thm:22-3} 中定义的核. 由于序列 $u_n$ 在 $\partial D(r)$ 上一致收敛于 $u$, 上述积分公式对函数 $u$ 也成立. 但由定理~\ref{thm:22-3} 即知 $u$ 在 $D(r)$ 上调和.
+\end{proof}
+
+\begin{theorem}[Harnack 定理]\label{thm:22-6}
+设 $M\in\R$, 且
+\[
+  u_0\le u_1\le u_2\le\cdots\le M
+\]
+是单调递增的有界调和函数序列 $u_n\colon D(R)\to\R$. 则该序列在 $D(R)$ 的每个紧子集上一致收敛于一个调和函数 $u\colon D(R)\to\R$.
+\end{theorem}
+
+\begin{proof}
+设 $K\subset D(R)$ 紧. 则存在常数 $\rho<r<R$, 使得
+\[
+  K\subset\{z\in\C:|z|\le\rho\}.
+\]
+设 $\varepsilon>0$ 给定, 并令 $\varepsilon':=\varepsilon(r-\rho)/(r+\rho)$. 由于序列 $(u_n(0))$ 单调递增且有界, 存在 $N$, 使得
+\[
+  u_n(0)-u_m(0)\le\varepsilon'
+  \qquad\text{对每个 } n\ge m\ge N.
+\]
+现在对正调和函数 $u_n-u_m$ 应用 Poisson 积分公式. 由于对 $|z|\le\rho$ 有
+\[
+  0\le P\bigl(z,re^{i\theta}\bigr)
+  \le\frac{r+|z|}{r-|z|}\le\frac{r+\rho}{r-\rho},
+\]
+故对所有 $z\in K$,
+\[
+  \begin{aligned}
+    u_n(z)-u_m(z)
+    &=\frac{1}{2\pi}\int_0^{2\pi}P\bigl(z,re^{i\theta}\bigr)
+      \bigl(u_n(re^{i\theta})-u_m(re^{i\theta})\bigr)\,d\theta\\
+    &\le\frac{r+\rho}{r-\rho}\cdot\frac{1}{2\pi}\int_0^{2\pi}
+      \bigl(u_n(re^{i\theta})-u_m(re^{i\theta})\bigr)\,d\theta\\
+    &=\frac{r+\rho}{r-\rho}\bigl(u_n(0)-u_m(0)\bigr)\le\varepsilon .
+  \end{aligned}
+\]
+于是序列 $(u_n)$ 在 $K$ 上一致收敛, 且由推论~\ref{cor:22-5} 其极限函数也调和.
+\end{proof}
+\mtnumberedrunin{}\label{par:22-7}
+现在回到任意 Riemann 面 $X$ 上的 Dirichlet 问题. 注意函数的调和性在双全纯映射下保持不变. 因此, 对每个相对紧且包含在一张坐标卡 $(U,z)$ 中, 使 $z(D)\subset\C$ 为圆盘的域 $D\subset X$, 也能解 Dirichlet 问题.
+
+我们还需要一些记号. 对任意开集 $Y\subset X$, 用 $\operatorname{Reg}(Y)$ 表示所有这样的子域 $D\Subset Y$ 的集合: 对任意连续边界值 $f\colon\partial D\to\R$, Dirichlet 问题在 $D$ 上可解. 对任意连续函数 $u\colon Y\to\R$ 与 $D\in\operatorname{Reg}(Y)$, 用 $P_Du$ 表示 $Y$ 上的连续函数, 它在 $Y\setminus D$ 上与 $u$ 一致, 并在 $\bar D$ 上解以 $u\vert_{\partial D}$ 为边界值的 Dirichlet 问题.
+
+用 $\mathcal{C}_{\R}(Y)$ 表示 $Y$ 上所有连续实值函数构成的向量空间. 显然, 对每个 $u,v\in\mathcal{C}_{\R}(Y)$ 与 $\lambda\in\R$, 下列各式成立:
+\begin{enumerate}[label=(\roman*)]
+  \item $P_D(u+v)=P_Du+P_Dv$,
+  \item $P_D(\lambda u)=\lambda P_Du$,
+  \item $u\le v\Rightarrow P_Du\le P_Dv$.
+\end{enumerate}
+函数 $u\in\mathcal{C}_{\R}(Y)$ 调和, 当且仅当对每个 $D\in\operatorname{Reg}(Y)$ 都有 $P_Du=u$.
+
+\mtnumberedrunin{定义}\label{def:22-8}
+连续函数 $u\colon Y\to\R$ 称为\newterm{subharmonic}{次调和的}{subharmonic}, 若
+\[
+  P_Du\ge u\qquad\text{对每个 } D\in\operatorname{Reg}(Y).
+\]
+由定义直接看出: 若 $u,v\colon Y\to\R$ 是次调和函数, $\lambda$ 是非负实数, 则 $u+v$, $\lambda u$ 与 $\sup(u,v)$ 在 $Y$ 上都是次调和的.
+
+函数 $u\colon Y\to\R$ 称为\newterm{locally-subharmonic}{局部次调和的}{locally subharmonic}, 若 $u$ 在 $Y$ 的每一点的某个邻域上都是次调和的.
+
+\begin{theorem}[局部次调和函数的最大值原理]\label{thm:22-9}
+设 $Y$ 是 Riemann 面 $X$ 中的域, $u\colon Y\to\R$ 是局部次调和函数. 若 $u$ 在某个点 $x_0\in Y$ 取得最大值, 则 $u$ 为常数.
+\end{theorem}
+
+\begin{proof}
+令 $u(x_0)=:c$, 并令
+\[
+  S:=\{x\in Y:u(x)=c\}.
+\]
+若 $S\ne Y$, 则存在点 $a\in\partial S\cap Y$. 因 $u$ 连续, $u(a)=c$. 在 $a$ 的每个邻域内都有点 $x$ 使 $u(x)<c$. 因此存在 $a$ 的某个开邻域 $D\in\operatorname{Reg}(Y)$, 使得 $u\vert_{\partial D}$ 不恒等于 $c$. 此外还可假定 $u$ 在 $\bar D$ 的某个邻域上次调和. 于是
+\[
+  u\le P_Du=:v.
+\]
+函数 $v$ 在 $D$ 内调和. 由于
+\[
+  v\vert_{\partial D}=u\vert_{\partial D}\le c,
+\]
+调和函数的最大值原理给出 $v\le c$ 在 $\bar D$ 上成立. 因 $c=u(a)\le v(a)$, $v$ 在 $a$ 取得最大值, 因而恒等于 $c$. 但这与 $D$ 的选取矛盾. 故 $S=Y$.
+\end{proof}
+
+\begin{corollary}\label{cor:22-10}
+若 $u\colon Y\to\R$ 局部次调和, 则 $u$ 次调和.
+\end{corollary}
+
+\begin{proof}
+设 $D\in\operatorname{Reg}(Y)$ 任意. 因 $P_Du$ 在 $D$ 上调和, 
+\[
+  v:=u-P_Du
+\]
+在 $D$ 上局部次调和. 由于 $v\vert_{\partial D}=0$, 最大值原理表明 $v\le0$ 在 $D$ 上成立. 故 $P_Du\ge u$.
+\end{proof}
+
+\begin{lemma}\label{lem:22-11}
+若 $u\colon Y\to\R$ 次调和, $B\in\operatorname{Reg}(Y)$, 则 $P_Bu$ 也次调和.
+\end{lemma}
+
+\begin{proof}
+令 $v:=P_Bu$, 并设 $D\in\operatorname{Reg}(Y)$ 任意. 我们须证明 $P_Dv\ge v$. 在 $Y\setminus D$ 上有 $P_Dv=v$; 而在 $Y\setminus B$ 上, 因 $v\ge u$, 有
+\[
+  P_Dv\ge P_Du\ge u=v.
+\]
+于是 $v-P_Dv\le0$ 在 $Y\setminus(B\cap D)$ 上成立. 由于 $v-P_Dv$ 在 $B\cap D$ 上调和, 由此推出
+\[
+  v-P_Dv\le0\qquad\text{在 } B\cap D \text{ 上}.
+\]
+故在整个 $Y$ 上有 $P_Dv\ge v$.
+\end{proof}
+
+\begin{lemma}[Perron]\label{lem:22-12}
+设 $M\subset\mathcal{C}_{\R}(Y)$ 是 $Y$ 上非空的次调和函数集合, 且具有下列性质:
+\begin{enumerate}[label=(\roman*)]
+  \item $u,v\in M\Rightarrow\sup(u,v)\in M$;
+  \item $u\in M$, $D\in\operatorname{Reg}(Y)\Rightarrow P_Du\in M$;
+  \item 存在常数 $K\in\R$, 使得
+  \[
+    u\le K\qquad\text{对每个 } u\in M.
+  \]
+\end{enumerate}
+则由
+\[
+  u^*(x):=\sup\{u(x):u\in M\}
+\]
+定义的函数 $u^*\colon Y\to\R$ 在 $Y$ 上调和.
+\end{lemma}
+
+\begin{proof}
+设 $a\in Y$, $D\in\operatorname{Reg}(Y)$ 是 $a$ 的一个邻域. 选取序列 $u_n\in M$, $n\in\N$, 使
+\[
+  \lim_{n\to\infty}u_n(a)=u^*(a).
+\]
+由 (i) 可假定
+\[
+  u_0\le u_1\le u_2\le\cdots .
+\]
+令 $v_n:=P_Du_n$. 则同样有
+\[
+  v_0\le v_1\le v_2\le\cdots .
+\]
+由 Harnack 定理, 序列 $(v_n)$ 在 $D$ 上收敛于调和函数 $v\colon D\to\R$, 并且
+\[
+  v(a)=u^*(a)\qquad\text{且}\qquad v\le u^*\quad\text{在 } D \text{ 上}.
+\]
+现在断言: 对每个 $x\in D$ 都有 $v(x)=u^*(x)$. 为此, 设 $w_n\in M$, $n\in\N$, 是满足
+\[
+  \lim_{n\to\infty}w_n(x)=u^*(x)
+\]
+的序列. 由 (i) 与 (ii) 可假定
+\[
+  v_n\le w_n=P_Dw_n
+  \qquad\text{且}\qquad w_n\le w_{n+1}
+\]
+对每个 $n\in\N$ 成立. 于是序列 $(w_n)$ 在 $D$ 上收敛于调和函数 $w\colon D\to\R$, 且
+\[
+  v\le w\le u^*.
+\]
+因 $v(a)=w(a)=u^*(a)$, 对 $D$ 上的调和函数 $v-w$ 应用最大值原理, 得 $v(y)=w(y)$ 对每个 $y\in D$ 成立. 特别地,
+\[
+  v(x)=w(x)=u^*(x),
+\]
+从而 $u^*=w$ 是 $D$ 上的调和函数.
+\end{proof}
+
+\mtnumberedrunin{}\label{par:22-13}
+为解 Dirichlet 问题, 我们现在使用 Perron 设计的方法. 设
+\[
+  f\colon\partial Y\to\R
+\]
+是连续有界函数 (这里不假定 $\bar Y$ 紧), 并令
+\[
+  K:=\sup\{f(x):x\in\partial Y\}.
+\]
+用 $\mathfrak{P}_f$ 表示所有满足下列条件的函数 $u\in\mathcal{C}(\bar Y)$ 的集合:
+\begin{enumerate}[label=(\roman*)]
+  \item $u\vert_Y$ 次调和;
+  \item $u\vert_{\partial Y}\le f$, 且 $u\le K$.
+\end{enumerate}
+$\mathfrak{P}_f$ 称为 $f$ 的\newterm{perron-class}{Perron 类}{Perron class}. 由上述引理,
+\[
+  u^*:=\sup\{u:u\in\mathfrak{P}_f\}
+\]
+在 $Y$ 上调和. 要使之成为边值问题的解, 它必须满足
+\[
+  \lim_{\substack{y\to x\\ y\in Y}}u^*(y)=f(x)
+\]
+对每个点 $x\in\partial Y$ 成立. 在一定条件下情形确实如此, 但并非一般如此.
+
+\mtnumberedrunin{定义}\label{def:22-14}
+点 $x\in\partial Y$ 称为\newterm{regular-boundary-point}{正则边界点}{regular boundary point}, 若存在 $x$ 的开邻域 $U$ 与函数 $\beta\in\mathcal{C}_{\R}(\bar Y\cap U)$, 具有下列性质:
+\begin{enumerate}[label=(\roman*)]
+  \item $\beta\vert_{Y\cap U}$ 次调和;
+  \item $\beta(x)=0$, 且对每个 $y\in\bar Y\cap U\setminus\{x\}$ 有 $\beta(y)<0$.
+\end{enumerate}
+函数 $\beta$ 称为 $x$ 处的\newterm{barrier}{屏障}{barrier}.
+
+\begin{freeremark}\label{rem:22-14}
+设 $x\in\partial Y$ 是 $Y$ 的正则边界点, $Y_1$ 是 $Y$ 的开子集且 $x\in\partial Y_1$. 则 $x$ 也是 $Y_1$ 的正则边界点. 这直接由定义得出. 因此, 若 $Y$ 有正则边界 (即每个边界点都正则), 则 $Y$ 的每个连通分支也有正则边界.
+\end{freeremark}
+
+\begin{lemma}\label{lem:22-15}
+设 $x\in\partial Y$ 是正则边界点, $V$ 是 $x$ 的邻域, $m$ 与 $c$ 是满足 $m\le c$ 的实常数. 则存在函数 $v\in\mathcal{C}_{\R}(\bar Y)$, 具有下列性质:
+\begin{enumerate}[label=(\roman*)]
+  \item $v\vert_Y$ 次调和;
+  \item $v(x)=c$, 且 $v\vert_{\bar Y\cap V}\le c$;
+  \item $v\vert_{\bar Y\setminus V}=m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+不妨假定 $c=0$. 设 $U$ 是 $x$ 的开邻域, $\beta\in\mathcal{C}_{\R}(\bar Y\cap U)$ 是 $x$ 处的屏障. 必要时缩小 $V$, 可假定 $V\Subset U$. 于是
+\[
+  \sup\{\beta(y):y\in\partial V\cap\bar Y\}<0.
+\]
+因此存在常数 $k>0$, 使得
+\[
+  k\beta\vert_{\partial V\cap\bar Y}<m.
+\]
+定义
+\[
+  v:=
+  \begin{cases}
+    \sup(m,k\beta) & \text{在 } \bar Y\cap V \text{ 上},\\
+    m & \text{在 } \bar Y\setminus V \text{ 上}.
+  \end{cases}
+\]
+则 $v$ 在 $\bar Y$ 上连续, 在 $Y$ 上局部次调和, 因而次调和, 并且满足条件 (ii) 与 (iii).
+\end{proof}
+
+\begin{lemma}\label{lem:22-16}
+设 $Y$ 是 Riemann 面的开子集, $f\colon\partial Y\to\R$ 是连续有界函数, 且
+\[
+  u^*=\sup\{u:u\in\mathfrak{P}_f\},
+\]
+其中 $\mathfrak{P}_f$ 是 $f$ 的 Perron 类. 则对每个正则边界点 $x\in\partial Y$,
+\[
+  \lim_{\substack{y\to x\\ y\in Y}}u^*(y)=f(x).
+\]
+\end{lemma}
+
+\begin{proof}
+设 $\varepsilon>0$ 给定. 则存在 $x$ 的相对紧开邻域 $V$, 使得
+\[
+  f(x)-\varepsilon\le f(y)\le f(x)+\varepsilon
+  \qquad\text{对每个 } y\in\partial Y\cap V.
+\]
+设 $k$ 与 $K$ 是实常数, 使得
+\[
+  k\le f(y)\le K\qquad\text{对每个 } y\in\partial Y.
+\]
+(a) 利用引理~\ref{lem:22-15}, 选取函数 $v\in\mathcal{C}_{\R}(\bar Y)$, 它在 $Y$ 上次调和, 并满足
+\[
+  \begin{aligned}
+    v(x)&=f(x)-\varepsilon,\\
+    v\vert_{\bar Y\cap V}&\le f(x)-\varepsilon,\\
+    v\vert_{\bar Y\setminus V}&=k-\varepsilon .
+  \end{aligned}
+\]
+于是 $v\vert_{\partial Y}\le f$. 故 $v\in\mathfrak{P}_f$, 从而 $v\le u^*$. 因此
+\[
+  \liminf_{y\to x}u^*(y)\ge v(x)=f(x)-\varepsilon .
+\]
+(b) 再次利用引理~\ref{lem:22-15}, 存在函数 $w\in\mathcal{C}_{\R}(\bar Y)$, 它在 $Y$ 上次调和, 并满足
+\[
+  \begin{aligned}
+    w(x)&=-f(x),\\
+    w\vert_{\bar Y\cap V}&\le-f(x),\\
+    w\vert_{\bar Y\setminus V}&=-K .
+  \end{aligned}
+\]
+对每个 $u\in\mathfrak{P}_f$ 与 $y\in\partial Y\cap V$, 有 $u(y)\le f(x)+\varepsilon$. 因此
+\[
+  u(y)+w(y)\le\varepsilon\qquad\text{对 } y\in\partial Y\cap V.
+\]
+同样,
+\[
+  u(z)+w(z)\le K-K=0\qquad\text{对每个 } z\in\bar Y\cap\partial V.
+\]
+对在 $Y\cap V$ 上次调和的函数 $u+w$ 应用最大值原理, 得
+\[
+  u+w\le\varepsilon\qquad\text{在 } \bar Y\cap V \text{ 上}.
+\]
+于是
+\[
+  u\vert_{\bar Y\cap V}\le\varepsilon-w\vert_{\bar Y\cap V}
+  \qquad\text{对每个 } u\in\mathfrak{P}_f.
+\]
+故
+\[
+  \limsup_{y\to x}u^*(y)\le\varepsilon-w(x)=f(x)+\varepsilon .
+\]
+由 (a) 与 (b) 即得结论.
+\end{proof}
+\begin{theorem}\label{thm:22-17}
+设 $Y$ 是 Riemann 面 $X$ 的开子集, 且 $Y$ 的所有边界点都是正则的. 则对每个连续有界函数 $f\colon\partial Y\to\R$, $Y$ 上的 Dirichlet 问题都可解.
+\end{theorem}
+
+这直接由引理~\ref{lem:22-16} 得出.
+
+下面指出一个确保边界点正则的简单几何条件. 由于正则性是一个在双全纯映射下不变的单点局部条件, 只需对 $Y\subset\C$ 陈述该条件.
+
+\begin{theorem}\label{thm:22-18}
+设 $Y$ 是 $\C$ 的开子集, $a\in\partial Y$. 设存在圆盘
+\[
+  D=\{z\in\C:|z-m|<r\},\qquad\text{其中 } m\in\C,\ r>0,
+\]
+使得 $a\in\partial D$ 且 $\bar D\cap Y=\emptyset$. 则 $a$ 是 $Y$ 的正则边界点.
+\end{theorem}
+
+\begin{proof}
+令 $c:=(a+m)/2$, 参看图~\ref{fig:6}. 则
+\[
+  \beta(z):=\log\frac{r}{2}-\log|z-c|
+\]
+定义了 $a$ 处的一个屏障. 故 $a$ 是正则边界点.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05,>=stealth,line width=0.5pt]
+  % 区域 Y (右侧), 边界经过切点 a
+  \fill[gray!8] (1.3,0)
+    .. controls (1.3,1.65) and (3.95,1.95) .. (4.45,0)
+    .. controls (3.95,-1.95) and (1.3,-1.65) .. (1.3,0) -- cycle;
+  \draw[line width=0.9pt] (1.3,0)
+    .. controls (1.3,1.65) and (3.95,1.95) .. (4.45,0)
+    .. controls (3.95,-1.95) and (1.3,-1.65) .. (1.3,0);
+  % 圆盘 D, 用斜线阴影标出
+  \fill[pattern=north east lines,pattern color=black!55]
+    (0,0) circle (1.3);
+  \draw[line width=0.9pt] (0,0) circle (1.3);
+  % m, c, a 与线段 ma
+  \draw[dashed] (0,0) -- (1.3,0);
+  \fill (0,0) circle (1.2pt) node[below left] {$m$};
+  \fill (0.65,0) circle (1.2pt) node[above] {$c$};
+  \fill (1.3,0) circle (1.2pt) node[below right] {$a$};
+  \node at (0.55,1.55) {$D$};
+  \node at (3.3,0.9) {$Y$};
+\end{tikzpicture}
+\caption{}\label{fig:6}
+\end{figure}
+
+\begin{exercises}
+\item 设 $D:=\{z\in\C:|z|<R\}$, 且 $u\colon D\to\R_+$ 是非负调和函数. 证明 Harnack 不等式
+\[
+  \frac{R-|z|}{R+|z|}\,u(0)\le u(z)\le\frac{R+|z|}{R-|z|}\,u(0)
+  \qquad\text{对每个 } z\in D.
+\]
+\item 利用 Harnack 不等式证明调和函数的 Liouville 定理. 设 $u\colon\C\to\R$ 是有上界的调和函数, 则 $u$ 为常数.
+\item 设 $Y\subset\C$ 开, $u\colon Y\to\R$ 是连续函数, 且对每个闭圆盘
+\[
+  D(a,r)=\{z\in\C:|z-a|\le r\}\subset Y
+\]
+都有
+\[
+  u(a)\le\frac{1}{2\pi}\int_0^{2\pi}u\bigl(a+re^{i\varphi}\bigr)\,d\varphi .
+\]
+证明 $u$ 是次调和的.
+\item 设 $Y\subset\C$ 开, $a\in\partial Y$, 且存在线段
+\[
+  S=\{\lambda a+(1-\lambda)b:0\le\lambda\le1\},\qquad b\ne a,
+\]
+使 $Y\cap S=\emptyset$. 证明 $a$ 是 $Y$ 的正则边界点.
+\end{exercises}

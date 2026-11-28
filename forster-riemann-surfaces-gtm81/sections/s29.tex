@@ -1,0 +1,510 @@
+% !TeX root = ../main.tex
+% 源: 印刷页 219--227; 第二 OCR: source/ocr_second/pages/p228.md 至 p236.md;
+%   独立见证: source/ocr_paddle/pages/p228.md 至 p236.md.
+% §29 全节译文; 编号对象 29.1--29.19, 习题 29.1--29.2 与原书一致.
+% 本节含 1 个交换图 (29.1(i)), 原书未编号, 用 tikzcd 重绘; 原书本节无带编号公式,
+%   29.9 中的 (*) 用 equation* 加 \tag*{(*)} 排印.
+% OCR 校正:
+%   (1) 29.1 中开邻域所在的空间作 $a\in X$ (paddle 误作 $a\in E$);
+%   (2) 29.9 中上闭链关系作 $f_i(x)=g_{ij}(x)f_j(x)$ (paddle 右侧误作 $f_i(x)$);
+%   (3) 29.13 中作 $\psi\colon(\eta,\xi)\mapsto\beta(\xi)$ (两份 OCR 均作 $\beta(\eta)$,
+%       但由 $\varphi-\psi\colon(\eta,\xi)\mapsto\delta(\eta)$ 应为 $\beta(\xi)$);
+%   (4) 29.15 条件 (i) 作 $Y\setminus Y'$ (第二 OCR 误作 $Y|Y'$);
+%   (5) 29.12 证明中 $V_k':=U_k$ (paddle 误作 $V_k:=U_k$);
+%   (6) 29.19 证明中 $i\in I$ (第二 OCR 误作 $i=I$);
+%   (7) 29.5 中 $g_{ij}$ 旁的竖线是 OCR 伪影, 已删.
+% 引用: (16.4)->par:16-4, (21.6)->par:21-6, (26.1)->thm:26-1, (14.12)->thm:14-12,
+%   (29.7)->thm:29-7, (29.11)->par:29-11, (29.12)->lem:29-12, (29.17)->cor:29-17;
+%   附录 B.11 (L. Schwartz 定理) 照原书保留.
+\section{线与向量丛}\label{sec:29}
+
+在流形上的许多分析问题中会出现如下情形: 对流形 $X$ 的每一点 $x$, 都联系着
+一个向量空间 $E_x$, 它以某种连续 (若 $X$ 是 Riemann 面, 则全纯) 的方式依赖于
+$x$. 这就引出了 $X$ 上向量丛的概念, 下面我们使之精确化.
+
+\begin{definition}\label{def:29-1}
+设 $E$ 与 $X$ 是拓扑空间, $p\colon E\to X$ 是连续映射. 又设每条纤维
+$E_x:=p^{-1}(x)$ 都具有 $\C$ 上 $n$ 维向量空间的结构. 若每一点 $a\in X$
+都有一个开邻域 $U$, 使得存在 $E_U:=p^{-1}(U)$ 到 $U\times\C^n$ 上的同胚 $h$,
+具有以下性质, 则称 $p\colon E\to X$ (或简记为 $E$) 为 $X$ 上秩为 $n$ 的
+\newterm{vector-bundle}{向量丛}{vector bundle}:
+\begingroup
+\let\item\mtstandarditem
+\begin{enumerate}[label=(\roman*)]
+  \item $h$ 是保纤维的, 即下图交换:
+    \begin{tikzcd}
+      E_U \arrow[rr, "h"] \arrow[dr, "p"'] & & U\times\C^n \arrow[dl, "\mathrm{pr}_1"] \\
+      & U &
+    \end{tikzcd}
+  \item 对每个 $x\in U$, 映射 $h\vert_{E_x}$ 是 $E_x$ 到 $\{x\}\times\C^n\cong\C^n$ 上的
+    向量空间同构.
+\end{enumerate}
+\endgroup
+\end{definition}
+
+映射 $h\colon E_U\to U\times\C^n$ 称为 $E$ 在 $U$ 上的
+\newterm{local-trivialization}{局部平凡化}{local trivialization}或
+\newterm{linear-chart}{线性坐标卡}{linear chart}. 若 $\mathfrak{U}=(U_i)_{i\in I}$ 是
+$X$ 的开覆盖, 而 $h_i\colon E_{U_i}\to U_i\times\C^n$ 都是局部平凡化, 则所有这些
+$h_i$ 组成的族称为 $E$ 的一个\newterm{atlas}{图册}{atlas}.
+
+\begin{definition}\label{def:29-2}
+若存在整体的线性平凡化 $h\colon E\to X\times\C^n$, 则称秩为 $n$ 的向量丛是
+\newterm{trivial-bundle}{平凡}{trivial}的.
+\end{definition}
+
+因此, 向量丛总是局部平凡的. 对局部性的考虑而言, 向量丛的概念并未带来任何
+新东西. 它只在处理整体问题时才起作用.
+
+\begin{definition}\label{def:29-3}
+\newterm{line-bundle}{线丛}{line bundle}是指秩为一的向量丛.
+\end{definition}
+
+\begin{theorem}\label{thm:29-4}
+设 $E\to X$ 是拓扑空间 $X$ 上秩为 $n$ 的向量丛,
+$h_i\colon E_{U_i}\to U_i\times\C^n$, $i\in I$, 是 $E$ 的图册. 则存在唯一的
+连续映射
+\[
+  g_{ij}\colon U_i\cap U_j\to\GL(n,\C),
+\]
+使得映射
+\[
+  \varphi_{ij}:=h_i\circ h_j^{-1}\colon
+  (U_i\cap U_j)\times\C^n\to(U_i\cap U_j)\times\C^n
+\]
+满足
+\[
+  \varphi_{ij}(x,t)=\bigl(x,g_{ij}(x)t\bigr)
+  \quad\text{对每个 } (x,t)\in(U_i\cap U_j)\times\C^n.
+\]
+在 $U_i\cap U_j\cap U_k$ 上有``上闭链关系''
+\[
+  g_{ij}g_{jk}=g_{ik}.
+\]
+\end{theorem}
+
+\textbf{记号.} 映射 $g_{ij}$ 称为
+\newterm{transition-function}{转移函数}{transition function}, 族 $(g_{ij})$
+称为与图册 $(h_i)$ 相伴的上闭链.
+
+\begin{proof}
+映射
+\[
+  \varphi_{ij}=h_i\circ h_j^{-1}\colon
+  (U_i\cap U_j)\times\C^n\to(U_i\cap U_j)\times\C^n
+\]
+是保纤维的同胚, 且限制在每条纤维上都是向量空间的同构. 因此对每个
+$x\in U_i\cap U_j$, 存在矩阵 $g_{ij}(x)\in\GL(n,\C)$ 使
+\[
+  \varphi_{ij}(x,t)=(x,g_{ij}(x)t).
+\]
+由于 $\varphi_{ij}$ 是同胚, 对应 $x\mapsto g_{ij}(x)$ 是连续的. 关系
+$g_{ij}g_{jk}=g_{ik}$ 由映射 $\varphi_{ij}$ 的相应关系推出.
+\end{proof}
+
+\begin{definition}\label{def:29-5}
+设 $X$ 是 Riemann 面, $E\to X$ 是 $X$ 上秩为 $n$ 的向量丛,
+\[
+  \mathfrak{A}=\{h_i\colon E_{U_i}\to U_i\times\C^n,\ i\in I\}
+\]
+是 $E$ 的图册. 若相伴的转移函数
+\[
+  g_{ij}\colon U_i\cap U_j\to\GL(n,\C)
+\]
+都是全纯的, 则称 $\mathfrak{A}$ 为
+\newterm{holomorphic-atlas}{全纯图册}{holomorphic atlas}.
+
+若 $\mathfrak{A}\cup\mathfrak{A}'$ 是全纯图册, 则称 $E$ 的两个图册
+$\mathfrak{A}$ 与 $\mathfrak{A}'$ 全纯相容. 容易验证, 图册的全纯相容性是
+一个等价关系. 全纯相容图册的等价类称为一个
+\newterm{holomorphic-linear-structure}{全纯线性结构}{holomorphic linear structure}.
+
+Riemann 面 $X$ 上的全纯向量丛是指向量丛 $E\to X$ 连同其上的一个全纯线性
+结构. 若全纯向量丛 $E\to X$ 的全纯线性结构包含一个仅由单个坐标卡
+$E\to X\times\C^n$ 组成的图册, 则称 $E$ 是
+\newterm{holomorphically-trivial}{全纯平凡}{holomorphically trivial}的.
+\end{definition}
+
+\mtnumberedrunin{上闭链}\label{par:29-6}
+设 $X$ 是 Riemann 面. 对 $X$ 中的开集 $U$, 用 $\GL(n,\mathcal{O}(U))$ 记系数
+属于 $\mathcal{O}(U)$ 的一切可逆 $n\times n$ 矩阵组成的群. 对 $V\subset U$ 有
+自然的限制映射 $\GL(n,\mathcal{O}(U))\to\GL(n,\mathcal{O}(V))$. 这定义了 $X$ 上
+一个群的层 $\GL(n,\mathcal{O})$, 它在 $n\ge2$ 时不是交换群. 若
+$\mathfrak{U}=(U_i)_{i\in I}$ 是 $X$ 的开覆盖, 则用
+$Z^1(\mathfrak{U},\GL(n,\mathcal{O}))$ 记取值于 $\GL(n,\mathcal{O})$ 的, 关于
+$\mathfrak{U}$ 的一切 1-上闭链组成的集合, 即满足
+\[
+  g_{ij}\in\GL(n,\mathcal{O}(U_i\cap U_j))
+\]
+与
+\[
+  g_{ij}g_{jk}=g_{ik}\quad\text{在 } U_i\cap U_j\cap U_k \text{ 上}
+\]
+对所有 $i,j,k\in I$ 成立的一切族 $(g_{ij})_{i,j\in I}$. 注意, 当 $n\ge2$ 时,
+$Z^1(\mathfrak{U},\GL(n,\mathcal{O}))$ 关于逐分量乘法不是群.
+
+若 $\mathfrak{A}$ 是 $X$ 上某向量丛的全纯图册, 则 $\mathfrak{A}$ 的转移函数族
+是取值于 $\GL(n,\mathcal{O})$ 的上闭链. 反之, 给定这样的上闭链, 也可以构造一个
+全纯向量丛. 下面我们证明这一点.
+
+\begin{theorem}\label{thm:29-7}
+设 $X$ 是 Riemann 面, $\mathfrak{U}=(U_i)_{i\in I}$ 是 $X$ 的开覆盖,
+$(g_{ij})\in Z^1(\mathfrak{U},\GL(n,\mathcal{O}))$. 则存在秩为 $n$ 的全纯向量丛
+$p\colon E\to X$ 以及 $E$ 的全纯图册
+\[
+  \bigl\{h_i\colon E_{U_i}\to U_i\times\C^n,\ i\in I\bigr\},
+\]
+其转移函数恰为给定的 $g_{ij}$.
+\end{theorem}
+
+\begin{proof}
+令
+\[
+  E':=\bigcup_{i\in I}U_i\times\C^n\times\{i\}\subset X\times\C^n\times I.
+\]
+赋予 $E'$ 由 $X\times\C^n\times I$ 诱导的拓扑, 其中 $I$ 取离散拓扑. 在
+$E'$ 上引入如下等价关系:
+\[
+  (x,t,i)\sim(x',t',j)\iff x=x'\ \text{且}\ t=g_{ij}(x)t'.
+\]
+由于上闭链关系 $g_{ij}g_{jk}=g_{ik}$, 容易验证这确实是等价关系. 令
+$E:=E'/\sim$ 带商拓扑, 并令 $\kappa\colon E'\to E$ 为标准的商映射. 由于
+该等价关系与投影 $E'\to X$ 相容, 诱导映射 $p\colon E\to X$ 是连续的.
+纤维 $p^{-1}(x)$ 具有 $\C$ 上 $n$ 维向量空间的自然结构. 此外
+\[
+  E_{U_i}=p^{-1}(U_i)=\kappa\bigl(U_i\times\C^n\times\{i\}\bigr),
+\]
+并且 $\kappa\vert_{U_i\times\C^n\times\{i\}}\colon U_i\times\C^n\times\{i\}\to E_{U_i}$ 是同胚. 现在可把局部平凡化
+$h_i\colon E_{U_i}\to U_i\times\C^n$ 定义为这些同胚的逆映射再复合以等同
+$U_i\times\C^n\times\{i\}\cong U_i\times\C^n$. 按构造, 图册 $(h_i)$ 的转移
+函数正是给定的 $g_{ij}$.
+\end{proof}
+
+\begin{definition}\label{def:29-8}
+设 $p\colon E\to X$ 是拓扑空间 $X$ 上的向量丛, $U$ 是 $X$ 的子集. $E$ 在 $U$ 上的
+截面是指满足 $p\circ f=\mathrm{id}_U$ 的连续映射 $f\colon U\to E$.
+\end{definition}
+
+条件 $p\circ f=\mathrm{id}_U$ 意味着, $f$ 给每一点 $x\in U$ 指定一个元素
+$f(x)\in E_x$. 若 $h_i\colon E_{U_i}\to U_i\times\C^n$ 是 $E$ 的局部平凡化,
+则可给截面 $f$ 联系唯一的连续函数 $f_i\colon U_i\cap U\to\C^n$, 使得
+\[
+  h_i(f(x))=(x,f_i(x))\quad\text{对每个 } x\in U_i\cap U.
+\]
+函数 $f_i$ 称为截面 $f$ 关于局部平凡化 $h_i$ 的
+\newterm{section-representation}{表示}{representation}.
+
+\begin{definition}\label{def:29-9}
+设 $p\colon E\to X$ 是 Riemann 面 $X$ 上秩为 $n$ 的全纯向量丛, 而
+$\{h_i\colon E_{U_i}\to U_i\times\C^n,\ i\in I\}$ 是 $E$ 上全纯线性结构的图册.
+开子集 $U\subset X$ 上的截面 $f\colon U\to E$ 称为全纯的, 若它关于每个局部
+平凡化 $h_i$ 的表示 $f_i$ 都是全纯映射 $f_i\colon U_i\cap U\to\C^n$. 当然,
+$f_i$ 应理解为 $U_i\cap U\to\C$ 的 $n$ 元全纯函数组.
+\end{definition}
+
+显然该定义与图册的选取无关. $E$ 在 $U$ 上的一切全纯截面组成的集合具有自然的
+向量空间结构, 我们记之为 $\mathcal{O}_E(U)$. 连同自然的限制映射, 就得到 $E$
+的全纯截面层 $\mathcal{O}_E$.
+
+设 $(g_{ij})\in Z^1(\mathfrak{U},\GL(n,\mathcal{O}))$ 是与图册 $\{h_i\}$ 相伴的
+上闭链. 截面 $f\in\mathcal{O}_E(U)$ 的表示 $f_i\colon U_i\cap U\to\C^n$ 满足
+关系
+\begin{equation*}\tag*{(*)}
+  f_i(x)=g_{ij}(x)f_j(x)\quad\text{对每个 } x\in U_i\cap U_j\cap U.
+\end{equation*}
+因此 $\mathcal{O}_E(U)$ 同构于满足 (*) 的一切族 $(f_i)_{i\in I}$ 组成的
+向量空间, 其中
+\[
+  f_i\in\mathcal{O}(U_i\cap U)^n.
+\]
+注意 $\mathcal{O}_E(U_i)$ 同构于 $\mathcal{O}(U_i)^n$. 若 $E$ 全纯平凡, 则
+层 $\mathcal{O}_E$ 同构于 $\mathcal{O}^n$.
+
+\mtnumberedrunin{全纯余切丛}\label{par:29-10}
+设 $X$ 是 Riemann 面, $(U_i,z_i)$, $i\in I$, 是由坐标邻域组成的覆盖. 在
+$U_i\cap U_j$ 上, 函数 $g_{ij}:=dz_j/dz_i$ 全纯且不为零. 于是族 $(g_{ij})$
+关于覆盖 $\mathfrak{U}=(U_i)_{i\in I}$ 定义了 $Z^1(\mathfrak{U},\mathcal{O}^*)$
+中的一个上闭链. 设 $T^*(X)$ 是与上闭链 $(g_{ij})$ 相伴的线丛. $T^*(X)$ 称为
+$X$ 的\newterm{holomorphic-cotangent-bundle}{全纯余切丛}{holomorphic cotangent bundle}
+或\newterm{canonical-line-bundle}{典范线丛}{canonical line bundle}. $T^*(X)$ 的
+全纯截面层同构于 $X$ 上全纯 1-形式的层 $\Omega$. 该同构可描述如下. 设
+$\omega\in\Omega(U)$. 则在 $U_i\cap U$ 上可写 $\omega=f_i\,dz_i$, 其中
+$f_i\in\mathcal{O}(U_i\cap U)$. 在 $U_i\cap U_j\cap U$ 上有
+$f_i=f_j\,dz_j/dz_i=g_{ij}f_j$. 于是族 $(f_i)$ 定义了 $T^*(X)$ 在 $U$ 上的
+一个全纯截面. 反之, 满足在 $U_i\cap U_j\cap U$ 上 $f_i=g_{ij}f_j$ 的一切全纯
+函数族 $(f_i)$, 其中 $f_i\in\mathcal{O}(U_i\cap U)$, 都给出 1-形式
+$\omega\in\Omega(U)$, 使在 $U_i\cap U$ 上 $\omega=f_i\,dz_i$.
+
+\mtnumberedrunin{除子的线丛}\label{par:29-11}
+设 $D$ 是 Riemann 面 $X$ 上的除子. 可以给 $D$ 联系一个全纯线丛 $E_D$, 使
+$E_D$ 的全纯截面层同构于 $-D$ 的亚纯倍数层 $\mathcal{O}_D$ (参看~\ref{par:16-4}). 存在 $X$ 的开覆盖 $\mathfrak{U}=(U_i)_{i\in I}$ 与亚纯
+函数 $\psi_i\in\mathcal{M}(U_i)$, 使得在 $U_i$ 上 $(\psi_i)=D$. 则
+\[
+  g_{ij}:=\frac{\psi_i}{\psi_j}\in\mathcal{O}^*(U_i\cap U_j),
+\]
+因为 $\psi_i$ 与 $\psi_j$ 在 $U_i\cap U_j$ 上有相同的零点与极点. 族 $g_{ij}$
+构成上闭链 $(g_{ij})\in Z^1(\mathfrak{U},\mathcal{O}^*)$. 设 $E_D$ 是对应于
+该上闭链的全纯线丛 (参看定理~\ref{thm:29-7}).
+
+设 $U$ 是 $X$ 中的开集, $f\in\mathcal{O}_D(U)$, 即在 $U$ 上 $(f)\ge-D$. 则存在
+全纯函数 $f_i\in\mathcal{O}(U_i\cap U)$, 使得在 $U_i\cap U$ 上 $f=f_i/\psi_i$.
+于是在任一交集 $U_i\cap U_j\cap U$ 上有
+\[
+  \frac{f_i}{\psi_i}=\frac{f_j}{\psi_j},\quad\text{从而 } f_i=g_{ij}f_j.
+\]
+故族 $(f_i)$ 定义了 $E_D$ 在 $U$ 上的全纯截面. 反之, $E_D$ 在 $U$ 上任一全纯
+截面都由全纯函数族 $(f_i)$ 给出, 其中 $f_i\in\mathcal{O}(U_i\cap U)$, 且
+$f_i=g_{ij}f_j$. 此时在 $U_i\cap U_j\cap U$ 上 $f_i/\psi_i=f_j/\psi_j$. 因此
+存在亚纯函数 $f\in\mathcal{M}(U)$, 使得对每个 $i\in I$ 在 $U_i\cap U$ 上
+$f=f_i/\psi_i$. 于是 $f\in\mathcal{O}_D(U)$.
+
+下面我们证明若干关于取值于向量丛全纯截面层的上同调的事实, 它们与我们在
+\S\ref{sec:14} 中对层 $\mathcal{O}$ 所做的工作类似. 为有所变化, 这次我们使用
+不同的方法.
+
+\begin{lemma}\label{lem:29-12}
+设 $X$ 是 Riemann 面, $E$ 是 $X$ 上的全纯向量丛, $Y$ 是 $X$ 的相对紧开子集.
+则对每个开子集 $Y_0\subset Y$, 限制映射
+$H^1(Y,\mathcal{O}_E)\to H^1(Y_0,\mathcal{O}_E)$ 是满射.
+\end{lemma}
+
+\begin{proof}
+存在有限多个开集 $U_i\subset X$, $i=1,\ldots,r$, 它们双全纯于 $\C$ 中的开集,
+且 $Y=U_1\cup\cdots\cup U_r$, 并对它们存在全纯线性坐标卡
+$h_i\colon E_{U_i}\to U_i\times\C^n$. 于是对每个开子集 $V\subset U_i$ 有
+\[
+  H^1(V,\mathcal{O}_E)\cong H^1(V,\mathcal{O})^n=0,
+\]
+参看定理~\ref{thm:26-1}. 令
+\[
+  Y_k:=Y_0\cup\bigcup_{i=1}^{k}U_i.
+\]
+显然只需证明映射
+\[
+  H^1(Y_k,\mathcal{O}_E)\to H^1(Y_{k-1},\mathcal{O}_E)
+\]
+对 $k=1,\ldots,r$ 都是满射. 固定 $k$, 并令
+\[
+  V_i:=U_i\cap Y_{k-1}\ \text{对 } i=1,\ldots,r,\qquad
+  V_i':=V_i\ \text{对 } i\neq k,\ \text{且 } V_k':=U_k.
+\]
+则 $\mathfrak{B}=(V_i)_{1\le i\le r}$ 是 $Y_{k-1}$ 的 Leray 覆盖, 而
+$\mathfrak{B}'=(V_i')_{1\le i\le r}$ 是 $Y_k$ 的 Leray 覆盖. 因此
+$Z^1(\mathfrak{B},\mathcal{O}_E)=Z^1(\mathfrak{B}',\mathcal{O}_E)$, 因为
+对每个 $i\neq j$ 有 $V_i\cap V_j=V_i'\cap V_j'$. 从而
+$H^1(\mathfrak{B}',\mathcal{O}_E)\to H^1(\mathfrak{B},\mathcal{O}_E)$ 是满射.
+\end{proof}
+
+\begin{theorem}\label{thm:29-13}
+设 $Y$ 是 Riemann 面 $X$ 的相对紧开子集, $E$ 是 $X$ 上的全纯向量丛. 则
+$H^1(Y,\mathcal{O}_E)$ 是有限维的.
+\end{theorem}
+
+\begin{proof}
+存在开集 $Y'$ 使 $Y\Subset Y'\Subset X$, 以及 $X$ 中的开集
+$V_i\Subset U_i$, $i=1,\ldots,r$, 具有以下性质:
+\begingroup
+\let\item\mtstandarditem
+\begin{enumerate}[label=(\roman*)]
+  \item $\bigcup_{i=1}^{r}V_i=Y$, $\bigcup_{i=1}^{r}U_i=Y'$.
+  \item 每个 $U_i$ 都双全纯于 $\C$ 的某个开子集.
+  \item 在每个 $U_i$ 上存在全纯线性坐标卡 $h_i\colon E_{U_i}\to U_i\times\C^n$.
+\end{enumerate}
+\endgroup
+
+现在 $\mathfrak{U}=(U_i)$ 与 $\mathfrak{B}=(V_i)$ 分别是 $Y'$ 与 $Y$ 关于层
+$\mathcal{O}_E$ 的 Leray 覆盖. 由引理~\ref{lem:29-12} 推出, 限制映射
+$H^1(\mathfrak{U},\mathcal{O}_E)\to H^1(\mathfrak{B},\mathcal{O}_E)$ 是满射.
+这意味着映射
+\[
+  \begin{array}{c}
+    \varphi\colon C^0(\mathfrak{B},\mathcal{O}_E)\times Z^1(\mathfrak{U},\mathcal{O}_E)
+    \to Z^1(\mathfrak{B},\mathcal{O}_E)\\
+    (\eta,\xi)\mapsto\delta(\eta)+\beta(\xi)
+  \end{array}
+\]
+是满射, 其中 $\beta$ 是限制映射
+$Z^1(\mathfrak{U},\mathcal{O}_E)\to Z^1(\mathfrak{B},\mathcal{O}_E)$.
+
+可把空间 $Z^1(\mathfrak{U},\mathcal{O}_E)$, $Z^1(\mathfrak{B},\mathcal{O}_E)$ 与
+$C^0(\mathfrak{B},\mathcal{O}_E)$ 作成 Fréchet 空间. 首先,
+$\mathcal{O}_E(U_i\cap U_j)\cong\mathcal{O}(U_i\cap U_j)^n$ 带紧子集上
+收敛的拓扑是 Fréchet 空间. 因此
+$C^1(\mathfrak{U},\mathcal{O}_E)=\prod_{i,j}\mathcal{O}_E(U_i\cap U_j)$ 带
+乘积拓扑也是. 容易看出 $Z^1(\mathfrak{U},\mathcal{O}_E)$ 是
+$C^1(\mathfrak{U},\mathcal{O}_E)$ 的闭子空间. 因此它同样是 Fréchet 空间.
+$Z^1(\mathfrak{B},\mathcal{O}_E)$ 与 $C^0(\mathfrak{B},\mathcal{O}_E)$ 上的
+拓扑类似地定义. 关于这些拓扑, 映射 $\delta\colon
+C^0(\mathfrak{B},\mathcal{O}_E)\to Z^1(\mathfrak{B},\mathcal{O}_E)$ 与
+$\beta\colon Z^1(\mathfrak{U},\mathcal{O}_E)\to Z^1(\mathfrak{B},\mathcal{O}_E)$
+都是连续的. 于是 Montel 定理蕴含 $\beta$ 甚至是紧的. 从而
+\[
+  \begin{array}{c}
+    \psi\colon C^0(\mathfrak{B},\mathcal{O}_E)\times Z^1(\mathfrak{U},\mathcal{O}_E)
+    \to Z^1(\mathfrak{B},\mathcal{O}_E)\\
+    (\eta,\xi)\mapsto\beta(\xi)
+  \end{array}
+\]
+也是紧的. 由 L. Schwartz 定理 (参看附录~\ref{appB:11}), 映射
+\[
+  \begin{array}{c}
+    \varphi-\psi\colon C^0(\mathfrak{B},\mathcal{O}_E)\times
+    Z^1(\mathfrak{U},\mathcal{O}_E)\to Z^1(\mathfrak{B},\mathcal{O}_E)\\
+    (\eta,\xi)\mapsto\delta\eta
+  \end{array}
+\]
+作为两个 Fréchet 空间之间一个满射连续线性算子与一个紧连续线性算子之差,
+具有有限余维的像. 然而 $\varphi-\psi$ 的像正是 $Z^1(\mathfrak{B},\mathcal{O}_E)$
+中一切上边界组成的向量空间 $B^1(\mathfrak{B},\mathcal{O}_E)$. 因此
+$H^1(Y,\mathcal{O}_E)\cong H^1(\mathfrak{B},\mathcal{O}_E)$ 是有限维的.
+\end{proof}
+
+\begin{corollary}\label{cor:29-14}
+设 $E$ 是紧 Riemann 面 $X$ 上的全纯向量丛. 则 $H^1(X,\mathcal{O}_E)$ 是
+有限维的.
+\end{corollary}
+
+\mtnumberedrunin{亚纯截面}\label{par:29-15}
+设 $E$ 是 Riemann 面 $X$ 上秩为 $n$ 的全纯向量丛. 设 $U\subset X$ 是开集, 在其上
+存在全纯线性坐标卡 $h\colon E_U\to U\times\C^n$, 并设 $a$ 是 $U$ 中的一点.
+截面 $f\in\mathcal{O}_E(U\setminus\{a\})$ 关于该坐标卡可由 $n$ 元全纯函数组
+$(f_1,\ldots,f_n)\in\mathcal{O}(U\setminus\{a\})^n$ 表示. 若所有 $f_j$ 在 $a$ 处
+或者有阶数不超过 $m$ 的极点, 或者有可去奇点, 并且至少有一个 $f_i$ 在 $a$ 处
+确有 $m$ 阶极点, 则称点 $a$ 为 $f$ 的 $m$ 阶极点. 该定义与 $a$ 处线性坐标卡
+的选取无关.
+
+$E$ 在开子集 $Y\subset X$ 上的
+\newterm{meromorphic-section}{亚纯截面}{meromorphic section}是指某个开子集
+$Y'\subset Y$ 上的全纯截面 $f\in\mathcal{O}_E(Y')$, 使得以下条件成立:
+\begingroup
+\let\item\mtstandarditem
+\begin{enumerate}[label=(\roman*)]
+  \item $Y\setminus Y'$ 是 $Y$ 的离散子集.
+  \item $f$ 在每一点 $a\in Y\setminus Y'$ 处有极点.
+\end{enumerate}
+\endgroup
+
+与定理~\ref{thm:14-12} 类似, 现在可以证明以下结论.
+
+\begin{theorem}\label{thm:29-16}
+设 $E$ 是 Riemann 面 $X$ 上的全纯向量丛, $Y$ 是 $X$ 的相对紧开子集. 则对任意
+给定的 $a\in Y$, 存在 $E$ 在 $Y$ 上的亚纯截面, 它在 $a$ 处有极点, 且在
+$Y\setminus\{a\}$ 上全纯.
+\end{theorem}
+
+\begin{corollary}\label{cor:29-17}
+紧 Riemann 面上每个全纯向量丛都有一个不恒为零的整体亚纯截面.
+\end{corollary}
+
+\mtnumberedrunin{线丛与除子}\label{par:29-18}
+设 $E$ 是 Riemann 面 $X$ 上的全纯线丛, $\psi$ 是 $E$ 的一个不恒为零的整体
+亚纯截面. 则 $\psi$ 的除子 $D$ 是良定义的. 对 $a\in X$, 用 $D(a)$ 记 $\psi$
+相对于 $E$ 在 $a$ 的某邻域上的全纯线性坐标卡的阶. 该阶与坐标卡的选取无关.
+现在断言: $E$ 的全纯截面层 $\mathcal{O}_E$ 同构于 $-D$ 的亚纯倍数层
+$\mathcal{O}_D$. 事实上, 若 $f\in\mathcal{M}(U)$ 且在 $U$ 上 $(f)\ge-D$, 则
+$f\psi$ 是 $E$ 在 $U$ 上的全纯截面. 反之, 对每个截面
+$\varphi\in\mathcal{O}_E(U)$, 商 $f=\varphi/\psi$ 是 $\mathcal{M}(U)$ 中
+良定义的亚纯函数, 且在 $U$ 上 $(f)\ge-D$.
+
+在某种意义上, 这可以看作~\ref{par:29-11} 的逆.
+
+现在我们可以把紧 Riemann 面的 Picard 群解释为上同调群. 回忆 (参看~\ref{par:21-6}), 紧 Riemann 面 $X$ 的 Picard 群定义为
+\[
+  \operatorname{Pic}(X)=\operatorname{Div}(X)/\operatorname{Div}_P(X).
+\]
+
+\begin{theorem}\label{thm:29-19}
+设 $X$ 是紧 Riemann 面. 则存在群的自然同构
+\[
+  H^1(X,\mathcal{O}^*)\simeq\operatorname{Pic}(X).
+\]
+\end{theorem}
+
+\begin{proof}
+(a) 如下定义映射 $\alpha\colon H^1(X,\mathcal{O}^*)\to\operatorname{Pic}(X)$.
+设 $\xi\in H^1(X,\mathcal{O}^*)$ 由关于某个开覆盖 $\mathfrak{U}=(U_i)_{i\in I}$
+的上闭链 $(g_{ij})\in Z^1(\mathfrak{U},\mathcal{O}^*)$ 代表. 由定理~\ref{thm:29-7}, 存在与该上闭链相伴的线丛 $E\to X$. 于是由推论~\ref{cor:29-17}, $E$ 有不平凡的亚纯截面 $f$. 该截面由一族亚纯函数
+$f_i\in\mathcal{M}(U_i)$, $i\in I$, 给出, 它们满足
+\[
+  f_i=g_{ij}f_j\quad\text{在 } U_i\cap U_j \text{ 上}.
+\]
+由于 $f$ 不恒为零, 实际上对每个 $i\in I$ 都有 $f_i\in\mathcal{M}^*(U_i)$.
+设 $D$ 是 $f$ 的除子, 即
+\[
+  D(x)=\operatorname{ord}_x(f_i)\quad\text{若 } x\in U_i.
+\]
+显然这与满足 $x\in U_i$ 的 $i$ 的选取无关. 现在定义
+\[
+  \alpha(\xi):=D\bmod\operatorname{Div}_P(X).
+\]
+为使 $\alpha$ 良定义, 该定义必须与所作的种种选取无关. 例如, 设
+\[
+  g_{ij}=f_i/f_j=\tilde f_i/\tilde f_j,
+\]
+其中 $f_i,\tilde f_i\in\mathcal{M}^*(U_i)$. 则 $f_i/\tilde f_i=
+f_j/\tilde f_j$ 在 $U_i\cap U_j$ 上成立. 于是 $f_i/\tilde f_i$ 拼合起来定义了
+整体的亚纯函数 $\varphi\in\mathcal{M}^*(X)$. 若 $D$ 与 $\tilde D$ 分别是
+$f=(f_i)_{i\in I}$ 与 $\tilde f=(\tilde f_i)_{i\in I}$ 的除子, 则
+\[
+  \tilde D=D+(\varphi),
+\]
+从而 $D$ 与 $\tilde D$ 仅相差一个主除子. 至于 $\alpha(\xi)$ 也与代表 $\xi$ 的
+上闭链 $(g_{ij})$ 的选取无关, 我们留给读者证明. 容易看出 $\alpha$ 是群同态.
+
+(b) $\alpha$ 的满射性由~\ref{par:29-11} 推出. 为证单射性, 须证明: 若
+\[
+  g_{ij}=f_i/f_j,\quad f_i\in\mathcal{M}^*(U_i),
+\]
+且族 $(f_i)_{i\in I}$ 的除子是主除子, 则上闭链 $(g_{ij})$ 属于
+$B^1(\mathfrak{U},\mathcal{O}^*)$. 事实上, 设 $\varphi\in\mathcal{M}^*(X)$ 是
+与族 $(f_i)_{i\in I}$ 有相同除子的亚纯函数. 则
+\[
+  g_i:=\frac{f_i}{\varphi}\in\mathcal{O}^*(U_i),
+\]
+且 $g_{ij}=g_i/g_j$. 因此 $(g_{ij})\in B^1(\mathfrak{U},\mathcal{O}^*)$.
+\end{proof}
+
+\begin{exercises}
+\item 设 $X$ 是 Riemann 面, $\pi\colon E\to X$ 是 $X$ 上秩为 $n$ 的全纯向量丛.
+秩为 $k$ 的\newterm{subbundle}{全纯子丛}{holomorphic subbundle} $F\subset E$
+是指满足以下条件的子集: 对每个 $x\in X$, 存在 $E$ 的全纯局部平凡化
+\[
+  h\colon E_U\to U\times\C^n,\quad E_U=\pi^{-1}(U),
+\]
+其中 $x\in U$, 使得
+\[
+  h(F_U)=U\times(\C^k\times 0),
+\]
+这里 $F_U=E_U\cap F$.
+
+(a) 设 $f\colon X\to E$ 是 $E$ 的一个处处不为零的全纯截面. 对 $x\in X$ 定义
+$F_x:=\C\cdot f(x)\subset E_x$. 证明
+\[
+  F:=\bigcup_{x\in X}F_x\subset E
+\]
+是 $E$ 的秩为 1 的全纯子丛.
+
+(b) 设 $f$ 是 $E$ 在 $X$ 上的亚纯截面. 证明: 存在唯一的秩为 1 的子丛
+$F\subset E$, 使 $f$ 是 $F$ 的亚纯截面.
+
+\item 设 $L\to X$ 是紧 Riemann 面 $X$ 上的线丛. 线丛 $L$ 的
+\newterm{degree-of-line-bundle}{次数}{degree}定义为
+$\deg(L):=\deg(D)$, 其中 $D$ 是 $L$ 在 $X$ 上某个亚纯截面 $s$ 的除子.
+
+(a) 证明 $\deg L$ 是良定义的, 即它不依赖于亚纯截面 $s$ 的选取.
+
+(b) 在 $\PP^1$ 上, 设覆盖 $\mathfrak{U}=(U_1,U_2)$ 由
+\[
+  U_1:=\{z\in\C:|z|<1+\varepsilon\},\quad
+  U_2:=\{z\in\PP^1:|z|>1-\varepsilon\},\quad 0<\varepsilon<1
+\]
+给出. 设 $L$ 是 $\PP^1$ 上由某个给定的转移函数
+\[
+  g_{12}\colon U_1\cap U_2\to\C^*
+\]
+定义的全纯线丛. 证明
+\[
+  \deg L=\frac{1}{2\pi i}\int_{|z|=1}\frac{g_{12}'(z)}{g_{12}(z)}\,dz.
+\]
+[提示: 先考虑特殊情形 $g_{12}(z)=z^k$.]
+\end{exercises}

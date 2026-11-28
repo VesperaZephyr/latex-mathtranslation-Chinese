@@ -1,0 +1,380 @@
+% !TeX root = ../main.tex
+% 源: 印刷页 190--195; 第二 OCR: source/ocr_second/pages/p199.md 至 p204.md.
+% 独立见证: source/ocr_paddle/pages/p199.md 至 p204.md; 疑义处核对原书 PDF 文本层.
+% 定理类编号 24.1--24.10、习题 24.1--24.2 与原书一致.
+% 本节无插图. 原书 (*) 用 equation* 加 \tag* 排印; 24.9 证明中的 (1), (2) 用 equation,
+%   因本节仅此两处带编号公式, 显示为 (1), (2), 与原书一致.
+% §22 已合稿, 文中对 (22.4) 的引用使用 \ref{cor:22-4}; (13.3) 引 \ref{cor:13-3}.
+% OCR 校正: 24.8(b) 与 24.9 证明中的 "rho_z(zeta-z)" 应为 "rho_epsilon(zeta-z)" (PDF 证实);
+%   24.8 与 24.9 证明中卷积分号被 OCR 成 "\prod_{|zeta|<epsilon}", 已还原为 \iint;
+%   24.9 证明 (1) 的积分区域 "tilde U(epsilon)" 应为 "U^{(epsilon)}";
+%   24.8 中 "D^2" 应为 "D^alpha"; 24.6 首式 OCR 多余的左竖线已删;
+%   习题 24.1 的 "D^x"、"x_1, x_2"、"G'" 应分别为 "D^alpha"、"alpha_1, alpha_2"、"D'".
+\section{Weyl 引理}\label{sec:24}
+
+本节引入\newterm{distribution}{分布}{distribution}的概念. 这些是%
+\newterm{generalized-function}{广义函数}{generalized function}. 在分布类中, 求导不受任何限制.
+因此可以在分布意义下考虑微分方程的解. 现在%
+\newterm{weyl-lemma}{Weyl 引理}{Weyl's Lemma}断言, 对 Laplace 方程
+$\Delta u=0$ 而言两类解是相同的, 即每个调和分布都是通常意义下的光滑函数, 并且满足
+Laplace 方程.
+
+\mtnumberedrunin{}\label{par:24-1}
+设 $X$ 是复平面中的开子集. 回忆 $\mathcal{E}(X)$ 表示所有无穷次可微 (关于实坐标) 的
+函数 $f\colon X\to\C$ 构成的向量空间. 这种函数的\emph{支集}, 记作 $\Supp(f)$,
+是指集合 $\{x\in X: f(x)\ne0\}$ 在 $X$ 中的闭包. 令
+\[
+  \mathcal{D}(X):=\{f\in\mathcal{E}(X): \Supp(f) \text{ 在 } X \text{ 中紧}\}.
+\]
+在向量空间 $\mathcal{D}(X)$ 中引入如下收敛概念. $\mathcal{D}(X)$ 中的函数序列
+$(f_\nu)_{\nu\in\N}$ 收敛于函数 $f\in\mathcal{D}(X)$, 记作
+$f_\nu\xrightarrow{\mathscr{D}}f$, 是指:
+\begingroup
+\let\item\mtstandarditem
+\begin{enumerate}[label=(\roman*)]
+  \item 存在紧子集 $K\subset X$, 使得 $\Supp(f)\subset K$, 且对每个
+    $\nu\in\N$ 都有 $\Supp(f_\nu)\subset K$.
+  \item 对每个 $\alpha=(\alpha_1,\alpha_2)\in\N^2$, 序列 $D^\alpha f_\nu$ 在 $K$ 上
+    一致收敛于 $D^\alpha f$, 其中 $D^\alpha$ 表示微分算子
+    \[
+      D^\alpha=\frac{\partial^{\alpha_1+\alpha_2}}
+        {\partial x^{\alpha_1}\partial y^{\alpha_2}}.
+    \]
+\end{enumerate}
+\endgroup
+因此 $\mathcal{D}(X)$ 中的收敛是比函数序列的逐点收敛或一致收敛都强得多的条件.
+
+\mtnumberedrunin{定义}\label{def:24-2}
+设 $X\subset\C$ 是开集. $X$ 上的\emph{分布}是指连续线性映射
+\[
+  T\colon\mathcal{D}(X)\to\C,\qquad f\mapsto T[f].
+\]
+称 $T$ 连续, 是指若 $f_\nu\xrightarrow{\mathscr{D}}f$, 则 $T[f_\nu]\to T[f]$,
+这里后一收敛是复数序列的收敛. 用 $\mathcal{D}'(X)$ 记 $X$ 上所有分布构成的
+向量空间.
+
+\mtnumberedheading{例}\label{ex:24-3}
+\begingroup
+\let\item\mtstandarditem
+\begin{enumerate}[label=(\alph*)]
+  \item 对每个连续函数 $h\in\mathcal{C}(X)$, 如下对应一个分布
+    $T_h\in\mathcal{D}'(X)$. 对 $f\in\mathcal{D}(X)$ 令
+    \[
+      T_h[f]:=\iint_X h(z)f(z)\,dx\,dy,\qquad \text{其中 } z=x+iy.
+    \]
+    显然映射 $f\mapsto T_h[f]$ 是线性连续的. 若 $h_1,h_2\in\mathcal{C}(X)$, 且对每个
+    $f\in\mathcal{D}(X)$ 都有 $T_{h_1}[f]=T_{h_2}[f]$, 则 $h_1=h_2$.
+    因此 (线性) 映射
+    \[
+      \mathcal{C}(X)\to\mathcal{D}'(X),\qquad h\mapsto T_h
+    \]
+    是单射, 于是可以把 $X$ 上的连续函数与其相伴的分布等同起来.
+  \item 设 $a\in X$. 对 $f\in\mathcal{D}(X)$ 令
+    \[
+      \delta_a[f]:=f(a).
+    \]
+    这定义了分布 $\delta_a\in\mathcal{D}'(X)$, 它称为点 $a$ 处的%
+    \newterm{dirac-delta}{Dirac delta 分布}{Dirac delta distribution}.
+    与例 (a) 不同, 这个分布不能由函数表示.
+\end{enumerate}
+\endgroup
+
+\mtnumberedrunin{分布的微分}\label{par:24-4}
+设 $h\in\mathcal{E}(X)$ 而 $f\in\mathcal{D}(X)$. 则对每个
+$\alpha=(\alpha_1,\alpha_2)\in\N^2$,
+\[
+  \iint_X h(z)D^\alpha f(z)\,dx\,dy
+  =(-1)^{\alpha_1+\alpha_2}\iint_X f(z)D^\alpha h(z)\,dx\,dy.
+\]
+这可通过分部积分 $(\alpha_1+\alpha_2)$ 次, 并注意由于 $f$ 具有紧支集, 所有边界上的
+积分都为零来证明.
+
+于是, 采用例~\ref{ex:24-3}(a) 的记号,
+\[
+  T_{D^\alpha h}[f]=(-1)^{|\alpha|}T_h[D^\alpha f],
+  \qquad\text{其中 } |\alpha|:=\alpha_1+\alpha_2.
+\]
+这启发了如下定义. 对 $T\in\mathcal{D}'(X)$ 令
+\[
+  (D^\alpha T)[f]:=(-1)^{|\alpha|}T[D^\alpha f]
+  \qquad\text{对每个 } f\in\mathcal{D}(X).
+\]
+由于 $f_\nu\xrightarrow{\mathscr{D}}f$ 蕴含
+$D^\alpha f_\nu\xrightarrow{\mathscr{D}}D^\alpha f$, 映射
+$D^\alpha T\colon\mathcal{D}(X)\to\C$ 连续, 即 $D^\alpha T\in\mathcal{D}'(X)$.
+这表明对可微函数而言, 通常意义下的导数与分布意义下的导数是相同的.
+
+\begin{lemma}\label{lem:24-5}
+给定开子集 $X\subset\C$, 紧子集 $K\subset X$ 以及开区间 $I\subset\R$. 设
+$g\colon X\times I\to\C$ 是无穷次 (实) 可微函数, 且
+$\Supp(g)\subset K\times I$, 又设 $T$ 是 $X$ 上的分布. 则函数
+$t\mapsto T_z[g(z,t)]$ 在 $I$ 上无穷次可微, 并且
+\begin{equation*}\tag*{(*)}\label{eq:24-star1}
+  \frac{d}{dt}T_z[g(z,t)]
+  =T_z\Bigl[\frac{\partial g(z,t)}{\partial t}\Bigr].
+\end{equation*}
+\end{lemma}
+
+下标 $z$ 表示 $T$ 把 $g(z,t)$ 看作 $z$ 的函数来作用, 而把 $t$ 看作参数. 因此,
+把分布作用于含参数的函数与对该参数求导这两种运算可以交换.
+
+\begin{proof}
+只需证明 (*), 因为反复应用这一结果即可得到关于 $t$ 的无穷次可微性. 由于 $T$ 是线性的,
+\[
+  \begin{aligned}
+    \frac{d}{dt}T_z[g(z,t)]
+    &=\lim_{h\to0}\frac{1}{h}
+      \bigl(T_z[g(z,t+h)]-T_z[g(z,t)]\bigr)\\
+    &=\lim_{h\to0}T_z\Bigl[\frac{g(z,t+h)-g(z,t)}{h}\Bigr].
+  \end{aligned}
+\]
+对固定的 $t\in I$ 与充分小的 $h\in\R^*$, 令
+\[
+  f_h(z):=\frac{1}{h}\bigl(g(z,t+h)-g(z,t)\bigr).
+\]
+则 $f_h\in\mathcal{D}(X)$, 且
+\[
+  f_h\xrightarrow{\mathscr{D}}\frac{\partial g(\cdot,t)}{\partial t}
+  \qquad\text{当 } h\to0.
+\]
+因此, 由 $T$ 的连续性,
+\[
+  \lim_{h\to0}T[f_h]
+  =T_z\Bigl[\frac{\partial g(z,t)}{\partial t}\Bigr].
+\]
+\end{proof}
+
+下一个引理断言, 把分布作用于含参数的函数这一运算, 可以与该参数上的积分交换.
+
+\begin{lemma}\label{lem:24-6}
+设 $X,Y$ 是 $\C$ 的开子集, $K\subset X$, $L\subset Y$ 是紧子集. 又设
+$g\colon X\times Y\to\C$ 是无穷次 (实) 可微函数, 且 $\Supp(g)\subset K\times L$.
+则对 $X$ 上的任意分布 $T$,
+\[
+  T_z\Bigl[\iint_Y g(z,\zeta)\,d\xi\,d\eta\Bigr]
+  =\iint_Y T_z[g(z,\zeta)]\,d\xi\,d\eta,\qquad \zeta=\xi+i\eta.
+\]
+\end{lemma}
+
+\begin{proof}
+由引理~\ref{lem:24-5} 推出 $T_z[g(z,\zeta)]$ 关于 $\zeta=\xi+i\eta$ 无穷次可微.
+因此右端的积分有定义. 设 $R\subset\C$ 是包含 $L$ 的, 边平行于坐标轴的矩形. 则函数
+$g(z,\zeta)$ 可以零延拓到 $K\times R$. 对每个整数 $n>0$, 把各边 $n$ 等分, 将 $R$
+分成 $n^2$ 个子矩形 $R_{n\nu}$, $\nu=1,\ldots,n^2$. 在每个 $R_{n\nu}$ 中选取一点
+$\zeta_{n\nu}$. 设 $F$ 是 $R$ 的面积. 则 Riemann 和
+\[
+  G_n(z):=\frac{F}{n^2}\sum_{\nu=1}^{n^2}g(z,\zeta_{n\nu})
+\]
+当 $n\to\infty$ 时收敛于积分 $\iint_Y g(z,\zeta)\,d\xi\,d\eta$. 由于对每个 $n$ 都有
+$\Supp(G_n)\subset K$,
+\[
+  G_n\xrightarrow{\mathscr{D}}\iint_Y g(\cdot,\zeta)\,d\xi\,d\eta
+  \qquad\text{当 } n\to\infty.
+\]
+于是由 $T$ 的连续性推出
+\[
+  T_z\Bigl[\iint_Y g(z,\zeta)\,d\xi\,d\eta\Bigr]
+  =\lim_{n\to\infty}T[G_n]
+  =\iint_Y T_z[g(z,\zeta)]\,d\xi\,d\eta.
+\]
+\end{proof}
+
+\mtnumberedrunin{函数的光滑化}\label{par:24-7}
+选取函数 $\rho\in\mathcal{D}(\C)$, 它具有以下性质:
+\begingroup
+\let\item\mtstandarditem
+\begin{enumerate}[label=(\roman*)]
+  \item $\Supp(\rho)\subset\{z\in\C: |z|<1\}$.
+  \item $\rho$ 在旋转下不变, 即对每个 $z\in\C$ 都有 $\rho(z)=\rho(|z|)$.
+  \item $\iint_\C\rho(x+iy)\,dx\,dy=1$.
+\end{enumerate}
+\endgroup
+
+对 $\varepsilon>0$ 与 $z\in\C$ 令
+\[
+  \rho_\varepsilon(z):=\frac{1}{\varepsilon^2}\rho\Bigl(\frac{z}{\varepsilon}\Bigr).
+\]
+则 $\Supp(\rho_\varepsilon)\subset\{z\in\C: |z|<\varepsilon\}$, 且
+\[
+  \iint_\C\rho_\varepsilon(x+iy)\,dx\,dy=1.
+\]
+用 $D(z,\varepsilon)$ 记以 $z$ 为中心, $\varepsilon$ 为半径的开圆盘, 而
+$\bar D(z,\varepsilon)$ 记其闭包.
+
+若 $V\subset\C$ 是开集, 则
+\[
+  V^{(\varepsilon)}:=\{z\in V: \bar D(z,\varepsilon)\subset V\}
+\]
+也是开集.
+
+给定连续函数 $f\colon V\to\C$, 如下定义新函数
+$\mathrm{sm}_\varepsilon f\colon V^{(\varepsilon)}\to\C$:
+\[
+  (\mathrm{sm}_\varepsilon f)(z)
+  :=\iint_V\rho_\varepsilon(z-\zeta)f(\zeta)\,d\xi\,d\eta,
+  \qquad \zeta=\xi+i\eta.
+\]
+显然 $\mathrm{sm}_\varepsilon f\in\mathcal{E}(V^{(\varepsilon)})$, 因为可以在积分号下求导.
+函数 $\mathrm{sm}_\varepsilon f$ 称为 $f$ 的%
+\newterm{smoothing}{光滑化}{smoothing}.
+
+\begin{freeremark}
+自然, 这个定义依赖于函数 $\rho$ 的选取.
+\end{freeremark}
+
+\begin{lemma}\label{lem:24-8}
+设 $V\subset\C$ 是开集, $f\in\mathcal{E}(V)$ 且 $\varepsilon>0$.
+\begingroup
+\let\item\mtstandarditem
+\begin{enumerate}[label=(\alph*)]
+  \item 对每个 $\alpha\in\N^2$,
+    \[
+      D^\alpha(\mathrm{sm}_\varepsilon f)
+      =\mathrm{sm}_\varepsilon(D^\alpha f).
+    \]
+  \item 若 $z\in V^{(\varepsilon)}$ 且 $f$ 在 $D(z,\varepsilon)$ 上调和, 则
+    \[
+      (\mathrm{sm}_\varepsilon f)(z)=f(z).
+    \]
+\end{enumerate}
+\endgroup
+\end{lemma}
+
+\begin{proof}
+(a) 对 $z\in V^{(\varepsilon)}$, 作积分变量替换得
+\[
+  (\mathrm{sm}_\varepsilon f)(z)
+  =\iint_{|\zeta|<\varepsilon}\rho_\varepsilon(\zeta)f(z+\zeta)\,d\xi\,d\eta.
+\]
+于是
+\[
+  \begin{aligned}
+    D^\alpha(\mathrm{sm}_\varepsilon f)(z)
+    &=\iint_{|\zeta|<\varepsilon}\rho_\varepsilon(\zeta)
+      D^\alpha f(z+\zeta)\,d\xi\,d\eta\\
+    &=\iint_V\rho_\varepsilon(z-\zeta)D^\alpha f(\zeta)\,d\xi\,d\eta
+    =\mathrm{sm}_\varepsilon(D^\alpha f)(z).
+  \end{aligned}
+\]
+
+(b) 若 $f$ 在 $D(z,\varepsilon)$ 上调和, 则对每个 $r\in[0,\varepsilon[$ 它满足
+平均值原理~\ref{cor:22-4}
+\[
+  f(z)=\frac{1}{2\pi}\int_0^{2\pi}f(z+re^{i\theta})\,d\theta.
+\]
+于是
+\[
+  \begin{aligned}
+    (\mathrm{sm}_\varepsilon f)(z)
+    &=\iint_{|\zeta|<\varepsilon}\rho_\varepsilon(\zeta)f(z+\zeta)\,d\xi\,d\eta\\
+    &=\int\limits_{\substack{0\le r\le\varepsilon\\ 0\le\theta\le2\pi}}
+      \rho_\varepsilon(r)f(z+re^{i\theta})r\,dr\,d\theta\\
+    &=\int_0^\varepsilon\rho_\varepsilon(r)r\,dr\cdot2\pi f(z)=f(z),
+  \end{aligned}
+\]
+因为
+\[
+  1=\iint_\C\rho_\varepsilon(\xi+i\eta)\,d\xi\,d\eta
+  =2\pi\int_0^\varepsilon\rho_\varepsilon(r)r\,dr.
+\]
+\end{proof}
+
+\begin{theorem}[Weyl 引理]\label{thm:24-9}
+设 $U$ 是 $\C$ 中的开集, $T$ 是 $U$ 上的分布且 $\Delta T=0$. 则 $T$ 是光滑函数.
+
+换言之, 若 $T\colon\mathcal{D}(U)\to\C$ 是线性泛函, 使得对每个
+$\varphi\in\mathcal{D}(U)$ 都有 $T[\Delta\varphi]=0$, 则存在函数
+$h\in\mathcal{E}(U)$, $\Delta h=0$, 使得
+\[
+  T[f]=\iint_U h(z)f(z)\,dx\,dy\qquad\text{对每个 } f\in\mathcal{D}(U).
+\]
+\end{theorem}
+
+\begin{proof}
+设 $\varepsilon>0$ 任意. 对 $z\in U^{(\varepsilon)}$, 函数
+$\zeta\mapsto\rho_\varepsilon(\zeta-z)$ 在 $U$ 中具有紧支集. 因此
+\[
+  h(z):=T_\zeta[\rho_\varepsilon(\zeta-z)]
+\]
+有定义. 由引理~\ref{lem:24-5}, 函数 $z\mapsto h(z)$ 属于
+$\mathcal{E}(U^{(\varepsilon)})$. 显然只需证明: 对每个满足
+$\Supp(f)\subset U^{(\varepsilon)}$ 的函数 $f\in\mathcal{D}(\C)$, 都有
+\begin{equation}\label{eq:24-1}
+  T[f]=\iint_{U^{(\varepsilon)}}h(z)f(z)\,dx\,dy.
+\end{equation}
+函数 $\mathrm{sm}_\varepsilon f$ 在 $U$ 中具有紧支集, 且由引理~\ref{lem:24-6} 有
+\begin{equation}\label{eq:24-2}
+  \begin{aligned}
+    T[\mathrm{sm}_\varepsilon f]
+    &=T_\zeta\Bigl[\iint_U\rho_\varepsilon(\zeta-z)f(z)\,dx\,dy\Bigr]\\
+    &=\iint_{U^{(\varepsilon)}}h(z)f(z)\,dx\,dy.
+  \end{aligned}
+\end{equation}
+由推论~\ref{cor:13-3} 存在函数 $\psi\in\mathcal{E}(\C)$ 使 $\Delta\psi=f$.
+函数 $\psi$ 在 $V:=\C\setminus\Supp(f)$ 上调和. 于是由引理~\ref{lem:24-8}(b)
+\[
+  \psi=\mathrm{sm}_\varepsilon\psi\qquad\text{在 } V^{(\varepsilon)} \text{ 上}.
+\]
+因此 $\varphi:=\psi-\mathrm{sm}_\varepsilon\psi$ 在 $U$ 中具有紧支集, 且由引理~\ref{lem:24-8}(a) 满足
+\[
+  \Delta\varphi
+  =\Delta(\psi-\mathrm{sm}_\varepsilon\psi)
+  =\Delta\psi-\mathrm{sm}_\varepsilon\Delta\psi
+  =f-\mathrm{sm}_\varepsilon f.
+\]
+由于 $\Delta T=0$, 有 $T[\Delta\varphi]=0$. 于是
+\[
+  T[f]=T[\mathrm{sm}_\varepsilon f+\Delta\varphi]
+  =T[\mathrm{sm}_\varepsilon f].
+\]
+把它与 \eqref{eq:24-2} 结合即得 \eqref{eq:24-1}.
+\end{proof}
+
+\begin{corollary}\label{cor:24-10}
+设 $T$ 是开集 $U\subset\C$ 上的分布, 且
+$(\partial T/\partial\bar z)=0$. 则 $T$ 是 $U$ 上的全纯函数.
+\end{corollary}
+
+\begin{proof}
+由于 $(\partial T/\partial\bar z)=0$,
+\[
+  \Delta T=4\frac{\partial}{\partial z}
+  \Bigl(\frac{\partial}{\partial\bar z}T\Bigr)=0.
+\]
+于是由定理~\ref{thm:24-9} 得 $T\in\mathcal{E}(U)$. 因为
+$(\partial T/\partial\bar z)=0$, $T$ 是全纯的.
+\end{proof}
+
+\begin{freeremark}
+这里对平面情形给出的 Weyl 引理的证明, 几乎逐字照搬即可用于 $\R^n$ 上的调和函数.
+但 Weyl 引理只是一般流形上椭圆微分算子正则性定理的特例, 参看~\cite{ref35}, \cite{ref43}.
+\end{freeremark}
+
+\begin{exercises}
+\item 设 $X$ 是 $\C$ 的开子集, $T_\nu\in\mathcal{D}'(X)$, $\nu\in\N$, 是 $X$ 中的
+一列分布. 若
+\[
+  T_\nu[\varphi]\to T[\varphi]\qquad\text{对每个 } \varphi\in\mathcal{D}(X),
+\]
+则称序列 $(T_\nu)_{\nu\in\N}$ 收敛于分布 $T\in\mathcal{D}'(X)$.
+记作 $T_\nu\xrightarrow{\mathscr{D}'}T$. 证明: 若
+$T_\nu\xrightarrow{\mathscr{D}'}T$, 则
+\[
+  D^\alpha T_\nu\xrightarrow{\mathscr{D}'}D^\alpha T
+\]
+对每个微分算子
+\[
+  D^\alpha=\Bigl(\frac{\partial}{\partial x}\Bigr)^{\alpha_1}
+  \Bigl(\frac{\partial}{\partial y}\Bigr)^{\alpha_2}
+\]
+都成立.
+
+\item 设 $Y\subset\C$ 是开集. 若
+\[
+  \iint_Y f_\nu\varphi\,dx\,dy\to\iint_Y f\varphi\,dx\,dy
+  \qquad\text{对每个 } \varphi\in\mathcal{D}(X),
+\]
+则称连续函数序列 $f_\nu\colon Y\to\C$ 弱收敛于连续函数 $f\colon Y\to\C$.
+证明: 若所有 $f_\nu$ 都是调和 (相应地全纯) 的, 且弱收敛于 $f$, 则 $f$
+也是调和 (相应地全纯) 的.
+\end{exercises}

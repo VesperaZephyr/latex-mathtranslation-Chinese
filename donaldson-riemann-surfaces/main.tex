@@ -1,0 +1,96 @@
+% !TeX program = xelatex
+\documentclass[
+  BookTitleCN={Riemann 面},
+  BookTitleEN={Riemann Surfaces},
+  OriginalAuthor={S. K. Donaldson},
+  OriginalEdition={First Edition},
+  OriginalPublisher={Oxford University Press},
+  OriginalYear={2011},
+  Translator={WorkBuddy},
+  ModelUsed={Claude Opus 4.6},
+  TranslationDate={20 Nov 2026},
+  BibStyle=authoryear
+]{mathtranslation}
+
+\addbibresource{references.bib}
+
+% ---- 编号重映射：匹配原书 ----
+% 定理类：全书连续编号（章内不重置，无章号前缀），如 Theorem 1, Proposition 30
+\counterwithout{theorem}{section}
+\counterwithout{lemma}{section}
+\counterwithout{corollary}{section}
+\counterwithout{proposition}{section}
+\counterwithout{remark}{section}
+\counterwithout{definition}{section}
+% 注：原书 definition 全书连续编号 (Definition 1-13)，故一并解除按节重置
+\counterwithout{example}{section}
+\counterwithout{problem}{section}
+% 公式：按章编号 (X.Y) —— ctexbook 默认已按章，这里确保不与 section 挂钩
+\counterwithout{equation}{section}
+\counterwithin{equation}{chapter}
+% 图：按章编号 (X.Y)
+\counterwithout{figure}{section}
+\counterwithin{figure}{chapter}
+
+% 习题：按原书体例，每章从 1. 重新编号（原书习题为 1., 2., 3. …）
+% cls 默认 \theexercise = \thesection.\arabic{exercise}，会显示成 1.2.3.；
+% 这里改为纯序号，同时把自动生成的标签键加上章号，避免跨章重名。
+\makeatletter
+\renewcommand{\theexercise}{\arabic{exercise}}
+\renewcommand{\exercise@item}{%
+  \par\smallskip
+  \refstepcounter{exercise}%
+  \edef\exercise@number{\theexercise}%
+  \edef\exercise@label{exe:\thechapter.\exercise@number}%
+  \edef\exercise@answerlabel{ans:\thechapter.\exercise@number}%
+  \expandafter\label\expandafter{\exercise@label}%
+  \settowidth{\exerciseLabelWidth}{\textbf{\theexercise.}\enspace}%
+  \leftskip=\exerciseLabelWidth
+  \noindent\hspace*{-\exerciseLabelWidth}%
+  \maybehyperref{\exercise@answerlabel}{\textbf{\theexercise.}}\enspace
+  \ignorespaces
+}
+\makeatother
+
+% 原书无编号的 Remark（如第1章 Theorem 1 后的注）用 remark*
+\newtheorem*{remark*}{注}
+
+% 中文段落断行容差：吸收 CJK 排版固有的 <10pt overfull
+\emergencystretch=2.5em
+
+% 交叉引用中文名
+\newcommand{\subsec}[1]{\section{#1}}
+
+\begin{document}
+
+\makecover
+
+\frontmatter
+\input{preface}
+
+\makecontents
+
+\mainmatter
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\input{chapters/ch10}
+\input{chapters/ch11}
+\input{chapters/ch12}
+\input{chapters/ch13}
+\input{chapters/ch14}
+\input{chapters/ch15}
+
+% 原书参考文献为完整列表（正文并未逐条 \cite），故全部输出
+\nocite{*}
+
+\makebibliography
+\printterminology
+
+\end{document}

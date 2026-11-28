@@ -1,0 +1,420 @@
+% !TeX root = ../main.tex
+% 源: 印刷页 13--20（正文至 p19，习题 3.3 在 p20）; 第二 OCR: source/ocr_second/pages/p022.md 起.
+% §3 全节译文。编号 3.1--3.15 与图 3--4 均对照原书 PDF 页面核对。
+\section{曲线的同伦与基本群}\label{sec:3}
+
+% 3.9、3.12、3.15 使用导言区的 \mtnumberedrunin / \mtnumberedheading 保持编号连续。
+
+本节介绍一些与曲线同伦概念有关的拓扑结论.
+
+拓扑空间 $X$ 中的\newterm{curve}{曲线}{curve}是指连续映射 $u\colon I\to X$, 其中
+$I:=[0,1]\subset\R$ 是单位区间. 点 $a:=u(0)$ 称为 $u$ 的起点, $b:=u(1)$ 称为终点.
+也说 $u$ 是从 $a$ 到 $b$ 的曲线, 或曲线 $u$ 连接 $a$ 与 $b$.
+
+回忆一下, 若拓扑空间 $X$ 中任意两点 $a,b\in X$ 都能用一条曲线连接, 则称 $X$ 为
+\newterm{arcwise-connected}{道路连通}{arcwise connected}的 (或称路径连通的).
+道路连通空间也连通, 即不存在分解 $X=U_1\cup U_2$, 其中 $U_1$ 与 $U_2$ 是非空, 互不相交的开集. 若每一点都有一个由道路连通集组成的邻域基, 则称拓扑空间为
+\newterm{locally-arcwise-connected}{局部道路连通}{locally arcwise connected}的.
+流形总是如此. 连通且局部道路连通的拓扑空间 $X$ 是 (整体) 道路连通的.
+因为容易证明, 所有能与给定点 $a\in X$ 用曲线连接的点 $x\in X$ 构成的集合既开又闭.
+
+\begin{definition}\label{def:3-1}
+设 $X$ 是拓扑空间, $a,b\in X$. 若存在连续映射 $A\colon I\times I\to X$ 具有以下性质,
+则称从 $a$ 到 $b$ 的两条曲线 $u,v\colon I\to X$ 为
+\newterm{homotopic}{同伦的}{homotopic}, 记作 $u\sim v$:
+\begin{enumerate}[label=(\roman*)]
+  \item $A(t,0)=u(t)$ 对每个 $t\in I$,
+  \item $A(t,1)=v(t)$ 对每个 $t\in I$,
+  \item $A(0,s)=a$ 且 $A(1,s)=b$ 对每个 $s\in I$.
+\end{enumerate}
+\end{definition}
+
+\begin{freeremark}
+若令 $u_s(t):=A(t,s)$, 则每条 $u_s$ 都是从 $a$ 到 $b$ 的曲线, 且 $u_0=u$,
+$u_1=v$. 曲线族 $(u_s)_{0\le s\le1}$ 称为曲线 $u$ 到曲线 $v$ 的
+\newterm{deformation}{形变}{deformation}, 或从 $u$ 到 $v$ 的同伦,
+见图~\ref{fig:3-3}.
+\end{freeremark}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.95,>=latex,thick]
+    \coordinate (a) at (0,0);
+    \coordinate (b) at (8,1.0);
+    % 五条同伦的曲线，自 a 出发汇聚于 b
+    \draw (a) .. controls (1.4,2.15) and (5.1,2.75) .. (b);
+    \draw (a) .. controls (1.7,1.45) and (5.4,2.15) .. (b);
+    \draw (a) .. controls (1.8,0.85) and (5.3,1.55) .. (b);
+    \draw (a) .. controls (1.5,-0.35) and (5.0,0.45) .. (b);
+    \draw (a) .. controls (1.2,-1.55) and (4.7,-0.75) .. (b);
+    \fill (a) circle (1.5pt);
+    \fill (b) circle (1.5pt);
+    \node[left] at (-0.15,0) {$a$};
+    \node[right] at (8.15,1.0) {$b$};
+    \node at (2.2,2.15) {$u_1$};
+    \node at (3.5,0.95) {$u_s$};
+    \node at (5.9,-0.55) {$u_0$};
+  \end{tikzpicture}
+  \caption{}\label{fig:3-3}
+\end{figure}
+
+\begin{theorem}\label{thm:3-2}
+设 $X$ 是拓扑空间, $a,b\in X$. 则同伦关系是从 $a$ 到 $b$ 的所有曲线构成的
+集合上的等价关系.
+\end{theorem}
+
+\begin{proof}
+自反性与对称性显然. 至于传递性, 设 $u,v,w\colon I\to X$ 是从 $a$ 到 $b$ 的三条
+曲线, 且 $u\sim v$, $v\sim w$. 须证 $u\sim w$. 由假设存在连续映射
+$A,B\colon I\times I\to X$, 使对每个 $t,s\in I$ 有
+\[
+  \begin{array}{l}
+    A(t,0)=u(t),\\
+    A(t,1)=B(t,0)=v(t),\\
+    B(t,1)=w(t),\\
+    A(0,s)=B(0,s)=a,\\
+    A(1,s)=B(1,s)=b.
+  \end{array}
+\]
+定义 $C\colon I\times I\to X$ 为
+\[
+  C(t,s):=
+  \begin{cases}
+    A(t,2s), & 0\le s\le\frac12,\\[1mm]
+    B(t,2s-1), & \frac12\le s\le1.
+  \end{cases}
+\]
+则 $C$ 连续, 且是从 $u$ 到 $w$ 的同伦.
+\end{proof}
+
+\begin{lemma}\label{lem:3-3}
+设 $u\colon I\to X$ 是拓扑空间 $X$ 中的曲线, $\varphi\colon I\to I$ 是连续映射,
+且 $\varphi(0)=0$, $\varphi(1)=1$. 则曲线 $u$ 与 $u\circ\varphi$ 同伦.
+\end{lemma}
+
+\begin{proof}
+定义 $A\colon I\times I\to X$ 为
+\[
+  A(t,s):=u\bigl((1-s)t+s\varphi(t)\bigr).
+\]
+则 $A$ 连续, 且对每个 $t,s\in I$ 有
+\[
+  \begin{array}{ll}
+    A(t,0)=u(t), & A(t,1)=(u\circ\varphi)(t),\\
+    A(0,s)=u(0), & A(1,s)=u(1).
+  \end{array}
+\]
+因此 $u$ 与 $u\circ\varphi$ 同伦.
+\end{proof}
+
+\begin{definition}\label{def:3-4}
+设 $a,b,c$ 是拓扑空间 $X$ 中的三点, $u\colon I\to X$ 是从 $a$ 到 $b$ 的曲线,
+$v\colon I\to X$ 是从 $b$ 到 $c$ 的曲线.
+
+(i) 从 $a$ 到 $c$ 的\newterm{product-curve}{乘积曲线}{product curve}
+$u\cdot v\colon I\to X$ 定义为
+\[
+  (u\cdot v)(t):=
+  \begin{cases}
+    u(2t), & 0\le t\le\frac12,\\[1mm]
+    v(2t-1), & \frac12\le t\le1.
+  \end{cases}
+\]
+
+(ii) 从 $b$ 到 $a$ 的\newterm{inverse-curve}{逆曲线}{inverse curve}
+$u^-\colon I\to X$ 定义为
+\[
+  u^-(t):=u(1-t)\quad\text{对每个 }t\in I.
+\]
+\end{definition}
+
+乘积曲线 $u\cdot v$ 先以两倍速度描出 $u$ 的点, 再以同样速度描出 $v$ 的点.
+逆曲线 $u^-$ 沿与 $u$ 相同的点按相反方向行进.
+
+容易验证: 若 $u_1,u_2\colon I\to X$ 是从 $a$ 到 $b$ 的同伦曲线,
+$v_1,v_2\colon I\to X$ 是从 $b$ 到 $c$ 的同伦曲线, 则
+$u_1\cdot v_1\sim u_2\cdot v_2$ 且 $u_1^-\sim u_2^-$.
+
+\begin{definition}\label{def:3-5}
+设 $X$ 是拓扑空间, $a\in X$. $a$ 处的\newterm{constant-curve}{常值曲线}{constant curve}
+是指常值映射 $u_0\colon I\to X$, 即对每个 $t\in I$ 有 $u_0(t)=a$.
+\end{definition}
+
+\begin{theorem}\label{thm:3-6}
+设 $X$ 是拓扑空间, $a,b,c\in X$. 设 $u,v,w\colon I\to X$ 是 $X$ 中的曲线, 使得
+\[
+  u(0)=a,\qquad u(1)=b=v(0),\qquad
+  v(1)=c=w(0),\qquad w(1)=d.
+\]
+又设 $u_0$ 是 $a$ 处的常值曲线, $v_0$ 是 $b$ 处的常值曲线. 则存在以下同伦:
+\begin{enumerate}[label=(\roman*)]
+  \item $u_0\cdot u\sim u\sim u\cdot v_0$,
+  \item $u\cdot u^-\sim u_0$,
+  \item $(u\cdot v)\cdot w\sim u\cdot(v\cdot w)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) 由曲线乘积的定义,
+\[
+  (u_0\cdot u)(t)=
+  \begin{cases}
+    u_0(2t)=u(0), & 0\le t\le\frac12,\\[1mm]
+    u(2t-1), & \frac12\le t\le1.
+  \end{cases}
+\]
+因此 $u_0\cdot u=u\circ\psi$, 其中 $\psi\colon I\to I$ 是由
+$\psi(t)=0$ ($0\le t\le\frac12$) 与 $\psi(t)=2t-1$ ($\frac12\le t\le1$)
+定义的参数变换. 于是由引理~(\ref{lem:3-3}) 得 $u_0\cdot u\sim u$.
+同理 $u\cdot v_0\sim u$.
+
+(ii) 按定义,
+\[
+  (u\cdot u^-)(t)=
+  \begin{cases}
+    u(2t), & 0\le t\le\frac12,\\[1mm]
+    u(2-2t), & \frac12\le t\le1.
+  \end{cases}
+\]
+现在定义 $A\colon I\times I\to X$ 为
+\[
+  A(t,s):=
+  \begin{cases}
+    u\bigl(2t(1-s)\bigr), & 0\le t\le\frac12,\\[1mm]
+    u\bigl(2(1-t)(1-s)\bigr), & \frac12\le t\le1.
+  \end{cases}
+\]
+则 $A$ 是从 $u\cdot u^-$ 到常值曲线 $u_0$ 的同伦.
+
+(iii) 容易验证
+\[
+  (u\cdot v)\cdot w=\bigl(u\cdot(v\cdot w)\bigr)\circ\psi,
+\]
+其中 $\psi\colon I\to I$ 是由以下条件给出的参数变换:
+\begin{enumerate}[label=(\alph*)]
+  \item $\psi(0)=0$, $\psi(\frac14)=\frac12$, $\psi(\frac12)=\frac34$, $\psi(1)=1$;
+  \item $\psi$ 在区间 $[0,\frac14]$, $[\frac14,\frac12]$, $[\frac12,1]$ 上分别是仿射线性的.
+\end{enumerate}
+于是结论由引理~(\ref{lem:3-3}) 推出.
+\end{proof}
+
+\begin{freeremark}
+与 (iii) 类似, 还有如下事实. 若 $u_1,\ldots,u_n$ 是 $X$ 中的曲线, 且每条 $u_{k+1}$
+的起点都等于 $u_k$ 的终点, 则把乘积 $u_1\cdot u_2\cdot\cdots\cdot u_n$ 以各种方式
+加括号, 对应于取各种满足 $\psi(0)=0$, $\psi(1)=1$ 的参数变换 $\psi\colon I\to I$.
+特别地, 所有这些加括号方式都同伦.
+\end{freeremark}
+
+\begin{definition}\label{def:3-7}
+拓扑空间 $X$ 中的曲线 $u\colon I\to X$ 称为闭的, 若 $u(0)=u(1)$.
+以 $a$ 为起点与终点的闭曲线 $u\colon I\to X$ 称为\newterm{null-homotopic}{零伦}{null-homotopic}的,
+若它同伦于 $a$ 处的常值曲线.
+\end{definition}
+
+\begin{thmdef}\label{thm:3-8}
+设 $X$ 是拓扑空间, $a\in X$ 是一点. $X$ 中以 $a$ 为起点与终点的闭曲线的同伦类
+构成的集合 $\pi_1(X,a)$, 在由曲线乘积诱导的运算下构成群. 此群称为 $X$ 以 $a$
+为基点的\newterm{fundamental-group}{基本群}{fundamental group}.
+\end{thmdef}
+
+\textbf{记号.} 对任意闭曲线 $u$, 用 $\operatorname{cl}(u)$ 表示其同伦类.
+于是 $\pi_1(X,a)$ 中的群运算按定义就是
+$\operatorname{cl}(u)\operatorname{cl}(v)=\operatorname{cl}(u\cdot v)$.
+
+\begin{proof}
+群运算良定义这一事实由定义~(\ref{def:3-4}) 末尾的注推出. 定理~(\ref{thm:3-6})
+蕴涵运算满足结合律, 且零伦曲线所在的类就是单位元. 逆元满足
+\[
+  \operatorname{cl}(u)^{-1}=\operatorname{cl}(u^-).
+\]
+\end{proof}
+
+\mtnumberedrunin{基点的依赖性}
+设 $X$ 是拓扑空间, $a,b\in X$ 是由曲线 $w$ 连接的两点. 则可如下定义一个映射
+\[
+  f\colon\pi_1(X,a)\to\pi_1(X,b),
+\]
+具体地说,
+\[
+  f\bigl(\operatorname{cl}(u)\bigr):=\operatorname{cl}(w^-\cdot u\cdot w).
+\]
+容易看出, 这个映射是同构. 因此对道路连通空间 $X$, 基本群本质上与基点的选取无关,
+我们常常只写 $\pi_1(X)$ 而不写 $\pi_1(X,a)$. 但要注意, 同构
+$\pi_1(X,a)\to\pi_1(X,b)$ 一般依赖于构造中用来连接 $a$ 与 $b$ 的曲线 $w$.
+若 $w_1$ 是另一条从 $a$ 到 $b$ 的曲线, 且
+$f_1\colon\pi_1(X,a)\to\pi_1(X,b)$ 由
+\[
+  f_1\bigl(\operatorname{cl}(u)\bigr):=\operatorname{cl}(w_1^-\cdot u\cdot w_1)
+\]
+定义, 则自同构
+\[
+  F:=f_1^{-1}\circ f\colon\pi_1(X,a)\to\pi_1(X,a)
+\]
+满足 $F(\operatorname{cl}(u))=\operatorname{cl}(w_1\cdot w^-\cdot u\cdot w\cdot w_1^-)$, 即
+\[
+  F(\alpha)=\gamma\cdot\alpha\cdot\gamma^{-1}
+  \quad\text{对每个 }\alpha\in\pi_1(X,a),
+\]
+其中 $\gamma$ 表示闭曲线 $w_1\cdot w^-$ 的同伦类. 因此, 若 $\pi_1(X,a)$ 是 Abel 群,
+则这表明 $\pi_1(X,a)$ 与 $\pi_1(X,b)$ 典范同构.
+
+\begin{definition}\label{def:3-10}
+道路连通的拓扑空间 $X$ 称为\newterm{simply-connected}{单连通}{simply connected}的,
+若 $\pi_1(X)=0$.
+\end{definition}
+
+\begin{freeremark}
+尽管 $\pi_1(X)$ 中的群运算写成乘法, 但当 $\pi_1(X)$ 只含单位元时仍记
+$\pi_1(X)=0$.
+\end{freeremark}
+
+\begin{theorem}\label{thm:3-11}
+设 $X$ 是道路连通且单连通的拓扑空间, $a,b\in X$. 则从 $a$ 到 $b$ 的任意两条
+曲线 $u,v\colon I\to X$ 都同伦.
+\end{theorem}
+
+\begin{proof}
+设 $u_0$ (相应地, $v_0$) 是 $a$ (相应地, $b$) 处的常值曲线. 由 $\pi_1(X,b)=0$
+推出 $v^-\cdot u\sim v_0$, 从而 $v\cdot(v^-\cdot u)\sim v\cdot v_0$. 但由
+定理~(\ref{thm:3-6}),
+\[
+  v\cdot(v^-\cdot u)\sim(v\cdot v^-)\cdot u\sim u_0\cdot u\sim u,
+\]
+且 $v\cdot v_0\sim v$, 即 $u\sim v$.
+\end{proof}
+
+\mtnumberedheading{例子}
+
+(a) 若对每一点 $x\in X$, 直线段 $\lambda a+(1-\lambda)x$, $0\le\lambda\le1$,
+都包含在 $X$ 中, 则称子集 $X\subset\R^n$ 关于点 $a\in X$ 为
+\newterm{star-shaped}{星形的}{star-shaped}. 每个星形子集 $X\subset\R^n$ 都单连通.
+事实上, 设 $u\colon I\to X$ 是以 $a$ (即上述 $a$) 为起点与终点的闭曲线. 则
+\[
+  A\colon I\times I\to X,\qquad A(t,s):=sa+(1-s)u(t)
+\]
+是从 $u$ 到 $a$ 处的常值曲线的同伦. 因此 $\pi_1(X,a)=0$. 特别地, 复平面 $\C$
+与 $\C$ 中的每个圆盘都单连通. 同样, $\C\setminus\R_+$ 与 $\C\setminus\R_-$ 也
+单连通, 其中 $\R_+$ (相应地, $\R_-$) 表示正 (相应地, 负) 实轴.
+
+(b) Riemann 球面 $\PP^1$ 也单连通. 可如下看出. 令
+$U_1:=\PP^1\setminus\{\infty\}$, $U_2:=\PP^1\setminus\{0\}$. 由于 $U_1$ 与
+$U_2$ 都同胚于 $\C$, 它们单连通. 现设 $u\colon I\to\PP^1$ 是始于并终于 $0$ 的
+任意闭曲线. 由于 $I$ 紧且 $u$ 连续, 可找到有限多条未必闭的曲线
+$u_1,\ldots,u_{2n+1}\colon I\to\PP^1$, 具有以下性质:
+\begin{enumerate}[label=(\roman*)]
+  \item 乘积
+        \[
+          v:=u_1\cdot u_2\cdot\cdots\cdot u_{2n+1}
+        \]
+        在不计参数变换的意义下等于曲线 $u$, 从而同伦于 $u$.
+  \item 曲线 $u_{2k+1}$, $k=0,\ldots,n$, 完全位于 $U_1$ 中; 曲线 $u_{2k}$,
+        $k=1,\ldots,n$, 完全位于 $U_2$ 中. $u_{2k}$ 的起点与终点都不同于 $\infty$.
+\end{enumerate}
+现在由定理~(\ref{thm:3-11}) 可找到同伦于 $u_{2k}$ 且完全位于
+$U_2\setminus\{\infty\}$ 中的曲线 $u_{2k}'$. 则
+\[
+  v':=u_1\cdot u_2'\cdot u_3\cdot\cdots\cdot u_{2n}'\cdot u_{2n+1}
+\]
+同伦于 $v$, 从而也同伦于 $u$, 且位于 $U_1$ 中. 由于 $\pi_1(U_1)=0$, $v'$
+零伦. 因此 $u$ 也零伦.
+
+\begin{definition}\label{def:3-13}
+设 $X$ 是拓扑空间, $u,v\colon I\to X$ 是 $X$ 中的两条闭曲线, 它们不必有相同的
+起点. 若存在连续映射 $A\colon I\times I\to X$ 具有以下性质, 则称曲线 $u$ 与 $v$
+作为闭曲线\newterm{free-homotopic}{自由同伦}{free homotopic}:
+\begin{enumerate}[label=(\roman*)]
+  \item $A(t,0)=u(t)$ 对每个 $t\in I$,
+  \item $A(t,1)=v(t)$ 对每个 $t\in I$,
+  \item $A(0,s)=A(1,s)$ 对每个 $s\in I$.
+\end{enumerate}
+\end{definition}
+
+\begin{freeremark}
+若令 $u_s(t):=A(t,s)$, 则每条 $u_s$ 都是 $X$ 中的闭曲线, 且 $u_0=u$, $u_1=v$.
+曲线族 $u_s$, $0\le s\le1$, 给出曲线 $u$ 到曲线 $v$ 的形变. 令
+$w(t):=A(0,t)$, $0\le t\le1$. 则 $w$ 是连接 $a:=u(0)=u(1)$ 与
+$b:=v(0)=v(1)$ 的曲线. 注意, 对每个 $s$, 点 $w(s)$ 都是曲线 $u_s$ 的起点与终点.
+容易看出 (见图~\ref{fig:3-4}), 在保持起点与终点 $a$ 不动的情况下, $u$ 同伦于
+曲线 $w\cdot v\cdot w^-$.
+\end{freeremark}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.0,>=latex]
+    \coordinate (A) at (-4.00,-0.20);
+    \coordinate (B) at (-2.30,0.75);
+    % u_s 族：基点 w(s) 沿 w 从 a 移到 b，闭曲线随之张开
+    \foreach \px/\py/\rr/\hh in {%
+      -4.00/-0.20/2.40/1.00,%
+      -3.41/0.08/2.80/1.15,%
+      -2.85/0.42/3.20/1.35,%
+      -2.30/0.75/3.60/1.55} {%
+      \draw ({\px},{\py})
+        .. controls ({\px+0.50},{\py+\hh}) and ({\px+\rr-0.40},{\py+\hh}) .. ({\px+\rr},{\py})
+        .. controls ({\px+\rr-0.40},{\py-\hh}) and ({\px+0.50},{\py-\hh}) .. ({\px},{\py});
+    }
+    % u_0 与 u_1 加粗，并标出绕行方向
+    \draw[very thick,
+      postaction={decorate,decoration={markings,
+        mark=at position 0.25 with {\arrow{>}}}}]
+      (A) .. controls (-3.50,0.80) and (-2.00,0.80) .. (-1.60,-0.20)
+      .. controls (-2.00,-1.20) and (-3.50,-1.20) .. (A);
+    \draw[very thick,
+      postaction={decorate,decoration={markings,
+        mark=at position 0.25 with {\arrow{>}}}}]
+      (B) .. controls (-1.80,2.30) and (0.90,2.30) .. (1.30,0.75)
+      .. controls (0.90,-0.80) and (-1.80,-0.80) .. (B);
+    % w: a -> b；w^-: b -> a
+    \draw[->] (A) .. controls (-3.40,0.02) and (-2.85,0.45) .. (B);
+    \draw[->] (B) .. controls (-2.85,0.88) and (-3.40,0.18) .. (A);
+    \fill (A) circle (1.6pt);
+    \fill (B) circle (1.6pt);
+    \node[left] at (-4.15,-0.28) {$a$};
+    \node[right] at (-2.15,0.85) {$b$};
+    \node[below] at (-3.55,-0.26) {$w$};
+    \node[above] at (-3.45,0.62) {$w^-$};
+    \node at (-2.95,-1.15) {$u_0$};
+    \node[right] at (1.35,0.75) {$u_1$};
+  \end{tikzpicture}
+  \caption{}\label{fig:3-4}
+\end{figure}
+
+\begin{theorem}\label{thm:3-14}
+道路连通的拓扑空间 $X$ 是单连通的当且仅当 $X$ 中任意两条闭曲线都作为闭曲线自由同伦.
+\end{theorem}
+
+证明很简单, 留给读者.
+
+\mtnumberedrunin{函子性}
+设 $f\colon X\to Y$ 是拓扑空间 $X$ 与 $Y$ 之间的连续映射. 若 $u\colon I\to X$ 是
+$X$ 中的曲线, 则 $f\circ u\colon I\to Y$ 是 $Y$ 中的曲线. 若
+$u,u'\colon I\to X$ 同伦, 则 $f\circ u,f\circ u'$ 也同伦. 因此 $f$ 诱导基本群之间的映射
+\[
+  f_*\colon\pi_1(X,a)\to\pi_1\bigl(Y,f(a)\bigr).
+\]
+这是群同态, 因为 $f\circ(u\cdot v)=(f\circ u)\cdot(f\circ v)$. 若
+$g\colon Y\to Z$ 是另一连续映射, 则 $(g\circ f)_*=g_*\circ f_*$.
+
+\begin{exercises}
+\item (a) 设 $X$ 是流形, $U_1,U_2\subset X$ 是两个开, 连通且单连通的子集,
+且 $U_1\cap U_2$ 连通. 证明 $U_1\cup U_2$ 单连通.
+
+(b) 利用 (a) 证明 $n\ge2$ 时 $S^n$ 单连通.
+
+\item 设 $X$ 与 $Y$ 是道路连通的拓扑空间. 证明
+\[
+  \pi_1(X\times Y)\cong\pi_1(X)\times\pi_1(Y).
+\]
+
+\item 设 $(X,a)$ 与 $(Y,b)$ 是带基点的拓扑空间, 基点分别为 $a\in X$ 与 $b\in Y$.
+设 $f,g\colon X\to Y$ 是两个连续映射, 且 $f(a)=g(a)=b$. 若存在连续映射
+\[
+  F\colon X\times[0,1]\to Y,
+\]
+使得对每个 $x\in X$ 有 $F(x,0)=f(x)$, $F(x,1)=g(x)$, 且对每个 $t\in[0,1]$
+有 $F(a,t)=b$, 则称 $f$ 与 $g$ 同伦. 考虑诱导映射
+\[
+  f_*,g_*\colon\pi_1(X,a)\to\pi_1(Y,b).
+\]
+证明: 若 $f$ 与 $g$ 同伦, 则 $f_*=g_*$.
+\end{exercises}
