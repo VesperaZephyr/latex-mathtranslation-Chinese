@@ -24,6 +24,9 @@ Chinese translation manuscripts.
 
 | 书目 / Project | 仓库说明 / README |
 |---|---|
+| Riemann Surfaces — Simon K. Donaldson，中文译稿 | [阅读项目说明](donaldson-riemann-surfaces/README.md) |
+| Algebraic Curves and Riemann Surfaces — Rick Miranda，中文译稿 | [阅读项目说明](miranda-algebraic-curves-riemann-surfaces/README.md) |
+| Lectures on Riemann Surfaces（GTM 81） — Otto Forster，中文译稿 | [阅读项目说明](forster-riemann-surfaces-gtm81/README.md) |
 | A Course in Minimal Surfaces（极小曲面教程） | [阅读项目说明](minimal-surfaces/README.md) |
 | A Visual Introduction to Differential Forms and Calculus on Manifolds（微分形式与流形上的微积分——可视化导引） | [阅读项目说明](visual-differential-forms/README.md) |
 | Algebra: Chapter 0 — 中文译本 | [阅读项目说明](aluffi-algebra-chapter-0/README.md) |
