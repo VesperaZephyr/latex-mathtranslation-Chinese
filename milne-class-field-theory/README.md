@@ -6,6 +6,8 @@
 
 本目录是 **latex-mathtranslation-Chinese（数学著作中文翻译合集）** 的一个子项目。
 
+> 修订说明 / Revision note: 本目录源码已合入 2026-11-30 审阅修订稿（13 个源码文件按审阅意见更新）。最终编译 PDF 见 `milne-class-field-theory-cn.pdf`。 The sources incorporate the 2026-11-30 reviewed revisions (13 updated source files). The final compiled PDF is `milne-class-field-theory-cn.pdf`.
+
 ---
 
 ## 项目简介 / Project Introduction

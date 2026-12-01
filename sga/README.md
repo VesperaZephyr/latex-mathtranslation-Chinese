@@ -6,6 +6,8 @@
 
 本目录是 **latex-mathtranslation-Chinese（数学著作中文翻译合集）** 的一个子项目。
 
+> 修订说明 / Revision note: SGA1 源码已合入审阅修订稿，最终编译 PDF 见 `SGA1/sga1-cn.pdf`。 The SGA1 sources incorporate the reviewed revisions; the final compiled PDF is `SGA1/sga1-cn.pdf`.
+
 ---
 
 ## 项目简介 / Project Introduction

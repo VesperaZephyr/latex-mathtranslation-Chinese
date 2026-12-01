@@ -21,6 +21,7 @@
 \usepackage{imakeidx}       % 索引(xindy)
 \usepackage[bookmarksnumbered=true]{hyperref}
 \usepackage{xurl}          % 允许 URL 在任意字符处断行, 消除书目条目的 overfull hbox
+\usepackage{needspace}
 \usetikzlibrary{calc}       % 封面坐标计算
 
 % ============ 参考文献库 ============
@@ -45,7 +46,15 @@
 % 定理类环境按节编号: 命题 1.1, 定理 3.10 ...
 % 注意: theorem 计数器由 AJbook.cls 在 \AtBeginDocument 中定义,
 % 故 \counterwithin 必须也放在 \AtBeginDocument 里, 待计数器存在后再执行.
-\AtBeginDocument{\counterwithin{theorem}{section}}
+\AtBeginDocument{%
+  \counterwithin{theorem}{section}%
+  % 章内附录与前一节共享计数器，目的地仍须区分 A.1 和 4.1 等显示号。
+  \renewcommand{\theHtheorem}{\theHchapter.\thetheorem}%
+  \forcsvlist{\MilneKeepTheoremHead}{theorem,corollary,lemma,proposition,definition,definition-theorem,definition-proposition,definition-corollary,hypothesis,conjecture,conclusion,example,remark,aside,question,caution,convention,exercise,note}%
+}
+\newcommand{\MilneKeepTheoremHead}[1]{%
+  \AddToHook{env/#1/before}{\par\needspace{3\baselineskip}}%
+}
 
 % 章标题框与目录中只显示 Roman 数字(不要"附录 I"或"第 I 章")
 \renewcommand{\AJchapterttl}[1]{#1}
@@ -53,6 +62,23 @@
 % 天眉: "I 局部类域论: Lubin-Tate 理论". AJbook.cls 在 \AtBeginDocument 里定义 \chaptermark, 故此处覆盖须放在其之后
 \AtBeginDocument{%
   \renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\small\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+  }%
+  \fancypagestyle{MilneFront}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\small\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+  }%
+  \fancypagestyle{MilneBody}{%
+    \fancyhf{}%
+    \fancyhead[EC]{\heiti\small\leftmark}%
+    \fancyhead[OC]{\heiti\small\rightmark}%
+    \fancyhead[LE,RO]{\small\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+  }%
 }
 
 % ============ 超链接 ============
@@ -79,7 +105,12 @@
 % 原书用 sx<编号> / mo<编号> 标注 StackExchange / MathOverflow 网上讨论, 此处还原为可点击链接
 \newcommand{\sx}[1]{\href{https://math.stackexchange.com/questions/#1/}{Math\,StackExchange\,#1}}
 \newcommand{\mo}[1]{\href{https://mathoverflow.net/questions/#1/}{MathOverflow\,#1}}
-
+\newcommand{\MilneCourseRef}[2]{%
+  \href{https://www.jmilne.org/math/CourseNotes/#1.pdf\#nameddest=X.#2}{#2}%
+}
+\newcommand{\MilneANT}[1]{\MilneCourseRef{ANT}{#1}}
+\newcommand{\MilneFT}[1]{\MilneCourseRef{FT461}{#1}}
+\newcommand{\MilneGT}[1]{\MilneCourseRef{GT316}{#1}}
 % ============ 索引 (xindy) ============
 \makeindex[%
     columns=2,
@@ -96,9 +127,12 @@
 \frontmatter        % 封面(cover.tex) + 目录(模板自动处理, 罗马页码)
 
 % 前置部分: 记号/预备/参考文献/致谢/DRAMATIS PERSONAE(原书罗马页码)
+\clearpage
+\pagestyle{MilneFront}
 \input{frontmatter}
 
 \mainmatter         % 正文(阿拉伯页码从 1 开始)
+\pagestyle{MilneBody}
 
 % 引言(第 0 章)
 \input{intro}
