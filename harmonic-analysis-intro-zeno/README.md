@@ -132,6 +132,14 @@ harmonic-analysis-intro-zeno/
 
 > 说明：上表为源码概要；被 `\includegraphics` 实际引用的插图（如 `figs/`、`figures/`）一并纳入，构建产物（`*.pdf`、`*.aux` 等）不随仓库分发。
 
+## 审阅修订 / Reviewed revision (2026-12-02)
+
+本目录源码与 PDF 已合入 2026-12-02 定稿 T14,完成原书 168 个实页、4300 个审阅单元的双向复核。依据泽野嘉宏《調和解析への招待》2022 年初版及一刷勘误,主要工作包括: 补译第 1、4 章章首导言与版权页; 补回解答 5.4、5.5 的漏式与定理 4.5 的 q 次方; 恢复例 1.13 的竖网格; 落实一刷勘误(定理 1.5(1) 的 K^q 缩放项、定理 1.10 鞅变换的正号等)。
+
+- 最终 PDF: [`harmonic-analysis-intro-zeno-cn.pdf`](harmonic-analysis-intro-zeno-cn.pdf),146 页,SHA-256 `f10558cbaf8dd004b666f73984133bf4d7cbbac3234f8a75e65b54bb73ab5bc9` 对应初稿快照; 定稿见 `审阅证据/逐句逐式/T14-终稿验收.md`。
+- 构建顺序: XeLaTeX -> Biber -> XeLaTeX -> texindy -> XeLaTeX; 编译错误、未定义引用、缺字与 overfull 均为 0。
+- 审校报告: [`审阅记录.txt`](审阅记录.txt); 分章审阅证据见 `审阅证据/`(逐句逐式的 PNG 裁片未入库)。
+
 ---
 
 ## 贡献指南 / Contributing

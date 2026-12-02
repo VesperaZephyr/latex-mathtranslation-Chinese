@@ -17,7 +17,7 @@
 %   - 公式编号: 原书第 3 章显式编号的公式为 (127)--(136) 共 10 个,均加了 \label{eq:c3-12x} 等;
 %     本部分按指南把全部行间公式写成 \[ ... \] 自动编号(原书其余行间公式不编号),共 81 个,
 %     故显示编号与原书 (127)--(136) 不对应;任务描述"~176--~230"与实际 78 个不符,请协调员核对生产环境编号规则.
-%   - 第 4407 行 "the Lebesgue diferentiation theorem of section (2.6)" -> 正文写"第 2.6 节的 Lebesgue 微分定理",所在章未知 -> 目标: 待解析
+%   - 第 64 页 Lebesgue 微分定理的第 2.6 节引用链接到第 6 章对应标题。
 %   - 第 4468 行 "Hörmander, [?] section 3.4" 文献编号 [?] 原书破损 -> 正文写"Hörmander 著作\cite{ho}第 3.4 节"
 %   - 第 5076 行 "Hörmander's book [?]" 同上
 %   - 第 5000 行 "the Appendix (??)" 与第 4964 行 "given in the Appendix" -> 正文写"附录",页码/引用待解析(附录 A 部分)
@@ -36,17 +36,15 @@
 %     第 4 节内 "Proof of the Pullback Formula for m=1"、"Applications" 为未编号子标题,用 \mtsubsecn{}{}.
 %   - 习题按原书分节编号: 第 1 节 1--5;第 2 节 2 个未编号"习题.";第 3 节 1--6 加 1 个未编号;第 4 节 1--6.
 
-\chapter{分布理论}
+\chapter{分布理论}\label{chap:c3}
 
-\section*{引言}
+下面简述\newterm{distribution}{分布}{distribution}理论. 如需深入了解, 我建议参阅 F.G.~Friedlander 与 M.~Joshi 的优秀著作 \emph{Introduction to the Theory of Distributions}\cite{fr-io}. Hörmander 在 Springer 出版的 \emph{The Analysis of Linear Partial Differential Operators} 第一卷\cite{ho} 也可供参考.
 
-以下是对\newterm{distribution}{分布}{distribution}理论的非常简短的概述;如需更深入地了解这一主题, 我建议参阅 F.G.~Friedlander 与 M.~Joshi 的优秀著作 \emph{Introduction to the Theory of Distributions} \cite{fr-io}.Hörmander 在 Springer 出版的 \emph{The Analysis of Linear Partial Differential Operators} 第一卷 \cite{ho} 也会很有用.
+\textbf{记号.} 在本讲义中, 我们用记号 $A\lesssim B$ 表示 $A\leq cB$, 其中 $c$ 是一个与 $A$、$B$ 无关的数值常数.当 $\Omega\subseteq\mathbb{R}^n$ 是一个集合时, 我们可以用 $(x\in\Omega)$ 表示集合 $\Omega$ 的\newterm{indicator-function}{示性函数}{indicator function}。例如, $(5\leq |x|<7)$ 表示在 $5\leq |x|<7$ 时取 1、其余情形取 0 的函数.
 
-\textbf{记号.} 在本讲义中, 我们用记号 $A\lesssim B$ 表示 $A\leq cB$, 其中 $c$ 是一个与 $A$、$B$ 无关的数值常数.当 $\Omega\subseteq\mathbb{R}^n$ 是一个集合时, 我们可以用 $(x\in\Omega)$ 表示集合 $\Omega$ 的\newterm{indicator-function}{示性函数}{indicator function}.例如, $(5\leq|x|<7)$ 是一个在 $5\leq x<7$ 时等于 1、否则等于 0 的函数.
+\section{分布理论导论}\label{sec:c3-1}
 
-\section{分布理论导论}
-
-对分布理论的简短描述包含一个不可避免的矛盾说法:它是一种"使能"理论, 使我们能够对完全不可微的函数求导, 并像根本不存在任何问题一样对它们进行操作.它的主要应用是在偏微分方程理论中.
+简述分布理论时, 不免要说一句听似矛盾的话：\emph{这个理论让我们能对完全不可微的函数求导, 并像没有任何困难一样对它们进行运算。} 它主要用于偏微分方程理论.
 
 我们首先回顾偏微分方程中 \newterm{fundamental-solution}{基本解}{fundamental solution} 的概念是如何通过经典电磁学诞生的.当电荷不运动时, 任何电荷分布 $\rho : \mathbb{R}^3\to\mathbb{R}$ 都会产生一个电场, 该电场(不计通常的符号与物理常数)是"势函数" $V : \mathbb{R}^3\to\mathbb{R}$ 的梯度.将 $V$ 与电荷密度 $\rho$ 联系起来的经典物理定律是 Poisson 方程
 
@@ -56,21 +54,21 @@
 
 其中 $\Delta = \sum_{i=1}^3\partial_i^2$ 表示 Laplace 算子, 并且基于物理理由, 我们可以要求 $V$(或至少其导数)在无穷远处消失, 从而使远距离相互作用变弱.
 
-与其他任何场论一样, 除非方程 \eqref{eq:c3-127} 对(合理的资料 $\rho$)存在唯一解, 且该解在某种意义下连续依赖于资料, 否则该物理理论不可能有效而完备.除了解决这些问题之外, 我们还至少希望对解的行为有定性的理解.就目前的情形而言, 由于存在大量的对称性, 我们甚至能够导出显式公式;但对于所涉及的启发式分析而言, 重要的只是算子 $\Delta = \sum_{i=1}^3\partial_i^2$ 是线性的且与平移交换(即它是常系数的线性微分算子).事实上, Laplace 算子同时关于平移和旋转不变, 其意义是:当 $T$ 是 Euclid 空间的刚体运动时, 对所有光滑函数都有 $\Delta(f\circ T) = (\Delta f)\circ T$.
+与其他任何场论一样, 除非方程 \eqref{eq:c3-127} 对合理的数据 $\rho$ 存在唯一解, 且解在某种意义下连续依赖于数据, 否则该物理理论不可能有效而完备.除了解决这些问题之外, 我们还至少希望对解的行为有定性的理解.就目前的情形而言, 由于存在大量的对称性, 我们甚至能够导出显式公式;但对于所涉及的启发式分析而言, 重要的只是算子 $\Delta = \sum_{i=1}^3\partial_i^2$ 是线性的且与平移交换(即它是常系数的线性微分算子).事实上, Laplace 算子同时关于平移和旋转不变, 其意义是:当 $T$ 是 Euclid 空间的刚体运动时, 对所有光滑函数都有 $\Delta(f\circ T) = (\Delta f)\circ T$.
 
-想法是先求解 \eqref{eq:c3-127} 的特殊情形, 即电荷密度 $\rho(x)$ 是集中在点 $\boldsymbol{y}\in\mathbb{R}^3$ 处的单位电荷(我们形式地写 $\rho(x) = \delta_y(x)$, 其中 Dirac delta 函数对应于在 $y$ 处的单位点质量的密度函数).我们将在后面讨论 Dirac delta 函数的含义, 但此刻让我们接受它的形式定义:一个作用在连续函数 $f$ 上、在点 $y$ 处产生 $f$ 的值的算子, 即 $\delta_y$ 是测度,
+想法是先求解 \eqref{eq:c3-127} 的特殊情形, 即电荷密度 $\rho(x)$ 是集中在点 $y\in\mathbb{R}^3$ 处的单位电荷(我们形式地写 $\rho(x) = \delta_y(x)$, 其中 Dirac delta 函数对应于在 $y$ 处的单位点质量的密度函数).我们将在后面讨论 Dirac delta 函数的含义, 但此刻让我们接受它的形式定义:一个作用在连续函数 $f$ 上、在点 $y$ 处产生 $f$ 的值的算子, 即 $\delta_y$ 是测度,
 
 \[
 \delta_y(f) = f(y).
 \]
 
-因此, 我们寻找方程 $\Delta V_y(x) = \delta_y(x)$ 的解 $V_y(x)$(该方程目前无意义, 因为 $\delta_y$ 不是函数).由 $\Delta$ 的线性, 我们可以把通解写成点贡献之解的叠加:
+因此, 我们寻找方程 $\Delta V_y(x) = \delta_y(x)$ 的解 $V_y(x)$(该方程目前无意义, 因为 $\delta_y$ 不是函数). 由~$\Delta$ 的线性, 我们可以将所求的解写成各点对应的解的叠加:
 
 \begin{equation}
 V(x) = \int V_y(x)\rho(y)\, dy\label{eq:c3-128}
 \end{equation}
 
-形式地, 我们甚至可以对任意固定的 $y\in\mathbb{R}^3$ 求解方程 $\Delta V_y(x) = \delta_y(x)$.鉴于 $\Delta$ 的平移不变性, 我们可以假设 $y=0$.由于 $\Delta$ 旋转不变(见习题 1), $\delta_0$ 亦然, 那么若解唯一, 任何解 $V_0(x) = V_0(|x|)$ 也应旋转不变.我们称 $V_0(x)$ 为 Laplace 算子的基本解.于是, 假设 $V_0(x)$ 存在且具有球对称性, 我们得到(利用散度定理)
+形式地, 我们甚至可以对任意固定的 $y\in\mathbb{R}^3$ 求解方程 $\Delta V_y(x) = \delta_y(x)$.鉴于 $\Delta$ 的平移不变性, 我们可以假设 $y=0$.由于 $\Delta$ 旋转不变（原书此处引习题 1），$\delta_0$ 亦然, 那么若解唯一, 任何解 $V_0(x) = V_0(|x|)$ 也应旋转不变.我们称 $V_0(x)$ 为 Laplace 算子的基本解.于是, 假设 $V_0(x)$ 存在且具有球对称性, 由\hyperref[prop:c3-4.1]{Gauss 散度定理}可得
 
 \[
 \begin{aligned}
@@ -81,7 +79,7 @@ V(x) = \int V_y(x)\rho(y)\, dy\label{eq:c3-128}
 \end{aligned}
 \]
 
-我们选择在无穷远处衰减的唯一基本解, 即 $V_0(x) = \frac{-1}{4\pi}\frac{1}{R}$.因此, 平移回 $\delta_y$, 我们得到 $V_y(x) = \frac{-1}{4\pi}\frac{1}{|x-y|}$.通过直接计算可以看出, 在 $y$ 之外 $\Delta V_y(x) = 0$, 甚至可以证明, 对(譬如说)光滑、\newterm{compactly-supported}{紧支撑}{compactly supported}的密度 $\rho$, \eqref{eq:c3-128} 确实求解了 \eqref{eq:c3-127}.此外, 对 \eqref{eq:c3-128} 取梯度, 可以得到一个可被实验证伪的结论:远离电荷源处, 电场按
+我们选择在无穷远处衰减的唯一基本解, 即 $V_0(x) = \frac{-1}{4\pi}\frac{1}{R}$（$R=|x|$）.因此, 平移回 $\delta_y$, 我们得到 $V_y(x) = \frac{-1}{4\pi}\frac{1}{|x-y|}$.通过直接计算可以看出, 在 $y$ 之外 $\Delta V_y(x) = 0$, 甚至可以证明, 对(譬如说)光滑、\newterm{compactly-supported}{紧支撑}{compactly supported}的密度 $\rho$, \eqref{eq:c3-128} 确实求解了 \eqref{eq:c3-127}.此外, 对 \eqref{eq:c3-128} 取梯度, 可以得到一个可被实验证伪的结论:远离电荷源处, 电场按
 
 \[
 \frac{\text{总电荷}}{(\text{距离})^2}
@@ -99,11 +97,11 @@ V(x) = \int V_y(x)\rho(y)\, dy\label{eq:c3-128}
 u(x) = \int V_y(x)f(y)\, dy
 \]
 
-\textbf{习题 1.} 非正式地证明:若 $L$ 与平移交换, 即对所有平移 $x\mapsto x+y$ 有 $(Lf)(\cdot+y) = L(f(\cdot+y))$, 则基本解也与平移交换, 其意义是 $V_y(x) = V(x-y)$, 其中 $V$ 满足 $L(V) = \delta_0$.
+\hypertarget{ex:c3-s1-1}{}\textbf{习题 1.} 非正式地证明:若 $L$ 与平移交换, 即对所有平移 $x\mapsto x+y$ 有 $(Lf)(\cdot+y) = L(f(\cdot+y))$, 则基本解也与平移交换, 其意义是 $V_y(x) = V(x-y)$, 其中 $V$ 满足 $L(V) = \delta_0$.
 
-一旦找到算子 $L$ 的基本解 $V_y$, 我们既需要把它理解为广义函数, 也需要理解上述形式积分的意义.这正是分布理论所完成的.分布理论使我们能够把启发式计算严格化, 更重要的是, 它使我们能够像处理正则函数一样处理奇异对象.当然, 这种新自由是有界限的, 一个好的理论应当把这些界限讲清楚.
+一旦找到算子 $L$ 的基本解 $V_y$, 我们既需要把它理解为广义函数, 也需要理解上述形式积分的意义.这正是分布理论所完成的.分布理论使我们能够把启发式计算严格化, 更重要的是, 它使我们能够像处理普通函数一样处理奇异对象.当然, 这种新自由是有界限的, 一个好的理论应当把这些界限讲清楚.
 
-\textbf{习题 2.} 不难证明, 对 $\rho\in\mathcal{C}_0^{\infty}(\mathbb{R}^3)$, 势函数 $V(x) = \frac{-1}{4\pi}\int_{\mathbb{R}^3}\frac{1}{|x-y|}\rho(y)\, dy$ 在无穷远处、在 $\rho$ 的支集之外, 行为如同 $\frac{-1}{4\pi}\frac{\int_{\mathbb{R}^3}\rho(y)\, dy}{|x|} + o(|x|^{-2})$.证明这一渐近性并理解误差的一种方法是对 $\frac{1}{|x-sy|} = \frac{1}{|x|} + \int_0^1\frac{d}{ds}\frac{1}{|x-sy|}\, ds$ 作 Taylor 展开(其想法是参数 $y$ 相对较小).
+\textbf{习题 2.} 不难证明, 对 $\rho\in\mathcal{C}_0^{\infty}(\mathbb{R}^3)$, 势函数 $V(x) = \frac{-1}{4\pi}\int_{\mathbb{R}^3}\frac{1}{|x-y|}\rho(y)\, dy$ 在无穷远处、在 $\rho$ 的支集之外, 行为如同 $\frac{-1}{4\pi}\frac{\int_{\mathbb{R}^3}\rho(y)\, dy}{|x|} + O(|x|^{-2})$（原印作小 $o$，一般有非零偶极项）。证明这一渐近性并理解误差的一种方法是对 $\frac{1}{|x-sy|} = \frac{1}{|x|} + \int_0^1\frac{d}{ds}\frac{1}{|x-sy|}\, ds$ 作 Taylor 展开(其想法是参数 $y$ 相对较小).
 
 当电荷分布以原点为中心(即向量值积分 $\int_{\mathbb{R}^3}y\rho(y)\, dy = 0$)时, 证明更精确的结果(带显式余项):当 $|x|\to\infty$ 时,
 
@@ -114,7 +112,11 @@ V(x) = \frac{-1}{4\pi}\frac{\int_{\mathbb{R}^3}\rho(y)\, dy}{|x|} + O(|x|^{-3})
 为使计算简单, 可以把精确的一阶 Taylor 展开 $\phi(1) = \phi(0) + \phi'(0) + \int_0^1(1-s)\phi''(s)\, ds$ 应用于辅助函数 $\phi(s) = \frac{1}{|x-sy|}$.另外, 对绝对值函数求导的一个方便途径是观察到 $|x-sy|^2 = \langle x-sy, x-sy\rangle$, 其中 $\langle\, ,\, \rangle$ 表示 Euclid 内积.
 
 \begin{remark*}
-若总电荷 $\int\rho(y)\, dy$ 不为 0, 则可以找到"电荷中心" $y_c = \int y\rho\, dy/\int\rho\, dy$, 使得 $\int(y-y_c)\rho(y)\, dy = 0$.在这种情况下, 我们可以围绕 $y = y_c$ 作 Taylor 展开, 看到相应的势函数渐近行为如同以 $y_c$ 为中心:
+若总电荷 $\int\rho(y)\, dy$ 非零, 则电荷中心
+\[
+y_c = \frac{\int y\rho(y)\, dy}{\int\rho(y)\, dy}
+\]
+满足 $\int(y-y_c)\rho(y)\, dy = 0$. 在这种情况下, 围绕 $y = y_c$ 作 Taylor 展开, 可见相应的势函数在无穷远处渐近于以 $y_c$ 为中心的势:
 
 \[
 V(x) \approx \frac{-1}{4\pi}\frac{\int_{\mathbb{R}^3}\rho(y)\, dy}{|x-y_c|}.
@@ -123,11 +125,11 @@ V(x) \approx \frac{-1}{4\pi}\frac{\int_{\mathbb{R}^3}\rho(y)\, dy}{|x-y_c|}.
 不过要注意, 当电荷以 $\int\rho(y)\, dy = 0$ 的意义"抵消"时, 相应的势函数 $V$ 在无穷远处衰减得更快, 如同 $\frac{C}{|x|^2}$.这种对局部化、振荡数据增强衰减的现象, 不仅在物理解释电荷抵消时电作用力在远距离上为何微弱方面很重要, 而且在分析中也十分重要——在许多其他自然出现的情形中也会产生类似的抵消.我们将在后面的讲义中看到这种抵消被以关键方式使用.
 \end{remark*}
 
-\textbf{习题 3.} 前一节中的推理可以推广到"求解"有界区域内部的势函数, 该区域的边界接地.即考虑问题:对边界上 $V=0$ 的有界区域 $\Omega$ 中的 $x$, 有 $\Delta V(x) = \rho(x)$.原则上, 你如何构造形如 $V(x) = \int K(x, y)\rho(y)\, dy$ 的通解?线性在哪里起作用?
+\hypertarget{ex:c3-s1-3}{}\textbf{习题 3.} 前面的推理可以推广到"求解"有界区域内部的势函数, 该区域的边界接地.即考虑问题:在有界区域 $\Omega$ 内求解 $\Delta V(x)=\rho(x)$，边界条件为 $V=0$.原则上, 你如何构造形如 $V(x) = \int K(x, y)\rho(y)\, dy$ 的通解?线性在哪里起作用?
 
-\textbf{习题 4.} 假设在 $\mathbb{R}^3$ 中半径为 $R_1$ 的球面上均匀分布着一个单位负电荷, 在半径为 $R_2$ 的球面上均匀分布着一个单位正电荷.求与此电荷构型 $\rho$ 相关的静电势函数 $V$.
+\hypertarget{ex:c3-s1-4}{}\textbf{习题 4.} 假设在 $\mathbb{R}^3$ 中半径为 $R_1$ 的球面上均匀分布着一个单位负电荷, 在半径为 $R_2$ 的球面上均匀分布着一个单位正电荷.求与此电荷构型 $\rho$ 相关的静电势函数 $V$.
 
-\textbf{习题 5.} a.~用引言中的非正式论证, 对每个 $n\geq 2$ 求出 $\Delta$ 在 $\mathbb{R}^n$ 中的基本解 $K_n(x)$, 即求解 $\Delta K_n(x) = \delta_0(x)$, 并给出 $K_n$ 的显式公式.
+\hypertarget{ex:c3-s1-5}{}\textbf{习题 5.} a.~用\hyperref[sec:c3-1]{本章导论}中的非正式论证, 对每个 $n\geq 2$ 求出 $\Delta$ 在 $\mathbb{R}^n$ 中的基本解 $K_n(x)$, 即求解 $\Delta K_n(x) = \delta_0(x)$, 并给出 $K_n$ 的显式公式.
 
 b.~讨论相应的解
 
@@ -167,6 +169,7 @@ f_{\varepsilon}(x) = f*\rho_{\varepsilon}(x) = \varepsilon^{-n}\int f(y)\rho\lef
 则我们有:
 
 \begin{enumerate}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
 \item 函数 $f_{\varepsilon}$ 属于 $\mathcal{C}_0^{\infty}(\mathbb{R}^n)$, 且 $\mathrm{supp}(f_{\varepsilon})\subset\mathrm{supp}(f) + B(0, \varepsilon)$;
 \item 当 $\varepsilon\to 0$ 时, $\partial^{\alpha}f_{\varepsilon}\longrightarrow\partial^{\alpha}f$ 一致收敛.
 \end{enumerate}
@@ -192,7 +195,7 @@ f_{\varepsilon}(x) = f*\rho_{\varepsilon}(x) = \varepsilon^{-n}\int f(y)\rho\lef
 考虑到函数 $\partial^{\alpha}f$ 的一致连续性, 证明现在可以容易地完成.
 \end{proof}
 
-作为该命题的推论, 可以容易地验证:检验函数空间 $\mathcal{C}_0^{\infty}(\Omega)$ 在空间 $\mathcal{C}^k(\Omega)$ 以及 $L^p(\Omega)$, $1\leq p<\infty$ 中稠密.当然, 首先必须至少构造一个满足 $\int\rho\, dx = 1$ 的 $\rho\in C_0^{\infty}(\mathbb{R}^n)$.隆起函数 $\rho(x) = e^{\frac{-1}{1-|x|^2}}\cdot(|x|<1)$ 的某个倍数即可.构造例子的另一种方法是从任意 $\mathcal{C}^1$ 隆起函数出发, 利用随机平移的光滑化效应(如上述命题), 同时控制支集, 通过迭代过程的极限得到光滑隆起函数.
+作为该命题的推论, 可以容易地验证:检验函数空间 $\mathcal{C}_0^{\infty}(\Omega)$ 在 $\mathcal C^k(\Omega)$ 的紧集上各阶导数一致收敛拓扑中稠密，也在 $L^p(\Omega)$（$1\le p<\infty$）的范数下稠密。先截断到 $\Omega$ 内的紧集，再磨光即可。当然, 首先必须至少构造一个满足 $\int\rho\, dx = 1$ 的 $\rho\in\mathcal{C}_0^{\infty}(\mathbb{R}^n)$.隆起函数 $\rho(x) = e^{\frac{-1}{1-|x|^2}}\cdot(|x|<1)$ 的某个倍数即可.构造例子的另一种方法是从任意 $\mathcal{C}^1$ 隆起函数出发, 利用随机平移的光滑化效应(如上述命题), 同时控制支集, 通过迭代过程的极限得到光滑隆起函数.
 
 \begin{definition}\label{def:c3-2.2}
 分布 $u\in\mathcal{D}'(\Omega)$ 是线性泛函 $u : \mathcal{C}_0^{\infty}(\Omega)\to\mathbb{C}$, 它验证如下性质:
@@ -203,7 +206,7 @@ f_{\varepsilon}(x) = f*\rho_{\varepsilon}(x) = \varepsilon^{-n}\int f(y)\rho\lef
 |\langle u, \phi\rangle| \leq C\sum_{|\alpha|\leq N}\sup|\partial^{\alpha}\phi|.
 \]
 
-如果在上面的定义中对每个 $K$ 都可以使用同一个整数 $N$, 则称最小的这样的 $N$ 为分布的阶.例如, Riesz 表示定理(刻画了紧 Hausdorff 空间上 $\mathcal{C}(X)$ 的对偶)保证 0 阶分布就是 Borel 测度.
+如果在上面的定义中对每个 $K$ 都可以使用同一个整数 $N$, 则称最小的这样的 $N$ 为分布的阶.例如, Riesz 表示定理(刻画了紧 Hausdorff 空间上 $\mathcal{C}(X)$ 的对偶)保证 0 阶分布由局部有限的 Radon 测度给出（允许复值，以全变差度量局部有限性）。
 \end{definition}
 
 等价地, 分布 $u$ 是关于定义在 $\mathcal{C}_0^{\infty}(\Omega)$ 上的某个拓扑连续的线性泛函 $u : \mathcal{C}_0^{\infty}(\Omega)\to\mathbb{C}$.这个拓扑是一种相当非正统的拓扑(不可度量\footnote{该拓扑可以构造为 Fréchet 空间 $C_K$ 的归纳极限拓扑, 其中 $K\subseteq\Omega$ 紧致, $C_K$ 是支集含于 $K$ 的所有光滑函数构成的空间, 由半范数 $\phi\mapsto\sup_K|\partial^{\alpha}\phi|$(对所有多重指标 $\alpha$)赋予 Fréchet 空间结构.不过我们并不需要它的精确定义.}, 局部凸), 但不必介意这些;我们完全可以不担心其精确定义而走得很远.我们只需要知道, 在这个拓扑中, 当 $\phi_j$ 的所有支集都包含在 $\Omega$ 的一个紧子集中, 并且对每个多重指标 $\alpha$, $\partial^{\alpha}\phi_j$ 在一致范数下趋于 0 时, 序列 $\phi_j$ 在 $\mathcal{C}_0^{\infty}(\Omega)$ 中收敛到 0.记住这个定义, 我们有以下非常有用的分布刻画:
@@ -213,10 +216,10 @@ f_{\varepsilon}(x) = f*\rho_{\varepsilon}(x) = \varepsilon^{-n}\int f(y)\rho\lef
 \end{proposition}
 
 \begin{proof}
-此证明可见 Friedlander 著作第 1.3 节, 定理 1.3.2.
+此证明可见 Friedlander 与 Joshi 的著作\cite{fr-io}第 1.3 节, 定理 1.3.2.
 \end{proof}
 
-\begin{example*}
+\begin{example*}[1]
 任何\newterm{locally-integrable}{局部可积}{locally integrable}函数 $f\in L^1_{\mathrm{loc}}(\Omega)$ 定义了一个分布:
 
 \[
@@ -225,11 +228,11 @@ f_{\varepsilon}(x) = f*\rho_{\varepsilon}(x) = \varepsilon^{-n}\int f(y)\rho\lef
 
 于是我们可以把 $L^1_{\mathrm{loc}}(\Omega)$ 视为 $\mathcal{D}'(\Omega)$ 的子空间.特别地, 空间 $\mathcal{C}^{\infty}(\Omega)\subset L^1_{\mathrm{loc}}(\Omega)$ 也是如此.
 
-即使 $u\in\mathcal{D}'(\Omega)$ 不是局部可积函数, 甚至当 $\phi$ 严格说来不是检验函数时, 人们也常常使用形式记号 $\langle u, \phi\rangle = \int_{\Omega}u(x)\phi(x)\, dx$.这种记号在概念上可能更简单, 但请记住, 这绝不是真正的 Lebesgue 积分.不过, 通常可以把这种形式积分解释为经典积分的极限.
+即使 $u\in\mathcal{D}'(\Omega)$ 不是局部可积函数, 人们也常常使用形式记号 $\langle u, \phi\rangle = \int_{\Omega}u(x)\phi(x)\, dx$.这种记号在概念上可能更简单, 但它只是分布配对。若 $\phi$ 不是检验函数，还需先指定并证明该配对可延拓至相应函数类。对检验函数，可以由弱逼近把它写成通常积分的极限。
 \end{example*}
 
-\begin{example*}
-支集在 $x_0\in\mathbb{R}^n$ 处、质量为 1 的 Dirac 测度定义为
+\begin{example*}[2]
+给定 $x_0\in\Omega$，支于 $x_0$、质量为 1 的 Dirac 测度定义为
 
 \[
 \langle\delta_{x_0}, \phi\rangle = \phi(x_0).
@@ -313,13 +316,13 @@ u*\phi(x) = \int u(y)\phi(x-y)\, dy.
 
 该公式可以(例如)通过考虑差商来证明.
 
-同样, 容易验证我们由此定义了分布空间的连续自同态.当然, 上述操作是光滑函数上通常操作的唯一可能延拓.负号可以对偶地看作对测度 $\mu = \phi(x)\, dx$ 的微分.若我们暂时用 $\tau_v$ 表示"按 $v$ 平移"的运算, 则
+同样, 容易验证我们由此定义了分布空间的连续自同态.当然, 上述操作是光滑函数上通常操作的唯一可能延拓.负号可以对偶地看作对测度 $\mu = \phi(x)\, dx$ 的微分.用 $\tau_v$ 表示 $x\mapsto x+v$ 对测度的推前。在 $\phi\in C_c^\infty$ 时，$\tau_v\mu$ 的密度为 $\phi(x-v)$，于是
 
 \[
-\partial_1\mu = \lim_{h\to 0}\frac{\tau_{he_1}\mu - \mu}{h}
+-\partial_1\mu=\lim_{h\to0}\frac{\tau_{he_1}\mu-\mu}{h}
 \]
 
-具有密度函数 $-\partial_1\phi(x)$, 且极限可以在 $\mathcal{C}_0^{\infty}$ 的拓扑中取.在这种对偶意义下, 我们有 $\partial_1u = \lim_{h\to 0}\frac{u(x+he_1)-u(x)}{h}$, 这里的极限是在弱拓扑中取的;只要我们以分布理论的意义解释所有积分, 这常常使我们能够在"积分号下求导".
+具有密度函数 $-\partial_1\phi(x)$, 且极限可以在 $\mathcal{C}_0^{\infty}$ 的拓扑中取.对一般分布，在全空间上（或在 $\Omega$ 的每个固定紧集上取充分小的 $|h|$），记 $u(x+he_1)=\tau_{-he_1}u$，则 $\partial_1u=\lim_{h\to0}\frac{u(x+he_1)-u(x)}{h}$, 这里的极限是在弱拓扑中取的;只要我们以分布理论的意义解释所有积分, 这常常使我们能够在"积分号下求导".
 
 我们现在可以定义一般的线性偏微分算子对分布的作用.事实上, 设
 
@@ -333,7 +336,7 @@ P(x, \partial) = \sum_{|\alpha|\leq m}a_{\alpha}\partial^{\alpha}, \quad a_{\alp
 \langle P(x, \partial)u, \phi\rangle = \langle u, P(x, \partial)^{\dagger}\phi\rangle,
 \]
 
-其中 $P(x, \partial)^{\dagger}$ 是形式共轭算子:
+其中 $P(x,\partial)^\dagger$ 是关于双线性配对的形式转置（原文称形式伴随）。
 
 \[
 P(x, \partial)^{\dagger}v = \sum_{|\alpha|\leq m}(-1)^{|\alpha|}\partial^{\alpha}(a_{\alpha}v).
@@ -364,10 +367,10 @@ P(x, \partial)^{\dagger}v = \sum_{|\alpha|\leq m}(-1)^{|\alpha|}\partial^{\alpha
 注意, $\log|x|$ 是局部可积的, 从而按照标准等同是一个分布.容易证明 $\frac{d}{dx}\log|x| = \mathrm{pv}(\frac{1}{x})$.注意, $\mathrm{pv}(\frac{1}{x})$ 是奇分布(它与偶检验函数正交), 并且是一阶的, 尽管在原点之外它是 0 阶的.事实上, 把 $\phi = \phi_{\mathrm{ev}} + \phi_{\mathrm{odd}}$ 分解为偶部与奇部, 我们有
 
 \[
-\left\langle\mathrm{pv}\left(\frac{1}{x}\right), \phi\right\rangle = \int\frac{\phi_{\mathrm{odd}}}{x}\, dx = \int\int_{-1}^1\phi'(tx)\, dt\, dx
+\left\langle\mathrm{pv}\left(\frac{1}{x}\right), \phi\right\rangle = \int\frac{\phi_{\mathrm{odd}}}{x}\, dx = \frac{1}{2}\int\int_{-1}^1\phi'(tx)\, dt\, dx
 \]
 
-我们还要注意, 相比之下, 函数 $\frac{1}{|x|}\cdot(x\neq 0)$ 不能作为分布延拓到整条直线上.
+我们还要注意, 相比之下, 函数 $\frac{1}{|x|}\cdot(x\neq 0)$ 不能作为分布延拓到整条直线上.（原印如此。对于非负分布，确实没有这样的延拓。作为一般分布，可以取 $\frac{d}{dx}(\operatorname{sgn}(x)\log|x|)$。）
 
 \textbf{习题 1.} 证明直线上的分布 $t\frac{d}{dt}\delta(t)$ 等于 $-\delta(t)$, 这是一个非零分布.这看起来可能违反直觉, 因为 $t$ 或 $\delta'(t)$ 似乎在每个点都消失.
 
@@ -387,25 +390,26 @@ P(x, \partial)^{\dagger}v = \sum_{|\alpha|\leq m}(-1)^{|\alpha|}\partial^{\alpha
 
 成立.
 
-\textbf{习题 5.} (利用前面的习题)若 $u : (-\infty, b)\to\mathbb{R}$ 是非降函数, 并且(为简单起见)在 $-\infty$ 处消失, 则存在唯一的 Borel 测度 $\mu\geq 0$, 使得对 Lebesgue 几乎处处 $x\in(-\infty, b]$, 有 $u(x) = \int_{-\infty}^x 1\, d\mu(t)$.用 $\mu$ 的语言来说, $u$ 何时连续?何时绝对连续?
+\textbf{习题 5.} (利用前面的习题)若 $u:(-\infty,b)\to\mathbb R$ 非降且在 $-\infty$ 处趋于零，则在 $(-\infty,b)$ 上存在唯一的非负 Radon 测度 $\mu$，使 Lebesgue 几乎处处的 $x<b$ 满足 $u(x)=\mu((-\infty,x])$。用 $\mu$ 描述 $u$ 的连续性与局部绝对连续性。
 
 \begin{remark*}
-单调函数几乎处处可微这一经典结果可以由上述习题结合一些基本的测度论与第 2.6 节的 Lebesgue 微分定理导出.
+单调函数几乎处处可微这一经典结果可以由上述习题结合一些基本的测度论与\hyperref[sec:c6-2.6]{第 2.6 节}的 Lebesgue 微分定理导出.
 \end{remark*}
 
 \textbf{习题 6.} 刻画凸函数 $f : (a, b)\to\mathbb{R}$.即证明以下论断等价:
 
 \begin{enumerate}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
 \item 对所有 $\alpha\in[0, 1]$ 与 $x, y\in(a, b)$, 有 $f(\alpha x+(1-\alpha)y)\leq\alpha f(x)+(1-\alpha)f(y)$;
-\item $f$ 连续;$f'$(按分布理论的意义)是非降函数, 从而局部有界;
-\item $f$ 连续;$f''$ 是非负分布, 从而限制在任何有界集上时是有限测度.
+\item $f$ 连续；$f'$(按分布理论的意义)是非降函数, 从而局部有界;
+\item $f$ 连续；$f''$ 是非负分布, 从而限制在 $(a,b)$ 中的任一相对紧集上时是有限测度（原书此处仅写“有界集”）.
 \end{enumerate}
 
 提示:凸函数类在随机平移运算下保持不变, 因此磨光可能有帮助.
 
-\begin{center}$\square$\end{center}
+\noindent$\square$\par
 
-我们现在通过\newterm{analytic-continuation}{解析延拓}{analytic continuation}定义一个重要的分布族 $\chi_+^z$, 其中 $z\in\mathbb{C}$.我们将在后面研究波动方程的基本解时再次见到这一族, 也将在研究 傅里叶变换的\newterm{restriction-theorem}{限制定理}{restriction theorem}时再次见到它.
+我们现在通过\newterm{analytic-continuation}{解析延拓}{analytic continuation}定义一个重要的分布族 $\chi_+^z$, 其中 $z\in\mathbb{C}$.我们将在后面研究波动方程的基本解 \eqref{eq:c4-141} 时再次见到这一族, 也将在研究傅里叶变换的\newterm{restriction-theorem}{限制定理}{restriction theorem}时再次见到它，例如式 \eqref{eq:c6-289}.
 
 首先回顾 Gamma 函数的定义:
 
@@ -416,8 +420,8 @@ P(x, \partial)^{\dagger}v = \sum_{|\alpha|\leq m}(-1)^{|\alpha|}\partial^{\alpha
 \Gamma(z) = \int_0^{\infty}e^{-t}t^{z-1}\, dt\label{eq:c3-130}
 \end{equation}
 
-以及 Beta 函数:
-
+以及 Beta 函数
+\nopagebreak[4]
 \begin{equation}
 B(a, b) = \int_0^1s^{a-1}(1-s)^{b-1}\, ds\label{eq:c3-131}
 \end{equation}
@@ -437,7 +441,7 @@ B(a, b) = \frac{\Gamma(a)\cdot\Gamma(b)}{\Gamma(a+b)}\label{eq:c3-132}
 
 特别地, $\Gamma(1/2) = \pi^{1/2}$.
 
-\textbf{习题.} 证明公式 \eqref{eq:c3-132} 与 \eqref{eq:c3-133}.可参见 Hörmander 著作[?]第 3.4 节.
+\textbf{习题.} 证明公式 \eqref{eq:c3-132} 与 \eqref{eq:c3-133}.可参见 Hörmander 著作\cite{ho}第 3.4 节.
 
 \begin{definition}\label{def:c3-3.2}
 对 $\mathrm{Re}(a)>0$, 我们用 $j_a(\lambda)$ 表示这样的局部可积函数:对 $\lambda<0$ 恒等于 0, 且
@@ -450,7 +454,7 @@ j_a(\lambda) = \frac{1}{\Gamma(a)}\lambda^{a-1}, \quad \lambda>0.\label{eq:c3-13
 下面的命题是众所周知的:
 
 \begin{proposition}\label{prop:c3-3.3}
-对所有满足 $a, b, \mathrm{Re}(a), \mathrm{Re}(b)>0$ 的 $a, b$,
+对任意满足 $\mathrm{Re}(a)>0$、$\mathrm{Re}(b)>0$ 的 $a,b\in\mathbb{C}$,
 
 \[
 j_a*j_b = j_{a+b}
@@ -462,7 +466,7 @@ j_a*j_b = j_{a+b}
 
 \[
 \begin{aligned}
-j_a*j_b(\lambda) &= \frac{1}{\Gamma(a)}\frac{1}{\Gamma(b)}\int_0^{\lambda}\mu^{a-1}(\lambda-\mu)^{b-1}\, d\mu \\
+(j_a*j_b)(\lambda) &= \frac{1}{\Gamma(a)}\frac{1}{\Gamma(b)}\int_0^{\lambda}\mu^{a-1}(\lambda-\mu)^{b-1}\, d\mu \\
 &= \frac{1}{\Gamma(a)}\frac{1}{\Gamma(b)}\lambda^{a+b-1}\int_0^1s^{a-1}(1-s)^{b-1}\, ds \\
 &= \frac{B(a, b)}{\Gamma(a)\cdot\Gamma(b)}\lambda^{a+b-1} = \frac{1}{\Gamma(a+b)}\lambda^{a+b-1} = j_{a+b}(\lambda)
 \end{aligned}
@@ -474,7 +478,7 @@ j_a*j_b(\lambda) &= \frac{1}{\Gamma(a)}\frac{1}{\Gamma(b)}\int_0^{\lambda}\mu^{a
 \end{proposition}
 
 \begin{proof}
-证明基于观察 $\frac{d}{d\lambda}j_a(\lambda) = j_{a-1}(\lambda)$.于是, 对检验函数 $\phi$,
+证明基于恒等式 $\frac{d}{d\lambda}j_a(\lambda)=j_{a-1}(\lambda)$. 先取 $\mathrm{Re}(a)>1$，此时对检验函数 $\phi$ 有
 
 \[
 \int_{\mathbb{R}}j_{a-1}(\lambda)\phi(\lambda)\, d\lambda = -\int_{\mathbb{R}}j_a(\lambda)\phi'(\lambda)\, d\lambda
@@ -516,13 +520,13 @@ j_a*j_b(\lambda) &= \frac{1}{\Gamma(a)}\frac{1}{\Gamma(b)}\int_0^{\lambda}\mu^{a
 \end{lemma}
 
 \begin{proof}
-这可以通过\newterm{partition-of-unity}{单位分解}{partition of unity}论证容易地推出.该论证可见 Friedlander 著作第 1.4 节.
+这可以通过\newterm{partition-of-unity}{单位分解}{partition of unity}论证容易地推出.该论证可见 Friedlander 与 Joshi 的著作\cite{fr-io}第 1.4 节.
 \end{proof}
 
-上述引理可以用来证明, 任何紧支撑的分布 $u\in\mathcal{D}'(\Omega)$ 都可以延拓到 $\mathcal{C}^{\infty}(\mathbb{R}^n)$ 中的检验函数:取任意在 $u$ 的支集上等于 1 的截断函数 $\psi\in\mathcal{C}_0^{\infty}(\mathbb{R}^n)$, 并定义 $u(\phi) = u(\psi\phi)$.事实上, 下面的命题表明, 我们可以把紧支撑分布视为某个 $N$ 的 $\mathcal{C}^N(\mathbb{R}^n)$ 的对偶的元素:
+上述引理表明，任何紧支撑的分布 $u\in\mathcal{D}'(\Omega)$ 都可延拓为 $\mathcal{C}^{\infty}(\mathbb{R}^n)$ 上的线性泛函。取在 $u$ 的支集的一个邻域上恒等于 1 的截断函数 $\psi\in\mathcal{C}_0^{\infty}(\Omega)$, 并定义 $u(\phi) = u(\psi\phi)$.事实上, 下面的命题表明, 我们可以把紧支撑分布视为某个 $N$ 的 $\mathcal{C}^N(\mathbb{R}^n)$ 的对偶的元素:
 
 \begin{proposition}\label{prop:c3-3.8}
-分布 $u\in\mathcal{D}'(\mathbb{R}^n)$ 具有紧支集 $K\subset\mathbb{R}^n$, 当且仅当存在 $N\in\mathbb{N}$, 使得对所有 $\phi\in\mathcal{C}_0^{\infty}(\mathbb{R}^n)$, 有
+分布 $u\in\mathcal{D}'(\mathbb{R}^n)$ 的支集包含于紧集 $K\subset\mathbb{R}^n$，当且仅当存在 $N\in\mathbb{N}$, 使得对所有 $\phi\in\mathcal{C}_0^{\infty}(\mathbb{R}^n)$, 有
 
 \[
 |u(\phi)|\leq C_U\sup_{x\in U}\sum_{|\alpha|\leq N}|\partial^{\alpha}\phi(x)|,
@@ -532,7 +536,7 @@ j_a*j_b(\lambda) &= \frac{1}{\Gamma(a)}\frac{1}{\Gamma(b)}\int_0^{\lambda}\mu^{a
 \end{proposition}
 
 \begin{proof}
-这可以通过使用一个在分布的支集上恒等于 1 的截断函数来看出.
+这可以通过使用一个在分布的支集的一个邻域上恒等于 1 的截断函数来看出.
 \end{proof}
 
 \begin{remark*}
@@ -556,7 +560,7 @@ u = \sum_{|\alpha|\leq N}a_{\alpha}\partial^{\alpha}(\delta_0).
 |\langle u, \psi\rangle|\leq C\|\psi\|_{\mathcal{C}^N} = C\sum_{|\alpha|\leq N}\max|\partial^{\alpha}\psi|, \quad \psi\in\mathcal{C}_0^{\infty}(\mathbb{R}^n)
 \]
 
-通过 Taylor 展开, 归结为所有导数 $\partial^{\alpha}\phi = 0$(对 $|\alpha|\leq N$)的情形.更精确地说, 我们可以写
+通过 Taylor 展开, 归结为所有 $|\alpha|\leq N$ 的导数都满足 $(\partial^\alpha\phi)(0)=0$的情形.更精确地说, 我们可以写
 
 \[
 \begin{aligned}
@@ -574,12 +578,12 @@ u = \sum_{|\alpha|\leq N}a_{\alpha}\partial^{\alpha}(\delta_0).
 \partial^{\alpha}\left(\eta\left(\frac{x}{\delta}\right)\right) = \delta^{-|\alpha|}(\partial^{\alpha}\eta)\left(\frac{x}{\delta}\right)
 \]
 
-这种导数与缩放的关系与量纲分析一致, 如果我们把 $\delta$ 与 $x$ 视为具有相同的"单位", 并把每个微分 $\partial^i$ 视为具有倒数单位.这也是分析中极其常见的一个计算, 我们后面将会看到.我们利用这一缩放, 把单项式因子吸收进截断函数:$\eta(\frac{x}{\delta})x^{\tau}\phi_{\tau} = \delta^{\tau}\tilde{\eta}(\frac{x}{\delta})\phi_{\tau}$.于是我们得到
+这种导数与缩放的关系与量纲分析一致, 如果我们把 $\delta$ 与 $x$ 视为具有相同的"单位", 并把每个微分 $\partial^i$ 视为具有倒数单位.这也是分析中极其常见的一个计算, 我们后面将会看到.我们利用这一缩放, 把单项式因子吸收进截断函数:$\eta(\frac{x}{\delta})x^{\tau}\phi_{\tau} = \delta^{|\tau|}\tilde{\eta}(\frac{x}{\delta})\phi_{\tau}$.于是我们得到
 
 \[
 \begin{aligned}
-|\langle u, \eta_{\delta}x^{\tau}\phi_{\tau}\rangle| &= \delta^{\tau}|\langle u, \tilde{\eta}_{\delta}\phi_{\tau}\rangle| \\
-&\leq C\sum_{|\alpha|\leq N}\delta^{\tau}\max|\partial^{\alpha}(\tilde{\eta}_{\delta}\phi_{\tau})|
+|\langle u, \eta_{\delta}x^{\tau}\phi_{\tau}\rangle| &= \delta^{|\tau|}|\langle u, \tilde{\eta}_{\delta}\phi_{\tau}\rangle| \\
+&\leq C\sum_{|\alpha|\leq N}\delta^{|\tau|}\max|\partial^{\alpha}(\tilde{\eta}_{\delta}\phi_{\tau})|
 \end{aligned}
 \]
 
@@ -592,10 +596,10 @@ u = \sum_{|\alpha|\leq N}a_{\alpha}\partial^{\alpha}(\delta_0).
 并产生数量庞大的项, 但求出这些乘积的精确公式可能并不有用, 尽管至少完整地过一遍细节或许是值得的.然而在实践中, 人们通过理解会出现哪些类型的项来避免那些并非问题核心的细节(例如常数的精确值), 特别是要挑出"最坏"的项.在本例中, 最坏的项出现在某个导数落到截断函数 $\tilde{\eta}_{\delta} = \tilde{\eta}(\frac{x}{\delta})$ 上时, 该截断函数随着 $\delta\to 0$ 变得越来越尖锐.对这样的项, 每个导数都产生一个 $\delta^{-1}$ 因子.但是, 至多有 $N$ 个导数可以落到这个截断函数上, 因此对某个与 $\delta$ 无关(尽管可能依赖于 $\eta$ 与 $\phi$)的常数 $C'$, 有
 
 \[
-|\langle u, \eta_{\delta}x^{\tau}\phi_{\tau}\rangle|\leq C'\delta^{\tau-N}
+|\langle u, \eta_{\delta}x^{\tau}\phi_{\tau}\rangle|\leq C'\delta^{|\tau|-N}
 \]
 
-由于 $\tau>N$, 当 $\delta\to 0$ 时它趋于 0.
+由于 $|\tau|>N$, 当 $\delta\to 0$ 时它趋于 0.
 \end{proof}
 
 现在我们已经引入了支集的概念, 重要的是注意:两个分布的卷积一般不能定义, 只有当关于分布支集的某些条件满足时才能定义.我们特别注意到, 若 $u_1, u_2\in\mathcal{D}'(\mathbb{R}^n)$ 其中之一是紧支撑的, 则卷积 $u_1*u_2$ 可以定义.事实上, 假设 $u_2$ 紧支撑, 我们简单定义(∗∗∗)
@@ -608,9 +612,9 @@ u = \sum_{|\alpha|\leq N}a_{\alpha}\partial^{\alpha}(\delta_0).
 
 \section{分布的回拉}
 
-设 $\Omega\subseteq\mathbb{R}^n$ 与 $\Omega'\subseteq\mathbb{R}^m$ 是开集, $u\in\mathcal{D}'(\Omega')$ 是 $\Omega'$ 上的分布, $f : \Omega\to\Omega'$.我们有时可以定义\newterm{pull-back}{回拉}{pull-back} $f^*u\in\mathcal{D}'(\Omega)$.可能存在障碍;例如, 若 $f$ 是常值函数, 则 $u\circ f$ 只对连续函数 $u$ 有意义;更一般地, 若 $f$ 把某个正测度集映到零测度集, 则对只在忽略零测度集的意义下良定义的 $u\in L^p$, $u\circ f$ 甚至没有意义.为确保上面提到的障碍都不出现, 我们假设 $f$ 光滑, 且其导数矩阵 $Df$ 在每一点都满秩, 从而至少任何开集都映到另一个开集.
+设 $\Omega\subseteq\mathbb{R}^n$ 与 $\Omega'\subseteq\mathbb{R}^m$ 是开集, $u\in\mathcal{D}'(\Omega')$ 是 $\Omega'$ 上的分布, $f : \Omega\to\Omega'$.我们有时可以定义\newterm{pull-back}{回拉}{pull-back} $f^*u\in\mathcal{D}'(\Omega)$.可能存在障碍;例如, 若 $f$ 是常值函数, 则 $u\circ f$ 只对连续函数 $u$ 有意义;更一般地, 若 $f$ 把某个正测度集映到零测度集, 则对只在忽略零测度集的意义下良定义的 $u\in L^p$, $u\circ f$ 甚至没有意义.为确保上面提到的障碍都不出现, 我们假设 $f$ 光滑, 且其导数矩阵 $Df$ 在每一点都满秩（即秩为目标维数 $m$），从而将开集映为开集.
 
-为在可能时一致地定义 $u$ 经 $f$ 的回拉, 我们使用对偶性, 把函数的回拉视为测度\newterm{push-forward}{前推}{push-forward}的伴随运算, 并令
+\hypertarget{def:c3-s4-pullback}{}为在可能时一致地定义 $u$ 经 $f$ 的回拉, 我们使用对偶性, 把函数的回拉视为测度\newterm{push-forward}{前推}{push-forward}的伴随运算, 并令
 
 \[
 \langle f^*u, \phi\rangle = \langle u, f_{\#}\phi\rangle
@@ -618,17 +622,15 @@ u = \sum_{|\alpha|\leq N}a_{\alpha}\partial^{\alpha}(\delta_0).
 
 其中 $f_{\#}\phi$ 是(有限复)测度 $\phi\, dx$ 在映射 $f$ 下的前推(的密度函数).
 
-我们将在后面证明 $f_{\#}\phi$ 是光滑函数, 从而回拉是良定义的.显然, $f^*u$ 关于分布 $u$ 对弱极限连续.这一连续性的一个直接后果是, 光滑函数 $u$ 与 $f$ 的链式法则可以推广到 $u$ 是分布的情形.例如,
+我们将在后面证明 $f_{\#}\phi$ 是光滑函数, 从而回拉是良定义的.显然, $f^*u$ 关于分布 $u$ 对弱极限连续.\hypertarget{rule:c3-s4-pullback-chain}{}这一连续性的一个直接后果是, 光滑函数 $u$ 与 $f$ 的链式法则可以推广到 $u$ 是分布的情形。例如 $m=1$ 时，分布意义下有
 
 \[
 \nabla u(f(x)) = u'(f(x))\nabla f(x)
 \]
 
-按分布的意义成立.
-
 上述定义当然与测度论的形式体系一致.但是, 前推测度是否具有一个可以作为合法检验函数的密度函数并不是显而易见的, 如何用这一定义进行计算也不清楚, 所以让我们先明确讨论几个具体例子.
 
-\begin{example*}
+\begin{example*}[1]
 当 $f : \Omega\to\Omega'$ 是具有逆映射 $g$ 的 $\mathcal{C}^{\infty}$ 微分同胚时, 我们对 $y = f(x)$ 应用熟悉的换元公式:
 
 \[
@@ -647,8 +649,9 @@ u = \sum_{|\alpha|\leq N}a_{\alpha}\partial^{\alpha}(\delta_0).
 在这种情况下我们看到, 换元公式等价于回拉的定义.
 \end{example*}
 
-\begin{example*}
-若 $f : \Omega\to\mathbb{R}$ 具有非零梯度, 则我们可以显式地得到 delta 函数 $\delta_t$ 的回拉, 即 $f^*(\delta_t) = \frac{1}{|\nabla f|}d\sigma$.这里, $d\sigma$ 表示嵌入超曲面 $f^{-1}(t) = \{f(x) = t\}\subset\mathbb{R}^n$ 上的标准曲面测度, $\nabla f$ 表示 $f$ 的梯度.
+\begin{example*}[2]
+\hypertarget{ex:c3-s4-example-2}{}
+若 $f : \Omega\to\mathbb{R}$ 的梯度处处非零, 则我们可以显式地得到 delta 函数 $\delta_t$ 的回拉, 即 $f^*(\delta_t) = \frac{1}{|\nabla f|}d\sigma$.这里, $d\sigma$ 表示嵌入超曲面 $f^{-1}(t) = \{f(x) = t\}\subset\mathbb{R}^n$ 上的标准曲面测度, $\nabla f$ 表示 $f$ 的梯度.
 
 换言之, 我们可以计算前推测度的密度函数在 $t$ 处的值:
 
@@ -664,7 +667,7 @@ u(f(x)) = \int u(t)\delta(f(x)-t)\, dt
 
 它可以由恒等式 $u(y) = \int u(t)\delta(y-t)\, dt$ 形式地导出.
 
-作为这一公式的一个应用示例, 可以看到半径为 $R$ 的球的体积的导数就是半径为 $R$ 的球面的面积, 这得益于 $\nabla|x| = \frac{x}{|x|}$ 的梯度具有范数 1 以及如下微分:
+作为这一公式的一个应用示例, 可以看到半径为 $R$ 的球的体积的导数就是半径为 $R$ 的球面的面积, 因为梯度 $\nabla|x| = \frac{x}{|x|}$ 的范数为 1, 并且
 
 \[
 \frac{d}{dr}\int H(r-|x|)\, dx = \int\delta(r-|x|)\, dx.
@@ -691,7 +694,7 @@ u(f(x)) = \int u(t)\delta(f(x)-t)\, dt
 \Psi'(t) = \lim_{\varepsilon\to 0}\frac{1}{\varepsilon}\int(t<f(y)\leq t+\varepsilon)\cdot\phi(y)\, dy
 \]
 
-在每一点 $t\in\mathbb{R}$ 都存在, 由此将推出\footnote{当 $\Psi$ 连续且在每一点 $t$ 处经典可微时, 微积分基本定理适用.} $\Psi$ 绝对连续, 并且由该公式给出的 $\Psi'(t) = f_{\#}\phi(t)$ 确实是正确的密度函数.为记号简单, 让我们假设 $\varepsilon>0$.
+在每一点 $t\in\mathbb{R}$ 都存在.下文的计算还表明 $\Psi'$ 光滑, 由微积分基本定理\footnote{原注写道，当 $\Psi$ 连续且在每一点 $t$ 处经典可微时，微积分基本定理适用。这里还要用到下文所证的 $\Psi'$ 光滑。}可知 $\Psi$ 绝对连续, 且由该公式给出的 $\Psi'(t) = f_{\#}\phi(t)$ 是正确的密度函数.为记号简单, 让我们假设 $\varepsilon>0$.
 
 我们现在通过换坐标验证:在点 $y_0\in f^{-1}(t)$ 的非常近旁, 加厚超曲面 $\{y \mid t<f(y)\leq t+\varepsilon\}$ 可以被参数化为具有"高度" $\frac{\varepsilon}{|\nabla f|(y_0)} + o(\varepsilon)$ 和"宽度" $\sim d\sigma_{f^{-1}(t)}(y_0)$, 这至少从一般情形的图像来看是直观上可信的(例如, 在前面的例子 $f(x) = |x|$ 中).
 
@@ -701,7 +704,7 @@ u(f(x)) = \int u(t)\delta(f(x)-t)\, dt
 f(h(x), x') = x^1\label{eq:c3-135}
 \end{equation}
 
-的光滑函数 $h(x^1, \ldots, x^n)$, 对包含 $\phi$ 的支集的 $(t = f(y^0), y_0^1, \ldots, y_0^n)$ 的邻域中的所有 $\boldsymbol{x} = (x^1, x^2, \ldots, x^n) = (x^1, x')$.然后我们本质上用 $f$ 代替 $y^1$ 作为坐标, 作坐标变换 $(y^1, y^2, \ldots, y^n) = (h(x), x^2, \ldots, x^n)$, 得到:
+的光滑函数 $h(x^1, \ldots, x^n)$, 其中 $x=(x^1, x^2, \ldots, x^n)=(x^1, x')$ 遍取 $(t=f(y_0), y_0^2, \ldots, y_0^n)$ 的一个邻域.取 $\phi$ 的支集于相应的坐标片内.以 $f$ 代替 $y^1$ 作坐标, 得 $y^1=h(x)$、$y^j=x^j$（$j=2,\ldots,n$）, 从而
 
 \[
 \begin{aligned}
@@ -713,7 +716,7 @@ f(h(x), x') = x^1\label{eq:c3-135}
 \end{aligned}
 \]
 
-为计算第二行中变换的 Jacobi 行列式, 我们使用了微分形式的简写, 它快速概括了这一事实:$n$ 维平行六面体的体积在一个顶点沿其他顶点张成的空间平移时保持不变, 即通过恒等式
+为计算第二行中变换的 Jacobi 行列式, 我们使用微分形式的简写. $n$ 维平行多面体的体积在一个顶点沿其他顶点张成的空间平移时保持不变, 这可写成恒等式
 
 \[
 \begin{aligned}
@@ -725,7 +728,7 @@ dh\wedge dx^2\wedge\ldots\wedge dx^n &= \left(\frac{\partial h}{\partial x^1}dx^
 
 而 $\frac{\partial h}{\partial x^1}$ 通过对定义 $h$ 的隐式方程 \eqref{eq:c3-135} 隐式求导来计算.现在显然 $\Psi' = f_{\#}\phi$ 是 $t$ 的光滑函数.
 
-方程 \eqref{eq:c3-135} 还表明, 对固定的 $t$, 函数 $\psi_t(x') = h(t, x')$ 把超曲面 $f^{-1}(t)$ 参数化为函数 $x^1 = \psi_t(x')$ 的图, 其中 $x'$ 变化.我们现在希望用曲面测度来解释 $f^{-1}(t)$ 上的积分:
+方程 \eqref{eq:c3-135} 还表明, 对固定的 $t$, 函数 $\psi_t(x') = h(t, x')$ 将超曲面 $f^{-1}(t)$ 局部参数化为 $y^1 = \psi_t(x')$ 的图, 其中 $x'$ 变化.我们现在希望用曲面测度来解释 $f^{-1}(t)$ 上的积分:
 
 \[
 d\sigma_{f^{-1}(t)}(x') = \left(1+\sum_{2}^n\left(\frac{\partial\psi_t}{\partial x^j}\right)^2\right)^{1/2}dx'
@@ -743,7 +746,7 @@ d\sigma_{f^{-1}(t)}(x') = \left(1+\sum_{2}^n\left(\frac{\partial\psi_t}{\partial
 |\nabla f| = \sqrt{\sum\left(\frac{\partial f}{\partial y^i}\right)^2} = \left|\frac{\partial f}{\partial y^1}\right|\cdot\left(1+\sum_{2}^n\left(\frac{\partial\psi_t}{\partial x^j}\right)^2\right)^{1/2}
 \]
 
-代入 $\int(\phi/|\frac{\partial f}{\partial y^1}|)\circ\psi_t(x')\, dx'$ 就给出上面例 2 中的公式.
+代入 $\int(\phi/|\frac{\partial f}{\partial y^1}|)\bigl(\psi_t(x'),x'\bigr)\, dx'$ 就给出上面\hyperlink{ex:c3-s4-example-2}{例 2}中的公式.\qed
 
 上述证明本可以通过使用相同的变量替换 $(y^1, \ldots, y^n) = (h(x), x^2, \ldots, x^n)$ 直接证明
 
@@ -751,7 +754,7 @@ d\sigma_{f^{-1}(t)}(x') = \left(1+\sum_{2}^n\left(\frac{\partial\psi_t}{\partial
 \int u(f(y))\phi(y)\, dy = \int u(t)f_{\#}\phi(t)\, dt
 \]
 
-对所有 $u\in\mathcal{C}^{\infty}(\mathbb{R})$ 成立来简化, 或者等价地用光滑的近似 delta 函数代替尖锐的近似 delta 函数 $\frac{1}{\varepsilon}(0<t\leq\varepsilon)$.我们之所以选择上面这个较长的证明, 是因为它具有直观的几何吸引力, 也为了演示如何使用分布函数计算 $f_{\#}\phi$.更简短、更一般的证明连同一些计算工具一起在附录中给出.
+对所有 $u\in\mathcal{C}^{\infty}(\mathbb{R})$ 成立来简化, 或者等价地用光滑的近似 delta 函数代替由示性函数给出的 delta 近似 $\frac{1}{\varepsilon}(0<t\leq\varepsilon)$.我们之所以选择上面这个较长的证明, 是因为它具有直观的几何吸引力, 也为了演示如何使用分布函数计算 $f_{\#}\phi$.更简短、更一般的证明连同一些计算工具一起在附录中给出.
 
 \textbf{习题 1.} 设 $S_{\lambda} : \mathbb{R}^n\to\mathbb{R}^n$ 是伸缩映射 $S_{\lambda}(x) = \lambda x$.我们说分布 $u\in\mathcal{D}'(\mathbb{R}^n)$ 是 $a$ 次\newterm{homogeneous}{齐次的}{homogeneous}, 若 $S_{\lambda}^*u = \lambda^a u$.证明当 $u$ 是函数时, 该定义与通常的定义一致.证明在 $\mathbb{R}^n$ 中, $\delta_0$ 是 $-n$ 次齐次的.
 
@@ -763,7 +766,7 @@ d\sigma_{f^{-1}(t)}(x') = \left(1+\sum_{2}^n\left(\frac{\partial\psi_t}{\partial
 (f_{\#}\phi)(y) = \int_{f^{-1}(y)}\phi(x)\frac{d\sigma(x)}{\|f^*\omega\|(x)}\label{eq:c3-136}
 \end{equation}
 
-这里, $d\sigma$ 表示余维数 $m$ 的子流形 $f^{-1}(y)\subseteq\Omega$ 上的诱导测度, $f^*\omega = df^1\wedge\ldots\wedge df^m$ 是 $\mathbb{R}^m$ 上体积形式 $\omega = dy^1\wedge\ldots\wedge dy^m$ 的回拉, $\|\cdot\|$ 表示由 $m$ 形式上的逐点内积诱导的范数.测度 $d\sigma$ 也可以写成 $\frac{|*f^*\omega|}{\|f^*\omega\|}$, 其中 $*f^*\omega$ 是 $f^*\omega$ 的 Hodge 对偶.这些概念都将在附录中进一步回顾, 其中一般公式 \eqref{eq:c3-136} 以不同于上面证明的 $m=1$ 情形的方式得到证明.证明由分解体积形式
+这里, $d\sigma$ 表示余维数 $m$ 的子流形 $f^{-1}(y)\subseteq\Omega$ 上的诱导测度, $f^*\omega = df^1\wedge\ldots\wedge df^m$ 是 $\mathbb{R}^m$ 上体积形式 $\omega = dy^1\wedge\ldots\wedge dy^m$ 的回拉, $\|\cdot\|$ 表示由 $m$ 形式上的逐点内积诱导的范数.测度 $d\sigma$ 也可以写成 $\frac{|*f^*\omega|}{\|f^*\omega\|}$, 其中 $*f^*\omega$ 是 $f^*\omega$ 的 Hodge 对偶.这些概念都将在附录（原印未给出节号）中进一步回顾, 其中一般公式 \eqref{eq:c3-136} 以不同于上面证明的 $m=1$ 情形的方式得到证明.证明由分解体积形式
 
 \[
 dx^1\wedge\ldots\wedge dx^n = \frac{1}{\|f^*\omega\|^2}(f^*\omega\wedge*f^*\omega)
@@ -796,7 +799,7 @@ dx^1\wedge\ldots\wedge dx^n = \frac{1}{\|f^*\omega\|^2}(f^*\omega\wedge*f^*\omeg
 \int\chi_{\Omega}(x)\phi(x)\, dx = \int H(f_{\alpha}(x))\phi(x)\, dx
 \]
 
-对任何支集在 $V_{\alpha}$ 中的检验函数 $\phi$ 成立.因此, 由链式法则,
+对任何支集在 $V_{\alpha}$ 中的检验函数 $\phi$ 成立.因此, 由\hyperlink{rule:c3-s4-pullback-chain}{分布的链式法则},
 
 \[
 \nabla\chi_{\Omega}(x) = \delta(f_{\alpha}(x))\nabla f_{\alpha}(x) = \frac{\nabla f_{\alpha}}{|\nabla f_{\alpha}|}(x)d\sigma_{\partial\Omega}(x) = \vec{n}\, d\sigma_{\partial\Omega}(x)
@@ -805,31 +808,35 @@ dx^1\wedge\ldots\wedge dx^n = \frac{1}{\|f^*\omega\|^2}(f^*\omega\wedge*f^*\omeg
 这证明了命题.
 \end{proof}
 
-我们可以略微修改证明, 以允许对 $f$ 宽松得多的正则性条件:首先逼近 $\Omega$ 的特征函数并取极限(例如让一族前 Heaviside 函数 $H_{\varepsilon}$ 收敛到 Heaviside 函数).例如, 当边界可以局部表示为 Lipschitz 函数的图时, 法向量几乎处处良定义, 我们以此方式对更多类型的集合(如多边形、立方体等)得到同样的公式.细节可在 Hörmander 的著作\cite{ho}中找到.
+我们可以略微修改证明, 以允许对 $f$ 宽松得多的正则性条件:首先逼近 $\Omega$ 的特征函数并取极限(例如让一族光滑函数 $H_{\varepsilon}$ 收敛到 Heaviside 函数).例如, 当边界可以局部表示为 Lipschitz 函数的图时, 法向量几乎处处良定义, 我们以此方式对更多类型的集合(如多边形、立方体等)得到同样的公式.细节可在 Hörmander 的著作\cite{ho}中找到.
 
-推广这些想法, 我们可以概述更一般的 Stokes 定理的一个快速证明.证明本质上如下:对定向 $k$ 维流形 $Y$(它可能嵌入到更高维流形 $X$ 中)、$X$ 上的 $k-1$ 形式 $\omega$, 以及检验函数 $\phi\in\mathcal{C}_0^{\infty}(X)$, 我们有
+推广这些想法, 我们可以概述更一般的 Stokes 定理的一个快速证明.证明本质上如下:对定向 $k$ 维流形 $Y$(它可能嵌入到更高维流形 $X$ 中)、$X$ 上的 $k-1$ 形式 $\omega$, 以及检验函数 $\phi\in\mathcal{C}_0^{\infty}(X)$（其在 $Y$ 上的限制有紧支集）, 我们有
 
 \[
 0 = \int_Y d(\phi\omega) = \int_Y\phi\, d\omega + \int_Y d\phi\wedge\omega
 \]
 
-当 $\phi$ 的支集在一个坐标片内时这是显然的.若 $M\subseteq Y$ 是 $Y$ 的具有光滑边界 $\partial M$ 的开子集, 我们取 $\phi$ 逼近 $M$ 的特征函数(从而 $d\phi$ 的支集在 $\partial M$ 上), 在极限中得到 Stokes 定理:
+当 $\phi$ 的支集在一个坐标片内时这是显然的.若 $M\subseteq Y$ 是 $Y$ 的具有光滑边界 $\partial M$ 的开子集, 我们取 $\phi$ 逼近 $M$ 的特征函数, 使 $d\phi$ 的支集收缩到 $\partial M$ 的邻域, \hypertarget{thm:c3-stokes}{}在极限中得到 Stokes 定理:
 
 \[
 \int_M d\omega = \int_{\partial M}\omega
 \]
 
-分布理论向流形情形的推广大体上是直接的, 并在 Hörmander 的著作中有所概述.
+分布理论向流形情形的推广大体上是直接的, 并在\hyperlink{cite.ho}{Hörmander 的著作}中有所概述.
 
 讲义末尾关于子流形上积分的附录可能对下面的一些习题有帮助.
 
-\textbf{习题 3.} 证明:若 $f$、$g$ 是 $\mathbb{R}^n$ 上处处具有非零微分的两个光滑函数, 则对所有 $a, b\in\mathbb{R}^n\times\mathbb{R}^n$:
+\textbf{习题 3.} 设 $f,g:\mathbb{R}^n\to\mathbb{R}^n$ 光滑, 且 $(a,b)\mapsto f(a)-g(b)$ 在其零纤维上微分满秩。证明
 
 \[
 \int\delta_0(f(a)-x)\delta_0(g(b)-x)\, dx = \delta_0(f(a)-g(b)).
 \]
 
-提示:两边都应理解为 $\mathbb{R}^n\times\mathbb{R}^n$ 上的分布.可以把回拉的定义改写成 $u(g(b)) := \int u(x)\delta_0(g(b)-x)\, dx$ 的形式.用近似 delta 函数逼近, 我们可以延拓到 $u(x) = \delta_0(f(a)-x)$ 的情形.或者, 利用 $f(a) = a$ 与 $g(b) = b$ 均为恒等映射的明显特殊情形, 并对一般的 $f$ 与 $g$ 取回拉.
+\textbf{提示.} 两边都应理解为 $\mathbb{R}^n\times\mathbb{R}^n$ 上的分布. 可以把\hyperlink{def:c3-s4-pullback}{回拉的定义}改写为
+\[
+u(g(b)) := \int u(x)\delta_0(g(b)-x)\, dx.
+\]
+用近似 delta 函数逼近, 我们可以延拓到 $u(x) = \delta_0(f(a)-x)$ 的情形.或者, 利用 $f(a) = a$ 与 $g(b) = b$ 均为恒等映射的明显特殊情形, 并对一般的 $f$ 与 $g$ 取回拉.
 
 \textbf{习题 4.} 从去心正方形
 
@@ -847,7 +854,7 @@ S = \{(x, y) : \max(|x|, |y|)<1\}\setminus\{(0, 0)\}
 
 给出, 这里 $(\tau, \beta, \theta)$ 是 $\mathbb{R}^3$ 上的坐标, 其中 $\theta$ 是 $x, y$ 平面中的极角.验证公式 \eqref{eq:c3-136} 给出同样的结果.
 
-\textbf{习题 6.} 证明:若 $\delta_0$ 是 $\mathbb{R}$ 上的 Dirac delta 函数, 则把它视为 $(t, x)\in\mathbb{R}\times\mathbb{R}^3\setminus\{(0, 0)\}$ 上的分布时, 有
+\hypertarget{ex:c3-s4-6}{}\textbf{习题 6.} 设 $\delta_0$ 是 $\mathbb{R}$ 上的 Dirac delta 函数.沿 $(t,x)\mapsto t^2-|x|^2$ 将它回拉到 $(\mathbb{R}\times\mathbb{R}^3)\setminus\{(0,0)\}$ 上, 证明
 
 \[
 \langle\delta_0(t^2-|x|^2), \phi\rangle = \int_{\mathbb{R}^3}(\phi(|x|, x)+\phi(-|x|, x))\frac{dx}{2|x|}
@@ -861,4 +868,4 @@ S = \{(x, y) : \max(|x|, |y|)<1\}\setminus\{(0, 0)\}
 
 相乘奇性不相交的分布没有困难——只需用光滑单位分解在空间中局部化即可.当奇性发生在相同点时, 问题就更微妙了.当奇性"不碰撞"时(由\newterm{wavefront-set}{波前集}{wavefront set}的概念精确化, 该概念在 $\mathbb{R}^n$ 的\newterm{cotangent-bundle}{余切丛}{cotangent bundle}中度量分布奇性的位置与方向), 相乘仍然可能——在这种情况下, 必须尝试同时在空间与"频率"上局部化以形式化乘法.例如, 可以证明 $\delta_0(x_1, x_2) = \delta(x_1)\cdot\delta(x_2)\in\mathcal{D}'(\mathbb{R}^2)$.我们将在讲义的多处提到波前集的概念, 但对这个集合究竟是什么保持模糊;关于波前集与奇性传播的严格讨论, 见(∗∗∗).对我们的目的而言, 记住奇性既有位置也有"方向"就够了.
 
-为了给出最一般情形的更明确提示:给定两个分布 $u(x)$ 与 $v(x)\in\mathcal{D}'(X)$, 以显然的方式定义\newterm{tensor-product}{张量积}{tensor product} $u(x_1)v(x_2)\in\mathcal{D}'(X\times X)$, 而乘法(当可能时)是张量积沿对角嵌入 $X\hookrightarrow X\times X$ 的回拉 $u(x)v(x)$.不过要注意, 对角嵌入不满足我们最初定义分布回拉时假设的条件, 因为它的导数不是满射.即使在这种情形下, 有时也可以定义回拉, 但同样必须满足某些涉及该映射与被回拉分布的波前集的条件, 因为很清楚, 例如, 并非所有分布都能限制到更低维的子集上.我们将在后面涉及基本解的一些计算中, 以及研究\newterm{trace-theorem}{迹定理}{trace theorem}(它使我们能够在处理 PDE 中的某些广义函数时理解"边界值"的意义)和 傅里叶变换的限制定理时, 再次面对这个问题.
+为了给出最一般情形的更明确提示:给定两个分布 $u(x)$ 与 $v(x)\in\mathcal{D}'(X)$, 以显然的方式定义\newterm{tensor-product}{张量积}{tensor product} $u(x_1)v(x_2)\in\mathcal{D}'(X\times X)$, 而乘法(当可能时)是张量积沿对角嵌入 $X\hookrightarrow X\times X$ 的回拉 $u(x)v(x)$.不过要注意, 对角嵌入不满足我们最初定义分布回拉时假设的条件, 因为它的导数不是满射.即使在这种情形下, 有时也可以定义回拉, 但同样必须满足某些涉及该映射与被回拉分布的波前集的条件, 因为很清楚, 例如, 并非所有分布都能限制到更低维的子集上.我们将在后面涉及\hyperref[par:c4-low-dimensional-restriction]{基本解的一些计算}中, 以及研究\hyperref[thm:c6-2.24]{\newterm{trace-theorem}{迹定理}{trace theorem}}(它使我们能够在处理 PDE 中的某些广义函数时理解"边界值"的意义)和\hyperlink{section.6.8}{傅里叶变换的限制定理}时, 再次面对这个问题.

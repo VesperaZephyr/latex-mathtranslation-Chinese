@@ -501,6 +501,7 @@
 		\theoremheaderfont{\sffamily\bfseries\thmheiti}
 		\theoremseparator{\ }
 		\theoremsymbol{}
+		\newtheorem{theoremstar}{定理}
 		\newtheorem{remarkstar}{注记}
 		\newtheorem{examplestar}{例}
 

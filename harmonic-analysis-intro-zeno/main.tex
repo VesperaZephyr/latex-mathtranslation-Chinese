@@ -20,6 +20,52 @@
 \usepackage{amssymb}        % \lesssim \gtrsim 等
 \usepackage{imakeidx}
 \usepackage{hyperref}
+\makeatletter
+
+% cleveref 在 ntheorem 的列表可能换页前递增计数器.
+% 保留计数器和目标名, 将实际 PDF 锚点随定理标题排到同一页.
+\def\Sawano@stepthm[#1]#2{%
+  \let\Sawano@thmhref\relax
+  \let\Sawano@normal@refstepcounter\hyper@refstepcounter
+  \def\hyper@refstepcounter##1{%
+    \HyCnt@ProvideTheHCounter{##1}%
+    \hyper@makecurrent{##1}%
+    \edef\Sawano@thmhref{\@currentHref}%
+  }%
+  \refstepcounter[#1]{#2}%
+  \let\hyper@refstepcounter\Sawano@normal@refstepcounter
+}
+\newcommand*\Sawano@thmanchor{%
+  \ifx\Sawano@thmhref\relax\else
+    \Hy@ifnotmeasuring{%
+      \Hy@raisedlink{\hyper@anchorstart{\Sawano@thmhref}\hyper@anchorend}%
+    }%
+  \fi
+}
+\def\Sawano@begintheorem#1{\@begintheorem{\Sawano@thmanchor#1}}
+\def\Sawano@opargbegintheorem#1{\@opargbegintheorem{\Sawano@thmanchor#1}}
+\AddToHook{begindocument/end}{%
+\patchcmd{\@thm}{\refstepcounter}{\Sawano@stepthm}{}{%
+  \PackageError{Sawano}{Could not defer ntheorem counter hyperlink}{}%
+}
+\patchcmd{\@xthm}{\@begintheorem}{\Sawano@begintheorem}{}{%
+  \PackageError{Sawano}{Could not hook plain ntheorem heading}{}%
+}
+\patchcmd{\@ythm}{\@opargbegintheorem}{\Sawano@opargbegintheorem}{}{%
+  \PackageError{Sawano}{Could not hook optional ntheorem heading}{}%
+}
+  % 排出待排的定理标题后再写页码, 使 \pageref 也定位到同一页.
+  \AddToHook{cmd/label/before}{%
+    \ifvmode
+      \if@inlabel
+        \ifx\Sawano@thmhref\@currentHref
+          \leavevmode
+        \fi
+      \fi
+    \fi
+  }%
+}
+\makeatother
 \usetikzlibrary{calc}       % 封面坐标计算
 
 % ============ 超链接 ============
@@ -37,12 +83,16 @@
 \newcommand{\dyadic}{\mathrm{dyadic}}     % 下标: M_{\dyadic}
 
 % ============ 索引 ============
-\makeindex[columns=2, intoc=true, title={索引}]
+\makeindex[columns=2, title={索引}, noautomatic]
 
 % 全局断行弹性: 消除边界性 Overfull (与 Gelbart/古典调和分析项目同款)
 \emergencystretch=3em
 
 % ============ 文档开始 ============
+\newcommand{\bibnum}[1]{\hyperref[bib:sawano:#1]{[\ref*{bib:sawano:#1}]}}
+\newcommand{\solutionheading}[1]{%
+  \paragraph*{\hypertarget{sol:#1}{}练习题~\ref{exer:#1}}%
+}
 \begin{document}
 \frontmatter        % 封面(cover.tex) + 目录(模板自动处理, 罗马页码)
 

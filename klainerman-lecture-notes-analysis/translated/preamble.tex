@@ -19,7 +19,7 @@
 
 % ---------- 2. 共享定理计数器 ----------
 % v3.1 把定理类环境各自注册为 [section] 计数，各环境互相独立。本书要求它们
-% 共用同一计数器，编号显示为“节号.序号”，且序号全书连续（与原书一致）。
+% 共用同一计数器，编号显示为“节号.序号”，每节重新起号（与原书一致）。
 % 故在此解除原定义并重建。
 %
 % 只 \let 环境命令，不释放 \c@theorem 等计数器本身：v3.1 已把这些计数器登记
@@ -36,9 +36,13 @@
 \let\problem\relax\let\endproblem\relax
 \makeatother
 
-% 共享计数器：全书连续（不随 chapter/section 重置），显示“节号.序号”。
-\newcounter{mtthm}
+% 陈述与节内编号标题共享计数器。第 4、7、8 章在正文显式指定原印起号。
+\newcounter{mtthm}[section]
+\makeatletter
+\@addtoreset{mtthm}{chapter}
+\makeatother
 \renewcommand{\themtthm}{\arabic{section}.\arabic{mtthm}}
+\renewcommand{\theHmtthm}{\theHsection.\arabic{mtthm}}
 
 % 定理样式直接沿用类文件的 mtfang / mtsong（例、问题用宋体），不再另行定义。
 \theoremstyle{mtfang}

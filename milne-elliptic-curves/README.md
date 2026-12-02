@@ -91,6 +91,14 @@ milne-elliptic-curves/
 
 > 说明：上表为源码概要；被 `\includegraphics` 实际引用的插图（如 `figs/`、`figures/`）一并纳入，构建产物（`*.pdf`、`*.aux` 等）不随仓库分发。
 
+## 审阅修订 / Reviewed revision (2026-12-01)
+
+本目录源码与 PDF 已合入 2026-12-01 的两轮独立审校修订稿(初校 248 页 + 续审 250 页)。依据 Milne《Elliptic Curves》第二版原书及作者公布的勘误，主要工作包括: 补译原书出版说明; 补回图 1.13 拐点图、例 4.25 投影图并修复弦切加法图(见 `figures/`); 恢复交叉引用、索引 328 条引页逐条对账; 修正 19 个跨页定理锚点。
+
+- 最终 PDF: [`milne-elliptic-curves-cn.pdf`](milne-elliptic-curves-cn.pdf),250 页,SHA-256 `6f60cedd199ff2494bad489b421e5d4f94b6d63f5b8b8d7f404b1edfaf1904b6`。
+- 构建顺序: XeLaTeX -> Biber -> XeLaTeX -> MakeIndex -> XeLaTeX; 最终日志的编译错误、未定义引用、缺字与溢出均为 0。
+- 审校报告: [`审校记录-2026-12-01.md`](审校记录-2026-12-01.md)、[`审校记录-续审-2026-12-01.md`](审校记录-续审-2026-12-01.md); 逐项证据见本目录 `_work/milne-final-review/`(本地工程,未入库)。
+
 ---
 
 ## 贡献指南 / Contributing

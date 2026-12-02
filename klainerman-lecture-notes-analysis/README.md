@@ -79,6 +79,15 @@ klainerman-lecture-notes-analysis/
 
 > 说明：上表为源码概要；被 `\includegraphics` 实际引用的插图（如 `figs/`、`figures/`）一并纳入，构建产物（`*.pdf`、`*.aux` 等）不随仓库分发。
 
+## 审阅修订 / Reviewed revision (2026-12-02)
+
+本目录源码与 PDF 已合入逐轮审阅修订稿,主讲义收敛至 T15、附文收敛至 T11。依据 Klainerman《Lecture Notes in Analysis》(2011) 底本与 IPAM 另篇论文的独立 PDF,主要工作包括: 恢复陈述与节内小标题的共用计数规则; 用 TikZ 重绘第 8 章图 1; 附文恢复开篇讲次说明、44 条编号脚注与六讲的编号公式; 重建参考文献字母标签及目录锚点。
+
+- 主讲义 PDF: [`klainerman-lecture-notes-analysis-cn.pdf`](klainerman-lecture-notes-analysis-cn.pdf),221 页,SHA-256 `604854f7945a7711d01874c9bf3c93c4aff8abe941ba23cab721d4058706e655`。
+- 附文 PDF: [`klainerman-ipam-cn.pdf`](klainerman-ipam-cn.pdf),59 页,SHA-256 `71490f1d62211d166f0bfcdd4f8e76498ae642f654de5a259edb0529656c7b15`。
+- 编译警告与坏链均为 0; 主讲义核验 1311 个跳转、165 个定理锚点,附文核验 463 个内部链接。
+- 审校报告: [`audit/审阅报告.md`](audit/审阅报告.md)、[`audit/closure/全量审阅进度.md`](audit/closure/全量审阅进度.md); T1–T14 逐轮证据见 `audit/closure/`(PNG 校样未入库)。
+
 ---
 
 ## 贡献指南 / Contributing

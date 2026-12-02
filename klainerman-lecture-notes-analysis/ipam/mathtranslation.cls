@@ -180,6 +180,29 @@
 \RequirePackage{bookmark}
 \RequirePackage[nameinlink,capitalize]{cleveref}
 
+% Place the destination inside the amsthm heading box so it moves with the title.
+% Keep the original counter and cleveref label handling.
+\let\MT@theoremanchor\@empty
+\newcommand*\MT@theoremrefstepcounter[2][]{%
+  \let\MT@normalraisedlink\Hy@raisedlink
+  \def\Hy@raisedlink##1{\def\MT@theoremanchor{##1}}%
+  \refstepcounter[#1]{#2}%
+  \let\Hy@raisedlink\MT@normalraisedlink
+}
+\newcommand*\MT@puttheoremanchor{%
+  \ifx\MT@theoremanchor\@empty\else
+    \Hy@raisedlink{\MT@theoremanchor}%
+  \fi
+}
+\patchcmd{\cref@thmoptarg}{\refstepcounter}{\MT@theoremrefstepcounter}{}{%
+  \ClassError{mathtranslation}{Cannot patch numbered theorem anchors}{}%
+}
+\patchcmd{\deferred@thm@head}
+  {\sbox\@labels{\normalfont#1}}
+  {\sbox\@labels{\normalfont\MT@puttheoremanchor#1}%
+   \let\MT@theoremanchor\@empty}
+  {}{\ClassError{mathtranslation}{Cannot attach anchors to theorem headings}{}}
+
 % ================================================================
 %  6. 参考文献
 % ================================================================
