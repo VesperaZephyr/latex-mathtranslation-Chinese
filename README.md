@@ -26,6 +26,7 @@ Chinese translation manuscripts.
 |---|---|
 | Riemann Surfaces — Simon K. Donaldson，中文译稿 | [阅读项目说明](donaldson-riemann-surfaces/README.md) |
 | Algebraic Curves and Riemann Surfaces — Rick Miranda，中文译稿 | [阅读项目说明](miranda-algebraic-curves-riemann-surfaces/README.md) |
+| 数学史概略 1700–1900（Abrégé d'histoire des mathématiques，Dieudonné 等），中文译稿 | [你读项目说介位](dieudonne-abrege-histoire/README.md) |
 | Lectures on Riemann Surfaces（GTM 81） — Otto Forster，中文译稿 | [阅读项目说明](forster-riemann-surfaces-gtm81/README.md) |
 | A Course in Minimal Surfaces（极小曲面教程） | [阅读项目说明](minimal-surfaces/README.md) |
 | A Visual Introduction to Differential Forms and Calculus on Manifolds（微分形式与流形上的微积分——可视化导引） | [阅读项目说明](visual-differential-forms/README.md) |
@@ -34,6 +35,7 @@ Chinese translation manuscripts.
 | Class Field Theory | [阅读项目说明](milne-class-field-theory/README.md) |
 | Classical Harmonic Analysis（古典调和分析） | [阅读项目说明](classical-harmonic-analysis/README.md) |
 | Elliptic Curves | [阅读项目说明](milne-elliptic-curves/README.md) |
+| Elliptic Functions according to Eisenstein and Kronecker（Weil），中文译稿 | [你读项目说介位](weil-elliptic-functions/README.md) |
 | Functional Analysis, Sobolev Spaces and Partial Differential Equations — 中文译本 | [阅读项目说明](brezis-functional-analysis/README.md) |
 | Jean-François Dat 数学讲义（七册）中文译本 | [阅读项目说明](dat-lectures/README.md) |
 | Lecture Notes in Analysis (2011) | [阅读项目说明](klainerman-lecture-notes-analysis/README.md) |
@@ -41,6 +43,7 @@ Chinese translation manuscripts.
 | Lectures on Étale Cohomology | [阅读项目说明](milne-etale-cohomology/README.md) |
 | Lineare Algebra | [阅读项目说明](bosch-linear-algebra/README.md) |
 | MAT 449 Representation Theory | [阅读项目说明](morel-representation-theory/README.md) |
+| Étale 代数与 Galois 理论（Grothendieck），中文译稿 | [你读项目说介位](grothendieck-etale-galois/README.md) |
 | Oscillatory Integrals in Fourier Analysis（傅里叶分析中的振动积分） | [阅读项目说明](stein-lectures/README.md) |
 | Profinite Groups and Galois Cohomology (thesis) | [阅读项目说明](chevalley-profinite-groups/README.md) |
 | Représentations p-adiques ordinaires de GL2(Qp) et compatibilité local-global（Breuil–Emerton 讲义） | [阅读项目说明](breuil-emerton/README.md) |

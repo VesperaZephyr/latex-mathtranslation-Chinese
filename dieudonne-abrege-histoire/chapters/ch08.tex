@@ -1,0 +1,1067 @@
+% ============================================================================
+% chapters/ch08_part1.tex — CHAPITRE VIII: L'Analyse fonctionnelle (Part 1)
+% par Jean Dieudonné — Opening, SOMMAIRE, §§ I, II, III, IV.A--B
+% Source: PDF pp. 320--344 (printed pp. 315--339)
+% ============================================================================
+\hermannchapter[chap:8]{泛函分析}{让·迪厄多内 (Jean Dieudonné)}{%
+  \begin{sommaire}
+    \somsec{I}{\hyperref[sec:ch8:1]{引言}}
+    \somsec{II}{\hyperref[sec:ch8:2]{局部存在性定理}}
+      \somsub{A}{\hyperref[subsec:ch8:2A]{微分方程的存在性定理}}
+      \somsub{B}{\hyperref[subsec:ch8:2B]{Pfaff 方程组}}
+      \somsub{C}{\hyperref[subsec:ch8:2C]{隐函数}}
+    \somsec{III}{\hyperref[sec:ch8:3]{复域中的微分方程}}
+      \somsub{A}{\hyperref[subsec:ch8:3A]{线性方程}}
+      \somsub{B}{\hyperref[subsec:ch8:3B]{非线性方程}}
+    \somsec{IV}{\hyperref[sec:ch8:4]{线性偏微分方程与谱理论}}
+      \somsub{A}{\hyperref[subsec:ch8:4A]{Fourier 级数与 Sturm--Liouville 问题}}
+      \somsub{B}{\hyperref[subsec:ch8:4B]{位势论、Laplace 方程与 Dirichlet 问题}}
+      \somsub{C}{\hyperref[subsec:ch8:4C]{振动膜方程}}
+      \somsub{D}{\hyperref[subsec:ch8:4D]{``无穷代数''与积分方程论的诞生}}
+    \somsec{V}{\hyperref[sec:ch8:5]{度量空间}}
+  \end{sommaire}%
+}
+
+% ----------------------------------------------------------------------------
+\section{引言}
+\label{sec:ch8:1}
+
+现代泛函分析围绕着十九世纪分析学家研究的核心课题——求解以\emph{函数}为未知量的方程——而诞生并发展起来. 在十八世纪业已展开研究的微分方程与偏微分方程 (见\hyperref[chap:1]{第一章}) 之外, 自十九世纪起又相继加入了积分方程、积分--微分方程以及众多其他类型的函数方程. 在这一漫长演变过程中凝练出并构成现代观念基石的最重要思想如下:
+
+1) 自十九世纪初叶起, 部分受到物理学应用的影响, 对函数方程``通解''的追寻被对满足附加条件——即所谓``初始条件''或``边界条件''——之解的研究取而代之.
+
+2) 从柯西 (Cauchy) 的工作开始, 方程及其解的\emph{局部}性质与\emph{整体}性质之间形成了鲜明区分 (见\hyperref[sec:ch8:2]{§ II}).
+
+3) 方程作为基本概念的地位逐渐让位于\emph{算子}或\emph{泛函}的概念; 与之并行的是线性代数中的类似演变 (见\hyperref[chap:3]{第三章}), 该演变赋予矩阵 (继而是线性映射) 概念以主导地位, 且这两种理论之间不乏相互影响.
+
+4) 人们逐步习惯了这样一种观念: 应当将函数当作某种意义上的``原始''数学对象来加以处理, 如同空间中的点一样, 剥离掉与某种``变化''相联系的渐进展开观念; 而一旦``集合论''语言开始流行, 人们便开始系统地考察以函数为元素的集合.
+
+5) 分析学的``动态''特征 (与承袭自古代的对图形的``静态''观照相对) 早已催生了微积分, 如今则在各个方向上进一步强化并分化, 尤其受到两位堪称\emph{连续变化}使徒的数学家——黎曼 (Riemann) 与庞加莱 (Poincaré)——的影响. 此刻发生变化的不再仅仅是数, 而且还有被视作某个``函数空间''中之``点''的函数. 到了十九世纪末, 区分函数列趋于极限函数的各种不同``收敛''方式成为必然要求, 由此导出了函数集合上\emph{拓扑}的一般观念, 并经由推广催生了一般拓扑学.
+
+与十八世纪相同的力学和位置天文学课题继续为微分方程与偏微分方程提供大量问题. 此外还须加上理论物理学发展所带来的一切问题: 热学理论、弹性力学、流体力学、光学与电磁学, 以及自 1915 年起的广义相对论与量子力学.
+
+% ----------------------------------------------------------------------------
+\section{局部存在性定理}
+\label{sec:ch8:2}
+
+\subsection{微分方程的存在性定理}
+\label{subsec:ch8:2A}
+
+我们已经看到 (\hyperref[chap:1]{第一章}), 十八世纪的数学家不加讨论地承认微分方程或偏微分方程存在解, 通常也并不试图指明这些解的定义域. 他们至多通过确定形式满足所给方程的幂级数的系数来为这种信心辩护.
+
+这一做法尤其表明, 对于 $n$ 阶微分方程
+\begin{equation}
+  y^{(n)} = f(x, y, y', \ldots, y^{(n-1)}), \label{eq:ch8:1}
+\end{equation}
+在一点 $x_0$ 处给定未知函数及其前 $n - 1$ 阶导数的值 $y_0, y_0', \ldots, y_0^{(n-1)}$, 就应当能确定该点处此后一切高阶导数的值, 进而确定函数本身 (因为人们默认 Taylor 级数收敛). 正是柯西在其自 1820 年起的讲义 \chcite{ch8:4}{[4, (2), t. XI, pp. 399--465]} 中以严谨方式着手处理这一问题: 给定一阶方程
+\begin{equation}
+  y' = f(x, y) \label{eq:ch8:2}
+\end{equation}
+其中假定 $f$ 连续可微, 任务是证明对给定的 $x, y$ 之值 $x_0, y_0$, 存在唯一解 $y = u(x)$ 定义在以 $x_0$ 为中心的足够小区间内且满足 $u(x_0) = y_0$. 这大概是人们首次见到具有\emph{局部}性质的研究: 它仅限于断言解在 $x_0$ 的一个邻域内存在且唯一, 而对其可能的延拓——即解的\emph{整体}研究——不置一词.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.95]
+    % Axes
+    \draw[thick] (-1.0, 0) -- (7.2, 0);
+    \draw[thick] (0, -0.35) -- (0, 2.95);
+    \node[below, font=\small] at (6.95, -0.05) {$x$};
+    \node[left, font=\small] at (-0.06, 2.72) {$y$};
+    \node[below left, font=\small] at (-0.02, -0.02) {$0$};
+    % Horizontal dashed line from y_0 to (x_0, y_0)
+    \node[left, font=\small] at (-0.04, 1.85) {$y_0$};
+    \draw[dashed, semithick] (0, 1.85) -- (1.40, 1.85);
+    % Polygonal points
+    \coordinate (P0) at (1.40, 1.85);
+    \coordinate (P1) at (1.95, 1.12);
+    \coordinate (P2) at (2.50, 1.48);
+    \coordinate (Pn) at (4.10, 2.72);
+    \coordinate (Pn1) at (4.65, 2.54);
+    % Vertical dashed lines
+    \draw[dashed, semithick] (P0) -- (1.40, 0);
+    \draw[dashed, semithick] (P1) -- (1.95, 0);
+    \draw[dashed, semithick] (P2) -- (2.50, 0);
+    \draw[dashed, semithick] (Pn) -- (4.10, 0);
+    \draw[dashed, semithick] (Pn1) -- (4.65, 0);
+    % Polygonal curve: solid segments and dashed middle jump
+    \draw[thick] (P0) -- (P1) -- (P2);
+    \draw[dashed, thick] (P2) -- (Pn);
+    \draw[thick] (Pn) -- (Pn1);
+    % Vertices
+    \foreach \pt in {P0, P1, P2, Pn, Pn1} {
+      \fill (\pt) circle (1.3pt);
+    }
+    % X-axis labels (staggered with clean spacing, faithful to Hermann p.317)
+    \node[below, font=\scriptsize] at (1.40, -0.04) {$x_0$};
+    \node[below, font=\scriptsize] at (1.95, -0.40) {$x_0 + h$};
+    \node[below, font=\scriptsize] at (2.68, -0.04) {$x_0 + 2h$};
+    \node[below, font=\scriptsize] at (4.02, -0.04) {$x_0 + nh$};
+    \node[below right, font=\scriptsize, inner sep=1pt] at (4.62, -0.08) {$x_0 + (n+1)h$};
+  \end{tikzpicture}
+\end{figure}
+
+柯西的思想在于沿用欧拉 (Euler) 所引入的求近似解的方法 (\hyperref[sec:ch1:10]{第一章, § X}). 用分点 $x_0 + nh$ (其中 $h > 0$ 任意小, $n$ 取一切 $\ge 0$ 的整数) 划分以 $x_0$ 为起点的区间, 按对 $n$ 的归纳法确定一个连续函数 $u_h$, 它在每个子区间 $x_0 + nh \le x \le x_0 + (n+1)h$ 上是仿射线性函数, 由直线 $y = u_h(x)$ 在该区间上的斜率等于 $f(x_0 + nh, u_h(x_0 + nh))$ 这一条件确定. 创新之处在于, 柯西利用中值定理, 在一个足够小的固定区间 (依赖于 $f$ 与 $(x_0, y_0)$, 但不依赖于 $h$) 内对足够小的 $h$ 与 $h'$ 估计了差值 $u_h - u_{h'}$ 的上界; 由此他得以证明, 当 $h$ 趋于 $0$ 时, $u_h(x)$ 在该固定区间的每一点都趋于一个函数 $u(x)$, 此函数正是 \eqref{eq:ch8:2} 满足条件 $u(x_0) = y_0$ 的唯一解. 他还指出, 这一步骤同样适用于微分方程组——如今我们仍将其写作形式 \eqref{eq:ch8:2}, 只需取 $y$ 与 $f$ 为取值于 $\RR^m$ 中的向量值函数; 而方程 \eqref{eq:ch8:1} 立刻可以化归为这类方程组.
+
+1868 年, 利普希茨 (Lipschitz) 显然在不知晓柯西工作的情况下重新发现了这一方法 \chcite{ch8:14}{[14]}; 他补充指出 $f$ 的导数连续并非必要条件: 只需 $f$ 在 $(x_0, y_0)$ 的一个邻域内满足此后被称为``Lipschitz 条件''的要求, 即存在常数 $k > 0$, 使得在该邻域内有
+\begin{equation}
+  |f(x, y_1) - f(x, y_2)| \le k|y_1 - y_2|. \label{eq:ch8:3}
+\end{equation}
+
+证明微分方程解之局部存在性的另一种方法, 似乎最早由刘维尔 (Liouville) 于 1837 年在二阶线性方程这一特例中采用 \chcite{ch8:13}{[13, p. 19]}. 这就是\emph{迭代}法 (或``逐次逼近''法), 其中通过条件 $u_n(x_0) = y_0$ 与递推关系
+\begin{equation}
+\begin{aligned}
+  u_0(x) &= y_0 \quad \text{对一切 } x \\
+  u_n'(x) &= f(x, u_{n-1}(x))
+\end{aligned}
+\label{eq:ch8:4}
+\end{equation}
+确定函数列 $u_n$, 于是每个 $u_n$ 只需一次求积即可给出. 若满足 Lipschitz 条件 \eqref{eq:ch8:3}, 则所有 $u_n$ 都在 $x_0$ 的一个足够小邻域内有定义, 并在该邻域内一致收敛于该方程满足 $u(x_0) = y_0$ 的解 $u$.
+
+据莫瓦尼奥神父 (l'abbé Moigno) 记载, 柯西在大致同一时期的讲义中也曾使用过这一方法; 但此后该方法似乎遭到分析学家的冷落, 直到 1870 年以后, 卡尔·诺伊曼 (Carl Neumann) 与施瓦茨 (H. A. Schwarz) 在其关于 Dirichlet 问题的研究中才令它重获青睐 (见\hyperref[subsec:ch8:4B]{§ IV, B)}\translatornote{原书第 318 页此处误印作 ``§ VI, B)'', 本章仅五节, 按文意实指 § IV, B).}). 自 1890 年起, 皮卡 (E. Picard) 将这一方法应用于大量性质各异的函数方程的存在性问题, 展示了它的丰硕威力: 这些成功日后将在巴拿赫 (Banach) 以一般形式表述该方法时得到``解释'' (\hyperref[sec:ch8:5]{§ V}).
+
+皮卡还注意到, 当所涉及的方程 (或方程组) 的右端是解析函数、因而对 $x$ 与 $y$ (或 $y$ 的各分量) 的复数值亦有意义时, 迭代法 (或 Cauchy--Lipschitz 方法) 便给出在 $\CC$ 中 $x_0$ 某邻域内\emph{全纯}解的存在性与唯一性.
+
+这一结果 (它为十八世纪分析学家的幂级数积分法提供了严格依据) 其实早已由柯西于 1831 年以另一种方式获得 \chcite{ch8:4}{[4, (1), t. IV, p. 483]}. 在他称为``极限演算'' (如今称为``优级数法'') 的方法中, 针对一阶标量方程 \eqref{eq:ch8:2}, 他构想将其与另一方程
+\begin{equation}
+  y' = F(x, y) \label{eq:ch8:5}
+\end{equation}
+作比较, 其中 $F$ 在如下意义下是 $f$ 的``优函数'': 若
+\[
+\begin{aligned}
+  f(x, y) &= \sum_{m, n} c_{mn}(x - x_0)^m(y - y_0)^n, \\
+  F(x, y) &= \sum_{m, n} C_{mn}(x - x_0)^m(y - y_0)^n
+\end{aligned}
+\]
+是 $f$ 与 $F$ 在 $(x_0, y_0)$ 邻域内的 Taylor 级数展开, 则假定对每一对指标都有 $C_{mn} \ge 0$ 与 $|c_{mn}| \le C_{mn}$. 若此时已知方程 \eqref{eq:ch8:5} 在 $x_0$ 邻域内有一个可展开为收敛幂级数
+\[
+  y - y_0 = \sum_{n=1}^{\infty} A_n (x - x_0)^n
+\]
+的解, 则必有 $A_n \ge 0$; 继而将幂级数
+\[
+  y - y_0 = \sum_{n=1}^{\infty} a_n (x - x_0)^n
+\]
+代入 \eqref{eq:ch8:2}, 便可递推地确定各 $a_n$, 且对一切 $n$ 有 $|a_n| \le A_n$; 由此立即推得该级数收敛且其和为 \eqref{eq:ch8:2} 的解. 因此全部问题归结为寻找一个能使方程 \eqref{eq:ch8:5} 显式积分的``优函数'' $F$. 借助他本人已为解析函数证得的不等式 $|c_{mn}| \le M / R^{m+n}$ (其中 $R > 0$ 为适当常数, 见\hyperref[chap:4]{第四章}), 柯西轻而易举地完成了这一步: 函数
+\[
+  F(x, y) = M\left(1 - \frac{x - x_0}{R}\right)^{-1}\left(1 - \frac{y - y_0}{R}\right)^{-1}
+\]
+即具备所需性质.
+
+这一结果立刻推广到解析微分方程组. 不久后的 1842 年 \chcite{ch8:4}{[4, (1), t. VII, pp. 17--68]}\translatornote{原书第 319 页此处右方括号误印作左方括号 ``[4. (1), t. VII, pp. 17--68[''.}, 柯西证明还可以把他的方法推广到偏微分方程组
+\begin{equation}
+\begin{aligned}
+  \frac{\partial v_j}{\partial x_{p+1}} = H_j\bigg(
+    &x_1, \ldots, x_{p+1}, v_1, \ldots, v_r, \frac{\partial v_1}{\partial x_1}, \ldots, \frac{\partial v_r}{\partial x_1}, \\
+    &\frac{\partial v_1}{\partial x_2}, \ldots, \frac{\partial v_r}{\partial x_2}, \ldots, \frac{\partial v_1}{\partial x_p}, \ldots, \frac{\partial v_r}{\partial x_p}\bigg)
+    \qquad (1 \le j \le r)
+\end{aligned}
+\label{eq:ch8:6}
+\end{equation}
+其中右端在一点 (可设为原点) 的邻域内解析, 且关于偏导数 $\frac{\partial v_j}{\partial x_k}$ 为线性. 他由此证明, 在原点邻域内存在该方程组的唯一解析积分, 当 $x_{p+1} = 0$ 时化为 $0$. 1875 年, 柯瓦列夫斯卡娅 (S. Kowalewska) 将这一定理推广到函数 $H_j$ 为其中所含各变量的任意解析函数的情形 (顺带一提, 她并未引用柯西) \chcite{ch8:11}{[11]}.
+
+在很长一段时期里, 人们一直以为只要假定 \eqref{eq:ch8:6} 的右端关于其中出现的各变量无穷次可微, 就有可能推广 Cauchy--Kowalewska 定理 (于是该定理原本应当证明在原点邻域内存在且唯一存在无穷次可微解). 直到 1956 年, 汉斯·莱维 (H. Lewy) 才给出了第一个在一点邻域内\emph{没有任何}连续可微解的方程之例: 这是复系数方程
+\begin{equation}
+  \frac{\partial u}{\partial x_1} + i\frac{\partial u}{\partial x_2} - 2i(x_1 + ix_2)\frac{\partial u}{\partial x_3} = f(x_3) \label{eq:ch8:7}
+\end{equation}
+其中 $f$ 无穷次可微但非解析; 此外, 将 $u$ 分解为实部与虚部 $u = u_1 + iu_2$, 方程 \eqref{eq:ch8:7} 等价于一个含两个实系数方程的方程组. 另有一些形如 \eqref{eq:ch8:6} 的方程, 其当 $x_{p+1} = 0$ 时为零的解并不唯一; 例如, 可以定义一个在 $\RR^2$ 中无穷次可微的复函数 $a(x, y)$, 使得方程
+\begin{equation}
+  \frac{\partial^2 u}{\partial y^2} + a\frac{\partial u}{\partial x} = 0 \label{eq:ch8:8}
+\end{equation}
+容许一个在 $\RR^2$ 中无穷次可微的解 $u$, 它在 $y \le 0$ 时为零而在 $y > 0$ 时非零.
+
+% ----------------------------------------------------------------------------
+\subsection{Pfaff 方程组}
+\label{subsec:ch8:2B}
+
+运用 $n$ 维几何的语言 (\hyperref[chap:3]{第三章}), 柯西就方程组 \eqref{eq:ch8:6} 所解决的问题可以表述为更具几何意味的形式: 可以认为这 $r$ 个函数 $v_j$ 在空间 $\RR^{p+1+r}$ 中定义了一个 $p + 1$ 维``子流形'', 由满足方程 $x_{p+1+j} = v_j(x_1, \ldots, x_{p+1})$ ($1 \le j \le r$) 的点 $(x_1, \ldots, x_{p+1}, x_{p+2}, \ldots, x_{p+r+1})$ 组成. 柯西解决的问题就在于在原点邻域内确定方程组 \eqref{eq:ch8:6} 的一个``积分子流形'', 使之 (在 $0$ 的邻域内) 包含由 $x_{p+1} = x_{p+2} = \cdots = x_{p+r+1} = 0$ 定义的 $p$ 维子流形 $V$.
+
+一般的``Cauchy 问题''以同样方式表述, 但针对的是包含原点的\emph{任意} $p$ 维子流形 $V$. 自然的想法是尝试通过自变量与未知函数的变换归结为柯西处理过的情形; 然而人们发现这并非总能办到. 例如, 对于拉格朗日 (Lagrange) 与蒙日 (Monge) 研究过的含两个独立自变量 $x, y$ 的一阶方程 (\hyperref[sec:ch1:7]{第一章, § VII})
+\begin{equation}
+  F\!\left(x, y, z, \frac{\partial z}{\partial x}, \frac{\partial z}{\partial y}\right) = 0 \label{eq:ch8:9}
+\end{equation}
+有 $p = r = 1$ (假定 5 个变量全为零时 $F$ 等于 $0$). 若取 $V$ 为方程 $y = u(x)$, $z = 0$ (其中 $u(0) = 0$) 所给的平面曲线, 则作变量替换 $x_1 = x$, $y_1 = y - u(x)$ 以化归为类型 \eqref{eq:ch8:6}, 即所得方程应当形如
+\begin{equation}
+  \frac{\partial z}{\partial y_1} = G\!\left(x_1, y_1, z, \frac{\partial z}{\partial x_1}\right), \label{eq:ch8:10}
+\end{equation}
+其中 $G$ 无穷次可微. 但方程 \eqref{eq:ch8:9} 在新变量下写作
+\begin{equation}
+  F\!\left(x_1, y_1 + u(x_1), z, \frac{\partial z}{\partial x_1} - u'(x_1)\frac{\partial z}{\partial y_1}, \frac{\partial z}{\partial y_1}\right) = 0 \label{eq:ch8:11}
+\end{equation}
+而只有当表达式
+\[
+  \frac{\partial F}{\partial q} - \frac{\partial F}{\partial p} u'(x),
+\]
+在将 $x, y, z, p, q$ 皆代以 $0$ 之后\emph{不为零}时, 才能将其化作形式 \eqref{eq:ch8:10}. 事实上, 很容易举出该条件不满足且 Cauchy 问题无解的例子.
+
+此时它也可能有无穷多个解. 当我们已知原点邻域内的一张积分曲面 $S$ (方程为 $z = f(x, y)$), 并取 $V$ 为包含在 $S$ 中且其在 $Oxy$ 平面上的投影满足微分方程
+\begin{equation}
+  \frac{\dd x}{\dfrac{\partial F}{\partial p}} = \frac{\dd y}{\dfrac{\partial F}{\partial q}} \label{eq:ch8:12}
+\end{equation}
+(其中已假定将 $\frac{\partial F}{\partial p}$ 与 $\frac{\partial F}{\partial q}$ 中的 $z, p, q$ 替换为 $f(x, y)$ 及其一阶偏导数) 的一条曲线时, 情形便是如此. 写出沿 $V$ 上作为 $x, y$ 之函数的 $z, p, q$ 满足关系 $\dd z = p\dd x + q\dd y$ 并使 $F(x, y, z, p, q)$ 取常值, 便发现若沿 $V$ 将 $x, y, z, p, q$ 表示为参数 $t$ 的函数, 它们满足微分方程组\translatornote{原书第 321 页式 \eqref{eq:ch8:13} 第三个分式的分子误印作 $\dd x$, 按 $\dd z = p\dd x + q\dd y$ 实应为 $\dd z$; 此处保留原书字面.}
+\begin{equation}
+  \frac{\dd x}{\dfrac{\partial F}{\partial p}}
+  = \frac{\dd y}{\dfrac{\partial F}{\partial q}}
+  = \frac{\dd x}{p\dfrac{\partial F}{\partial p} + q\dfrac{\partial F}{\partial q}}
+  = -\frac{\dd p}{\dfrac{\partial F}{\partial x} + p\dfrac{\partial F}{\partial z}}
+  = -\frac{\dd q}{\dfrac{\partial F}{\partial y} + q\dfrac{\partial F}{\partial z}}
+  = \dd t. \label{eq:ch8:13}
+\end{equation}
+
+于是所求的 $V$ 乃是蒙日的一条``特征带'' (\hyperref[sec:ch1:7]{第一章, § VII}) (它应视作 $\RR^5$ 中的曲线) 在 $\RR^3$ 上的投影; 这一点先验地便可以预见, 因为按定义至少存在\emph{两张}不同的积分曲面包含这样一条曲线 $V$.
+
+由此可见, ``特征子流形''的一般概念在偏微分方程组的 Cauchy 问题中自然而然地出现了. 为了精确界定所谓此类方程组的``解''或``积分''究竟指什么 (正如我们所见, 对于不满足可积性条件的方程 $P\dd x + Q\dd y + R\dd z = 0$, 这一问题业已引发过意见分歧, 见\hyperref[sec:ch1:7]{第一章, § VII}), 自十九世纪初叶起, 人们便被引向以一种比一次性选定自变量所得形式更具内蕴性的方式来表述这类方程组.
+
+自十九世纪中叶起通行的 $n$ 维几何语言 (\hyperref[chap:3]{第三章}) 为这一表述提供了便利. 诚然, 在平面上积分一阶微分方程可以看作求在每一点处的切线都为一条\emph{给定}直线的曲线. 推广到任意空间 $\RR^n$, 可以在每一点 $x \in \RR^n$ 处给定一个 $p$-方向 $L_x$, 即一个包含 $x$ 的 $p$ 维仿射线性流形, 且假定决定它的参数作为 $x$ 的函数无穷次可微. 于是, 一般问题便在于求 $\RR^n$ 中的一个维数 $q \le p$ 的微分子流形 $M$, 使得在 $M$ 的每一点 $x$ 处, 与 $M$ 相切的 ($q$ 维) 仿射线性流形均包含在 $p$-方向 $L_x$ 之中.
+
+若将 $M$ 上一点的 $n - q$ 个坐标表示为其余 $q$ 个坐标的函数, 就得到关于这 $n - q$ 个函数的一个偏微分方程组. 但不预先固定定义 $M$ 上一点的 $q$ 个参数, 而是用 $x \in M$ 的 $n$ 个坐标 $x_j$ ($1 \le j \le n$) 的微分之间的 $n - p$ 个线性关系来表达施加于 $M$ 的条件, 更有优势:
+\begin{equation}
+  \omega_j \equiv a_{j1}\dd x_1 + \cdots + a_{jn}\dd x_n = 0 \qquad (1 \le j \le n - p) \label{eq:ch8:14}
+\end{equation}
+其中 $a_{jk}$ 是 $x_1, \ldots, x_n$ 的无穷次可微函数. 这就是人们所称的\emph{Pfaff 方程组}, 得名于十九世纪初首位以一般方式研究此类方程组的德国数学家. 这类方程组——无论是写作形式 \eqref{eq:ch8:14} 还是写作与之等价的偏微分方程组形式——的局部理论在十九世纪成为众多研究的主题, 但直到二十世纪初才在埃利·嘉当 (É. Cartan) 的著作中获得最终形态 (见 \chcite{ch8:D}{[D, chap. XVIII]}).
+
+我们已经看到 (\hyperref[sec:ch1:7]{第一章, § VII}), Pfaff 方程组最简单的情形——对应于 $n = 3$ 与 $p = 2$, 即全微分方程 $P\dd x + Q\dd y + R\dd z = 0$——在十八世纪便已被考察过, 并且人们已经认识到, 要使该方程存在积分\emph{曲面}, $P, Q, R$ 必须恒满足一条``可积性条件''
+\begin{equation}
+  P\!\left(\frac{\partial Q}{\partial z} - \frac{\partial R}{\partial y}\right)
+  + Q\!\left(\frac{\partial R}{\partial x} - \frac{\partial P}{\partial z}\right)
+  + R\!\left(\frac{\partial P}{\partial y} - \frac{\partial Q}{\partial x}\right) = 0. \label{eq:ch8:15}
+\end{equation}
+在十九世纪, 人们对一般的 Pfaff 方程组 \eqref{eq:ch8:14} 提出了同样的问题: 是否存在一族满足 \eqref{eq:ch8:14} 的\emph{$p$ 维}子流形, 使得在任意一点 $x_0$ 的某邻域内, 过每一点恰有且仅有一张这样的子流形? 相应的条件最初由雅可比 (Jacobi) 与克莱布施 (Clebsch) 针对等价于 \eqref{eq:ch8:14} 的偏微分方程组给出, 后来由弗罗贝尼乌斯 (Frobenius) 借助外微分演算直接表述出来: 充分必要条件是每个外微分 $\dd\omega_j = \sum_{k} \dd a_{jk} \wedge \dd x_k$\translatornote{原书第 323 页此处将外微分误印作 $\dd\omega_j = \sum_j \dd a_{ij} \wedge \dd x\,j$, 既与自由指标 $j$ 冲突又倒置了下标且脱漏了 $x$ 的下标.} 都能表作如下组合
+\[
+  \sum_{k=1}^{n-p} \omega_k \wedge \alpha_{jk},
+\]
+其中 $\alpha_{jk}$ 为微分形式. 满足这些条件的 Pfaff 方程组称为\emph{完全可积的}; 此类方程组在现代微分几何中起着极其重要的作用.
+
+% ----------------------------------------------------------------------------
+\subsection{隐函数}
+\label{subsec:ch8:2C}
+
+1839 年, 柯西注意到微分方程的存在性定理同样确立了隐函数的 (局部) 存在性, 而此前人们一直不加证明地默认这一事实. 例如, 若两个实变量之间存在关系 $\Phi(x, y) = 0$, 使得
+\[
+  \Phi(x_0, y_0) = 0 \quad \text{且} \quad \frac{\partial\Phi}{\partial y}(x_0, y_0) \neq 0,
+\]
+则在 $x_0$ 邻域内满足 $\Phi(x, u(x)) = 0$ 与 $u(x_0) = y_0$ 的连续可微函数 $u$ 必定是微分方程
+\[
+  \frac{\partial\Phi}{\partial x} + y'\frac{\partial\Phi}{\partial y} = 0
+\]
+的解; 反过来, 这样的解在 $x_0$ 的一个邻域内恒满足方程 $\Phi(x, u(x)) = 0$; 此外若 $\Phi$ 解析, 则 $u$ 亦然.
+
+再者, 隐函数与微分方程之间的这种联系也体现在微分方程 \eqref{eq:ch8:2} 的解对``积分常数''之依赖关系的表达之中: \emph{在一点} $(x_0, y_0)$ \emph{的邻域内}, \eqref{eq:ch8:2} 的``积分曲线'' $y = u(x)$ 可写作 $\Phi(x, y) = C$, 其中只要 $f$ 连续可微则 $\Phi$ 亦连续可微, 而常数 $C$ 在一个足够小的区间内变动.
+
+% ----------------------------------------------------------------------------
+\section{复域中的微分方程}
+\label{sec:ch8:3}
+
+由柯西创立的单复变解析函数论 (见\hyperref[chap:4]{第四章}) 为十九世纪下半叶关于微分方程的大多数研究提供了框架. 对于写成向量形式的微分方程组
+\begin{equation}
+  y' = A(z, y) \label{eq:ch8:16}
+\end{equation}
+其中 $A$ 在 $\CC \times \CC^n$ 的一个开集 $\Omega$ 内解析 (取值于 $\CC^n$), Cauchy 存在性定理确立了只要 $(z_0, y_0) \in \Omega$, 在点 $z_0 \in \CC$ \emph{的邻域内}就存在唯一解析解 $y = u(z)$ 满足 $u(z_0) = y_0$; 此时称 $z_0$ 是解 $u$ 的\emph{寻常点}. 核心问题在于对这样的解 $u$ 从一个寻常点 $z_0$ 出发的解析延拓作\emph{整体}研究.
+
+人们的注意力很快集中在这种延拓的\emph{奇点}上: 一点 $z_1 \in \CC$ 称为 $u$ 的奇点, 如果当我们在 $\CC$ 中用一条路径连接 $z_0$ 与 $z_1$, 使得路径上除 $z_1$ 外的所有点对于 $u$ 沿该路径的解析延拓而言都是寻常点时, 当 $z$ 沿此路径趋于 $z_1$, 要么 $u(z)$ 不趋于任何极限, 要么它趋于无穷远点, 要么它趋于一个向量 $y_1 \in \CC^n$ 使得 $A$ 在点 $(z_1, y_1)$ 处无法解析延拓 ($A$ 的``奇点'').
+
+% ----------------------------------------------------------------------------
+\subsection{线性方程}
+\label{subsec:ch8:3A}
+
+最简单 (同时在应用中也最重要) 的情形是\emph{线性}方程
+\begin{equation}
+  y' = A(z)\cdot y \label{eq:ch8:17}
+\end{equation}
+其中 $A(z)$ 是一个 $n$ 阶方阵, 其元素均为 $\CC$ 中开集 $U$ 内的全纯函数; 研究得最多的情形是 $n$ 阶标量线性方程
+\begin{equation}
+  y^{(n)} + p_1(z)y^{(n-1)} + \cdots + p_n(z)y = 0 \label{eq:ch8:18}
+\end{equation}
+其中各 $p_j$ 在 $U$ 内全纯; 取向量 $(y, y', \ldots, y^{(n-1)})$ 作为未知函数便可将其化归为形式 \eqref{eq:ch8:17}. 基本结论是: \eqref{eq:ch8:17} (相应地, \eqref{eq:ch8:18}) 的解唯一可能具有的奇点正是函数 $A$ (相应地, 函数 $p_j$) 的奇点; 这一结果由富克斯 (Fuchs) 于 1865 年首次发表, 但黎曼自 1857 年起便已知晓.
+
+后者于 1859 年发表了一篇关于超几何方程 (\hyperref[subsec:ch1:5C]{第一章, § V, C)}) 之解的详尽研究 \chcite{ch8:18}{[18, p. 67]}, 着重强调了人们所称的\emph{单值性} (\textit{monodromie}) 问题: 若 $a$ 是 \eqref{eq:ch8:18} 中至少一个函数 $p_j$ 的奇点, 而 $w_1, \ldots, w_n$ 是 \eqref{eq:ch8:18} 在一点 $z_0$ 邻域内的一个含 $n$ 个线性无关解的解系, 让 $z$ 绕 $a$ 描绘一条以 $z_0$ 为起点和终点的闭路; 当回到点 $z_0$ 时, $w_1, \ldots, w_n$ 的值由这些函数在 $z_0$ 处的初值经 $\CC^n$ 的一个自同态 $L_{a, z_0}$ 得出, 问题就在于确定 $L_{a, z_0}$.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0]
+    % Closed loop based at z_0 = (0,0) encircling a = (2.1, 0.78)
+    \draw[thick] (0, 0)
+      .. controls (0.35, 0.95) and (1.10, 1.05) .. (1.65, 0.95)
+      .. controls (2.25, 0.85) and (2.72, 1.25) .. (2.78, 0.78)
+      .. controls (2.82, 0.35) and (2.22, 0.32) .. (1.72, 0.45)
+      .. controls (1.08, 0.62) and (0.45, 0.65) .. (0, 0);
+    % Base point z_0
+    \fill (0, 0) circle (1.2pt);
+    \node[below, font=\small] at (0, -0.05) {$z_0$};
+    % Singular point x a
+    \node[font=\small] at (2.18, 0.76) {$\times\, a$};
+    % Orientation arrows (counterclockwise: top left, bottom right)
+    \draw[semithick, -{Stealth[length=4.5pt, width=3pt]}] (2.05, 1.25) -- (1.18, 1.25);
+    \draw[semithick, -{Stealth[length=4.5pt, width=3pt]}] (1.18, 0.22) -- (2.05, 0.22);
+  \end{tikzpicture}
+\end{figure}
+
+受黎曼这篇论文的启发, 富克斯揭示了方程 \eqref{eq:ch8:18} 的一种尤为简单的情形, 即在 $a$ 邻域内对 $1 \le j \le n$ 均可写作 $p_j(z) = (z - a)^{-j} P_j(z)$, 其中 $P_j$ 在点 $a$ 全纯; 此时称点 $a$ 是方程 \eqref{eq:ch8:18} 的\emph{正则}点. 沿用欧拉的一种思想 (\hyperref[sec:ch1:6]{第一章, § VI}), 富克斯寻求 \eqref{eq:ch8:18} 形如 $(z - a)^\rho v(z)$ 的解, 其中 $v$ 在点 $a$ 全纯; 他证明 $\rho$ 必然是关于 $r$ 的方程
+\begingroup\setlength{\mathindent}{0.8em}
+\[
+  r(r - 1)\cdots(r - n + 1) + P_1(a)r(r - 1)\cdots(r - n + 2) + \cdots + P_{n-1}(a)r + P_n(a) = 0
+\]
+\endgroup
+的一个根.
+
+若 $\rho_j$ 是该方程的单根, 且对任何其他根 $\rho_k \neq \rho_j$, 差 $\rho_j - \rho_k$ 都不是正整数, 则在施加条件 $v(a) = 1$ 下可以唯一确定 $v$ 在点 $a$ 的 Taylor 展开的各项系数, 而富克斯用优级数法证明了由此得到的展开式在 $a$ 的邻域内确实收敛.
+
+当某些差 $\rho_j - \rho_k$ 为正整数或存在重根时, 为了获得其他解以构成 $a$ 邻域内的 $n$ 个线性无关解之解系, 富克斯证明一般必须考虑形如 $(z - a)^\rho(\log(z - a))^k \varphi(z)$ 之函数的线性组合作为解, 其中 $\varphi$ 在点 $a$ 全纯, $k$ 为正整数. 于是对任何正则点 $a$, 单值性问题都得到了显式解决 (\chcite{ch8:7}{[7]} 与 \chcite{ch8:9}{[9]}).
+
+继富克斯的工作之后, 多位数学家将其结果推广到方程组 \eqref{eq:ch8:17}, 在那里称点 $a \in \CC$ 为\emph{正则}的, 如果矩阵 $A$ 的各元素在点 $a$ 至多有 1 阶极点.
+
+还有许多研究特别关注二阶线性方程 \eqref{eq:ch8:18}, 原因在于大量源自数学物理问题的方程都属于这一类型. 克莱因 (Klein) 与博歇 (Bôcher) 观察到, 所有这些方程都归属于一个统一的一般类型
+\begin{equation}
+\begin{aligned}
+  \frac{\dd^2 y}{\dd z^2} &+ \frac{1}{2}\!\left(\sum_{j=1}^{p-1} \frac{1}{z - a_j}\right)\frac{\dd y}{\dd z} \\
+  &+ \frac{A_0 + A_1 z + \cdots + A_{p-3} z^{p-3}}{(z - a_1)(z - a_2)\cdots(z - a_{p-1})} y = 0
+\end{aligned}
+\label{eq:ch8:19}
+\end{equation}
+其中 $a_j$ ($1 \le j \le p - 1$) 在 $\CC$ 中任意, 常数 $A_k$ ($0 \le k \le p - 4$) 亦任意, 且 $A_{p-3} = (p - 2)(p - 4)/16$ \chcite{ch8:9}{[9]}; 当各 $a_j$ 互异时, 它们都是该方程的正则点, 点 $z = \infty$ 亦然 (意即经变量替换 $z' = 1/z$ 后, $0$ 是变换后方程的正则点). 通过适当选取参数 $a_j$ 与 $A_k$ (其中多个 $a_j$ 可重合于一点, 该点此时便成为``非正则''点), 再辅以适当的变量替换, 即可得到诸多经典方程, 例如用于月球理论的 Hill 方程
+\begin{equation}
+  \frac{\dd^2 y}{\dd z^2} + (C_0 + C_1 \cos 2z + \cdots + C_p \cos 2pz)y = 0, \label{eq:ch8:20}
+\end{equation}
+作为其 $p = 1$ 特例的 Mathieu 方程, Lamé 方程
+\begin{equation}
+  \frac{\dd^2 y}{\dd z^2} - (h + n(n+1)\wp(z))y = 0 \label{eq:ch8:21}
+\end{equation}
+(其中 $\wp$ 为 Weierstrass 椭圆函数), 以及许多其他方程.
+
+对方程 \eqref{eq:ch8:18} 非正则点的研究由庞加莱于 1885 年开创 (\chcite{ch8:17}{[17, t. I, pp. 225--332]}), 关于这一问题的基本思想皆归功于他; 他的工作由伯克霍夫 (G. D. Birkhoff) \chcite{ch8:2}{[2, vol. I, pp. 201 et 252]} 继往开来并加以完善, 后者阐明了方程组 \eqref{eq:ch8:17} 在仅假定 $a$ 是矩阵 $A$ 各元素之\emph{极点}时的最一般情形. 通过变量替换将 $a$ 置于无穷远点较为便利. 伯克霍夫于是证明, 在无穷远点邻域内存在一个解析且可逆的矩阵 $B(z)$, 使得若令 $y(z) = B(z)\cdot Y(z)$ (其中 $Y(z) \in \CC^n$), 方程组 \eqref{eq:ch8:17} 就化为
+\begin{equation}
+  \frac{z\dd Y}{\dd z} = P(z)\cdot Y(z) \label{eq:ch8:22}
+\end{equation}
+其中 $P$ 是一个以关于 $z$ 的\emph{多项式}为元素的矩阵; 若 $q + 1$ 是这些多项式次数的最大值, 则称无穷远点具有\emph{秩} $q + 1$, 且一般可以限于这样的情形: 矩阵 $P$ 的非对角元是次数 $\le q$ 的多项式, 而对角元中 $z^{q+1}$ 的系数两两互异.
+
+于是人们寻求如下类型的函数来``形式''满足方程组 \eqref{eq:ch8:22}:
+\begin{equation}
+  \exp(Q(z))\,z^\rho(B_0 + B_1 z^{-1} + \cdots + B_k z^{-k} + \cdots) \label{eq:ch8:23}
+\end{equation}
+其中
+\begin{equation}
+  Q(z) = a_1 \frac{z^{q+1}}{q+1} + a_2 z^q + \cdots + a_{q+1} z \label{eq:ch8:24}
+\end{equation}
+这里 $a_j$ 为标量, $B_k$ 为 $\CC^n$ 中的向量. 人们发现 $a_1$ 必定是 $P$ 的对角元中 $q + 1$ 次项的系数之一; 一旦选定这一系数, 其余系数以及指数 $\rho$ 和向量 $B_k$ (除 $B_0$ 相差一个标量因子外) 均由方程唯一确定. 但是, 除了处于正则点情形 (对应于 $q = -1$) 之外, 级数 $\sum_k B_k z^{-k}$ 当 $|z|$ 很大时一般不再收敛.
+
+庞加莱的思想在于可以将复平面划分为若干\emph{扇形区域}
+\[
+  \theta_j < \arg(z) < \theta_{j+1}
+\]
+在每个扇形区域内都有一个由 $n$ 个线性无关解组成的解系, 其中每个解都具有形如 \eqref{eq:ch8:23} 的\emph{渐近展开}, 可以截断到任意阶数 $k$. 此外, 他还证明这些解可以通过 Laplace 方法 (\hyperref[sec:ch1:6]{第一章, § VI}), 借助形如
+\begin{equation}
+  \int_L \exp(\zeta z^{q+1})(v_0(\zeta) + z v_1(\zeta) + \cdots + z^q v_q(\zeta))\,\dd\zeta \label{eq:ch8:25}
+\end{equation}
+的积分来表示, 其中 $v_j$ 为适当选取的函数, $L$ 为 $\CC$ 中的适当路径.
+
+单值性问题于是归结为弄清如何从其中一个扇形区域内的 $n$ 个线性无关解之解系过渡到相邻扇形区域内的类似解系; 在此处该问题已不再像正则点情形那样容许显式解 (见 \chcite{ch8:9}{[9]}).
+
+% ----------------------------------------------------------------------------
+\subsection{非线性方程}
+\label{subsec:ch8:3B}
+
+复域中非线性方程 \eqref{eq:ch8:1} 的研究呈现着困难得多的问题, 即使仅限于 $f$ 是关于 $y, y', \ldots, y^{(n-1)}$ 的\emph{有理}函数、其系数在 $\CC$ 的某开集内关于 $z$ 全纯的情形也是如此. 与线性方程的情形相反, 解的奇点可能随所取之解而变化; 此时称这些奇点是\emph{可动的} (\textit{mobiles}).
+
+例如, 甚至对像 $y' = 1 + y^2$ 这样的 Riccati 方程而言, 任何一点 $z_1 \in \CC$ 都是解 $y = -\operatorname{cotg}(z - z_1)$ 的极点; 对于方程 $y' = -z/y$, $z_1$ 是解 $y = (z_1^2 - z^2)^{1/2}$ 的代数临界点 (\hyperref[chap:4]{第四章}). 对于二阶方程, 可以出现可动的本性奇点 (\hyperref[chap:4]{第四章}): 例如, 方程 $y'' = y'^2(2y - 1)/(y^2 + 1)$ 的通积分是 $y = \operatorname{tg}(\log(Az - B))$, 因而 $z_1 = B/A$ 是本性奇点, 使得当 $z$ 沿一条路径趋于 $z_1$ 时, $y(z)$ 一般不趋于任何极限. 最后, 三阶方程
+\[
+  \frac{y'''}{y'^3} - \frac{3}{2}\frac{y''^2}{y'^4} = \frac{1}{2(y - 1)^2} + \frac{4}{9y^2} - \frac{41}{72y(y - 1)}
+\]
+以 $j((az + b)/(cz + d))$ 为积分, 其中 $j$ 是模函数 (\hyperref[sec:ch7:8]{第七章, § VIII}), $a, b, c, d$ 为任意常数; 因此方程 $\operatorname{Im}((az + b)/(cz + d)) = 0$ 所定的圆是一条可动奇点线.
+
+面对各种可能情形的如此复杂性, 研究转向了确定最简单的方程类别——那些仅有可动\emph{极点}的方程. 这类研究的先声始于 1850 年前后的布里奥 (Briot) 与布凯 (Bouquet); 继之以皮卡和庞加莱, 尤其是潘勒韦 (Painlevé) 及其弟子们, 他们在 1900 年前后取得了最为深邃的成果.
+
+对于一阶方程
+\begin{equation}
+  y' = g(y, z)/h(y, z) \label{eq:ch8:26}
+\end{equation}
+其中 $g$ 与 $h$ 是关于 $y$ 无公因式的多项式、其系数关于 $z$ 全纯, 布里奥与布凯承认不可能存在可动点 $z_1$, 使得某个解在 $z$ 沿某条路径趋于 $z_1$ 时不趋于任何极限; 这一点后来由潘勒韦严格证明. 因此, 解唯一可能具有本性奇点的点 $z_1$, 只能是使关于 $y$ 的两个多项式 $g(y, z_1)$ 与 $h(y, z_1)$ 有公共根的点 ($g/h$ 的``不定点''); 这些点因而皆是\emph{固定的}且孤立的. 故对解 $y$ 的一个可动奇点 $z_1$, 当 $z$ 沿一条路径趋于 $z_1$ 时, $y(z)$ 必趋于有限或无穷极限. 若该极限 $y_1$ 有限, 则 $g/h$ 在点 $(y_1, z_1)$ 处不可能全纯, 从而该点必然是 $g/h$ 的极点 (换言之, $h/g$ 在该点全纯); 若此极点阶数为 $k$, 可以证明 $y(z)$ 具有形式 $(z - z_1)^{1/(k+1)}\varphi(z)$, 其中 $\varphi$ 在点 $z_1$ 全纯, 也就是说该点是 $y$ 的代数临界点. 通过取 $Y = 1/y$ 作为新未知函数, 同样可以处理 $y_1 = \infty$ 的情形. 由此不难看出, 唯一没有可动临界点的方程 \eqref{eq:ch8:26} 正是系数全纯的 Riccati 方程 $y' = p_0(z) + p_1(z)y + p_2(z)y^2$ (\chcite{ch8:16}{[16, vol. II]} 与 \chcite{ch8:9}{[9]}).
+
+确定既无活动本性奇点又无活动临界点的二阶方程
+\begin{equation}
+  y'' = F(z, y, y') \label{eq:ch8:27}
+\end{equation}
+(其中 $F$ 关于 $y, y'$ 有理、系数关于 $z$ 全纯), 则是难度完全不同量级的问题; 它由潘勒韦于 1899 年解决. 他那精巧方法的思想在于, 借助解析依赖于一个参数 $\alpha$ 的自变量与函数变换 (例如 $z = z_0 + \alpha^{n+1}Z$, $y = y_0 + \alpha^{m+1}Y$), 将方程 \eqref{eq:ch8:27} 转化为依赖于 $\alpha$ 的方程
+\begin{equation}
+  Y'' = R(Z, Y, Y', \alpha) \label{eq:ch8:28}
+\end{equation}
+使得对 $\alpha$ 的某个特殊值 (例如 $\alpha = 0$), 该方程能够显式积分. 若方程 \eqref{eq:ch8:28} 在 $\alpha \neq 0$ 时既无活动本性奇点又无活动临界点, 可以证明在 $\alpha = 0$ 时亦必如此. 然而由于在后一情形下方程的通积分显式已知, 这便为原方程 \eqref{eq:ch8:27} 的一切积分仅有可动极点提供了\emph{必要}条件.
+
+通过连续多次运用这一步骤, 潘勒韦及其学生甘比耶 (Gambier) 最终得到了 50 种可能的方程类型 (在自变量或函数变换的意义下). 接下来需要检验这些方程的积分是否确实仅有可动极点. 在其中 44 种情形下, 通过显式积分方程或求得一个代数\emph{首次积分}\footnote{所谓代数首次积分, 是指形如 $G(z, y, y') = C$ 的一阶方程, 其中 $G$ 关于 $y, y'$ 有理、系数关于 $z$ 全纯, 使得 \eqref{eq:ch8:27} 的每个解在适当选取常数 $C$ 后也都是 $G(z, y, y') = C$ 的解. 例如 $y'^2 + y^2 = C$ 是 $y'' + y = 0$ 的首次积分.} 即可看出这一点, 这就归结为考察一阶方程. 余下 6 个无法以此方式处理的方程, 其中最简单的是
+\begin{equation}
+  y'' = 6y^2 + z. \label{eq:ch8:29}
+\end{equation}
+
+凭借极为精微的论证, 潘勒韦得以证明这一方程的所有解皆为单值函数且仅有可动极点, 而且这些新的亚纯函数无法用初等函数或椭圆函数表示 (\chcite{ch8:16}{[16, vol. III]} 与 \chcite{ch8:9}{[9]}).
+
+% ----------------------------------------------------------------------------
+\section{线性偏微分方程与谱理论}
+\label{sec:ch8:4}
+
+十九与二十世纪最伟大的数学创造之一, 可以称之为\emph{整体线性分析}. 它涉及围绕线性方程的一系列错综复杂的问题, 根源于约始于 1800 年的对数学物理三类基本方程的研究:
+\begin{align}
+  \Delta u &\equiv \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2} = 0
+  \quad (\text{Laplace 方程}) \label{eq:ch8:30} \\
+  \mdlgwhtsquare u &\equiv \frac{\partial^2 u}{\partial t^2} - \frac{\partial^2 u}{\partial x^2} - \frac{\partial^2 u}{\partial y^2} - \frac{\partial^2 u}{\partial z^2} = 0
+  \quad (\text{波动方程}) \label{eq:ch8:31} \\
+  &\phantom{\equiv {}} \frac{\partial u}{\partial t} - \frac{\partial^2 u}{\partial x^2} - \frac{\partial^2 u}{\partial y^2} - \frac{\partial^2 u}{\partial z^2} = 0
+  \quad (\text{热传导方程}) \label{eq:ch8:32}
+\end{align}
+这里按三个``空间变量'' $x, y, z$ 写出, 但当这些变量的个数任意时同样需要加以考察.
+
+这项研究在十九世纪相继催生了 Fourier 级数与 Fourier 积分理论、Newton 位势与调和函数理论、常微分方程的 Sturm--Liouville 理论以及线性积分方程理论.
+
+十八世纪在实变函数与复变函数之间普遍存在的混淆, 曾使人们未能清晰区分 \eqref{eq:ch8:30}, \eqref{eq:ch8:31}, \eqref{eq:ch8:32} 这三类二阶线性偏微分方程. 当拉普拉斯 (Laplace) 给出 (二元) 方程的标准形式时, 他仍然以为可以通过变量替换 $x = u + iv$, $y = u - iv$ 将椭圆型 \eqref{eq:ch8:30} 化归为双曲型 \eqref{eq:ch8:31}. 直到泊松 (Poisson)、傅里叶 (Fourier) 与柯西着手研究出现二阶偏微分方程的新数学物理问题时, 人们才开始意识到必须仔细区分这三种基本类型以及附着于它们的截然不同的``边值问题''.
+
+我们将依次探讨以下课题:
+
+A) Fourier 级数与 Sturm--Liouville 问题.
+
+B) 位势论、Laplace 方程与 Dirichlet 问题.
+
+C) 振动膜方程.
+
+D) ``无穷代数''与积分方程论的诞生.
+
+% ----------------------------------------------------------------------------
+\subsection{Fourier 级数与 Sturm--Liouville 问题}
+\label{subsec:ch8:4A}
+
+让我们回顾 (\hyperref[sec:ch1:8]{第一章, § VIII}), 第一个引出带边界条件的二阶偏微分方程的问题乃是均匀弦的振动问题: 所要求的是方程
+\begin{equation}
+  \frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2} \qquad (c \text{ 为常数}) \label{eq:ch8:33}
+\end{equation}
+定义在 $t \in \RR$, $x \in [0, a]$ 上的解, 满足: $1^\circ$ 对一切 $t$ 有 $u(0, t) = u(a, t) = 0$; $2^\circ$ 给定描述 $t = 0$ 时刻弦之状态的函数
+\begin{equation}
+  u(x, 0) = \varphi(x) \quad \text{与} \quad \frac{\partial u}{\partial t}(x, 0) = \psi(x). \label{eq:ch8:34}
+\end{equation}
+
+数学与实验上的考量曾引导人们去寻找``驻波''形式的特解 $u(x, t) = f(x)g(t)$. 这类解必须使 $f$ 与 $g$ 满足两条微分方程
+\begin{equation}
+  g'' - \lambda g = 0, \qquad c^2 f'' - \lambda f = 0 \label{eq:ch8:35}
+\end{equation}
+其中 $\lambda$ 为常数; 如果还要求满足条件 $1^\circ$, 就必须有 $f(0) = f(a) = 0$, 而这仅当对某个\emph{整数} $n$ 有 $\lambda = n^2(c^2 \pi^2 / a^2)$, 且 $f(x) = \sin\sqrt{\lambda}\,x$ (相差一个常数因子) 时方才可能\translatornote{原书第 330 页此处在符号及因子上略有疏漏: 由式 \eqref{eq:ch8:35} $c^2 f'' - \lambda f = 0$ 与 $f(0) = f(a) = 0$ 应得 $\lambda = -n^2(c^2\pi^2/a^2)$, 且 $f(x) = \sin\bigl(\frac{\sqrt{-\lambda}}{c}\,x\bigr) = \sin\frac{n\pi x}{a}$ (若取 $c^2 f'' + \lambda f = 0$ 则 $\lambda = n^2 c^2\pi^2/a^2$, 仍含因子 $1/c$). 此处照原书保留.}. 众所周知, 为了同时满足条件 $2^\circ$, 丹尼尔·伯努利 (D. Bernoulli) 曾提出通过适当``叠加''这些``驻波''解来得到 $u(x, t)$ 的想法; 这要求把``任意''函数 $\varphi$ 与 $\psi$ 表示为三角级数之和, 而丹尼尔·伯努利的大多数同时代人都拒绝接受这一点.
+
+傅里叶自其热学理论研究之初 (1807 年) 便以同样方式处理偏微分方程\translatornote{原书第 331 页此处公式误编号为 ``(43)'' (位于式 \eqref{eq:ch8:35} 与式 \eqref{eq:ch8:36} 之间, 且第 333 页另有式 \eqref{eq:ch8:43}); 本译本保留原书编号以便对照.}
+\begin{equation}
+  \frac{\partial u}{\partial t} = a\frac{\partial^2 u}{\partial x^2} \tag{43}\label{eq:ch8:35b}
+\end{equation}
+其中 $a$ 为常数, 因而也遭遇了同一个问题. 然而大量实例使他在几年之后令同时代人认同了丹尼尔·伯努利观点的合理性.
+
+不过, 无论他还是稍后的柯西为证明连续函数的 Fourier 级数收敛所作的尝试皆不充分; 直到 1829 年, 在一篇著名的论文——这也是基于巧妙运用\emph{不等式}的证明之最早典范之一——中, 狄利克雷 (Dirichlet) 才为逐段单调连续函数确立了这种收敛性 (详情见\hyperref[subsec:ch6:2A]{第六章, § II, A)}).
+
+自此时起, 为描述周期现象的任意函数赋予其 Fourier 级数的思想被广泛运用到了极致, 无论是在实验科学的应用中还是在纯数学研究里 (\hyperref[chap:6]{第六章}与\hyperref[chap:7]{第七章}). 另一方面, 贯穿整个十九世纪、导向对实变函数局部性质愈发深入精细之研究的潮流, 在不断改进和深化 Dirichlet 收敛判别法的持续努力中找到了试金石, 尤其是自从杜布瓦-雷蒙 (du Bois-Reymond) 于 1873 年构造出第一个其 Fourier 级数至少在一点发散的连续函数之例以后 (\hyperref[sec:ch6:6]{第六章, § VI}).
+
+关于这一演变对集合论、$\RR^n$ 空间拓扑以及积分理论发展的重大反响, 我们请读者参阅\hyperref[chap:6]{第六章}. 这里仅指出: 连续函数的 Fourier 级数是否至少在某些点上收敛于该函数的值这一问题, 直到 1966 年才由卡尔松 (L. Carleson) 彻底解决. 凭借一种极其巧妙精微的新方法, 他证明发散点集总是零测集\footnote{称一个集合为零测集, 如果对任意 $\varepsilon > 0$, 它都包含在一列开区间 $I_n = (a_n, b_n)$ 的并之中, 使得 $\sum_n (b_n - a_n) \le \varepsilon$.} \chcite{ch8:3}{[3]}; 几乎紧随其后, 卡昂 (Kahane) 与卡茨内尔松 (Katznelson) 证明这一结果已是最佳可能: 任何零测集都可以成为某个适当选取的连续函数的 Fourier 级数之发散点集 \chcite{ch8:10}{[10]}.
+
+对数学物理方程的深入研究还将把分析学引向迥然不同的方向. 早在十八世纪, 通过同样的``分离变量''法, 对非均匀弦振动的研究就已导出二阶线性微分方程, 其适应于所论问题的解形如 $\sin\lambda_n x$, 对应于一个无穷序列的值 $\lambda_n$, 而这一回它们不再是同一``频率''的整数倍.
+
+在其热学理论中, 傅里叶遇到了类似的问题; 例如, 半径为 $r$ 的球体冷却问题由偏微分方程
+\begin{equation}
+  \frac{\partial u}{\partial t} = k\!\left(\frac{\partial^2 u}{\partial x^2} + \frac{2}{x}\frac{\partial u}{\partial x}\right) \label{eq:ch8:36}
+\end{equation}
+配以边界条件\translatornote{原书第 332 页式 \eqref{eq:ch8:37} 误印作 $\frac{\partial u}{\partial t} + hu = 0$, 按球体冷却边值条件及下式 \eqref{eq:ch8:39} 应为 $\frac{\partial u}{\partial x} + hu = 0$; 此处保留原书字面.}
+\begin{equation}
+  \frac{\partial u}{\partial t} + hu = 0 \qquad (x = r) \label{eq:ch8:37}
+\end{equation}
+所支配, 其中 $h$ 与 $k$ 为常数. 傅里叶由此求得``驻波''解
+\begin{equation}
+  u(x, t) = \frac{1}{x}\exp(-k\lambda^2 t)(A\cos\lambda x + B\sin\lambda x) \label{eq:ch8:38}
+\end{equation}
+其中参数 $\lambda$ 须满足超越方程
+\begin{equation}
+  \frac{\lambda r}{\operatorname{tg}\lambda r} = 1 - hr. \label{eq:ch8:39}
+\end{equation}
+
+傅里叶很容易地证明了该方程有无穷多个趋于 $+\infty$ 的实根 $\lambda_n$, 但他比前人走得远得多, 确立了``正交''关系
+\begin{equation}
+  \int_0^r \sin\lambda_n x \sin\lambda_m x\,\dd x = 0 \qquad (m \neq n) \label{eq:ch8:40}
+\end{equation}
+它类似于函数 $\sin nx$ 的经典关系, 而在该情形之外, 人们此前所知的唯一其他例子便是球面调和函数 (\hyperref[subsec:ch1:5F]{第一章, § V, F)}). 于是他为连续函数 $\varphi(x)$ (形式地) 写下``展开式'' $\sum_n c_n \sin\lambda_n x$, 像处理三角级数那样通过考察积分 $\int_0^r \varphi(x)\sin\lambda_n x\,\dd x$ 并利用关系 \eqref{eq:ch8:40}\translatornote{原书第 332 页此处误引作 ``(41)'', 按文意实指上文正交关系式 (40).} 求得系数 $c_n$ \chcite{ch8:5}{[5, t. I, p. 304]}.
+
+毫无疑问, 正是这些成果连同泊松的类似工作, 促使施图姆 (C. Sturm) 于 1836 年 (次年刘维尔加入其中) 着手攻克如下一般问题: 给定二阶线性方程
+\begin{equation}
+  y'' - q(x)y + \lambda y = 0 \label{eq:ch8:41}
+\end{equation}
+其中 $q$ 是连续实函数, 对参数 $\lambda$ 的哪些值, 存在 \eqref{eq:ch8:41} 的解还在 $\RR$ 的两点 $a, b$ 处满足形如
+\begin{equation}
+  y(a) + h_1 y'(a) = 0, \qquad y(b) + h_2 y'(b) = 0 \label{eq:ch8:42}
+\end{equation}
+的条件 (其中 $h_1, h_2$ 为给定实常数)?
+
+泊松几年前便已注意到 $\lambda$ 必然是实数. 为了证明确实存在一列趋于 $+\infty$ 且满足该问题的无穷实数列 $(\lambda_n)$, 施图姆产生了巧妙的想法: \emph{比较}两条二阶方程
+\begin{equation}
+  y'' - q_1(x)y = 0, \qquad y'' - q_2(x)y = 0 \label{eq:ch8:43}
+\end{equation}
+之解的零点. 若 $u, v$ 分别是这两条方程的解, 则在任意区间 $x_1 < x < x_2$ 上有关系
+\begin{equation}
+  (u'v - uv')\big|_{x_1}^{x_2} = \int_{x_1}^{x_2} (q_1 - q_2)uv\,\dd x. \label{eq:ch8:44}
+\end{equation}
+施图姆由此推得: 若对一切 $x$ 有 $q_1(x) > q_2(x)$, 且 $u(x_1) = u(x_2) = 0$, 并在 $x_1 < x < x_2$ 上 $u(x) > 0$, 则 $v$ 在该区间内必至少取一次零值 \chcite{ch8:S}{[S]}. 利用这一结果及其他类似结论, 施图姆考察 \eqref{eq:ch8:41} 满足条件 $u_\lambda(a) = -h_1$, $u_\lambda'(a) = 1$ 的解 $u_\lambda$; 通过研究 $u_\lambda'(b)/u_\lambda(b)$ 作为 $\lambda$ 之函数的变化, 他得以证明无穷数列 $(\lambda_n)$ 的存在性. 此外, 将 $u_{\lambda_n}$ 简记作 $u_n$, 在 \eqref{eq:ch8:44} 中将 $q_1, q_2$ 换作 $q - \lambda_m, q - \lambda_n$ 并将 $x_1, x_2$ 换作 $a, b$, 即得``正交''关系
+\begin{equation}
+  \int_a^b u_m u_n\,\dd x = 0 \qquad (m \neq n). \label{eq:ch8:45}
+\end{equation}
+
+循着与 Fourier 级数的类比继续推进, 施图姆与刘维尔为 $[a, b]$ 上的连续实函数 $f$ 赋予其``系数''
+\begin{equation}
+  c_n = \left(\int_a^b f u_n\,\dd x\right) \Big/ \left(\int_a^b u_n^2\,\dd x\right) \label{eq:ch8:46}
+\end{equation}
+以及相应的``展开式'' $\sum_n c_n u_n$. 为研究该展开式的收敛性, 刘维尔在化归为 $[a, b] = [0, \pi]$ 之后, 构想将大 $\lambda$ 时的方程 \eqref{eq:ch8:41} 视作方程 $y'' + \lambda y = 0$ 的一个``摄动'', 从而令 $\lambda = \rho^2$ 并运用拉格朗日的``常数变易''法 (\hyperref[sec:ch1:6]{第一章, § VI}), 写出了 \eqref{eq:ch8:41} 的一切解 $u$ 都满足的一条恒等式
+\begin{equation}
+  u(x) = A\cos\rho x + B\sin\rho x + \frac{1}{\rho}\int_0^x q(t)u(t)\sin\rho(x - t)\,\dd t, \label{eq:ch8:47}
+\end{equation}
+这正是日后被称为``第二类 Volterra 积分方程''的首个范例 (\hyperref[subsec:ch8:4D]{§ IV, D)}). 利用这一表达式以及求导所得的 $u'(x)$ 的表达式, 他得到了渐近估计
+\begin{align}
+  \rho_n &= n + O\!\left(\frac{1}{n}\right) \label{eq:ch8:48} \\
+  u_n(x) &= \sqrt{\frac{2}{\pi}}\cos\!\left(nx\!\left(1 + O\!\left(\frac{1}{n^2}\right)\right)\right) \notag\\
+         &\quad + \sin\!\left(nx\!\left(1 + O\!\left(\frac{1}{n^2}\right)\right)\right). \label{eq:ch8:49}
+\end{align}
+
+这使他得以证明, 当函数 $f$ 自身的 Fourier 级数收敛时, 级数 $\sum_n c_n u_n(x)$ 亦收敛. 但仍须证明该级数之和正是 $f(x)$, 而刘维尔证明这等价于确立函数系 $(u_n)$ 是``完备''的, 即不存在非恒为零的连续函数 $g$ 对一切 $n$ 都满足``正交''关系 $\int_0^\pi g u_n\,\dd x = 0$. 不过, 他仅在假定 $g$ 在区间 $[0, \pi]$ 内只取有限次零值的条件下证明了后一点, 一般证明直到十九世纪末才给出.
+
+最后, 刘维尔注意到对任意整数 $N$ 都有不等式
+\begin{equation}
+  c_1^2 + \cdots + c_N^2 \le \int_a^b f^2\,\dd x \label{eq:ch8:50}
+\end{equation}
+它推广了贝塞尔 (Bessel) 于 1828 年为 Fourier 级数证明的不等式, 并最终奠定了在二十世纪之交演变为\emph{谱理论}的各项核心主题 (\chcite{ch8:13}{[13]}, \chcite{ch8:S}{[S]}).
+
+% ----------------------------------------------------------------------------
+\subsection{位势论、Laplace 方程与 Dirichlet 问题}
+\label{subsec:ch8:4B}
+
+然而, 为了让谱理论得以绽放, 尚须在比 Sturm--Liouville 理论更为广阔的框架中提出它的问题; 为此提供舞台的正是位势论及与之相联的偏微分方程.
+
+让我们回顾 (\hyperref[subsec:ch1:5F]{第一章, § V, F)}), 密度为 $\rho$ 的物体 $V$ 对位于其外部、坐标为 $(x, y, z)$ 的一点所产生的 Newton 位势由三重积分
+\begin{equation}
+  U(x, y, z) = \iiint_V \frac{\rho(\xi, \eta, \zeta)\,\dd\xi\,\dd\eta\,\dd\zeta}{r(x, y, z, \xi, \eta, \zeta)} \label{eq:ch8:51}
+\end{equation}
+定义, 其中
+\[
+  r(x, y, z, \xi, \eta, \zeta) = \bigl((x - \xi)^2 + (y - \eta)^2 + (z - \zeta)^2\bigr)^{1/2},
+\]
+物体 $V$ 在点 $(x, y, z)$ 所施加引力的三个分量即 $U$ 在该点的三个偏导数. 拉普拉斯观察到, 在 $V$ 的外部函数 $U$ 是方程 \eqref{eq:ch8:30} 的解; 泊松补充了这一结果, 指出若 $\rho$ 连续, 则即便点 $(x, y, z)$ 位于 $V$ 的内部, 积分 \eqref{eq:ch8:51} 依然有意义; 此时 Laplace 方程被更一般的方程 (称为 Poisson 方程) 所取代:
+\begin{equation}
+  \Delta U = -4\pi\rho. \label{eq:ch8:52}
+\end{equation}
+
+尽管人们在十八世纪的流体力学中也曾遇到过 Laplace 方程, 但它的理论直到 1820 年以后才正式起步, 一方面得益于热学理论 (它在其中支配``稳态''), 另一方面则得益于静电学——在库仑 (Coulomb, 1785 年) 发现电荷吸引定律之后, 位势概念在静电学中变得至关重要.
+
+开创位势论的首篇数学著作正是献给静电学的, 那就是格林 (G. Green) 1828 年的论文 (\chcite{ch8:8}{[8]}, \chcite{ch8:S}{[S]}) (文中首次使用了``位势函数''一词). 他首先建立了在三重积分中取代 \eqref{eq:ch8:44} 中分部积分的公式\translatornote{原书第 335 页称 $\frac{\partial u}{\partial n}$ 为沿 $\Sigma$ 外法线的方向导数, 但按此约定式 (53)--(55) 右端应取相反符号; 原书式 (53)--(55) 实际上对应于内法线方向导数约定, 本译本照原书保留.}
+\begin{equation}
+  \iiint_V (u\Delta v - v\Delta u)\,\dd\omega = \iint_\Sigma \left(v\frac{\partial u}{\partial n} - u\frac{\partial v}{\partial n}\right)\dd\sigma; \label{eq:ch8:53}
+\end{equation}
+其中 $\Sigma$ 是围成开集 $V$ 的曲面, $u$ 与 $v$ 在闭包 $\bar{V}$ 的某邻域内为 $C^2$ 类, $\frac{\partial u}{\partial n}$ 是 $u$ 沿 $\Sigma$ 外法线的导数, $\dd\omega$ 与 $\dd\sigma$ 分别为体积元与 $\Sigma$ 上的面积元 (拉格朗日此前已获得类似公式 \chcite{ch8:12}{[12, t. I, p. 263]}).
+
+格林由 \eqref{eq:ch8:53} 推得: 若函数 $u(P)$ 在 $V$ 的一个内点 $M$ 以外保持为 $C^2$ 类, 而在该点变为无穷且满足 $u(P) - (1/MP)$ 有界, 则有关系
+\begin{equation}
+  4\pi v(M) + \iiint_V (u\Delta v - v\Delta u)\,\dd\omega = \iint_\Sigma \left(v\frac{\partial u}{\partial n} - u\frac{\partial v}{\partial n}\right)\dd\sigma. \label{eq:ch8:54}
+\end{equation}
+若以 $r(P)$ 表示距离 $MP$ 并取 $u = 1/r$, 即得 Laplace 方程之解 $v$ 的表达式
+\begin{equation}
+  4\pi v(M) = \iint_\Sigma \left(v\frac{\partial(1/r)}{\partial n} - \frac{1}{r}\frac{\partial v}{\partial n}\right)\dd\sigma. \label{eq:ch8:55}
+\end{equation}
+
+这便给出了在已知曲面 $\Sigma$ 上 $v$ 及其法向导数 $\frac{\partial v}{\partial n}$ 之值时, $V$ 内 $\Delta v = 0$ 之解的显式公式, 与二阶偏微分方程理论中关于边界条件的一般观念相符 (\hyperref[subsec:ch8:2A]{§ II, A)}). 然而静电学中的实验结果表明, 事实上\emph{仅仅}给定 $\Sigma$ 上 $v$ 的值就应当足以完全确定 $V$ 内的这个解.
+
+格林继而指出, 只要已知一个具备下列性质的函数 $u(M, P)$, 这一点实际上就可从他的一般公式 \eqref{eq:ch8:54} 得出: $1^\circ$ 对 $M \neq P$, $u$ 关于 $M$ 与 $P$ 连续且二次可微; $2^\circ$ $u(M, P) - (1/MP)$ 在 $V \times V$ 的``对角线''邻域内有界; $3^\circ$ 当 $M$ 位于 $V$ 内部且 $P$ 在 $\Sigma$ 上时, $u(M, P) = 0$; $4^\circ$ 当 $M$ 固定在 $V$ 内部而仅将 $u$ 视作 $P$ 的函数时, 对 $P \neq M$ 有 $\Delta u = 0$. 但他仅限于诉诸点电荷会在接地导体上``感应''出面电荷这一实验事实, 来说明此类``Green 函数''的存在合乎情理. 不过他认识到, 该函数必须具备对称性 $u(P, M) = u(M, P)$.
+
+此外, 当 $V$ 是半径为 $a$ 的球体时, ``Green 函数''早已显式已知; 诚然, 泊松早在 1820 年便证明了公式
+\begin{equation}
+  v(M) = \frac{1}{4\pi}\iint_\Sigma \frac{a^2 - \rho^2}{a r^3} v(P)\,\dd\sigma \label{eq:ch8:56}
+\end{equation}
+其中 $\rho = OM$ 为 $M$ 到 $V$ 之球心 $O$ 的距离. 特别地, 当 $\rho = 0$ 时便得到高斯 (Gauss) 早在 1813 年就发表过的球面平均值公式
+\begin{equation}
+  v(O) = \frac{1}{4\pi a^2}\iint_\Sigma v(P)\,\dd\sigma. \label{eq:ch8:57}
+\end{equation}
+
+自 1830 年起, 高斯在磁学理论研究中 (显然在不知晓格林工作的情况下) 重新发现了这些结果 (\chcite{ch8:M}{[M]}, \chcite{ch8:S}{[S]}). 正是在他那里, 以及稍后在汤姆森 (W. Thomson, 即后来的开尔文勋爵 (Lord Kelvin)) 与狄利克雷那里, 自那时起将成为位势论基石的三个问题 (均源自数学物理) 得以明确下来. 第一个问题 (后来称为``Dirichlet 问题'') 是求 $V$ 内的调和函数 $v$, 使之连续延拓到 $\bar{V}$ 且在 $\Sigma$ 上取给定值. 第二个问题 (后来称为``Neumann 问题'') 要求 $v$ 连续延拓到 $\bar{V}$, 且 $\frac{\partial v}{\partial n}$ 在 $\Sigma$ 上有定义并等于给定函数. 最后, 第三个问题 (亦称``斜微商问题'') 是傅里叶在热学理论中遇到的, 即在已知 $\Sigma$ 上函数 $\frac{\partial v}{\partial n} + hv$ (其中 $h$ 在 $\Sigma$ 上连续) 时确定 $v$.
+
+此外, 在刚刚提到的这三位数学家那里, 似乎彼此独立地萌生了这样一种思想: 通过与十八世纪以来力学中引入的``极小原理''相联系的变分法 (\hyperref[sec:ch1:9]{第一章, § IX}) 来求得这些问题的解. 例如, Dirichlet 问题的解应当是在 $\Sigma$ 上取给定值且使积分
+\begin{equation}
+  \iiint_V \left(\left(\frac{\partial v}{\partial x}\right)^2 + \left(\frac{\partial v}{\partial y}\right)^2 + \left(\frac{\partial v}{\partial z}\right)^2\right)\dd\omega \label{eq:ch8:58}
+\end{equation}
+达到最小可能值的函数 $v$. 在那个时代, 没有任何人怀疑过这样一种函数的存在性.
+
+早在 1816 年, 高斯便已意识到二元调和函数、单复变全纯函数与保角映射之间的联系; 此时取代点质量 Newton 位势 $1/r$ 的乃是函数 $\log(1/r)$. 在整个十九世纪, 人们大量利用全纯函数的丰富结构来获得二元调和函数的性质, 随后再借由其他途径将其推广到 3 元 (乃至后来 $n \ge 4$ 元) 情形. 例如让我们注意到, 作为 \eqref{eq:ch8:56} 之类似物的平面\emph{Poisson 公式}
+\begin{equation}
+  v(M) = \frac{1}{2\pi}\int_\Gamma \frac{a^2 - \rho^2}{a r^2} v(P)\,\dd s \label{eq:ch8:59}
+\end{equation}
+可以作为闭球 $\bar{V}$ 某邻域内全纯函数 Taylor 展开的推论得出. 另一个例子是``最大值原理'': 如同全纯函数的绝对值一样, 非常数调和函数在其所定义的开集内的任何一点都不能取相对最大值; 对 $n \ge 3$, 这一点可由平均值公式 \eqref{eq:ch8:57} 推出.
+
+让我们回顾, 似乎正是黎曼首先产生了反过来用调和函数论来服务于解析函数论的思想. 通过引入 (针对两个实变量的) 类似于 \eqref{eq:ch8:58} 的二重积分, 并承认存在一个使该积分达到极小值的 $C^2$ 类函数 (假定满足某些边界条件), 他得以推出将平面上有界单连通区域映到圆盘上的\emph{保角映射基本定理}, 以及 Riemann 曲面上 Abel 函数的存在性定理 (\hyperref[chap:4]{第四章}与\hyperref[chap:7]{第七章}).
+
+然而这些发现引起的巨大反响恰恰促使数学家们严密审视其证明, 特别是黎曼为证明达到 \eqref{eq:ch8:58} 及类似积分极小值的函数存在性所援引的``Dirichlet 原理''; 魏尔斯特拉斯 (Weierstrass) 在他对黎曼工作的批评中 (见\hyperref[chap:4]{第四章}) 坚持认为这种存在性必须加以证明, 而普里姆 (Prym) 与阿达马 (Hadamard) 也举出了可连续延拓到 $\bar{V}$ 但其 Dirichlet 积分 \eqref{eq:ch8:58} 为无穷大的调和函数 $v$ 之例.
+
+因此, 调和函数论三个基本问题解的存在性一直到 1870 年仍悬而未决. 这一年, 施瓦茨通过对多边形区域——对于它们他可以直接写出给出所求映射的函数——取极限, 获得了以凸围线为边界的平面区域上 Riemann 保角映射定理的证明. 不久之后, 凭借一种称为``交替法''的巧妙取极限步骤, 他证明只要会解两个凸区域上的 Dirichlet 问题, 就能解它们并集上的这一问题. 在平面情形下, 这些方法继而使他得以解决任何以逐段解析曲线为边界的有界区域上的 Dirichlet 问题 (\chcite{ch8:S}{[S]}, \chcite{ch8:19}{[19, vol. II, p. 133]}).
+
+另一种方法源于位势论的其他发展, 日后还将具有举足轻重的意义. 早在十九世纪前三分之一时期, 人们就考察过分布在曲面上的质量所产生的 Newton 位势 (称为``单层位势'')
+\begin{equation}
+  U(M) = \iint_\Sigma \frac{\rho(P)\,\dd\sigma}{MP} \label{eq:ch8:60}
+\end{equation}
+这是静电学自然引出的概念, 因为导体所带电荷集中在其表面上. 磁学理论同样导出了``双层位势''的概念: 人们可以将其构想为两个单层位势之差在承载这两个面的曲面彼此趋近、且其密度反比于两曲面间距时的极限; 在数学上, 这给出定义
+\begin{equation}
+  U(M) = \iint_\Sigma \rho(P)\frac{\partial}{\partial n}\!\left(\frac{1}{r(P)}\right)\dd\sigma \qquad (r(P) = MP). \label{eq:ch8:61}
+\end{equation}
+
+因此可以说, 格林的公式 \eqref{eq:ch8:55}\translatornote{原书第 338 页此处误引作 ``(63)'', 按文意实指前文格林公式 (55); 原书此处及下文三处引用编号均较实际公式号偏大 8.} 将调和函数 $v$ 表示为一个单层位势与一个双层位势之和. 人们曾相当细致地研究过这些函数的连续性, 尤其注意到双层位势在穿越曲面 $\Sigma$ 时会发生间断 (而单层位势保持连续, 但其一阶导数呈现间断). 约在 1860 年, 比尔 (C. Beer)\translatornote{此处 ``C. Beer'' 为原书笔误, 实指德国物理学家与数学家奥古斯特·比尔 (August Beer, 1825--1863).} 萌生了尝试用双层位势表达 Dirichlet 问题之解的想法; 为了确定公式 \eqref{eq:ch8:61}\translatornote{原书第 338 页此处误引作 ``(69)'', 实指上文双层位势公式 (61).} 中的密度 $\rho$, 这导致了 (尽管他本人并未以此方式表述) 一条积分方程
+\begin{equation}
+  2\pi\rho(M) + \iint_\Sigma \rho(P)\frac{\partial}{\partial n}\!\left(\frac{1}{MP}\right)\dd\sigma = v(M) \qquad (M \in \Sigma); \label{eq:ch8:62}
+\end{equation}
+他的方法实质上是用逐次逼近法求解这一方程, 但他并未试图证明收敛性; 直到 1877 年, 卡尔·诺伊曼才证明了这一点 (而且其证明中尚有一处不难填补的漏洞), 且他仅限于一类特殊的凸区域 \chcite{ch8:15}{[15]}.
+
+1887 年, 庞加莱发明了他著名的``扫除方法'' (\textit{méthode du balayage}) 以求解 Dirichlet 问题 (\chcite{ch8:S}{[S]}, \chcite{ch8:17}{[17, t. IX, pp. 28--113]}). 通过逼近, 可以化归为这样的情形: $\Sigma$ 上给定的函数能延拓为 $\bar{V}$ 某邻域 $W$ 内的一个 $C^2$ 类函数 $\Phi$, 使得 $\Delta\Phi \ge 0$; 根据 Poisson 方程 \eqref{eq:ch8:52}\translatornote{原书第 339 页此处误引作 ``(60)'', 实指前文 Poisson 方程 (52).}, $\Phi$ 因而是一个调和函数与一个非负质量之位势 $\Phi_0$ 的和. 基本思想在于: 若 $B$ 是包含在 $W$ 内的一个球体, 且将 $\Phi_0$ 替换为延展到 $B$ 之球面上的 Poisson 积分 \eqref{eq:ch8:56}, 则 $\Phi_0$ 在 $B$ 外部保持不变而在 $B$ 内部减小; 于是我们以不再对 $B$ 内部加载质量的质量分布之位势取代了 $\Phi_0$, 或者形象地说, 将 $B$ 内部的质量``扫除''到了 $B$ 的球面上.
+
+接着取一列并集为 $V$ 的无穷球体序列 $B_n$, 并按 $B_1$, $B_2$, $B_1$, $B_2$, $B_3$, $B_1$, $B_2$, $B_3$, $B_4$, $\ldots$ 的顺序依次在各球体中``扫除''质量 (必须无限次回到每一个球体, 因为后续球体的扫除会把质量重新带回其内部). 庞加莱证明, 只要 $V$ 的边界足够正则, 取极限所得的函数便是所求的解; 一个 (比庞加莱所给条件更弱的) 充分条件是: 对任意点 $M \in \Sigma$, 都存在一个以 $M$ 为顶点、不退化为其轴线的小旋转圆锥, 它不包含 $V$ 的任何内点 (扎伦巴 (Zaremba)).
+
+人们本来可能以为, 施加于 $V$ 之边界的这些限制源自各种方法本身的缺陷. 但 1912 年, 勒贝格 (Lebesgue) 在空间 $\RR^3$ 中构造了一个不满足 Zaremba 条件的区域 (``Lebesgue 棘''), 使得对边界上适当选取的连续数据, Dirichlet 问题在 $\bar{V}$ 内没有连续解. 这成了极为丰硕的文献的起点——它们日益受到现代泛函分析新方法的滋养, 并追求着双重目标: 一方面, 以总容许解 (所谓``弱''解) 的广义问题取代经典 Dirichlet 问题; 另一方面, 细致研究这些``弱''解在区域边界处的性态 (\chcite{ch8:B}{[B]}, \chcite{ch8:M}{[M]}).
+
+% ----------------------------------------------------------------------------
+\subsection{振动膜方程}
+\label{subsec:ch8:4C}
+
+自十八世纪起, 人们就已经知道振动膜方程
+\begin{equation}
+  \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \lambda^2 p(x, y) u = 0 \label{eq:ch8:63}
+\end{equation}
+其中 $p \ge 0$. 傅里叶 (Fourier) 在其热学理论中也曾遇到过这一方程, 而人们对该方程同样可以提出与 Laplace 方程相同的问题. 实验表明, 若边界条件为 $u = 0$ (膜在其边界上固定), 则正如振动弦的情形一样, 振动仅能在一列离散的 $\lambda$ 值 $(\lambda_n)$ (即``频率'') 上发生; 换言之, 唯有对这些值, 方程 \eqref{eq:ch8:63} 才可能存在在边界上为零的非平凡解. 但在 1880 年之前, 除了一些特殊边界外, 人们尚未尝试从数学上证明这一事实.
+
+1885 年, 施瓦茨 (Schwarz) 着手在一个有界开集 $\mathrm{V} \subset \RR^2$ 中研究方程 \eqref{eq:ch8:63}, 其中假定对 $\Delta u = 0$ 在 $\mathrm{V}$ 上可以求解 Dirichlet 问题; 事实上, 他遇到方程 \eqref{eq:ch8:63} 并非出于某个数学物理问题, 而是源于对极小曲面的研究 (\hyperref[subsec:ch9:3D]{第九章, § III, D)}), 此时 $p(x, y) = 8 / (1 + x^2 + y^2)^2$. 他的论文具有极为突出的独创性, 因为他所引入的那些方法 (日后将变得``自然而然'') 在当时似乎与任何已知方法都毫无渊源, 而他本人也未指明其来源.
+
+施瓦茨寻求方程
+\begin{equation}
+  \Delta w + \xi p w = 0 \label{eq:ch8:64}
+\end{equation}
+在 $\mathrm{V}$ 的边界上恒等于 $1$ 的解 $w$; 他将 $w$ 写成关于实参数 $\xi$ 的幂级数
+\begin{equation}
+  w = w_0 + \xi w_1 + \cdots + \xi^n w_n + \cdots \label{eq:ch8:65}
+\end{equation}
+其中 $w_0$ 为常数 $1$, 而对 $n \ge 1$, $w_n$ 是要求在 $\mathrm{V}$ 的边界上为零的函数; 将其代入 \eqref{eq:ch8:64}, 他得到如下逐次逼近方程
+\begin{equation}
+  \Delta w_n + p w_{n-1} = 0. \label{eq:ch8:66}
+\end{equation}
+由于按假设他在 $\mathrm{V} \times \mathrm{V}$ 上已经掌握了 Green 函数 $\mathrm{G}(\mathrm{M}, \mathrm{P})$, 他注意到方程
+\begin{equation}
+  \Delta w + f = 0 \label{eq:ch8:67}
+\end{equation}
+在边界上为零的解由公式
+\begin{equation}
+  w(\mathrm{M}) = \frac{1}{2\pi} \iint_{\mathrm{V}} f(\mathrm{P}) \mathrm{G}(\mathrm{M}, \mathrm{P}) \dd\omega \label{eq:ch8:68}
+\end{equation}
+给出 (其中 $\dd\omega = \dd x\dd y$ 为面积元素); 由此得出 $w_n$ 的表达式
+\begin{equation}
+  w_n(\mathrm{M}) = \frac{1}{2\pi} \iint_{\mathrm{V}} p(\mathrm{P}) w_{n-1}(\mathrm{P}) \mathrm{G}(\mathrm{M}, \mathrm{P}) \dd\omega \label{eq:ch8:69}
+\end{equation}
+它们在 $\mathrm{V}$ 内皆 $\ge 0$. 对级数 \eqref{eq:ch8:65} 的研究建立在对积分
+\[
+  \mathrm{W}_{n, k} = \iint_{\mathrm{V}} p w_k w_{n-k} \dd\omega
+\]
+的考察之上; 他证明这些积分与 $k$ 无关 (从而 $\mathrm{W}_{n, k} = \mathrm{W}_{n, 0}$, 亦记作 $\mathrm{W}_n$), 并且同样可以表为积分
+\[
+  \mathrm{W}_{n, k} = \iint_{\mathrm{V}} \left(\frac{\partial w_{k+1}}{\partial x}\frac{\partial w_{n-k}}{\partial x} + \frac{\partial w_{k+1}}{\partial y}\frac{\partial w_{n-k}}{\partial y}\right) \dd x\dd y.
+\]
+借助这些公式 (其本质上依赖于 Green 函数的对称性质 $\mathrm{G}(\mathrm{P}, \mathrm{M}) = \mathrm{G}(\mathrm{M}, \mathrm{P})$), 以及以他命名的不等式
+\[
+  \left(\iint f g \dd\omega\right)^2 \le \left(\iint f^2 \dd\omega\right) \left(\iint g^2 \dd\omega\right)
+\]
+(尽管它早在 1859 年已由布尼亚科夫斯基 (Buniakowsky) 引入, 但直到 1880 年前后似乎一直未受广泛使用), 施瓦茨得以证明不等式
+\[
+  \frac{\mathrm{W}_n}{\mathrm{W}_{n-1}} \le \frac{\mathrm{W}_{n+1}}{\mathrm{W}_n}
+\]
+以及数列 $(\mathrm{W}_{n+1} / \mathrm{W}_n)$ 存在有限极限 $c > 0$. 他还将 $1/c$ 诠释为表达式
+\[
+  \frac{\displaystyle\iint_{\mathrm{V}} \left(\left(\frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial u}{\partial y}\right)^2\right) \dd\omega}{\displaystyle\iint_{\mathrm{V}} p u^2 \dd\omega}
+\]
+在 $\bar{\mathrm{V}}$ 上连续、属于 $\mathrm{C}^2$ 类且满足 $\iint_{\mathrm{V}} u \dd\omega = 0$ 的函数类上的最小值.
+
+他继而证明, 对 $|\xi| < 1/c$, 级数 \eqref{eq:ch8:65} 绝对且一致收敛于方程 \eqref{eq:ch8:64} 在边界上等于 $1$ 的解. 相反, 当 $\xi = 1/c$ 时, 该级数不收敛, 并且其通项 $\xi^n w_n$ 趋于一个非零函数 $\mathrm{U}_1$, 它是方程 $\Delta w + (1/c) p w = 0$ 在边界上为零的解. 换言之, 施瓦茨由此证明了方程 \eqref{eq:ch8:63} 在边界条件 $u = 0$ 下最小``频率'' $\lambda_1 = 1/\sqrt{c}$ 的存在性.
+
+继皮卡 (Picard) 在一篇构思巧妙的短文中通过对级数 \eqref{eq:ch8:65} 进行解析延拓证明了第二``频率'' $\lambda_2$ 的存在性之后, 下一步关键跨越由庞加莱 (Poincaré) 于 1894 年完成 (\chcite{ch8:17}{[17]}, t. IX, pp. 123--196). 他考察方程
+\begin{equation}
+  \Delta u + \xi u + f = 0 \label{eq:ch8:70}
+\end{equation}
+其中 $f$ 给定, 要求寻找在边界上等于 $0$ 的解. 当 $|\xi|$ \emph{充分小}时, Schwarz 方法适用, 并证明了该问题存在由一致收敛的幂级数
+\begin{equation}
+  v = v_0 + \xi v_1 + \cdots + \xi^n v_n + \cdots \label{eq:ch8:71}
+\end{equation}
+给出的解 $v$, 其中对 $n \ge 0$, 各 $v_n$ 均在边界上为零\translatornote{原书第 342 页式 \eqref{eq:ch8:71} 中 $\cdots$ 与 $\xi^n v_n$ 之间漏印加号, 此处补出.}.
+
+庞加莱旨在证明: 这一解可解析延拓为一个他记作 $[f, \xi]$ 的函数, 它关于 $\xi$ 是\emph{亚纯的}, 并且当 $\xi$ 异于其\emph{极点} (这些极点与 $(x, y)$ 无关) 时, 它是方程 \eqref{eq:ch8:70} 在边界上等于 $0$ 的解. 为此, 他注意到方程组
+\begin{equation}
+  \Delta v_0 + f = 0, \quad \Delta v_1 + v_0 = 0, \dots, \quad \Delta v_n + v_{n-1} = 0, \dots \label{eq:ch8:72}
+\end{equation}
+在通过递推关系
+\begin{equation}
+  v - \xi u_2 = v_0, \quad u_2 - \xi u_3 = v_1, \dots, \quad u_{n-1} - \xi u_n = v_{n-2}, \dots \label{eq:ch8:73}
+\end{equation}
+定义函数 $u_n$ ($n \ge 2$) 之后, 对充分小的 $\xi \neq 0$ 给出表达式
+\[
+  u_n = [v_{n-2}, \xi].
+\]
+
+另一方面, 在他关于扫除法的论文 (\hyperref[subsec:ch8:4B]{§ IV, B)})\translatornote{原书第 342 页此处误印作 ``§ VI, B)'', 本章仅设五节, 按前文实指本章 § IV, B); 下文同.} 中, 庞加莱已经证明: 当 $\mathrm{F}$ 跑遍 $\bar{\mathrm{V}}$ 上所有属于 $\mathrm{C}^2$ 类且满足 $\iint_{\mathrm{V}} \mathrm{F} \dd\omega = 0$ 的函数时, 比值
+\begin{equation}
+  \frac{\displaystyle\iint_{\mathrm{V}} \left(\left(\frac{\partial \mathrm{F}}{\partial x}\right)^2 + \left(\frac{\partial \mathrm{F}}{\partial y}\right)^2\right) \dd\omega}{\displaystyle\iint_{\mathrm{V}} \mathrm{F}^2 \dd\omega} \label{eq:ch8:74}
+\end{equation}
+具有一个 $> 0$ 的下界 (这是日后所谓``先验不等式''的第一个范例). 他由此推得: 若在 $\bar{\mathrm{V}}$ 上任给 $p$ 个 $\mathrm{C}^2$ 类函数 $\mathrm{F}_1, \ldots, \mathrm{F}_p$, 总可以确定常数 $\alpha_1, \ldots, \alpha_p$, 使得对函数 $\mathrm{F} = \alpha_1 \mathrm{F}_1 + \cdots + \alpha_p \mathrm{F}_p$ 有 $\iint_{\mathrm{V}} \mathrm{F} \dd\omega = 0$\translatornote{原书第 342 页此处将 $\dd\omega$ 误印作 $\dd w$.}, 且比值 \eqref{eq:ch8:74} 的值 $> \mathrm{L}_p$, 其中 $\mathrm{L}_p$ 仅依赖于 $\mathrm{V}$ 与 $p$ 并在 $p \to +\infty$ 时趋于 $+\infty$.
+
+将这一引理应用于函数 $v, u_2, \ldots, u_p$, 庞加莱借助 Schwarz 方法证明: 可以确定常数 $\alpha_1, \ldots, \alpha_p$, 使等于 $w = \alpha_1 v + \alpha_2 u_2 + \cdots + \alpha_p u_p$ 的关于 $\xi$ 的幂级数的收敛半径随 $p$ 趋于 $+\infty$. 利用 \eqref{eq:ch8:73}\translatornote{原书第 342 页此处误印作 (72), 按上下文消去 $u_2, \ldots, u_p$ 所用实为递推关系 \eqref{eq:ch8:73}.} 与 Cramer 公式消去 $u_2, \ldots, u_p$, 他最终将 $v$ 表为这样一个幂级数与一个关于 $\xi$ 的多项式 (其系数与 $x, y$ 无关) 之商, 从而确立了他的定理.
+
+两年之后, 庞加莱重新回到 C. 诺伊曼 (C. Neumann) 求解 Dirichlet 问题的方法 (\chcite{ch8:17}{[17]}, t. IX, pp. 202--272), 试图在比诺伊曼所考察的情形更一般的条件下证明逐次逼近的收敛性. 毫无疑问受到自己关于振动膜方程论文的启发, 他在积分方程 \eqref{eq:ch8:62} 中引入一个复参数 $\lambda$ 作为积分的因子, 将解展开为 $\lambda$ 的幂级数, 并基于启发式推理猜想: 在此处所得级数同样应当能解析延拓为 $\lambda$ 的亚纯函数. 审视他的推理可以发现, 这些推理实际上赋予了他现代意义下的 Dirichlet 问题``弱''解的存在性 (\hyperref[subsec:ch8:4B]{§ IV, B)})\translatornote{原书第 343 页此处误印作 ``§ VI, B)'', 实指本章 § IV, B).}, 但他那个时代的分析学尚无法使他证明这一函数的可微性, 而且他也不再拥有其积分方程``核''的对称性——若有对称性, 他本可仿照 Schwarz 方法构造证明. 因此他未能证明自己的猜想, 只得满足于他在工作之初设定的较为有限的目标.
+
+\subsection{``无穷代数''与积分方程论的诞生}
+\label{subsec:ch8:4D}
+
+施瓦茨的著作中丝毫没有提及他的结果与初等二次型理论之间的联系. 与之相反, 庞加莱在 1890 年证明表达式 \eqref{eq:ch8:74} 存在 $> 0$ 之下界的那篇论文中 (\chcite{ch8:17}{[17]}, t. IX, pp. 28--113), 针对引发其研究的热传导理论问题提出了一条引人注目的评注. 傅里叶曾把这一问题表述为从分子性质的物理情境出发的``极限过渡'', 即把大量分子的集合近似为连续介质. 若 $\mathrm{M}_i$ 为各分子, $v_i$ 为 $\mathrm{M}_i$ 在时刻 $t$ 的温度, 则各 $v_i$ 满足常系数线性微分方程组
+\begin{equation}
+  \frac{\dd v_i}{\dd t} + \sum_k \mathrm{C}_{ik}(v_i - v_k) + \mathrm{C}_i v_i = 0 \label{eq:ch8:75}
+\end{equation}
+其中 $\mathrm{C}_{ik}(v_i - v_k)$ 为 $\mathrm{M}_i$ 从 $\mathrm{M}_k$ 接收的热量, $\mathrm{C}_i v_i$ 为 $\mathrm{M}_i$ 向外界辐射的热量; 通过取极限, 傅里叶从 \eqref{eq:ch8:75} 得到了一个偏微分方程.
+
+庞加莱想到在取极限\emph{之前}先对系统 \eqref{eq:ch8:75} 积分. 由于按假设 $\mathrm{C}_{ik}$ 是对称的, 采用指数函数 $v_i(t) = u_i e^{-\alpha t}$ 的经典积分法表明, $\alpha$ 的可能取值正是非退化二次型
+\begin{equation}
+  \Phi(u_1, \ldots, u_{\mathrm{N}}) = \sum_{i \neq k} \mathrm{C}_{ik}(u_i - u_k)^2 + \sum_i \mathrm{C}_i u_i^2 \label{eq:ch8:76}
+\end{equation}
+之矩阵的特征值. 若 $\xi_1, \ldots, \xi_{\mathrm{N}}$ 为这些特征值, 则二次型 $\Phi$ 可写作 $\xi_1 \varphi_1^2 + \cdots + \xi_{\mathrm{N}} \varphi_{\mathrm{N}}^2$, 其中 $\varphi_i$ 为变量 $u_k$ 的适当线性型, 满足 $\varphi_1^2 + \cdots + \varphi_{\mathrm{N}}^2 = u_1^2 + \cdots + u_{\mathrm{N}}^2$, 且这些线性型关于通常内积
+\[
+\begin{aligned}
+  &(\varphi \mid \psi) = \sum_{k=1}^{\mathrm{N}} \alpha_k \beta_k, \qquad \text{对两个线性型}\\
+  &\varphi = \alpha_1 u_1 + \cdots + \alpha_{\mathrm{N}} u_{\mathrm{N}}, \qquad \psi = \beta_1 u_1 + \cdots + \beta_{\mathrm{N}} u_{\mathrm{N}}
+\end{aligned}
+\]
+两两正交.
+
+庞加莱由此指出, 若 $\xi_1$ 是最小特征值, 则它是表达式
+\begin{equation}
+  \frac{\xi_1 \varphi_1^2 + \cdots + \xi_{\mathrm{N}} \varphi_{\mathrm{N}}^2}{\varphi_1^2 + \cdots + \varphi_{\mathrm{N}}^2} \label{eq:ch8:77}
+\end{equation}
+的最小值; 他就此回顾了二次型的逐次极值性质——在几何学中这正是刻画椭球主轴的性质. 因此他将表达式 \eqref{eq:ch8:74} 视作 \eqref{eq:ch8:77} 经``从有限到无穷的过渡''所得的极限, 在这一过渡中, 各 $\xi_i$\translatornote{原书第 344 页此处误印作 $\xi_1$, 按紧接的 $\Delta\mathrm{U}_i + \xi_i\mathrm{U}_i = 0$ 实应为 $\xi_i$.} 变为他的函数 $[f, \xi]$ 的极点, 而各 $\varphi_i$ 变为方程 $\Delta \mathrm{U}_i + \xi_i \mathrm{U}_i = 0$ 在边界上为零的相应解 $\mathrm{U}_i$, 其满足的关系
+\begin{equation}
+  \iint_{\mathrm{V}} \mathrm{U}_i \mathrm{U}_j \dd\omega = 0 \label{eq:ch8:78}
+\end{equation}
+恰好对应于线性型 $\varphi_i$ 的``正交性''.
+
+这显然并非``从有限到无穷的过渡''这一思想的首次出现: 且不追溯十七世纪关于从有限差分演算过渡到微积分的思想 (\hyperref[sec:ch1:8]{第一章 § VIII}), 人们知道丹尼尔·伯努利 (D. Bernoulli) 正是借此方法建立了振动弦理论; 而 1836 年施图姆 (Sturm) 在其关于微分方程 \eqref{eq:ch8:41} 的论文中也曾指出, 他的想法正是受一个有限差分方程组类似研究的启发而产生的.
+
+大约从 1880 年起, 人们在多个方向上开始感受到建立一种新分析学的必要性, 其研究对象不再是通常函数, 而是``无穷多个变量的函数''. 集合之间映射的一般概念——它推广了狄利克雷 (Dirichlet) 所给出的``函数''定义——随着数学的``集合论''观念开始传播开来, 尽管并非对所有人而言它都具有戴德金 (Dedekind) 定义那样的清晰度 (\hyperref[subsec:ch6:7A]{第六章 § VII, A)}). 当所涉集合由 (通常意义下的) 函数、曲线或曲面等构成时, 人们乐于将这些映射称作``算子'', 而当其值域为 $\RR$ 或 $\CC$ 时则称之为``泛函''. 泛函的经典例子是单积分 $f \mapsto \int_a^b p(x) f(x) \dd x$ 以及多重积分的类似情形, 算子的例子则是导数 $f \mapsto \mathrm{D}^\nu f$ 或平移算子 $f \mapsto \gamma(a) f$ (即函数 $x \mapsto f(x - a)$). 在经典分析中甚至可以看到若干建立``算子演算''的尝试, 例如莱布尼茨 (Leibniz) 与黎曼 (Riemann) 关于分数阶导数的定义, 或联系平移与求导的关系式 $\gamma(-a) = e^{a\mathrm{D}}$——它实质上已由拉格朗日 (Lagrange) 写下作为 Taylor 级数的表达形式.
+
+1887 年, 受变分法的启发, 沃尔泰拉 (Volterra) 构想了一种新的``无穷小演算'', 其中以``泛函''取代经典分析中的函数: 如今看来这一尝试略显仓促, 因为作为现代泛函分析基础的代数与拓扑概念在当时几乎尚不存在; 因此, 沿着这一方向所作的研究——尤其是阿达马 (Hadamard) 与保罗·莱维 (P. Lévy) 的工作——迄今并未证明能结出非常丰硕的重要成果.
+
+真正开启分析学现代纪元的, 是创造一种与经典\emph{线性}代数相对应的``无穷代数''的努力. 到了 1890 年左右, 人们知道, 除了对偶性的清晰概念 (它直到 1930 年之后才得到恰当表述) 之外, (域 $\RR$ 或 $\CC$ 上的) 初等线性代数的所有概念与结果皆已确立, 格拉斯曼 (Grassmann) 与皮亚诺 (Peano) 甚至给出了与我们极为接近的内禀表述 (\hyperref[subsec:ch3:3A]{第三章 § III, A)}). 然而直到 1920 年前后, 大多数数学家仍固守线性计算的操作层面, 尤其是矩阵与行列式. 因此分析学家并未从代数学家那里获得有效助力, 致使新的``无穷代数''不得不重走初等线性代数曾经走过的曲折道路: 从线性方程组起步, 依次经过行列式、线性型与双线性型以及矩阵, 最终才抵达几何语言与线性映射的概念. 简言之, 正如数学史上屡见不鲜的情形那样, 历史顺序几乎恰与理论成熟后所呈现的逻辑顺序相反. 尽管在我们看来颇为奇特, 但人们竟耗费了漫长时间才意识到: 代数学家对矩阵 $U$ 写下的 $(I - \lambda U)^{-1}$, 与分析学家对线性算子 $U$ 所表示的级数 $I + \lambda U + \lambda^2 U^2 + \cdots$, 实质上是同一回事.
+
+求解含无穷多个未知数的无穷线性方程组的想法由来已久. 当傅里叶试图为给定函数 $f$ 确定三角级数
+\[
+  a_0 + a_1 \cos x + \cdots + a_n \cos n x + \cdots = f(x)
+\]
+的系数时, 他将 $f(x)$ 与每个 $\cos n x$ 在 $0$ 的邻域内展开为 Taylor 级数, 并比较所得级数的系数, 从而得到关于未知数 $a_n$ 的无穷线性方程组
+\[
+  \sum_{n=0}^{\infty} \frac{(-1)^\nu n^{2\nu}}{(2\nu)!} a_n = \mathrm{A}_{2\nu} \qquad (\nu = 0, 1, \ldots).
+\]
+他按如下方式``求解''该方程组: 在前 $\mathrm{N}$ 个方程中仅保留含有前 $\mathrm{N}$ 个未知数 $a_j$ ($0 \le j \le \mathrm{N} - 1$) 的项, 用 Cramer 公式解此有限方程组, 再在所得公式中令 $\mathrm{N}$ 趋于 $+\infty$ \chcite{ch8:S}{[S]}.
+
+1877 年, 希尔 (Hill) 采用同样做法积分微分方程 \eqref{eq:ch8:20}, 他的论文引起了庞加莱的注意; 后者于 1886 年试图通过考察其中出现的行列式的收敛性来为这类形式计算提供严格依据. 实际上, 他仅限于考察形如
+\begin{equation}
+  (\delta_{mn} + a_{mn})_{m \ge 1, n \ge 1} \qquad (\delta_{mn}\text{ 为 Kronecker 记号}) \label{eq:ch8:79}
+\end{equation}
+的``无穷矩阵'', 其中假定对一切 $m$ 有 $a_{mm} = 0$; 他于是证明, 当二重级数 $\sum_{m, n} |a_{m, n}|$ 收敛时, 行列式序列
+\begin{equation}
+  \Delta_{\mathrm{N}} = \det(\delta_{mn} + a_{mn})_{1 \le m, n \le \mathrm{N}} \label{eq:ch8:80}
+\end{equation}
+收敛于一个有限极限 (\chcite{ch8:17}{[17]}, t. V, pp. 95--107)\translatornote{原书第 346 页此处误印作 [25], 本章参考文献仅至 [20], 按文意实指庞加莱全集 \chcite{ch8:17}{[17]}, t. V, pp. 95--107.}.
+
+自 1893 年起, 赫尔格·冯·科赫 (H. von Koch) 继承并发展了他的思想. 他还处理了``双边无穷''矩阵——其中指标 $m$ 与 $n$ 跑遍全体整数集合 $\ZZ$——并证明在 $a_{mn}$ 满足适当收敛条件时, 傅里叶的求解步骤可以得到严格证明. 此外, 他在论证中利用了行列式 $\Delta_{\mathrm{N}}$ 借助其主子式的展开式
+\begin{equation}
+\begin{aligned}
+  \Delta_{\mathrm{N}} &= 1 + \sum_{s=1}^{\mathrm{N}} a_{ss} + \frac{1}{2!}\sum_{s_1, s_2}
+  \begin{vmatrix}
+    a_{s_1 s_1} & a_{s_1 s_2} \\
+    a_{s_2 s_1} & a_{s_2 s_2}
+  \end{vmatrix} \\
+  &\quad + \frac{1}{3!}\sum_{s_1, s_2, s_3}
+  \begin{vmatrix}
+    a_{s_1 s_1} & a_{s_1 s_2} & a_{s_1 s_3} \\
+    a_{s_2 s_1} & a_{s_2 s_2} & a_{s_2 s_3} \\
+    a_{s_3 s_1} & a_{s_3 s_2} & a_{s_3 s_3}
+  \end{vmatrix} + \cdots
+\end{aligned}
+\label{eq:ch8:81}
+\end{equation}
+几年之后, 这一展开式的形式将直接启发弗雷德霍姆 (Fredholm).
+
+在关于积分方程的最初一般性研究——1894 年勒鲁 (Le Roux) 的学位论文与 1896 年沃尔泰拉的著作——中呈现出来的, 与其说是线性代数的严格推广, 不如说是一种类比. 除了 Beer--Neumann 方程 \eqref{eq:ch8:62} 之外, 此前 (阿贝尔 (Abel)、刘维尔 (Liouville)、索宁 (Sonine) 等人) 几乎只遇到过后来被称为``第一类''积分方程
+\begin{equation}
+  \int_a^y \varphi(x) \mathrm{H}(x, y) \dd x = f(y) \label{eq:ch8:82}
+\end{equation}
+的特例, 其中 $\varphi$ 为未知函数, $f$ 与 $\mathrm{H}$ 定义在区间 $[a, b]$ 上且 $f(a) = 0$, 但积分是在\emph{可变}区间 $[a, y]$ ($y \le b$) 而非 $[a, b]$ 上进行的.
+
+勒鲁与沃尔泰拉证明: 若假定 $h(y) = \mathrm{H}(y, y)$ 在 $[a, b]$ 上不为零, 并且 $f$ 与 $\mathrm{H}$ 连续可微, 则可用逐次逼近法求解 \eqref{eq:ch8:82}. 沃尔泰拉将如此得到的解显式写为公式
+\begin{equation}
+  \varphi(y) = \frac{f'(y)}{h(y)} - \frac{1}{h(y)} \int_a^y \left(\sum_{i=0}^{\infty} \mathrm{S}_i(x, y)\right) f'(x) \dd x \label{eq:ch8:83}
+\end{equation}
+其中函数 $\mathrm{S}_i$ 由递推公式
+\begin{equation}
+\begin{aligned}
+  \mathrm{S}_0(x, y) &= \frac{1}{h(x)}\frac{\partial \mathrm{H}}{\partial y}(x, y), \\
+  \mathrm{S}_i(x, y) &= \int_y^x \mathrm{S}_0(\xi, y) \mathrm{S}_{i-1}(x, \xi) \dd\xi \qquad (\text{对 } i \ge 1)
+\end{aligned}
+\label{eq:ch8:84}
+\end{equation}
+定义.
+
+此外, 他注意到方程 \eqref{eq:ch8:82} 与``三角形''线性方程组
+\begin{equation}
+  \begin{alignedat}{2}
+    &h_{11} z_1 &&= b_1 \\
+    &h_{21} z_1 + h_{22} z_2 &&= b_2 \\
+    &\cdots\cdots\cdots\cdots\cdots\cdots\cdots\cdots && \\
+    &h_{n1} z_1 + h_{n2} z_2 + \cdots + h_{nn} z_n &&= b_n
+  \end{alignedat}
+  \label{eq:ch8:85}
+\end{equation}
+之间的类比, 而 \eqref{eq:ch8:82}\translatornote{原书第 347 页此处误印作 (90), 按上下文实指第一类积分方程 \eqref{eq:ch8:82}.} 可被视作它的一个``极限情形'': 令 $y$ 取 $n$ 个值
+\[
+  y_k = a + k\frac{b - a}{n} \qquad (1 \le k \le n),
+\]
+并将 \eqref{eq:ch8:82} 中从 $a$ 到 $y_k$ ($1 \le k \le n$) 的积分替换为利用分点 $y_h$ 计算的``Riemann 和''.
+
+在随后的几篇短文中, 尽管未曾明确提及与矩阵乘积的类比, 沃尔泰拉再次回到递推过程 \eqref{eq:ch8:84}; 若简记\translatornote{原书第 347 页式 \eqref{eq:ch8:86} 左端漏印变元 $y$ (实应为 $(\mathrm{A} * \mathrm{B})(x, y)$), 此处照原书保留.}
+\begin{equation}
+  (\mathrm{A} * \mathrm{B})(x) = \int_x^y \mathrm{A}(x, \xi) \mathrm{B}(\xi, y) \dd\xi \label{eq:ch8:86}
+\end{equation}
+(沃尔泰拉本人直到多年以后才引入这一记号), 使 \eqref{eq:ch8:84} 写作 $\mathrm{S}_i = \mathrm{S}_0 * \mathrm{S}_{i-1}$, 他证明一般地对任意连续函数 $\mathrm{S}_0$, 只要 $1 \le j \le i$ 便有 $\mathrm{S}_i = \mathrm{S}_{i-j} * \mathrm{S}_{j-1}$, 且在包含 $\mathrm{S}_0$ 定义域的任一矩形区域内成立估计
+\[
+  |\mathrm{S}_i(x, y)| \le \frac{\mathrm{M}^{i+1}}{i!} |x - y|^i
+\]
+由此推得级数
+\begin{equation}
+  \mathrm{F}_0 = \sum_{i=0}^{\infty} \mathrm{S}_i \label{eq:ch8:87}
+\end{equation}
+在任一矩形区域内一致收敛, 并满足关系式
+\begin{equation}
+  \mathrm{F}_0 - \mathrm{S}_0 = \mathrm{S}_0 * \mathrm{F}_0. \label{eq:ch8:88}
+\end{equation}
+他注意到可通过考察函数 $\mathrm{F}_i = \mathrm{F}_0 * \mathrm{F}_{i-1}$ ($i \ge 1$) 来``反演''这一关系, 从而给出表达式
+\begin{equation}
+  \mathrm{S}_0 = \sum_{i=0}^{\infty} (-1)^i \mathrm{F}_i. \label{eq:ch8:89}
+\end{equation}
+
+最终, 他由此抵达了``第二类''积分方程的一般构想:
+\begin{equation}
+  \varphi(y) - \int_a^y \mathrm{S}_0(x, y) \varphi(x) \dd x = f(y) \label{eq:ch8:90}
+\end{equation}
+依据 \eqref{eq:ch8:88}, 其解 $\varphi$ 由
+\begin{equation}
+  \varphi(y) = f(y) + \int_a^y \mathrm{F}_0(x, y) f(x) \dd x \label{eq:ch8:91}
+\end{equation}
+给出, 因而``核'' $\mathrm{S}_0$ 与``预解核'' $\mathrm{F}_0$ 扮演着完全对称的角色 (\chcite{ch8:20}{[20]}, vol. II, p. 216, \chcite{ch8:S}{[S]}).
+
+开创现代积分方程理论的决定性工作归功于 I. 弗雷德霍姆 (1900). 他同样考察一个关于未知函数 $f$ 的``第二类''积分方程
+\begin{equation}
+  \varphi(s) = f(s) + \int_a^b \mathrm{K}(s, t) f(t) \dd t \label{eq:ch8:92}
+\end{equation}
+但这一次积分区间是\emph{固定}的. 因此这类方程推广了 Beer--Neumann 方程 \eqref{eq:ch8:62}; 弗雷德霍姆本人指出, 他的方法可以毫不费力地推广到多元函数的积分方程, 只需将区间 $[a, b]$ 替换为任意有界区域. 函数 $\mathrm{K}$ 假定为分段连续; 但弗雷德霍姆指出可立即推广至仅假定函数 $|s - t|^\alpha \mathrm{K}(s, t)$ ($\alpha < 1$) 分段连续的情形. 若假定当 $s < t$ 时 $\mathrm{K}(s, t) = 0$, 便回到 Volterra 方程 \eqref{eq:ch8:90} (须指出, 沃尔泰拉也曾对多元函数考察过与 \eqref{eq:ch8:90} 同类型的方程).
+
+结合从线性方程组取极限的思想与冯·科赫的公式 \eqref{eq:ch8:81}, 弗雷德霍姆对每个整数 $n \ge 1$ 引入 $2n$ 元函数
+\begin{equation}
+  \mathrm{K}\binom{x_1 \ldots x_n}{y_1 \ldots y_n} =
+  \begin{vmatrix}
+    \mathrm{K}(x_1, y_1) & \ldots & \mathrm{K}(x_1, y_n) \\
+    \vdots & \ddots & \vdots \\
+    \mathrm{K}(x_n, y_1) & \ldots & \mathrm{K}(x_n, y_n)
+  \end{vmatrix}
+  \label{eq:ch8:93}
+\end{equation}
+继而他一方面考察级数
+\begin{equation}
+\begin{aligned}
+  \Delta &= 1 + \int_a^b \mathrm{K}(s, s) \dd s + \frac{1}{2!}\int_a^b\!\!\int_a^b \mathrm{K}\begin{pmatrix} s_1 & s_2 \\ s_1 & s_2 \end{pmatrix} \dd s_1 \dd s_2 + \cdots \\
+  &\quad + \frac{1}{n!}\int_a^b \cdots \int_a^b \mathrm{K}\binom{s_1 \ldots s_n}{s_1 \ldots s_n} \dd s_1 \ldots \dd s_n + \cdots
+\end{aligned}
+\label{eq:ch8:94}
+\end{equation}
+另一方面考察由类似级数定义的函数
+\begin{equation}
+\begin{aligned}
+  \Delta\binom{s_1 \ldots s_\nu}{t_1 \ldots t_\nu} &= \mathrm{K}\binom{s_1 \ldots s_\nu}{t_1 \ldots t_\nu} \\
+  &\quad + \sum_{n=1}^{\infty} \frac{1}{n!}\int_a^b \cdots \int_a^b \mathrm{K}\begin{pmatrix} s_1 \ldots s_\nu & \sigma_1 \ldots \sigma_n \\ t_1 \ldots t_\nu & \sigma_1 \ldots \sigma_n \end{pmatrix} \dd\sigma_1 \ldots \dd\sigma_n.
+\end{aligned}
+\label{eq:ch8:95}
+\end{equation}
+
+他首先利用阿达马于 1893 年证明的 $n$ 阶方阵 $A = (a_{ij})$ 行列式估计
+\begin{equation}
+  |\det(A)|^2 \le \prod_{i=1}^n \left(\sum_{j=1}^n |a_{ij}|^2\right) \label{eq:ch8:96}
+\end{equation}
+证明了这些级数恒为绝对且一致收敛的. 数 $\Delta$ 是线性方程组行列式的对应物; 若 $\Delta \neq 0$, 则 Cramer 求解公式的对应物可通过引入函数
+\begin{equation}
+  \mathrm{R}(s, t) = -\frac{1}{\Delta}\Delta\binom{s}{t} \label{eq:ch8:97}
+\end{equation}
+获得, 该函数仍称为 \eqref{eq:ch8:92} 的``预解核''; 此时对任一连续函数 $\varphi$, 方程 \eqref{eq:ch8:92} 存在唯一解, 由
+\begin{equation}
+  f(s) = \varphi(s) + \int_a^b \mathrm{R}(s, t) \varphi(t) \dd t \label{eq:ch8:98}
+\end{equation}
+给出. 反之, 若 $\Delta = 0$, 弗雷德霍姆证明齐次方程
+\begin{equation}
+  f(s) + \int_a^b \mathrm{K}(s, t) f(t) \dd t = 0 \label{eq:ch8:99}
+\end{equation}
+的解皆为其中\emph{有限}个 ($d \ge 1$) 线性无关解的线性组合, 且他可借助函数 \eqref{eq:ch8:95} 显式确定该数目 $d$; 此外, 方程 \eqref{eq:ch8:92} 此时有解的充要条件是函数 $\varphi$ 满足 $d$ 个线性无关的齐次线性条件, 他同样能够显式写出这些条件.
+
+最后, 沿着庞加莱的思路, 他以 $\lambda\mathrm{K}$ ($\lambda$ 为复参数) 取代``核'' $\mathrm{K}$, 并证明他的``行列式'' $\Delta(\lambda)$ 是 $\lambda$ 的整函数, 而``预解核'' $\mathrm{R}(s, t; \lambda)$ 是 $\lambda$ 的亚纯函数. 将这些结果应用于 Beer--Neumann 方程 \eqref{eq:ch8:62}, 他由此彻底证明了庞加莱的猜想, 并将其置于一个广阔得多的框架之中 \chcite{ch8:S}{[S]}.
+
+接下来的跨越由希尔伯特 (Hilbert) 完成. 施瓦茨与庞加莱的结果促使他更细致地考察核 $\mathrm{K}$ 为\emph{对称}——即满足 $\mathrm{K}(t, s) = \mathrm{K}(s, t)$——的 Fredholm 方程 \eqref{eq:ch8:92}. 像庞加莱一样, 他在其中看到了通常线性代数中对称矩阵——等价地, 经典\emph{二次型}——的对应物; 在这一类比的指引下, 他证明 Fredholm 理论在此情形下呈现出简洁得多的面貌.
+
+事实上, 方程 $\Delta(\lambda) = 0$ 的根此时全为\emph{实数}, 并构成一个数列 $(\lambda_n)$ 使级数 $\sum_n (1/\lambda_n^2)$ 收敛 (每个根 $\lambda_n$ 在数列中按其重数重复出现). 此外, 每个 $\lambda_n$ 都对应一个``特征函数'' $\varphi_n$, 它是齐次方程\translatornote{原书第 349 页与第 350 页两式均编号为 (99), 此处沿用原书编号以便对照.}
+\begin{equation}
+  \varphi_n(s) = \lambda_n \int_a^b \mathrm{K}(s, t) \varphi_n(t) \dd t \tag{99}\label{eq:ch8:99b}
+\end{equation}
+的解, 借助附加条件
+\[
+  \int_a^b \varphi_n^2(t) \dd t = 1
+\]
+可在相差一个符号的意义下将其确定. 对两个不同的指标 $m, n$, 成立``正交性''关系 (这一名称由希尔伯特引入)
+\begin{equation}
+  \int_a^b \varphi_n(t) \varphi_m(t) \dd t = 0 \label{eq:ch8:100}
+\end{equation}
+它推广了 \eqref{eq:ch8:78}. 最后, 对 $[a, b]$ 上任意连续函数 $x(t)$, 希尔伯特确立了基本公式
+\begin{equation}
+\begin{aligned}
+  &\int_a^b\!\!\int_a^b \mathrm{K}(s, t) x(s) x(t) \dd s\dd t = \\
+  &\qquad \frac{1}{\lambda_1}\left(\int_a^b x(t) \varphi_1(t) \dd t\right)^2 + \cdots + \frac{1}{\lambda_n}\left(\int_a^b x(t) \varphi_n(t) \dd t\right)^2 + \cdots
+\end{aligned}
+\label{eq:ch8:101}
+\end{equation}
+他在其中认出了有限维 Euclid 空间里二次型化归主轴的对应形式.
+
+希尔伯特继而将对称积分方程论与源于无穷未知数线性方程组的思想潮流融为一体: 他考察满足 $\sum_n x_n^2 < +\infty$ 的无穷实数列 $x = (x_n)$, 并作为通常双线性型的对应物, 定义了他所称的``全连续''双线性型. 它们是此类数列偶对 $x = (x_n)$, $y = (y_n)$ 的函数
+\begin{equation}
+  \mathrm{K}(x, y) = \sum_{m, n} k_{mn} x_m y_n \label{eq:ch8:102}
+\end{equation}
+其右端通过如下条件获得意义: 当 $\mathrm{N}$ 趋于 $+\infty$ 时, 部分和
+\[
+  \sum_{m \le \mathrm{N},\, n \le \mathrm{N}} k_{mn} x_m y_n
+\]
+必须具有极限, 且当数列 $(x_n)$, $(y_n)$ 仅受条件
+\[
+  \sum_n x_n^2 \le 1, \qquad \sum_n y_n^2 \le 1
+\]
+约束时, 这一收敛须是一致的; 保证此条件成立的一个充分 (但非必要) 条件是二重级数 $\sum_{m, n} k_{mn}^2$ 收敛.
+
+与此同时, 希尔伯特以显而易见的方式推广了正交变换的概念, 并证明经过一次正交变换后, 任一对称全连续双线性型 $\mathrm{K}(x, y)$ 均可化为推广 \eqref{eq:ch8:101} 的形式:
+\begin{equation}
+  \mathrm{K}(x, y) = \frac{1}{\lambda_1} x_1 y_1 + \frac{1}{\lambda_2} x_2 y_2 + \cdots + \frac{1}{\lambda_n} x_n y_n + \cdots \label{eq:ch8:103}
+\end{equation}
+其中数列 $(|\lambda_n|)$ 趋于 $+\infty$. 为重新得到 \eqref{eq:ch8:101}\translatornote{原书第 351 页此处误印作 (109) (本章公式仅至 (105)), 按上下文实指式 \eqref{eq:ch8:101}.}, 只需 \chcite{ch8:H}{[H]} 使任一连续函数 $x(t)$ 对应于数列
+\[
+  x_n = \int_a^b x(t) \varphi_n(t) \dd t.
+\]
+
+从此, 几何语言开始为分析学家所必然采用, 正如自 1850 年起它已为代数学家所采用那样 (\hyperref[chap:3]{第三章}), 而``无穷代数''也在希尔伯特学派手中变为一种``无穷几何''. 早在 1908 年, 埃哈德·施密特 (E. Schmidt) 与弗雷歇 (Fréchet) 便各自独立地将 Euclid 几何的全部术语移植到希尔伯特所考察的情境中. 满足 $\sum_n x_n^2 < +\infty$ 的数列 $x = (x_n)$ 成了 \emph{Hilbert 空间}的\emph{点} (或\emph{向量}), 而 Hilbert 空间也已发展为数学和量子物理学中最重要的概念之一.
+
+% ----------------------------------------------------------------------------
+\section{度量空间}
+\label{sec:ch8:5}
+
+函数序列 $(f_n)$ 趋于一个极限函数的概念, 无疑与微积分本身一样古老. 但人们知道, 在漫长的时期内——甚至在十九世纪——人们仍难以理解: 仅要求对变量 $x$ 的一切值都有 $f(x) = \lim_{n \to \infty} f_n(x)$ 的``逐点收敛'', 并不足以保证 $f$ 具备有意义的性质, 例如在假定各 $f_n$ 连续的前提下保证 $f$ 的连续性 (参看\hyperref[subsec:ch6:2B]{第六章 § II, B)} 与 \hyperref[subsec:ch6:2C]{C)}).
+
+大约在 1850 年前后提炼出一致收敛概念之后, 它与逐点收敛及其他若干中间类型收敛之间的关系, 成为魏尔斯特拉斯 (Weierstrass) 学派——尤其是意大利学者迪尼 (Dini)、阿斯科利 (Ascoli) 与阿尔泽拉 (Arzelà) 周围——大量研究的主题. 最引人注目的新概念之一, 是由阿斯科利引入、阿尔泽拉发展的\emph{等度连续性}. 定义在 (例如) 区间 $\mathrm{I}$ 上的实函数列 $(f_n)$ 称为\emph{等度连续的}, 如果对一切 $x_0 \in \mathrm{I}$ 与一切 $\varepsilon > 0$, 存在 $\delta > 0$, 使得 $|x - x_0| \le \delta$ 对\emph{一切} $n$ 皆蕴涵 $|f_n(x) - f_n(x_0)| \le \varepsilon$; 例如当各 $f_n$ 可微且其导数在 $\mathrm{I}$ 上的绝对值\emph{有界}于一个与 $n$ 无关的数时, 这一性质便成立. 函数列 $(f_n)$ 的等度连续性蕴涵着: 只要知道它在 $\mathrm{I}$ 上 (甚至仅在 $\mathrm{I}$ 的一个稠密子集上) 逐点收敛, 就足以保证其极限在 $\mathrm{I}$ 上连续. 此外, 从有界区间 $\mathrm{I}$ 上任意等度连续且有界的函数列中, 均可抽取出一个收敛于某连续函数的子列, 且这种收敛在包含于 $\mathrm{I}$ 的任一闭区间上都是一致的.
+
+人们也考察了单调实连续函数列的逐点收敛性. 迪尼注意到, 若事先已知极限函数是\emph{连续}的, 则该收敛在任一紧集上实际上是一致的. 但在一般情况下, 极限函数并不连续, 而仅仅是\emph{半连续的}——这一概念由贝尔 (Baire) 引入并研究 \chcite{ch8:1}{[1]}, 日后将获得极为重要的地位: 函数 $f$ 在一点 $x_0$ 处称为下半连续的 (相应地, 上半连续的), 如果对一切 $\varepsilon > 0$, 存在 $x_0$ 的一个邻域 $\mathrm{V}$, 使得对一切 $x \in \mathrm{V}$ 有
+\[
+  f(x) \ge f(x_0) - \varepsilon \qquad (\text{相应地, } f(x) \le f(x_0) + \varepsilon)
+\]
+(归根结底, 这只是保留了表达连续性的条件的``一半''). 于是, 若 $(f_n)$ 是递增 (相应地, 递减) 的连续函数列, 则其极限是下半连续的 (相应地, 上半连续的).
+
+与此同时, 函数的``邻域''这一想法也逐渐浮现出来. 说实话, 即使在平面上, 点的邻域概念也并非很快明晰; 在十九世纪很长一段时间里, 点 $x$ 趋近于点 $a$ 的想法都是以``线性''方式构想的, 即设想点 $x$ 沿着一条终止于点 $a$ 的任意曲线逼近 $a$.
+
+在分析学中, 最促使人们思考这些问题的正是变分法. 从勒让德 (Legendre) 起, 人们便致力于弄清: 一个满足 Euler 方程 (\hyperref[sec:ch1:9]{第一章 § IX}) 的变分法问题的``极值曲线'' $y$, 是否果真使该问题的积分 $\int_a^b \mathrm{F}(x, y, y') \dd x$ 取到``相对''极大值或极小值. 在这里最初的想法同样是考察一种``线性''极限: 将 $y$ 替换为 $y + \varepsilon u$, 并要求由此得到的关于 $\varepsilon$ 的函数对任意 $\mathrm{C}^1$ 类``变分'' $u = \delta y$ 皆在 $\varepsilon = 0$ 处取相对极大值或极小值. 勒让德正是这样做的; 但人们很快发觉, 这并不足以使积分值确实大于 (或小于) 将 $y$ 替换为 $y + \delta y$ (其中 $\delta y$ 为``微小''变分) 所得的\emph{一切}积分值.
+
+症结显然在于``微小''一词的确切含义; 很长时间里人们都默认 (从同伦的观点看这颇为``自然''), 只要``变分'' $\delta y$ 微小, 其导数的``变分'' $\delta y'$ 也随之微小. 但在习惯于追求概念精确的魏尔斯特拉斯学派中, 人们察觉这一性质实为一项附加条件. 由此, 到了十九世纪末, 人们终于区分了``强极值''与``弱极值'': 前者对应一种``邻域''概念, 仅要求与 $y$ 相邻的 $z$ 满足 $z - y$ 绝对值微小; 而后者则仅当 $z' - y'$ 的绝对值也微小时才将 $z$ 视为与 $y$ ``相邻''.
+
+这些略显模糊、原本局限于相当特殊问题的观念, 于 1906 年在弗雷歇手中获得了首次精确而一般性的表述 \chcite{ch8:6}{[6]}. 为了提炼出一切涉及``相邻''对象之问题背后共通的原理, 他萌生了一个绝妙的念头: 根本不指定这些对象的具体性质, 而是径直考察一个完全任意的集合 $\mathrm{E}$, 仅假定其上定义了一个关于 $\mathrm{E}$ 中任意两个元素 $x, y$ 的``距离''函数 $d(x, y)$, 它取值 $\ge 0$ 并满足 Euclid 距离的三条经典性质:
+\begin{enumerate}[label=\Roman*), leftmargin=2.8em, itemsep=1pt, topsep=3pt]
+  \item 关系 $d(x, y) = 0$ 等价于 $x = y$;
+  \item 恒有 $d(y, x) = d(x, y)$;
+  \item 对 $\mathrm{E}$ 中任意三个元素 $x, y, z$, 成立三角不等式 $d(x, z) \le d(x, y) + d(y, z)$.
+\end{enumerate}
+
+极为引人注目的是, 人们竟然可以将 $\RR^n$ 空间中有关邻域、极限与连续性的绝大部分概念与推理移植到这一极其一般的情境中, 尤其是那些已在 $\RR^n$ 空间里被提炼出来的两个基本概念 (\hyperref[chap:6]{第六章}与\smartref{chap:10}{第十章})——\emph{紧性}与\emph{连通性}——的核心结果 \chcite{ch8:D}{[D, chap. III]}.
+
+弗雷歇尤其强调这两个概念中的前者; 他指出, 紧性正是变分法``直接方法''的根基所在——希尔伯特于 1900 年开创了这些方法, 尤其意在为黎曼对``Dirichlet 原理''的应用提供严格证明 (\hyperref[subsec:ch8:4B]{§ IV, B)})\translatornote{原书第 353 页此处误印作 ``§ VI, B)'', 实指本章 § IV, B).}.
+
+事实上, 经典变分法在其所有结果上都容易遭受魏尔斯特拉斯针对``Dirichlet 原理''所提出的批评, 即所考察问题之极值\emph{存在性}的假定从未得到证明; 而希尔伯特至少在若干情形下成功给出了这一证明 \chcite{ch8:S}{[S]}. 仅举一个简单例子: 他严格证明了, 在 $\RR^3$ 中任一紧致连通 $\mathrm{C}^\infty$ 类曲面上, 存在一条连接给定两点 $a, b$ 的最短曲线. 弗雷歇注意到 \chcite{ch8:6}{[6]}, 可以在该曲面上连接 $a$ 与 $b$ 的曲线弧集合上定义一种``距离''概念, 而且对于这一距离, 长度被某个 $> 0$ 的数所界的曲线弧全体构成一个紧集. 希尔伯特的结果于是归结为贝尔对 $\RR^n$ 中定义的函数所证明的一条一般定理: 下半连续函数在任一紧集上必达到其最小值; 事实上, 弗雷歇定义的``长度''函数在连接 $a$ 与 $b$ 的曲线弧集合上正是下半连续的.
+
+如今人们将定义了满足 Fréchet 公理的``距离'' $d$ 的集合 $\mathrm{E}$ 称为一个\emph{度量空间}. 分析学问题中遇到的大多数函数集合均可赋予适合所研究问题的``距离''. 但与 $\RR^n$ 空间中的情形不同, 人们可以在同一个函数集合上定义本质上截然不同的距离, 即导致不同拓扑概念 (诸如极限或连续性) 的距离.
+
+例如, 在 $\RR$ 的紧区间 $\mathrm{I} = [a, b]$ 上全体实连续函数的集合 $\mathrm{C}(\mathrm{I})$ 上, 表达式\translatornote{原书第 351 页与第 354 页两式均编号为 (103), 此处沿用原书编号以便对照.}
+\begin{equation}
+  d(f, g) = \sup_{x \in \mathrm{I}} |f(x) - g(x)| \tag{103}\label{eq:ch8:103b}
+\end{equation}
+是一个距离, 与之对应的收敛概念无非就是\emph{一致收敛} (\hyperref[subsec:ch6:2C]{第六章 § II, C)}). 但 Sturm--Liouville 的研究 (\hyperref[subsec:ch8:4A]{§ IV, A)})\translatornote{原书第 354 页此处误印作 ``§ VI, A)'', 实指本章 § IV, A).} 以及概率论学者的工作引导人们在同一集合上引入``均方偏差''
+\begin{equation}
+  d_2(f, g) = \left(\int_a^b |f(t) - g(t)|^2 \dd t\right)^{1/2} \label{eq:ch8:104}
+\end{equation}
+它同样是弗雷歇意义下的距离; 而且极易构造出 $\mathrm{C}(\mathrm{I})$ 中一个关于该距离收敛于 $0$、却并不一致收敛的函数列.
+
+弗雷歇揭示的另一项特性在于: 在度量空间 $\mathrm{E}$ 中, Cauchy 收敛准则 (\hyperref[subsec:ch6:2C]{第六章 § II, C)}) 不再必然成立: $\mathrm{E}$ 中一个元素列 $(f_n)$ 可能满足对一切 $\varepsilon > 0$, 只要 $m$ 与 $n$ 不小于某个整数 $n_0(\varepsilon)$ 就有 $d(f_m, f_n) \le \varepsilon$, 然而序列 $(f_n)$ 在 $\mathrm{E}$ 中并不收敛; 对 \eqref{eq:ch8:104} 在 $\mathrm{C}(\mathrm{I})$ 上定义的距离 $d_2$, 极易给出这样的反例.
+
+Cauchy 准则在其中成立的度量空间称为\emph{完备的}. 对于 \eqref{eq:ch8:103b} 所定义的距离 $d$, 空间 $\mathrm{C}(\mathrm{I})$ 是完备的. 1913 年, 豪斯多夫 (Hausdorff) 证明: 任意度量空间 $\mathrm{E}$ 恒可 (且本质上以唯一方式) 视作某个完备度量空间 $\widehat{\mathrm{E}}$ 的处处稠密子空间; 正是通过梅雷 (Méray) 与康托尔 (Cantor) 的方法, 人们由有理数空间 $\QQ$ 过渡到其``完备化''——实数空间 $\RR$ (\hyperref[chap:6]{第六章}).
+
+在\emph{完备}度量空间中, 人们拥有一种证明该空间 $\mathrm{E}$ 到自身的映射 $f$ 存在\emph{不动点} (即满足 $f(x) = x$ 的点 $x \in \mathrm{E}$, 参看\smartref{chap:10}{第十章}) 的方法. 这就是\emph{压缩原理}: 它仅假定存在数 $k$ ($0 < k < 1$), 使得对 $\mathrm{E}$ 中任意两点 $x, y$ 均有 $d(f(x), f(y)) \le k \cdot d(x, y)$. 从任意 $x_0 \in \mathrm{E}$ 出发, 对 $n \ge 1$ 递推定义 $x_n = f(x_{n-1})$, 立即看到 $d(x_n, x_{n-1}) \le k^{n-1} \cdot d(x_1, x_0)$; 由此推出序列 $(x_n)$ 满足 Cauchy 准则, 从而依假设收敛于某一点 $x$, 且有 $f(x) = x$. 人们可以把``逐次逼近法'' (\hyperref[subsec:ch8:2A]{§ II, A)}) 的大多数应用归结为这一普遍原理 \chcite{ch8:D}{[D, chap. X]}.
+
+\emph{完备}度量空间的另一条极为有用的性质, 是奥斯古德 (Osgood) 于 1898 年对 $\RR$、贝尔于 1899 年对 $\RR^n$ 各自独立证明的定理 \chcite{ch8:1}{[1]}: 若在完备度量空间 $\mathrm{E}$ 中, $(\mathrm{U}_n)$ 是一列处处稠密的开集, 则它们的交在 $\mathrm{E}$ 中依然处处稠密.
+
+这一定理的一个精彩应用例证, 是巴拿赫 (Banach) 于 1931 年构想的证明: $\mathrm{I}$ 上``绝大多数''连续函数在\emph{任何}一点处都没有有限右导数. 取 $\mathrm{I} = [0, 1]$ 并赋予 $\mathrm{C}(\mathrm{I})$ 以 \eqref{eq:ch8:103b} 中的距离 $d$, 关于此距离它是完备的. 对每个整数 $n > 1$, 考察由满足如下性质的函数 $f \in \mathrm{C}(\mathrm{I})$ 构成的集合 $\mathrm{A}_n$: 存在 (依赖于 $f$ 的) 数 $x$, 满足 $0 \le x \le 1 - (1/n)$, 且
+\[
+  |f(x') - f(x)| \le n(x' - x) \qquad \left(x \le x' \le x + \frac{1}{n}\right).
+\]
+容易证明, $\mathrm{A}_n$ 在 $\mathrm{C}(\mathrm{I})$ 中是闭集, 而其开补集 $\mathrm{U}_n$ 处处稠密: 这源于如下事实——对任一函数 $f \in \mathrm{C}(\mathrm{I})$ 与任一 $\mathrm{M} > 0$, 存在 $\mathrm{C}(\mathrm{I})$ 中与 $f$ 任意接近、但在每一点处右导数都存在且绝对值 $> \mathrm{M}$ 的函数 (``锯齿曲线'').
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+    % Horizontal axis and vertical boundary walls at a and b
+    \draw[line width=0.55pt] (-0.85, 0) -- (3.95, 0);
+    \draw[line width=0.65pt] (0, 0) -- (0, 2.25);
+    \draw[line width=0.65pt] (3.1, 0) -- (3.1, 2.25);
+    \node[below=2pt, font=\footnotesize] at (0, 0) {$a$};
+    \node[below=2pt, font=\footnotesize] at (3.1, 0) {$b$};
+    % Smooth continuous curve f(x)
+    \draw[line width=0.75pt, domain=0:3.1, samples=80, smooth]
+      plot (\x, {0.90 + 0.56*sin(92*\x + 14)});
+    % Sawtooth approximating curve (31 steep linear segments)
+    \draw[line width=0.55pt, domain=0:3.1, samples=32]
+      plot (\x, {0.90 + 0.56*sin(92*\x + 14) - 0.13*cos(1800*\x)});
+  \end{tikzpicture}
+\end{figure}
+根据 Baire 定理, 诸 $\mathrm{U}_n$ 的交在 $\mathrm{C}(\mathrm{I})$ 中处处稠密, 而由 $\mathrm{A}_n$ 的定义立知, 属于这一交集的任何函数都不可能在 $[0, 1]$ 的任何一点处具有有限右导数.
+
+度量空间的概念使人们能够简洁地表达变分法中所必然出现的函数各类``邻域''之间的区别. 例如, 若 $\mathrm{C}^{(r)}(\mathrm{I})$ 是定义在区间 $\mathrm{I} = [a, b]$ 上且具有直到 $r$ 阶连续导数的函数全体, 可在其中通过公式
+\begin{equation}
+  d^{(r)}(f, g) = \sup_{x \in \mathrm{I}} \bigl(|f(x) - g(x)| + |f'(x) - g'(x)| + \cdots + |f^{(r)}(x) - g^{(r)}(x)|\bigr) \label{eq:ch8:105}
+\end{equation}
+定义一个距离. 对于这一距离, $\mathrm{C}^{(r)}(\mathrm{I})$ 是一个完备度量空间; 然而对 $s > r$, $\mathrm{C}^{(s)}(\mathrm{I})$ 关于距离 $d^{(r)}$ 并不完备, 它关于这一距离的完备化正是 $\mathrm{C}^{(r)}(\mathrm{I})$.
+
+% ----------------------------------------------------------------------------
+\hermannbibhead{ch8}
+
+\begin{chapbib}
+  \bibrefitem{ch8:B}{[B]}{M. Brelot, Historical introduction, \textit{Centro internazionale matematico estivo (C.I.M.E.), 1969. 1\textsuperscript{o} Ciclo: Potential theory}, Cremonese, Roma, 1970.}
+  \bibrefitem{ch8:D}{[D]}{J. Dieudonné, \textit{Éléments d'Analyse}, vol. I à VIII, Gauthier-Villars, Paris, 1969--1978.}
+  \bibrefitem{ch8:H}{[H]}{E. Hellinger und O. Toeplitz, \textit{Integralgleichungen und Gleichungen mit unendlichvielen Unbekannten} (réimpr., Chelsea, New York, 1953).}
+  \bibrefitem{ch8:Hi}{[Hi]}{E. Hille, \textit{Ordinary differential equations in the complex domain}, Wiley, New York, 1976.}
+  \bibrefitem{ch8:M}{[M]}{A. Monna, \textit{Dirichlet's principle}, Oosthoek, Scheltema and Holkema, Utrecht, 1975.}
+  \bibrefitem{ch8:S}{[S]}{\textit{A source book in classical analysis}, ed. G. Birkhoff, Harvard Univ. Press, Cambridge, 1973.}
+  \bibrefitem{ch8:1}{[1]}{R. Baire, Sur les fonctions de variables réelles, \textit{Annali di Mat.} 3, t. III, pp. 1--123, 1899.}
+  \bibrefitem{ch8:2}{[2]}{G. D. Birkhoff, \textit{Collected mathematical papers}; Amer. Math. Soc., Providence, 3 vol., 1950.}
+  \bibrefitem{ch8:3}{[3]}{L. Carleson, On convergence and growth of partial sums of Fourier series, \textit{Acta Math.}, t. CXVI, pp. 135--157, 1966.}
+  \bibrefitem{ch8:4}{[4]}{A. L. Cauchy, \textit{Œuvres complètes}, 27 vol. (2 séries), Gauthier-Villars, Paris, 1882--1974.}
+  \bibrefitem{ch8:5}{[5]}{J. Fourier, \textit{Œuvres}, 2 vol., Gauthier-Villars, Paris, 1888--1890.}
+  \bibrefitem{ch8:6}{[6]}{M. Fréchet, Sur quelques points du calcul fonctionnel, \textit{Rend. Circ. Mat. Palermo}, t. XXII, pp. 1--74, 1906.}
+  \bibrefitem{ch8:7}{[7]}{L. Fuchs, Zur Theorie der linearen Differentialgleichungen mit veränderlichen Coefficienten, \textit{J. de Crelle}, t. LXVI, pp. 121--160, 1866.}
+  \bibrefitem{ch8:8}{[8]}{G. Green, \textit{Mathematical papers} (ed. N. Ferrers), réimpr. Hermann, Paris, 1903.}
+  \bibrefitem{ch8:9}{[9]}{E. Ince, \textit{Ordinary differential equations}, réimpr., Dover, New York, 1956.}
+  \bibrefitem{ch8:10}{[10]}{J. P. Kahane and Y. Katznelson, Sur les ensembles de divergence des séries trigonométriques, \textit{Studia Math.}, t. XXVI, pp. 305--306, 1966.}
+  \bibrefitem{ch8:11}{[11]}{S. Kowalewska, Zur Theorie der partiellen Differentialgleichungen, \textit{J. de Crelle}, t. LXXX, pp. 1--32, 1875.}
+  \bibrefitem{ch8:12}{[12]}{J. L. Lagrange, \textit{Œuvres}, 14 vol., Gauthier-Villars, Paris, 1867--1892.}
+  \bibrefitem{ch8:13}{[13]}{J. Liouville, Sur le développement des fonctions ou parties de fonctions en séries dont les divers termes sont assujettis à satisfaire à une même équation différentielle du second ordre contenant un paramètre variable, \textit{Journ. de Math.}, 1, t. II, pp. 16--35, 1837.}
+  \bibrefitem{ch8:14}{[14]}{R. Lipschitz, Sur la possibilité d'intégrer complètement un système d'équation différentielles, \textit{Bull. Sci. Math.}, sér. 1, t. X, pp. 149--159, 1876.}
+  \bibrefitem{ch8:15}{[15]}{C. Neumann, \textit{Untersuchungen über das logarithmische und Newton'sche Potential}, Teubner, Leipzig, 1877.}
+  \bibrefitem{ch8:16}{[16]}{P. Painlevé, \textit{Œuvres}, 3 vol., éd. du C.N.R.S., Paris, 1973--1975.}
+  \bibrefitem{ch8:17}{[17]}{H. Poincaré, \textit{Œuvres}, 11 vol., Gauthier-Villars, Paris, 1916--1951.}
+  \bibrefitem{ch8:18}{[18]}{B. Riemann, \textit{Gesammelte mathematische Werke}, 2\textsuperscript{e} éd., Teubner, Leipzig, 1892.}
+  \bibrefitem{ch8:19}{[19]}{H. A. Schwarz, \textit{Gesammelte mathematische Abhandlungen}, 2 vol., Springer, Berlin, 1890.}
+  \bibrefitem{ch8:20}{[20]}{V. Volterra, \textit{Opere matematiche}, 5 vol., Accad. dei Lincei, Roma, 1954--1962.}
+\end{chapbib}

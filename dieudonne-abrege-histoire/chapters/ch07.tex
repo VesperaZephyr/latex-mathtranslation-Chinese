@@ -1,0 +1,392 @@
+% ============================================================================
+% chapters/ch07.tex — CHAPITRE VII: Fonctions elliptiques et intégrales abéliennes
+% par Christian Houzel (PDF pp. 298--319, printed pp. 293--314)
+% ============================================================================
+\hermannchapter[chap:7]{椭圆函数与 Abel 积分}{克里斯蒂安·乌泽尔 (Christian Houzel)}{%
+  \begin{sommaire}
+    \somsec{I}{\hyperref[sec:ch7:1]{Euler 加法定理}}
+    \somsec{II}{\hyperref[sec:ch7:2]{化归为标准形式}}
+    \somsec{III}{\hyperref[sec:ch7:3]{反演与双周期性}}
+    \somsec{IV}{\hyperref[sec:ch7:4]{等分}}
+    \somsec{V}{\hyperref[sec:ch7:5]{变换与复乘}}
+    \somsec{VI}{\hyperref[sec:ch7:6]{$\theta$ 函数}}
+    \somsec{VII}{\hyperref[sec:ch7:7]{椭圆曲线}}
+    \somsec{VIII}{\hyperref[sec:ch7:8]{模函数与自守函数}}
+    \somsec{IX}{\hyperref[sec:ch7:9]{Abel 积分}}
+    \item[]\hyperref[bibhead:ch7]{参考文献}
+  \end{sommaire}%
+}
+
+% ----------------------------------------------------------------------------
+\section{Euler 加法定理}
+\label{sec:ch7:1}
+
+椭圆积分得名于它最初出现的问题: 计算椭圆弧长, 沃利斯 (Wallis) 早在 1655 年便曾尝试过这一问题. 若以 $a$ 与 $b$ 表示椭圆的半轴, 则弧长元素写作
+\begin{equation}
+  \dd s = (\dd x^2 + \dd y^2)^{1/2} = \sqrt{\frac{a^2 - e x^2}{a^2 - x^2}}\,\dd x \label{eq:ch7:1}
+\end{equation}
+其中 $e = 1 - b^2/a^2$, 而它并非某个初等函数的微分; 因此相应的积分是一种新的超越函数, 人们起初借助级数展开对其进行研究 (牛顿 (Newton), 1669; 欧拉 (Euler), 1733, \chcite{ch7:6}{[6]} $\mathrm{I}_{20}$, p. 4; 麦克劳林 (Maclaurin), 1742; 朗伯 (Lambert), 1772; 拉格朗日 (Lagrange), 1784, \chcite{ch7:17}{[17]} II, pp. 253--312). 人们也在其他问题中遇到过类似积分: 各类曲线的求长——双曲线、抛物螺线、双纽线 (雅各布·伯努利 (Jacques Bernoulli)); 三次抛物线 (约翰·伯努利 (Jean Bernoulli), 1698); 长幅外摆线 (尼科尔 (Nicole), 1708)——以及弹性曲线、偏心等时线 (雅各布·伯努利, 1694)、斜圆锥面积 (欧拉 \chcite{ch7:6}{[6]} $\mathrm{I}_{21}$, pp. 119--141)、质点在两固定中心引力下的运动 (欧拉, 1760; 拉格朗日, 1766, \chcite{ch7:17}{[17]} II, pp. 68--121). 椭圆积分的最一般形式由拉格朗日于 1784 年考察 (\chcite{ch7:17}{[17]} II, pp. 253--264), 即
+\begin{equation}
+  \int R(x, y)\,\dd x \label{eq:ch7:2}
+\end{equation}
+其中 $R$ 为有理函数, $y = \sqrt{P(x)}$, $P$ 为 4 次多项式.
+
+椭圆积分理论始于欧拉于 1752 年 (\chcite{ch7:7}{[7]} pp. 347--358) 发现的一条代数加法定理: 若 $P$ 为 4 次多项式, 则微分方程
+\begin{equation}
+  \frac{\dd x}{\sqrt{P(x)}} = \frac{\dd y}{\sqrt{P(y)}} \label{eq:ch7:3}
+\end{equation}
+具有形如
+\begin{equation}
+  f(x, y) = 0 \label{eq:ch7:4}
+\end{equation}
+的完全积分, 其中 $f$ 是关于 $x$ 与 $y$ 的对称多项式, 对这两个变元各自均为 2 次; 其系数通过令 $\frac{\partial f}{\partial y}(x, y)$ (其中 $y$ 由 \eqref{eq:ch7:4} 解出为 $x$ 的函数) 恒等于 $\sqrt{P(x)}$ 来确定, 其中包含一个任意常数, 例如 $x = 0$ 时 $y$ 的值 $c$. 对 \eqref{eq:ch7:3} 积分便得
+\begin{equation}
+  \int_0^x \frac{\dd t}{\sqrt{P(t)}} + \int_0^c \frac{\dd t}{\sqrt{P(t)}} = \int_0^y \frac{\dd t}{\sqrt{P(t)}} \label{eq:ch7:5}
+\end{equation}
+其中 $y$ 是 $x$ 与 $c$ 的代数函数; 显式地, 若 $P(x) = A + C x^2 + E x^4$ 为偶多项式, 则有
+\begin{equation}
+  y = \sqrt{A}\,\frac{x\sqrt{P(c)} + c\sqrt{P(x)}}{A - E c^2 x^2}. \label{eq:ch7:6}
+\end{equation}
+
+欧拉这一非凡成果受到法尼亚诺 (Fagnano, 1714--1716) 工作的启发, 后者曾证明例如当 $x^2 y^2 + x^2 + y^2 = 1$ 时有
+\begin{equation}
+  \frac{\dd x}{\sqrt{1 - x^4}} = \pm \frac{\dd y}{\sqrt{1 - y^4}}; \label{eq:ch7:7}
+\end{equation}
+受初等积分 $\arcsin x = \int \frac{\dd x}{\sqrt{1 - x^2}}$ 理论的类比引导, 欧拉先将法尼亚诺的结果推广到 \eqref{eq:ch7:7} 的一般积分, 继而推进到 \eqref{eq:ch7:3} 的情形 (\chcite{ch7:6}{[6]} $\mathrm{I}_{20}$, pp. 58--79). 法尼亚诺的另一结果例如给出: 当 $ac x^2 y^2 + ad(x^2 + y^2) + bd = 0$ 时,
+\[
+  \sqrt{\frac{a x^2 + b}{c x^2 + d}}\,\dd x - \sqrt{\frac{a y^2 + b}{c y^2 + d}}\,\dd y = \sqrt{-\frac{a}{d}}\,\dd(xy);
+\]
+欧拉 (1758) (\chcite{ch7:6}{[6]} $\mathrm{I}_{20}$, pp. 153--200) 推广了这一结果, 证明若 $P$ 与 $Q$ 为偶多项式 ($P$ 为 4 次) 且 $y$ 与 $x$ 由 \eqref{eq:ch7:6} 联系, 则有
+\begin{equation}
+  \frac{Q(x)\dd x}{\sqrt{P(x)}} - \frac{Q(y)\dd y}{\sqrt{P(y)}} = \dd V \label{eq:ch7:8}
+\end{equation}
+其中 $V$ 是 $x$ 与 $y$ 的代数函数. 最后, 欧拉将该结果推广到 $Q$ 为偶有理分式的情形 (1775) (\chcite{ch7:6}{[6]} $\mathrm{I}_{21}$, pp. 39--56): 此时 $V$ 是 $x, y$ 的代数函数与若干此类代数函数之对数的线性组合.
+
+% ----------------------------------------------------------------------------
+\section{化归为标准形式}
+\label{sec:ch7:2}
+
+在引入椭圆积分一般形式的那篇论文中, 拉格朗日 (1784) (\chcite{ch7:17}{[17]} II, pp. 253--264) 阐述了此类积分的数值计算方法; 他首先证明总可以将它们化归为初等表达式与形如 $\int \frac{N(x)\dd x}{\sqrt{(1 \pm p^2 x^2)(1 \pm q^2 x^2)}}$ 的积分之和, 其中 $N$ 为偶有理分式. 着眼于编制椭圆积分数值表的勒让德 (Legendre, 1793, \chcite{ch7:19}{[19]}) 更进一步, 将任意椭圆积分写作一个初等表达式与下列三\emph{类}积分的线性组合之和:
+\[
+\begin{aligned}
+  &\text{第一类} && \int \frac{\dd x}{\sqrt{(1 - x^2)(1 - k^2 x^2)}} \\
+  &\text{第二类} && \int \sqrt{\frac{1 - k^2 x^2}{1 - x^2}}\,\dd x \\
+  &\text{第三类} && \int \frac{\dd x}{(1 + n x^2)\sqrt{(1 - x^2)(1 - k^2 x^2)}}
+\end{aligned}
+\]
+Euler 加法定理对第一类积分不含附加项, 对第二类积分含一个代数附加项, 对第三类积分含一个代数--对数附加项. 此外勒让德更偏好三角记法, 令 $x = \sin\varphi$ 并记 $\Delta\varphi = \sqrt{1 - k^2\sin^2\varphi}$, 从而将其三类积分写作如下形式:
+\[
+\begin{aligned}
+  &\text{第一类} && F(\varphi) = \int \frac{\dd\varphi}{\Delta\varphi} \\
+  &\text{第二类} && E(\varphi) = \int \Delta\varphi\,\dd\varphi \\
+  &\text{第三类} && \Pi(\varphi, n) = \int \frac{\dd\varphi}{(1 + n\sin^2\varphi)\Delta\varphi}
+\end{aligned}
+\]
+其中角 $\varphi$ 称为\emph{幅角} (\textit{amplitude}), 介于 $0$ 与 $1$ 之间的数 $k$ 称为\emph{模} (\textit{module}), 而 (对第三类而言) 数 $n$ 称为\emph{参数} (\textit{paramètre}). 给出椭圆弧长的正是第二类积分.
+
+当积分区间取为 $\left[0, \frac{\pi}{2}\right]$ 时, 勒让德称这些积分为\emph{完全}的, 分别记作 $F^1(k)$, $E^1(k)$ 与 $\Pi^1(k, n)$. 他证明作为 $k$ 之函数的 $F^1$ 满足一个二阶线性微分方程, 该方程在变量替换 $k \mapsto k' = \sqrt{1 - k^2}$ 下不变, 因而 $F^1(k')$ 是此方程的第二个解; 勒让德称 $k'$ 为\emph{补模} (\textit{module complémentaire}). 正如高斯 (Gauss) 所注意到的 (\chcite{ch7:10}{[10]} III, p. 370), 以 $k^2$ 为自变量时, 该方程恰等同于参数为 $1/2, 1/2, 1$ 的超几何方程, $F^1$ 即是 $k^2$ 的一个超几何函数. 完全积分 $E^1$ 满足另一条二阶线性微分方程, 欧拉已于 1733 年考察过 (\chcite{ch7:6}{[6]} $\mathrm{I}_{20}$, pp. 5--6). 勒让德确立了完全积分之间的一条非凡关系 (\chcite{ch7:20}{[20]} I, p. 61)\translatornote{原书第 295 页与第 296 页两式均编号为 (8), 此处沿用原书编号以便对照.}:
+\begin{equation}
+  F^1(k) E^1(k') + F^1(k') E^1(k) - F^1(k) F^1(k') = \frac{\pi}{2}. \tag{8}\label{eq:ch7:8b}
+\end{equation}
+
+% ----------------------------------------------------------------------------
+\section{反演与双周期性}
+\label{sec:ch7:3}
+
+与 $\arcsin x = \int \frac{\dd x}{\sqrt{1 - x^2}}$ 的类比自然提示人们将第一类椭圆积分的反函数视作一种广义正弦来加以研究. 高斯在十八世纪最后几年便已践行这一构想, 但他未曾发表其著作; 阿贝尔 (Abel) 在其 1827 年发表的《研究》 (\textit{Recherches}, \chcite{ch7:1}{[1]} I, pp. 266--278) 中独立重拾了同一思想: 对于第一类积分
+\begin{equation}
+  \alpha = \int \frac{\dd x}{\sqrt{(1 - c^2 x^2)(1 + e^2 x^2)}} \qquad (c, e\text{ 为实常数}), \label{eq:ch7:9}
+\end{equation}
+他赋予反函数 $x = \varphi(\alpha)$ 以及辅助函数 $f = \sqrt{1 - c^2 \varphi^2}$ 与 $F = \sqrt{1 + e^2 \varphi^2}$.
+
+Euler 加法定理 (参看 \eqref{eq:ch7:5} 与 \eqref{eq:ch7:6}) 于是写作
+\begin{equation}
+  \varphi(\alpha + \beta) = \frac{\varphi(\alpha) f(\beta) F(\beta) + \varphi(\beta) f(\alpha) F(\alpha)}{1 + c^2 e^2 \varphi(\alpha)^2 \varphi(\beta)^2} \label{eq:ch7:10}
+\end{equation}
+对 $f(\alpha + \beta)$ 与 $F(\alpha + \beta)$ 也有类似公式. 函数 $\varphi$ 最初定义在区间 $\left[-\frac{\omega}{2}, \frac{\omega}{2}\right]$ 上, 其中
+\begin{equation}
+  \frac{\omega}{2} = \int_0^{1/c} \frac{\dd x}{\sqrt{(1 - c^2 x^2)(1 + e^2 x^2)}}; \label{eq:ch7:11}
+\end{equation}
+有 $\varphi(\omega/2) = 1/c$, $f(\omega/2) = 0$, 且由 \eqref{eq:ch7:10} 得 $\varphi\!\left(\alpha + \frac{\omega}{2}\right) = \frac{1}{c}\frac{f(\alpha)}{F(\alpha)}$, 这使我们得以将 $\varphi$ 延拓到 $|\alpha| > \omega/2$ 使其满足 $\varphi(\alpha + \omega) = -\varphi(\alpha)$, 同理亦可延拓 $f$ 与 $F$. 这三个函数 $\varphi, f, F$ 于是具有周期 $2\omega$. 当阿贝尔追随高斯将这三个函数推广至复数域时, 反演思想的全部威力便显现出来: 将 $x$ 换作 $ix$, 第一类积分 \eqref{eq:ch7:9} 化为 $\int \frac{i\dd x}{\sqrt{(1 + c^2 x^2)(1 - e^2 x^2)}}$, 形式相同 ($c, e$ 互换), 这启发我们定义: 若 $\beta = \int \frac{\dd x}{\sqrt{(1 + c^2 x^2)(1 - e^2 x^2)}}$, 则令 $\varphi(i\beta) = ix$; 它是 $\beta$ 的周期函数, 周期为 $2\varpi$, 其中
+\begin{equation}
+  \frac{\varpi}{2} = \int_0^{1/e} \frac{\dd x}{\sqrt{(1 + c^2 x^2)(1 - e^2 x^2)}}, \label{eq:ch7:12}
+\end{equation}
+并为其配以 $f(i\beta) = \sqrt{1 - c^2 \varphi^2(i\beta)}$ 与 $F(i\beta) = \sqrt{1 + e^2 \varphi^2(i\beta)}$. 加法公式 \eqref{eq:ch7:10} 继而允许定义 $\varphi(\alpha + i\beta)$, $f(\alpha + i\beta)$ 与 $F(\alpha + i\beta)$, 我们的函数由此在复数域上有定义, 具有两个周期 $2\omega$ 与 $2i\varpi$; 它们皆为亚纯函数, $\varphi$ 的极点 (全为单极点) 是点 $(m + 1/2)\omega + (n + 1/2)i\varpi$ ($m, n \in \ZZ$).
+
+雅可比 (Jacobi, 1828, \chcite{ch7:14}{[14]} I, p. 43)\translatornote{原书第 297 页此处误印作 [11] I p. 43, 而 [11] 为 Göpel (1847), 按文意实指雅可比全集 [14] I, p. 43.} 从勒让德的记法出发重拾了反演思想: 令 $\Delta(\theta) = \Delta(\theta, k) = \sqrt{1 - k^2\sin^2\theta}$, 由 $u = \int_0^\varphi \frac{\dd\theta}{\Delta\theta}$ 反演定义 $\varphi = \operatorname{am} u$. 若 $K = \int_0^{\pi/2}\frac{\dd\theta}{\Delta\theta}$ 为完全积分, 则 $\frac{\pi}{2} = \operatorname{am} K$ 且 $\operatorname{am}(u + 2K) = \operatorname{am} u + \pi$.
+
+Jacobi 椭圆函数 (对应于阿贝尔的 $\varphi, f, F$) 是 $\sin\operatorname{am} u$, $\cos\operatorname{am} u$ 与 $\Delta\operatorname{am} u$, 人们常 (依古德曼 (Gudermann) 记法) 记作 $\operatorname{sn} u$, $\operatorname{cn} u$ 与 $\operatorname{dn} u$; 它们以 $4K$ 为周期. 向复数域的推广通过变量替换 $\sin\varphi = i\operatorname{tg}\psi$ 实现, 该替换给出 $\frac{\dd\varphi}{\Delta(\varphi, k)} = i\frac{\dd\psi}{\Delta(\psi, k')}$, 其中 $k'$ 为补模; 由此推得 $\sin\operatorname{am}(iu, k) = i\operatorname{tg}\operatorname{am}(u, k')$, 从而 $\operatorname{sn} u$ 具有一个新的虚周期 $2iK'$, 其中 $K' = \int_0^{\pi/2}\frac{\dd\theta}{\sqrt{1 - k'^2\sin^2\theta}}$, 并且在点 $iK'$ 与 $2K + iK'$ 处有单极点.
+
+如今, 人们通常将椭圆函数定义为具有周期格 $\Gamma \subset \CC$ (由两个线性无关周期 $\omega, \omega'$ 生成的加法子群) 的单复变亚纯函数, 并借助 Cauchy 理论建立其性质. 刘维尔 (Liouville, 1844, \chcite{ch7:22}{[22]}) 与艾森斯坦 (Eisenstein, 1847, \chcite{ch7:5}{[5]} I, pp. 357--478) 曾各自独立地在不借助 Cauchy 理论的前提下给出过此类表述.
+
+在一个以 $\omega, \omega'$ 为边的基本平行四边形内, 非常数 $\Gamma$-周期亚纯函数至少有两个单极点或一个二阶极点; 若 $\varphi$ 恰具这一最少极点数, 则其他任意 $\Gamma$-周期亚纯函数均可写作 $P(\varphi) + Q(\varphi)\varphi'$, 其中 $P, Q$ 为有理函数. 特别地, 有 $\varphi'^2 = P(\varphi)$, 其中 $P$ 为 4 次多项式 (当 $\varphi$ 有一个二阶极点时仅为 3 次).
+
+此类函数 $\varphi$ 可通过两种途径构造:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt, topsep=3pt]
+  \item 要么作为级数之和 (刘维尔、艾森斯坦). 例如艾森斯坦考察函数 $(2, x) = \sum_{w \in \Gamma} \frac{1}{(x + w)^2}$, 该级数并非绝对收敛, 而按确定次序求和 (若 $w = m\omega + n\omega'$, 先对 $|m|$ 求和, 再对 $|n|$ 求和);
+  \item 要么通过求解微分方程 $\varphi'^2 = P(\varphi)$ (布里奥 (Briot)--布凯 (Bouquet), 1859, \chcite{ch7:2}{[2]} pp. 68--75; 魏尔斯特拉斯 (Weierstrass), \chcite{ch7:25}{[25]} V, pp. 23--31). 例如魏尔斯特拉斯将函数 $\wp u$ 定义为 $\left(\frac{\dd y}{\dd u}\right)^2 = 4y^3 - g_2 y - g_3$ ($g_2, g_3$ 为常数) 在 $u = 0$ 处有极点的解; 它与艾森斯坦函数仅差一个常数. 用 Weierstrass 函数表示, Euler 加法定理写作
+\end{itemize}
+\begin{equation}
+  \wp(u + v) = \frac{1}{4}\left(\frac{\wp' u - \wp' v}{\wp u - \wp v}\right)^2 - \wp u - \wp v \label{eq:ch7:13}
+\end{equation}
+由此对整数 $n$ 可将 $\wp(nu)$ 表为 $\wp u$ 的有理函数, 从而将 (最初定义在 $0$ 邻域内的) $\wp u$ 延拓到全复平面.
+
+% ----------------------------------------------------------------------------
+\section{等分}
+\label{sec:ch7:4}
+
+由加法定理出发, 欧拉导出了椭圆积分的整数 $n$ 倍乘公式: $\frac{n\dd x}{\sqrt{P(x)}} = \frac{\dd y}{\sqrt{P(y)}}$, 其中 $y$ 是 $x$ 的代数函数; 此前法尼亚诺已得到该结果的首个特例 ($n = 2$, $P(x) = 1 - x^4$). 依勒让德 (他给出了按 $n$ 递推计算 $y$ 关于 $x$ 之表达式的公式), 当 $n$ 为奇数时, $y$ 是一个关于 $x$ 的 $n^2$ 次多项式与一个 $n^2 - 1$ 次多项式之商.
+
+因此, 已知 $y$ 反求 $x$ 的等分方程次数为 $n^2$, 但其根中至多只有 $n$ 个可以是实的 (当 $P(x) = 1 - x^4$ 时, 它们对应于双纽线弧的 $n$ 等分). 高斯业已领悟这一数 $n^2$ 与双周期性之间的联系 (\chcite{ch7:10}{[10]} $\mathrm{X}^1$, pp. 160--166), 而阿贝尔利用这一联系研究了等分方程并证明它可用根式求解 (\chcite{ch7:1}{[1]} I, pp. 282--304): 若 $x = \varphi(\alpha)$ 是其一个解, 则其余解形如 $\varphi(\alpha + w/n)$, 其中 $w \in \Gamma$ 为周期且 $w/n$ 跑遍 $\frac{1}{n}\Gamma/\Gamma \simeq (\ZZ/n\ZZ)^2$, 它同构于该方程 (在由 $n$ 次单位根以及椭圆函数在各点 $w/n$ 处之值生成的域上) 的 Galois 群. 阿贝尔还研究了以 $\varphi(w/n)^2$ 的全部非零值为根的 $(n^2 - 1)/2$ 次方程: 对素数 $n$, 该方程借助一个 $n + 1$ 次方程分解为 $(n - 1)/2$ 个代数可解方程; 该 $n + 1$ 次方程一般不可用根式求解, 但在双纽线情形 ($P(x) = 1 - x^4$) 且 $n$ 为形如 $4m + 1$ 的素数时却是可解的 (\chcite{ch7:1}{[1]} I, pp. 352--362) (高斯在 1801 年《算术研究》第七章中曾暗指这一结果).
+
+% ----------------------------------------------------------------------------
+\section{变换与复乘}
+\label{sec:ch7:5}
+
+在整数倍乘公式之外, 人们还发现了更一般的公式, 形如 $\frac{a\dd x}{\sqrt{P(x)}} = \frac{\dd y}{\sqrt{P_1(y)}}$, 其中 $y$ 是 $x$ 的代数函数, $a$ 是不必为整数的常数, 而 $P_1$ 是异于 $P$ 且可能对应另一模的 4 次多项式. 此类\emph{变换}的首个范例由兰登 (Landen, 1775, \chcite{ch7:18}{[18]}) 对第二类积分提出, 并由拉格朗日 (1784, \chcite{ch7:17}{[17]} II, pp. 265--267) 用作数值计算方法: 若 $q < p$ 且 $R = \sqrt{(1 \pm p^2 x^2)(1 \pm q^2 x^2)}$, 他令 $p' = p + \sqrt{p^2 - q^2}$, $q' = p - \sqrt{p^2 - q^2}$, $x' = xR/(1 \pm q^2 x^2)$ 以及 $R' = \sqrt{(1 \pm p'^2 x'^2)(1 \pm q'^2 x'^2)}$, 于是有 $\dd x/R = \dd x'/R'$.
+
+重复这一步骤, 他构造出快速趋于 $(\infty, 0)$ 的序列 $(p, q),\allowbreak (p', q'),\allowbreak (p'', q''),\allowbreak \ldots$ 以及序列 $(x, R),\allowbreak (x', R'),\allowbreak (x'', R''),\allowbreak \ldots$, 满足 $\dd x/R = \dd x'/R' = \dd x''/R'' = \cdots$; 于是对充分大的 $n$, 可用初等积分 $\int \frac{\dd x^{(n)}}{\sqrt{1 \pm p^{(n)2} x^{(n)2}}}$ 逼近 $\int \frac{\dd x}{R}$. 该算法还可向反方向延拓: 注意到 $p = (p' + q')/2$ 且 $q = \sqrt{p'q'}$, 构造 ${}'p = (p + q)/2$ (算术平均) 与 ${}'q = \sqrt{pq}$ (几何平均), 继而迭代构造 $({}''p, {}''q), \ldots$, 所得序列趋于极限 $(M, M)$, 其中 $M$ 即高斯所称的\emph{算术--几何平均} (他自称早在 1791 年便对此感兴趣). 与该序列相伴构造 $({}'x, {}'R), ({}''x, {}''R), \ldots$ 使 $\dd x/R = \dd\,{}'x/{}'R = \dd\,{}''x/{}''R = \cdots$, 其积分在 $n$ 充分大时由 $\int \frac{\dd\,{}^{(n)}x}{\sqrt{1 \pm {}^{(n)}p^2\,{}^{(n)}x^2}}$ 逼近. 高斯独立于拉格朗日发现了算术--几何平均与椭圆积分的联系, 确立了 $\frac{1}{M(1 + k, 1 - k)} = \frac{1}{\pi}\int_0^\pi \frac{\dd\varphi}{\sqrt{1 - k^2\cos^2\varphi}}$, 其中 $M(a, b)$ 记 $a$ 与 $b$ 的算术--几何平均; 用雅可比的记法即: $\frac{2K}{\pi} = \frac{1}{M(1 + k, 1 - k)} = \frac{1}{M(1, k')}$\translatornote{原书第 300 页此处左端分子误印作小写 $2k/\pi$, 实为完全积分 $2K/\pi$.} (\chcite{ch7:10}{[10]} III, pp. 367--371).
+
+勒让德正是借助这一``Landen 变换''编制了他的椭圆积分表: 若 $k_1 = \frac{2\sqrt{k}}{1 + k}$ 且 $\sin(2\varphi_1 - \varphi) = k\sin\varphi$, 即 $k = \frac{1 - k'_1}{1 + k'_1}$ 与 $\sin\varphi = (1 + k_1)\frac{\sin\varphi_1\cos\varphi_1}{\Delta(\varphi_1, k_1)}$, 则有 $F(\varphi_1, k_1) = \frac{1 + k}{2} F(\varphi, k)$. 模 $k$ 由此嵌入一条递增序列 $(k_n)_{n \in \ZZ}$ 中 ($n \to -\infty$ 时趋于 $0$, $n \to +\infty$ 时趋于 $1$), 每一项皆由前一项经该变换得出; 勒让德确立了
+\begin{equation}
+  \pi\frac{F^1(k')}{F^1(k)} = \lim_{n \to +\infty} \frac{1}{2^{n-1}}\log\frac{4}{k_{-n}} \label{eq:ch7:14}
+\end{equation}
+因而 $\frac{F^1(k')}{F^1(k)}$ 是 $\frac{F^1(k'_1)}{F^1(k_1)}$ 的两倍 (\chcite{ch7:20}{[20]} I, pp. 81--97). 很久以后 (1825, \chcite{ch7:21}{[21]} I, pp. 222--229), 他发现了另一条后称\emph{3 阶}的变换, 其中 $F(\psi, \lambda) = m F(\varphi, k)$ 满足
+\begin{align}
+  &\sqrt{k\lambda} + \sqrt{k'\lambda'} = 1, \label{eq:ch7:15} \\
+  &m^4 - 6m^2 + (8 - 16k^2)m - 3 = 0, \label{eq:ch7:16}
+\end{align}
+以及 $\sin\psi = \sin\varphi\,\frac{m + h\sin^2\varphi}{1 + r\sin^2\varphi}$, 其中 $h = \frac{1}{4}(m - 1)^2$ 且 $r = \frac{1}{4}(m - 1)(m + 3)$; 该变换将 $F^1(k')/F^1(k)$ 除以 $3$. 雅可比于 1827 年 (恰是勒让德发表它的那一年) 独立重新发现了此变换, 并增添了一条 5 阶变换 ($\sin\psi$ 为 $\sin\varphi$ 与两个关于 $\sin\varphi$ 的 4 次偶多项式之商的乘积, 且 $K'/K$ 除以 $5$, \chcite{ch7:14}{[14]} I, pp. 29--48); 他随之猜想对任意奇素数 $n$ 皆存在 $n$ 阶变换, 但直到次年借助椭圆函数的双周期性才证明了自己的猜想. 一般而言, 将周期格 $\Gamma$ 替换为以 $\Gamma$ 为指数 $n$ 子群的格 $\Gamma_1$, 便得到一个 $n$ 阶 ($n \ge 1$ 为整数) 变换; $\Gamma_1$-椭圆函数自然也是 $\Gamma$-椭圆函数, 故可用基本 $\Gamma$-椭圆函数 $\varphi$ 代数地表出 (参看\hyperref[sec:ch7:3]{§ III}). 人们可在基 $(\omega/d, \omega'/d')$ 上构造 $\Gamma_1$, 其中 $(\omega, \omega')$ 为 $\Gamma$ 的适当一组基且 $dd' = n$ (故当 $n$ 为素数时 $(d, d') = (n, 1)$ 或 $(1, n)$, 变动基 $(\omega, \omega')$ 共有 $n + 1$ 个 $n$ 阶变换). 用雅可比的记号, 对奇素数 $n$, $y = \operatorname{sn}\!\left(\frac{u}{M}, \lambda\right)$ 是 $x = \operatorname{sn}(u, k)$ 与两个关于 $\operatorname{sn}(u, k)$ 的 $n - 1$ 次偶多项式之商的乘积; 变换后的模 $\lambda$ 与乘子 $M$ 分别由两个关于 $k$ 的 $n + 1$ 次代数方程联系, 称作\emph{模方程}与\emph{乘子方程} (3 阶情形参看 \eqref{eq:ch7:15} 与 \eqref{eq:ch7:16}). 当 $n = 5$ 时, 埃尔米特 (Hermite, \chcite{ch7:12}{[12]} II, pp. 5--21) 与克罗内克 (Kronecker, 1858, \chcite{ch7:16}{[16]} IV, pp. 41--62) 借助这些方程证明了一般 5 次方程可用椭圆函数求解. 在这 $n + 1$ 个变换中, 只有将 $K$ 与 $K'$ 除以 $n$ 给出的两个变换是实的, 它们的复合恰好给出 $n$ 倍乘.
+
+法尼亚诺 (1716) 曾借助两次变量替换 $x^2 = 2u^2/(1 + u^4)$ 与 $u^2 = 2v^2/(1 - v^4)$ 获得其双纽线弧 2 倍乘公式, 它们给出 $\frac{\dd x}{\sqrt{1 - x^4}} = \frac{\sqrt{2}\,\dd u}{\sqrt{1 + u^4}} = \frac{2\dd v}{\sqrt{1 - v^4}}$; 他由此复合了两个 2 阶变换, 但在此情形下所涉及的椭圆积分具有相同的模 $1/\sqrt{2}$. 改用虚变量替换 $x^2 = 2it^2/(1 - t^4)$ 会更一目了然, 因为 $\frac{\dd x}{\sqrt{1 - x^4}} = (1 + i)\frac{\dd t}{\sqrt{1 - t^4}}$. 此后, 勒让德 (\chcite{ch7:20}{[20]} I, pp. 99--102) 关注了一批能够变换为自身补模 $k'$ 的特殊模 $k$; \hyperref[sec:ch7:3]{§ III} 中的``虚变换'' (勒让德未曾考察) 随即将 $k'$ 带回 $k$, 从而得到椭圆积分乘以一个复数的公式 (法尼亚诺例中即 $1 + i$). 关于所谓\emph{奇异模}存在复乘的一般问题由阿贝尔提出 (\chcite{ch7:1}{[1]} I, pp. 403--443); 复乘子必为虚二次代数数, 而奇异模皆为代数数. 若 $a$ 是 $\Gamma$-周期椭圆函数的一个复乘子, 则 $a\Gamma \subset \Gamma$, 亦即 $a\omega = \alpha\omega + \beta\omega'$ 与 $a\omega' = \gamma\omega + \delta\omega'$\translatornote{原书第 301 页此处将 $a\omega = \alpha\omega + \beta\omega'$ 漏印一撇作 $\alpha\omega + \beta\omega$, 依紧接的 $a = \alpha + \beta\tau$ ($\tau = \omega'/\omega$) 补正.} ($\alpha, \beta, \gamma, \delta$ 为整数, $(\omega, \omega')$ 为 $\Gamma$ 的一组基); 若记 $\tau = \omega'/\omega$, 则有 $a = \alpha + \beta\tau$ 与 $a\tau = \gamma + \delta\tau$, 从而 $\beta\tau^2 + (\alpha - \delta)\tau - \gamma = 0$. 由此可见, 只要 $a$ 不是有理整数 (对应 $\beta = \gamma = 0$ 且 $\alpha = \delta$), $\tau$ 便是虚二次代数数, 而 $a$ 是 $\tau$ 所在二次域的一个代数整数; 全体复乘子构成该域的一个``整序''. 可以想见, 具复乘的椭圆函数与相应虚二次域的算术紧密相连. 高斯最初正是作为双纽线函数 (即 $\int\frac{\dd x}{\sqrt{1 - x^4}}$ 的反函数) 的乘子而遇到他的``Gauss 整数''的; 也正是这些复乘子的存在, 使阿贝尔得以证明该情形下周期等分方程的根式可解性 (参看\hyperref[sec:ch7:4]{§ IV}). 四次互反律由高斯在 $\ZZ[i]$ 中表述, 而艾森斯坦 (1845, \chcite{ch7:5}{[5]} I, pp. 291--298) 借助双纽线函数的复乘给出了它的一个证明. 正如克罗内克曾将有理系数 Abel 方程归结为分圆方程, 他于 1853 年将 $\QQ(i)$ 上的 Abel 方程归结为双纽线函数的周期等分方程 (\chcite{ch7:16}{[16]} IV, pp. 10--11); 继而他证明 (对给定虚二次域 $K$) 奇异模方程以及此类奇异模的周期等分方程在 $K$ 上恒为 Abel 方程. 这些成果引出了克罗内克的``青春之梦'' (\textit{Jugendtraum}), 即猜想 $K$ 上一切 Abel 方程均可归结为上述方程 (\chcite{ch7:16}{[16]} V, pp. 453--457); 这是类域论的起源之一, 希尔伯特 (Hilbert) 将其列为他著名的第十二个问题. 这一猜想经韦伯 (H. Weber, 1898)、富特 (Fueter)、高木贞治 (Takagi, 1920) 与哈塞 (Hasse, 1926) 的工作以略微不同的形式得以确立. 此外, 克罗内克 (1857) 发现判别式为 $-n$ 的二元二次型分类反映在 $\sqrt{-n}$ 复乘的奇异模方程 (在 $n$ 阶模方程中令 $\lambda^2 = 1 - k^2$ 得到) 的分解之中; 他由此推导出``类数关系'', 即计算判别式为 $-n$ 之二次型类数的关于 $n$ 的递推关系 (\chcite{ch7:16}{[16]} IV, pp. 170--206).
+
+% ----------------------------------------------------------------------------
+\section{\texorpdfstring{$\theta$}{θ} 函数}
+\label{sec:ch7:6}
+
+由于椭圆函数是亚纯函数, 人们自然会试图将其表示为两个整函数之商; 这正是高斯 (1800, 遗稿发表 \chcite{ch7:10}{[10]} $\mathrm{X}^1$, pp. 194--208)、阿贝尔 (1828, \chcite{ch7:1}{[1]} I, pp. 323--351) 与雅可比 (1828, \chcite{ch7:14}{[14]} I, pp. 141--204) 所做的工作. 高斯首先借由双纽线函数的零点与极点求得其此类表示, 随后利用适当推广的算术--几何平均理论推广了分子与分母所得的整函数; 最后他证明如此定义的两个整函数之商给出了任意模 (甚至可以为虚模) 的第一类椭圆积分的反函数. 雅可比与埃尔米特许久之后也遵循了类似于高斯的进路.
+
+阿贝尔借助了椭圆积分的等分方程: 若 $\varphi$ 是他的基本椭圆函数 (参看\hyperref[sec:ch7:3]{§ III}) 且 $n$ 为奇数, 则 $\varphi(nv) = R_n(\varphi(v))$, 其中 $R_n(x) = x\psi(x^2)/\chi(x^2)$, $\psi$ 与 $\chi$ 为 $(n^2 - 1)/2$ 次多项式. 已知 $\varphi(nv) = \varphi(u)$ 时, 给出 $x = \varphi(v)$ 的方程形如 $A x^{n^2} + \cdots + B x = \varphi(u)(C x^{n^2 - 1} + \cdots + D)$, 系数 $A, \ldots, B, C, \ldots, D$ 依赖于 $n$; 其根之和与根之积分别写作 $\frac{C}{A}\varphi(u)$ 与 $\frac{D}{A}\varphi(u)$. 由此得出 $\varphi(u)$ 表为形如 $\varphi\!\left(v + \frac{\omega}{n}\right)$ ($\omega \in \Gamma$) 诸项之和或积的表达式, 其中系数 $A/C$ 或 $A/D$ 可通过赋予 $v$ 一特殊值 ($\varphi$ 的一个极点) 来确定. 保持 $u = nv$ 固定而令 $n \to \infty$, $v \to 0$, 便得到一个二重无穷级数与一个二重无穷乘积, 阿贝尔进而将它们化为单级数与单无穷乘积.
+
+雅可比则通过把 $n$ 倍乘分解为两个 $n$ 阶变换而直接获得此类表达式: 第一个变换将 (固定) 模 $k$ 变为当 $n \to \infty$ 时趋于 $0$ 的模 $\lambda_n$, 其乘子 $M_n$ 等价于 $2K/\pi n$; 第二个变换将 $\operatorname{sn}(u, k)$ 表为 $\operatorname{sn}\!\left(\frac{u}{n M_n}, \lambda_n\right)$ 的有理函数. 当 $n \to \infty$ 时, $\operatorname{am}(w, \lambda_n)$ 趋于 $w$, 而 $\operatorname{sn}\!\left(\frac{u}{n M_n}, \lambda_n\right)$\translatornote{原书第 303 页此处分子误多印一因子 $\pi$ 作 $\operatorname{sn}(\frac{\pi u}{n M_n}, \lambda_n)$, 因 $M_n \sim 2K/\pi n$, 当为 $\frac{u}{n M_n} \to \frac{\pi u}{2K}$.} 趋于 $\sin\frac{\pi u}{2K}$; 雅可比由此求得如下表达式:
+\begin{equation}
+  \operatorname{sn} u = \frac{1}{\sqrt{k}}\frac{H(u)}{\Theta(u)}, \qquad
+  \operatorname{cn} u = \sqrt{\frac{k'}{k}}\frac{H_1(u)}{\Theta(u)}, \qquad
+  \operatorname{dn} u = \sqrt{k'}\frac{\Theta_1(u)}{\Theta(u)} \label{eq:ch7:17}
+\end{equation}
+其中
+\begin{equation}
+\begin{aligned}
+  \Theta\!\left(\frac{2Kx}{\pi}\right) &= \Theta(0)\prod_{n \ge 1}\frac{1 - 2q^{2n-1}\cos 2x + q^{4n-2}}{(1 - q^{2n-1})^2}, \\
+  H\!\left(\frac{2Kx}{\pi}\right) &= 2\Theta(0)\sqrt[4]{q}\sin x\prod_{n \ge 1}\frac{1 - 2q^{2n}\cos 2x + q^{4n}}{(1 - q^{2n-1})^2}, \\
+  \Theta_1(u) &= \Theta(K - u), \qquad H_1(u) = H(K - u),
+\end{aligned}
+\label{eq:ch7:18}
+\end{equation}
+并令
+\begin{equation}
+  q = e^{-\pi K'/K}. \label{eq:ch7:19}
+\end{equation}
+如此定义的函数 $\Theta$ 与 $H$ 是单周期的, 基本周期分别为 $2K$ 与 $4K$; 此外还有\translatornote{原书第 303 页式 (20) 第二式分子指数印作 $e^{-i\pi u}$, 按周期 $2K$ 实应为 $e^{-i\pi u/K}$; 此处照原书保留.}
+\begin{equation}
+  \Theta(u + iK') = \frac{i e^{-i\pi u / 2K}}{\sqrt[4]{q}} H(u), \qquad
+  \Theta(u + 2iK') = -\frac{e^{-i\pi u}}{q}\Theta(u). \label{eq:ch7:20}
+\end{equation}
+椭圆变换可解释为将 $q$ 提升至某个有理幂次. 雅可比选取 $\Theta(0)\sqrt{\frac{2k'K}{\pi}} = \prod_{n \ge 1}\frac{1 - q^n}{1 + q^n}$, 并利用 \eqref{eq:ch7:20} (高斯亦曾循此途径) 得到了这些函数的三角级数展开:
+\begin{equation}
+\begin{aligned}
+  \Theta\!\left(\frac{2Kx}{\pi}\right) &= 1 + 2\sum_{n \ge 1} (-1)^n q^{n^2}\cos 2nx \\
+  H\!\left(\frac{2Kx}{\pi}\right) &= 2\sum_{n \ge 0} (-1)^n q^{(n + \frac{1}{2})^2}\sin(2n + 1)x
+\end{aligned}
+\label{eq:ch7:21}
+\end{equation}
+由此得出
+\begin{equation}
+  H(K) = \sqrt{\frac{2kK}{\pi}} = 2\sum_{n \ge 0} q^{(n + \frac{1}{2})^2}, \qquad
+  \Theta(K) = \sqrt{\frac{2K}{\pi}} = 1 + 2\sum_{n \ge 1} q^{n^2}, \label{eq:ch7:22}
+\end{equation}
+且有 $\sqrt{k} = H(K)/\Theta(K)$, $\sqrt{k'} = \Theta(0)/\Theta(K)$. 从公式 \eqref{eq:ch7:17} 出发 (取对数导数), 雅可比推导出其他无穷乘积或级数展开, 特别是椭圆函数的三角级数展开, 从而给出 $2kK/\pi$ 与 $2K/\pi$ 的级数. 通过比较这些展开式, 雅可比获得了非凡的算术应用, 例如计算整数 $n$ 表为 $\ell$ 个平方数之和的表示数 $r_\ell(n)$ ($\ell = 2, 4, 6, 8$).
+
+雅可比提议用函数
+\begin{equation}
+  Z(u) = u\left(1 - \frac{E}{K}\right) - \int_0^u k^2\operatorname{sn}^2 u\,\dd u = E(\varphi) - \frac{E}{K} F(\varphi) \label{eq:ch7:23}
+\end{equation}
+替代第二类积分 $E(\varphi)$, 其中 $u = F(\varphi)$ (即 $\varphi = \operatorname{am} u$), $E$ 记第二类完全积分. $Z(u)$ 的三角展开表明该函数正是 $\Theta(u)$ 的对数导数. 随后, 雅可比得到了第三类积分的一个极为精彩的表达式:
+\begin{equation}
+  \Pi(u, a) = u Z(a) + \log\frac{\Theta(u - a)}{\Theta(u + a)}. \label{eq:ch7:24}
+\end{equation}
+
+在 1838 年的一次讲课中 (\chcite{ch7:14}{[14]} I, pp. 499--538), 雅可比先发展类似于 $\Theta$ 与 $H$ 的``$\theta$ 函数''理论, 再由此阐述椭圆函数论. 他先验地考察形如 $\sum_{n \in \ZZ}\exp(an^2 + 2bn + c)$ 的级数; 若令 $q = e^a$, $x = -ib$, 则该级数写作 $e^c\bigl(1 + 2\sum_{n \ge 1} q^{n^2}\cos 2nx\bigr)$. 雅可比采用的新记号如下:
+\begin{equation}
+\begin{aligned}
+  \vartheta(x) &= \Theta\!\left(\frac{2Kx}{\pi}\right) = \sum_{n \in \ZZ} (-1)^n q^{n^2} e^{2nix}, \\
+  \vartheta_1(x) &= H\!\left(\frac{2Kx}{\pi}\right) = \sum_{n \in \ZZ} i^{2n+1} q^{(n + \frac{1}{2})^2} e^{(2n+1)ix}, \\
+  \vartheta_2(x) &= H_1\!\left(\frac{2Kx}{\pi}\right) = \sum_{n \in \ZZ} q^{(n + \frac{1}{2})^2} e^{(2n+1)ix}, \\
+  \vartheta_3(x) &= \Theta_1\!\left(\frac{2Kx}{\pi}\right) = \sum_{n \in \ZZ} q^{n^2} e^{2nix}.
+\end{aligned}
+\label{eq:ch7:25}
+\end{equation}
+四个 $\theta$ 级数的乘积由若干线性关系相联系, 由此推得
+\begin{equation}
+\begin{aligned}
+  &\vartheta^2(0)\vartheta_2^2(x) + \vartheta_3^2(0)\vartheta_1^2(x) = \vartheta_2^2(0)\vartheta^2(x), \\
+  &\vartheta^2(0)\vartheta_3^2(x) + \vartheta_2^2(0)\vartheta_1^2(x) = \vartheta_3^2(0)\vartheta^2(x)\quad\text{以及} \\
+  &\vartheta^4(0) + \vartheta_2^4(0) = \vartheta_3^4(0).
+\end{aligned}
+\label{eq:ch7:26}
+\end{equation}
+雅可比继而令 $\sqrt{k} = \frac{\vartheta_2(0)}{\vartheta_3(0)}$, $\sqrt{k'} = \frac{\vartheta(0)}{\vartheta_1(0)}$\translatornote{原书第 305 页此处分母误印作 $\vartheta_1(0)$ (而 $\vartheta_1(0) = 0$), 按上式 $\vartheta^4(0) + \vartheta_2^4(0) = \vartheta_3^4(0)$ 实应为 $\vartheta_3(0)$.}, 从而 $k^2 + k'^2 = 1$; 若 $q$ 为介于 $-1$ 与 $1$ 之间的实数, 则 $k$ 与 $k'$ 皆为小于 $1$ 的实数. 他通过 $\sqrt{k}\sin\varphi = \frac{\vartheta_1(x)}{\vartheta(x)}$ 与 $\sqrt{\frac{k}{k'}}\cos\varphi = \frac{\vartheta_2(x)}{\vartheta(x)}$ 定义 (实) 变量 $x$ 的函数 $\varphi$; 对 $x = y + z$ 有代数加法定理. 令 $\Delta\varphi = \sqrt{k'}\frac{\vartheta_3(x)}{\vartheta(x)}$ (对实 $x$ 为正), 可得 $x = C\int\frac{\dd\varphi}{\Delta\varphi}$, 其中 $C = \frac{\vartheta(0)\vartheta_2(0)}{\vartheta_3(0)\vartheta'_1(0)} = \frac{1}{\vartheta_3^2(0)}$; 取 $x = \frac{\pi}{2}$ 并反复运用变换 $q \mapsto q^4$, 雅可比求得 $\varphi = \frac{\pi}{2}$, 从而 $C = \pi/2K$, 其中 $K = \int_0^{\pi/2}\frac{\dd\varphi}{\Delta\varphi}$. 因所用的 4 阶变换保持 $\frac{K}{K'}\log q$ 不变, 故有 $q = e^{-\pi K'/K}$.
+
+还有另一种将椭圆函数表为两整函数之商的方式, 其中分子与分母的 Taylor 展开系数是关于模 $k$ 的多项式. 高斯曾获得这样一种表示 (\chcite{ch7:10}{[10]} VIII, p. 96); 阿贝尔在致勒让德的一封信中也曾提及 (\chcite{ch7:1}{[1]} II, pp. 274--275), 而雅可比在一篇遗作中从 $\theta$ 函数理论出发确立了它: 事实上, 只需将 $\theta$ 函数乘以因子 $e^{ru^2}$ ($r$ 为适当常数) 即可得到所求整函数 (\chcite{ch7:14}{[14]} II, pp. 383--398). 魏尔斯特拉斯 (1840, \chcite{ch7:25}{[25]} I, pp. 1--49) 正是以给出这一表示开启了他在椭圆函数领域的工作. 在他后来采用、以 $\wp u$ 取代 $\operatorname{sn} u$ 的记法中 (参看\hyperref[sec:ch7:3]{§ III}), 魏尔斯特拉斯用条件 $\sigma 0 = 0$, $\sigma' 0 = 1$ 与 $\frac{\dd^2}{\dd u^2}\log \sigma u = -\wp u$ 定义函数 $\sigma u$; 它是一个整函数, 其 Taylor 系数是关于定义 $\wp u$ 之方程中系数 $g_2, g_3$ 的多项式 (参看\hyperref[sec:ch7:3]{§ III}). 我们有\translatornote{原书第 305 页与第 306 页两式均编号为 (26), 此处沿用原书编号以便对照.}
+\begin{equation}
+  \wp v - \wp u = \frac{\sigma(u + v)\,\sigma(u - v)}{\sigma^2 u\,\sigma^2 v}. \tag{26}\label{eq:ch7:26b}
+\end{equation}
+函数 $\sigma u$ 具有无穷乘积展开, 魏尔斯特拉斯由其一般基本因子理论得出:
+\begin{equation}
+  \sigma u = u \prod_{w \neq 0}\left(1 - \frac{u}{w}\right)\exp\left(\frac{u}{w} + \frac{u^2}{2w^2}\right); \label{eq:ch7:27}
+\end{equation}
+艾森斯坦 (1847) 此前已引入过一个类似的乘积, 但不含确保绝对收敛的指数因子 (\chcite{ch7:5}{[5]} I, pp. 370--478). 取二阶对数导数便给出 $\wp u$ 的部分分式分解——它类似于艾森斯坦的级数 $(2, u)$, 却经修正而变为绝对收敛——并由此推出
+\begin{equation}
+  g_2 = 60\sum_{w \neq 0}\frac{1}{w^4}, \qquad g_3 = 140\sum_{w \neq 0}\frac{1}{w^6}. \label{eq:ch7:28}
+\end{equation}
+
+% ----------------------------------------------------------------------------
+\section{椭圆曲线}
+\label{sec:ch7:7}
+
+自牛顿 (1676) 以来, 人们就知道任意平面三次曲线都是方程为 $y^2 = ax^3 + bx^2 + cx + d$ 的``发散抛物线''的投影; 阿龙霍尔德 (Aronhold, 1861) 求得了三次曲线上一点齐次坐标 $x_1, x_2, x_3$ 的参数表示, 形如 $x_i = p_i + q_i\lambda + r_i\lambda^2 + \alpha_i\sqrt{2T + 3S\lambda - \lambda^3}$, 其中系数 $S$ 与 $T$ 是曲线方程左端三元三次型 $f(x_1, x_2, x_3)$ 的基本不变量. 克莱布施 (Clebsch, 1863, \chcite{ch7:3}{[3]}) 想到采用模由 $k^2 = \frac{g'' - g'}{g'' - g}$ 给出的椭圆函数, 其中 $g, g', g''$ 为方程 $\lambda^3 - 3S\lambda - 2T = 0$ 的三根. 他当时关注的是施泰纳 (Steiner, 1846) 问题: 求内接于三次曲线且各边交替通过曲线上两固定点的多边形; 该问题与 Poncelet 多边形问题 (内接于一给定圆锥曲线且外切于另一圆锥曲线) 颇为类似, 后者已由雅可比 (1829, \chcite{ch7:14}{[14]} I, pp. 280--293) 借助椭圆积分加法加以诠释. 胡尔维茨 (Hurwitz, 1882, \chcite{ch7:13}{[13]} II, pp. 679--698) 针对这类涉及两条单参数有理曲线间 $(2, 2)$ 对应的``闭合''问题建立了一般理论: 若 $\lambda_1$ 与 $\lambda_2$ 是两条曲线上的有理参数, 则对应 $f(\lambda_1, \lambda_2) = 0$ ($f$ 对每个变元均为 2 次) 经对 $\lambda_1$ 与 $\lambda_2$ 施行适当分式线性变换后, 可视作微分方程 $\frac{\dd\lambda_1}{\sqrt{(1 - \lambda_1^2)(1 - k^2\lambda_1^2)}} = \frac{\dd\lambda_2}{\sqrt{(1 - \lambda_2^2)(1 - k^2\lambda_2^2)}}$ 的积分, 其中 $k^2$ 是该对应在任一曲线上四个二重对应点 (即像点重合为一点的点; 参看\hyperref[sec:ch7:1]{§ I} Euler 加法定理) 的交比. 若 $P$ 与 $Q$ 是平面三次曲线上的两固定点, 则令过 $P$ 的每条直线 $d$ 对应于直线 $Q M_1$ 与 $Q M_2$ ($M_1, M_2$ 为 $d$ 与三次曲线的另两交点), 便在分别以 $P, Q$ 为顶点的两直线束之间得到一个 $(2, 2)$ 对应, 这正解释了克莱布施所用的参数化. 在这一椭圆参数化下, 曲线上三点共线的条件是三者参数之和为零, 这使克莱布施得以简明解决若干经典几何问题: 过三次曲线上一点作该曲线的切线、拐点等. 克莱布施还将同样方法应用于其他曲线, 例如三维空间中两二次曲面的交线. 如今人们把能用椭圆函数参数化的代数曲线称为\emph{椭圆曲线}: 一条完备无奇点椭圆曲线由此呈现为复变量平面 $\CC$ 模周期格 $\Gamma$ 的商 $\CC/\Gamma$, 并自然带有由坐标上有理公式表达的商群结构 (Euler 加法定理, 参看 \eqref{eq:ch7:6}). 这一结构起着核心作用, 例如在研究曲线的有理点时, 它解释了费马 (Fermat) ``无穷递降法''在此类丢番图问题中的成功; 雅可比 (1834, \chcite{ch7:14}{[14]} II, pp. 51--55) 是最早预见到椭圆函数此类应用的人. 莫德尔 (Mordell, 1922) 运用这些方法证明了椭圆曲线的有理点群由有限个元素生成 (这一结果曾由庞加莱 (Poincaré) 猜出).
+
+% ----------------------------------------------------------------------------
+\section{模函数与自守函数}
+\label{sec:ch7:8}
+
+在高斯的工作中 (\chcite{ch7:10}{[10]} $\mathrm{X}^1$, pp. 194--206), 将椭圆函数论推广到复模情形 (这要求复数的算术--几何平均理论) 依赖于研究 $k'^2$ 作为 $t = K'/K$ (雅可比记号) 之函数的性态: 令 $\mathscr{P}(t) = \Theta_1(0)$, $\mathscr{Q}(t) = \Theta(0)$ 与 $\mathscr{R}(t) = H_1(0)$ (诸函数皆由 $q = e^{-\pi t}$ 构造), 有 $k'^2 = \frac{\mathscr{Q}(t)^4}{\mathscr{R}(t)^4}$ (参看\hyperref[sec:ch7:6]{§ VI}), 高斯证明\translatornote{原书第 307 页此处有多处符号排印笔误: 按 $\mathscr{P} = \Theta_1(0) = \Theta(K)$、$\mathscr{Q} = \Theta(0)$、$\mathscr{R} = H_1(0) = H(K)$, 应有 $k'^2 = \mathscr{Q}(t)^4/\mathscr{P}(t)^4$, $\mathscr{Q}(t + i) = \mathscr{P}(t)$ 以及 $\mathscr{R}(1/t) = \sqrt{t}\,\mathscr{Q}(t)$ (无 $\varphi$); 此处照原书保留.} $\mathscr{P}(t + i) = \mathscr{Q}(t)$, $\mathscr{Q}(t + i) = \mathscr{R}(t)$, $\mathscr{R}(t + i) = e^{\frac{\pi i}{4}}\mathscr{R}(t)$ 以及 $\mathscr{P}\!\left(\frac{1}{t}\right) = \sqrt{t}\,\mathscr{P}(t)$, $\mathscr{Q}\!\left(\frac{1}{t}\right) = \sqrt{t}\,\mathscr{R}(t)$, $\mathscr{R}\!\left(\frac{1}{t}\right) = \sqrt{t}\,\mathscr{Q}\varphi(t)$. 后三个公式是恒等式
+\begin{equation}
+  \sum_{n \in \ZZ} e^{-\alpha(n + \omega)^2} = \sqrt{\frac{\pi}{\alpha}}\,e^{-\alpha\omega^2}\sum_{n \in \ZZ} e^{-(\pi^2/\alpha)(n + (\alpha\omega i/\pi))^2} \label{eq:ch7:29}
+\end{equation}
+的推论, 该式由高斯 (1808) 通过计算左端作为 $\omega$ 之函数的三角级数展开而得; 它是``Poisson 求和公式''的特例, 泊松 (Poisson) 于 1827 年独立重新发现了它.
+
+通过复合变换 $t \mapsto t + i$ 与 $t \mapsto 1/t$, 高斯证明可以得到一切分式线性变换 $t \mapsto \frac{\alpha t - \beta i}{\delta + \gamma t i}$, 其中 $\alpha, \beta, \gamma, \delta$ 为整数且 $\alpha\delta - \beta\gamma = 1$; 当 $\alpha, \delta$ 为奇数且 $\beta, \gamma$ 为偶数时 (亦即矩阵 $\begin{pmatrix}\alpha & \beta \\ \gamma & \delta\end{pmatrix}$ 属于``2 级同余子群''
+\[
+  \Gamma(2) = \operatorname{Ker}\bigl(\mathrm{SL}(2, \ZZ) \to \mathrm{SL}(2, \ZZ/2\ZZ)\bigr),
+\]
+时), 此类变换将函数 $\mathscr{P}, \mathscr{Q}, \mathscr{R}$ 再现为自身乘以因子 $\zeta(\delta + \gamma t i)^{1/2}$ ($\zeta$ 为 4 次单位根), 而 $k'^2$ 保持不变. 通过将二元二次型 $|x - i t y|^2$ 化为``约化型'', 高斯证明任意满足 $\operatorname{Re} t > 0$ 的复数 $t$ 均可经群 $\Gamma(2)$ 变换为唯一的 $t'$, 满足 $-1 < \operatorname{Im} t' \le 1$ 且 $-1 \le \operatorname{Im}\frac{1}{t'} < 1$; 这些不等式定义了下图所示的区域 (包括粗实线边界部分), 该图见于高斯 1805 年的手稿. 高斯证明当 $t$ 跑遍这一``基本域''时, $k'^2$ 取遍且仅取一次每一个值.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.35]
+    % Imaginary axis (vertical)
+    \draw[thin] (0, -1.35) -- (0, 1.35);
+    % Dashed real axis (horizontal from 0 to right)
+    \draw[dashed, thin] (0, 0) -- (3.1, 0);
+    % Upper horizontal boundary Im t = 1 (thick)
+    \draw[very thick] (0, 1) -- (3.1, 1);
+    % Lower horizontal boundary Im t = -1 (thin)
+    \draw[thin] (0, -1) -- (3.1, -1);
+    % Upper semicircle centered at (0, 0.5), radius 0.5 (thick: -1 <= Im(1/t))
+    \draw[very thick] (0, 1) arc[start angle=90, end angle=-90, radius=0.5];
+    % Lower semicircle centered at (0, -0.5), radius 0.5 (thin: Im(1/t) < 1)
+    \draw[thin] (0, 0) arc[start angle=90, end angle=-90, radius=0.5];
+    % Labels
+    \node[left, font=\small] at (-0.05, 1) {$i$};
+    \node[left, font=\small] at (-0.05, 0) {$0$};
+    \node[left, font=\small] at (-0.05, -1) {$-i$};
+  \end{tikzpicture}
+\end{figure}
+
+黎曼 (Riemann) 在其关于超几何函数的讲义 (1858--1859, \chcite{ch7:24}{[24]} Nachträge, pp. 82--84) 中重拾了高斯的研究: 他首先考察 $K$ 与 $K'$ 作为 $k^2$ 的函数在它们所满足的超几何方程 (参看\hyperref[sec:ch7:2]{§ II}) 的奇点 $0, 1, \infty$ 附近的分支性态, 由此写下了如今称为 Picard--Lefschetz 公式的关系式. 继而他阐明了 $t = K'/K$ 的分支情况, 并证明 $k^2$ 将半平面 $\operatorname{Re} t > 0$ 实现为 $\CC - \{0, 1\}$ 的覆盖 (皮卡 (Picard) 正是借助这一覆盖确立了他著名的定理). 黎曼将其研究推广到一般超几何方程两个解之商 $z$. 在某些情形下, $z$ 定义了上半平面 $\operatorname{Im} x > 0$ ($x$ 为方程中的变量) 到一个曲边三角形上的保角表示, 该三角形的三个顶点正是 $x = 0, 1, \infty$ 处 $z$ 的值; 施瓦茨 (Schwarz, 1869) 独立重获了这一结果, 而富克斯 (Fuchs, 1876) 提出如下问题: 二阶线性微分方程的变量 $x$ 何时是两解之商 $z$ 的单值函数? 这一问题正是下文将要谈及的庞加莱关于``Fuchs 函数''研究的源头.
+
+克莱因 (Klein) 自 1877 年起关注模函数; 他采用魏尔斯特拉斯的记号, 这些记号源自不变量理论且早已由埃尔米特 (1854) 引入: 对 4 次多项式 $P(x)$ 赋予二元四次型 $y^4 P(x/y)$ 以及该型的两个基本不变量 $g_2, g_3$ (关于系数分别为 2 次与 3 次); 经有理变量替换, 微分形式 $\frac{\dd x}{\sqrt{P(x)}}$ 化归为 $\frac{\dd y}{\sqrt{4y^3 - g_2 y - g_3}}$, 甚至化为 $\frac{\dd u}{\sqrt{\rho u^3 - u - 1}}$, 其中 $\rho = 4\frac{g_3^2}{g_2^3}$ 为扮演模角色的绝对不变量. 追随米勒 (F. Müller, 1867), 戴德金 (Dedekind) 与克莱因改取 $J = \frac{g_2^3}{\Delta}$ 作为模不变量, 其中 $\Delta = g_2^3 - 27g_3^2$ 是 $P(x)$ 的判别式并假定不为零 (从而 $J$ 不取值 $\infty$). 与 $k^2$ (四根之交比) 不同, 不变量 $J$ 是关于 $P$ 之系数的有理函数; 克莱因证明两基本周期之商 $\tau$ (参看\hyperref[sec:ch7:5]{§ V}) 将 $J$ 平面表示到区域 $\left\{-\frac{1}{2} \le \operatorname{Re}\tau \le 0,\; |\tau| \ge 1\right\} \cup \left\{0 < \operatorname{Re}\tau < \frac{1}{2},\; |\tau| > 1\right\}$ (见下图) 上, 它正是 $\mathrm{SL}(2, \ZZ)$ 以 $\tau \mapsto \frac{\alpha\tau + \beta}{\gamma\tau + \delta}$ 作用于上半平面 $\operatorname{Im}\tau > 0$ 的基本域 (\chcite{ch7:15}{[15]} III, pp. 13--75).
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.65]
+    % Real axis
+    \draw[thin] (-1.45, 0) -- (1.45, 0);
+    % Dashed vertical line at Re tau = 0
+    \draw[dashed, thin] (0, 0) -- (0, 2.55);
+    % Left vertical line at Re tau = -1/2: dashed below rho (sqrt(3)/2), very thick above
+    \draw[dashed, thin] (-0.5, 0) -- (-0.5, 0.866);
+    \draw[very thick] (-0.5, 0.866) -- (-0.5, 2.55);
+    % Right vertical line at Re tau = +1/2: dashed below, thin solid above
+    \draw[dashed, thin] (0.5, 0) -- (0.5, 0.866);
+    \draw[thin] (0.5, 0.866) -- (0.5, 2.55);
+    % Unit circle arc: very thick from 120 deg (rho) to 90 deg (i), thin from 90 deg to 60 deg
+    \draw[very thick] (-0.5, 0.866) arc[start angle=120, end angle=90, radius=1];
+    \draw[thin] (0, 1) arc[start angle=90, end angle=60, radius=1];
+    % Labels
+    \node[below, font=\scriptsize] at (-0.5, -0.04) {$-\frac{1}{2}$};
+    \node[below, font=\scriptsize] at (0, -0.04) {$0$};
+    \node[below, font=\scriptsize] at (0.5, -0.04) {$\frac{1}{2}$};
+    \node[left, font=\small] at (-0.54, 0.84) {$\rho$};
+    \node[above right, font=\small] at (0.01, 1.00) {$i$};
+  \end{tikzpicture}
+\end{figure}
+反之, $J$ 是该上半平面内关于 $\tau$ 的单值函数, 并且在整个 $\mathrm{SL}(2, \ZZ)$ 下不变.
+
+克莱因还考察了``$n$ 级''模函数, 其在 $\mathrm{SL}(2, \ZZ)$ 中的稳定子群为同余子群
+\[
+  \Gamma(n) = \operatorname{Ker}\bigl(\mathrm{SL}(2, \ZZ) \to \mathrm{SL}(2, \ZZ/n\ZZ)\bigr),
+\]
+或更一般地以 $\mathrm{SL}(2, \ZZ)$ 中任意有限指数 $\mu$ 的子群为稳定子群的函数; 此类子群在上半平面 $\operatorname{Im}\tau > 0$ 中的基本域是 $2\mu$ 个曲边三角形之并 (\chcite{ch7:15}{[15]} III, pp. 169--178). ``模形式''是关于基本周期偶对 $(\omega, \omega')$ 的齐次函数, 在 $\mathrm{SL}(2, \ZZ)$ 某子群作用下保持不变: 例如 $g_2$ 与 $g_3$ (参看\hyperref[sec:ch7:6]{§ VI}, 式 \eqref{eq:ch7:28}) 即是关于 $\Gamma = \mathrm{SL}(2, \ZZ)$ 的模形式. 胡尔维茨 (1881, \chcite{ch7:13}{[13]} I, pp. 1--66) 为 $\mathrm{SL}(2, \ZZ)$ 的模形式构建了直接理论; 它们 (以唯一方式) 表为 $g_2$ 与 $g_3$ 的多项式, 而模函数则是两个同``权''模形式之商.
+
+1881--1882 年, 庞加莱 (\chcite{ch7:23}{[23]} II) 发展了 $\mathrm{SL}(2, \RR)$ 的离散子群——``Fuchs 群''——以及上半平面上在此类子群下不变的亚纯函数——``Fuchs 函数''——的一般理论. Fuchs 群具有一个以圆弧为边的多边形基本域, 而庞加莱反过来将 Fuchs 群构造为由与某些此类多边形相联系的变换所生成的群; 他系统运用了上半平面的非 Euclid 几何, 其中 $\mathrm{SL}(2, \RR)$ 正是运动群. Fuchs 函数则作为类似于克莱因模形式的``$\theta$-Fuchs 函数'' (通过适当级数之和构造) 之商而获得.
+
+% ----------------------------------------------------------------------------
+\section{Abel 积分}
+\label{sec:ch7:9}
+
+在 1826 年提交巴黎科学院 (但直到 1841 年才发表) 的一篇论文中 (\chcite{ch7:1}{[1]} I, pp. 145--211), 阿贝尔陈述了 Euler 加法定理向一类比椭圆积分广阔得多的积分的推广:
+
+``若给定若干个函数, 其导数可作为同一代数方程的根, 且该方程的系数皆为同一变量的有理函数, 则只要在这些函数的变量之间建立一定数量的代数关系, 总可以将任意多个此类函数之和表为一个代数函数与对数函数.''
+
+在 Euler 定理中, 考虑一个椭圆积分 $\Pi(x)$, 在 $x_1, x_2, x_3$ 之间建立一条代数关系使 $\Pi(x_1) + \Pi(x_2) + \Pi(x_3)$ 为代数--对数函数, 从而可将 $\Pi(x_1) + \Pi(x_2)$ 表为同类型的积分 $-\Pi(x_3)$ 与一个代数--对数表达式之和 (对第一类积分, 后者消失). 在一般情形下, 考察一个\emph{Abel 积分}, 即形如 $\int f(x, y)\dd x$ 的积分, 其中 $f$ 为有理函数, $y$ 与 $x$ 由代数方程 $\chi(x, y) = 0$ 相联系; 一般而言需要多条代数关系取代欧拉的唯一关系, 而一列 Abel 积分之和可归结为最少 $p$ 个 (自克莱布施起称 $p$ 为\emph{亏格} (\textit{genre})) 此类积分之和与一个代数--对数表达式.
+
+阿贝尔在《克雷尔杂志》的一篇文章 (1828, \chcite{ch7:1}{[1]} I, pp. 444--456) 中针对所谓``超椭圆''情形阐明了他的普遍定理, 此时 $x$ 与 $y$ 之间的关系形如 $\chi(x, y) = y^2 - \varphi(x) = 0$ ($\varphi$ 为任意 $\nu$ 次多项式); 在此情形下, 数 $p$ 等于 $\left[\frac{\nu - 1}{2}\right]$, 且对``第一类''积分——即形如 $\int \frac{Q(x)\dd x}{\sqrt{\varphi(x)}}$ ($Q$ 为次数 $\le p - 1$ 的多项式) 的积分——代数--对数表达式消失. 在此情形下, 雅可比 (1832, \chcite{ch7:14}{[14]} II, pp. 5--16) 将 Abel 定理诠释为 $p$ 个第一类积分 $F_k(x) = \int\frac{x^k \dd x}{\sqrt{\varphi(x)}}$ ($0 \le k \le p - 1$) 之和的代数加法定理: 若 $u_k = \sum_{j=0}^{p-1} F_k(x_j)$ 且 $u'_k = \sum_{j=0}^{p-1} F_k(x'_j)$\translatornote{原书第 311 页此处漏印一撇作 $u_k = \sum_{j=0}^{p-1} F_k(x'_j)$, 依下文 $u_k + u'_k$ 补正.}, 则有 $u_k + u'_k = \sum_{j=0}^{p-1} F_k(y_j)$, 其中 $y_j$ 是 $x_0, \ldots, x_{p-1}, x'_0, \ldots, x'_{p-1}$ 的代数函数. 雅可比随之提出的``反演问题''即在于将 $x_0, \ldots, x_{p-1}$ 作为 $u_0, \ldots, u_{p-1}$ 的函数加以研究, 由此可见椭圆函数推广为了 $p$ 个复变元的函数; 雅可比证明这些函数在 $\CC^p$\translatornote{原书第 311 页此处印作 $\mathbf{C}$, 依前句``$p$ 个复变元的函数''实指 $\CC^p$.} 中必有 $2p$ 个周期 (若 $\varphi$ 为实多项式, 其中 $p$ 个为实周期, $p$ 个为纯虚周期).
+
+当 $p = 2$ 时, 该问题由格佩尔 (Göpel, \chcite{ch7:11}{[11]}) 与罗森海恩 (Rosenhain, 1847) 各自独立解决, 他们构建了双复变元 $\theta$ 函数理论: 取代雅可比的 4 个 $\theta$ 函数, 此时有 16 个双变元 $\theta$ 函数, 其研究仿照雅可比 1838 年的课程 (\hyperref[sec:ch7:6]{§ VI}); 这些函数除以其中之一所得的商便解决了该问题. 其计算极为繁复, 且看不出如何推广到 $p > 2$ 的情形.
+
+魏尔斯特拉斯正是凭借关于超椭圆积分反演问题的工作 (1848, 1853, 1856, \chcite{ch7:25}{[25]} I, pp. 111--131, 133--152, 297--355) 而崭露头角的. 他通过将自己 1840 年关于椭圆函数的工作适当推广到此情形 (参看\hyperref[sec:ch7:6]{§ VI}), 彻底解决了这一问题: 所求函数的分子与分母皆为 $p$ 个复变元的整函数, 其对数的偏导数恰为 $p$ 个``第二类''积分的某些和. 稍后 (1869) 他又建立了不必限于超椭圆情形的一般 Abel 积分理论, 但黎曼早在 1857 年便已从一个截然不同的视角发表了这样一套理论. 还须指出, 伽罗瓦 (Galois) 已获得黎曼成果的相当一部分: 他在 1832 年的绝笔信中未加证明地陈述了它们 (\chcite{ch7:9}{[9]} pp. 181--185).
+
+黎曼的理论 (\chcite{ch7:24}{[24]} pp. 88--144) 运用了他为阐明单复变函数的多值性与分支而引入的覆盖平面的多叶曲面 (1851): 若 $s$ 是由方程 $F(s, z) = 0$ ($F$ 为关于 $s$ 呈 $n$ 次、关于 $z$ 呈 $m$ 次的多项式) 定义的 $z$ 的代数函数, 则将其视作跑遍 $\CC$ 上方 $n$ 叶曲面 $T$ (在无穷远点上方添补若干点使之成为闭曲面) 上一点的单值函数. 在 $T$ 的每一点邻域内, 用一个``单值化参数'' $r$ 对 $T$ 参数化: 在 $\CC$ 的普通点 $a$ 上方取 $r = z - a$, 而在 $\mu$ 阶分支点处取 $r = (z - a)^{1/\mu}$ (若 $a = \infty$, 则须以 $\frac{1}{z}$ 取代 $z - a$). 黎曼并非直接研究 Abel 积分 (即 $s$ 与 $z$ 的有理函数沿 $T$ 上路径的积分), 而是转而研究 $T$ 上表面上更一般的多值函数, 它们由其``周期'' (刻画其多值性) 与奇点所表征; 其奇点皆具如下类型:
+\begin{equation}
+  A\log r + \frac{B}{r} + \frac{C}{r^2} + \cdots \label{eq:ch7:30}
+\end{equation}
+其中 $r$ 是奇点邻域内的单值化参数. 周期即函数在``截线'' (\textit{rétrosections}) 两侧取值之差——黎曼从 $T$ 中挖去这些截线以得到一个单连通曲面 $T'$; 截线的条数恒为偶数 $2p$ (例如, 若 $T$ 为环面, 则 $p = 1$, 可取一条经圈与一条纬圈作为截线). 借助 Dirichlet 原理 (使梯度平方的积分取极小值的函数之存在性; 魏尔斯特拉斯于 1870 年批评了该原理的使用, 直到 1900 年才由希尔伯特证明), 黎曼证明: 在对数项系数 $A$ 之和为零的必要条件下, 给定各周期的实部以及 (有限个) 奇点处形如 \eqref{eq:ch7:30} 的主要部分, 这样的函数存在且在相差一个加性常数的意义下唯一. \emph{第一类函数}是毫无奇点的函数: 它们由其周期的 $2p$ 个实部确定, 模去常数后构成一个 $p$ 维复向量空间. \emph{第二类函数}仅有一个奇点, 其主要部分为 $\frac{B}{r}$; 而\emph{第三类函数}有两个奇点, 单值化参数分别为 $r_1, r_2$, 主要部分为 $A\log r_1$ 与 $-A\log r_2$. $T$ 上仅以单极点为奇点的单值函数必为前两类函数的线性组合; 令其 $2p$ 个周期为零便得到关于系数的线性方程组: 只要极点个数 $m \ge p + 1$, 该方程组恒有解, 且解一般依赖于 $m - p + 1$ 个任意常数. 罗赫 (Roch, 1864) 精确化并推广了这一结果, 如今称为 Riemann--Roch 定理. 黎曼继而证明, 所考察类型中在 $T$ 上单值的函数皆可表为 $s$ 与 $z$ 的有理函数, 从而他所考察的最一般函数 (关于 $z$) 的导数皆为 $s$ 与 $z$ 的有理函数.
+
+多复变元 $\theta$ 函数理论——即形如
+\begin{equation}
+  \vartheta(v) = \sum_{m \in \ZZ^p} e^{Q(m) + 2\langle m, v\rangle} \qquad (v \in \CC^p), \label{eq:ch7:31}
+\end{equation}
+的函数 (其中 $Q$ 为其实部负定的二次型)——构成了黎曼论文的第二部分. 文中展示了如何借助 $p$ 个线性无关的第一类函数 $u_1, \ldots, u_p$ 的周期来构造 $\theta$ 函数; 黎曼考察函数 $\vartheta(u - e)$ (其中 $e$ 固定在 $\CC^p$ 中, $u = (u_1, \ldots, u_p)$): 他证明它在 $T$ 中一般有 $p$ 个零点 $\eta_1, \ldots, \eta_p$, 且 $e$ 模周期同余于 $\sum_{\nu=1}^{p} u(\eta_\nu)$. 用现代语言, 黎曼关于反演问题的结果可表述如下: 设 $J$ 为 $\CC^p$ 模 $u$ 之周期群所得的商 ($p$ 维复环面, 称为 Riemann 曲面 $T$ 的\emph{Jacobi 簇} (\textit{jacobienne})), 设 $S$ 为 $p$ 份 $T$ 的对称积; 将 $\{\eta_\nu\} \in S$ 映为 $\sum_\nu u(\eta_\nu)$ (模周期) 的映射 $U\colon S \to J$ 是满射, 且在使 $\vartheta(u - e)$ 于 $T$ 上恒为零的例外集 $e \in J$ 之外是双射 (黎曼精确刻画了这一例外集).
+
+最后提及克莱布施将黎曼理论用于代数曲线研究 (1864, \chcite{ch7:4}{[4]}), 以及仿照刘维尔对 $n = 1$ 情形的理论而建立的具有 $2n$ 个周期的 $n$ 复变元亚纯函数一般理论 (黎曼, 约 1860; 魏尔斯特拉斯, 1869, 1876, 1879, \chcite{ch7:25}{[25]} II, pp. 45--48, 55--69, 125--133; 维尔廷格 (Wirtinger), 1895; 庞加莱, 1902; 布卢门塔尔 (Blumenthal), 1904). 用 $n$ 变元 $\theta$ 函数表示此类函数的问题则成为了弗罗贝尼乌斯 (Frobenius, 1884)、皮卡与阿佩尔 (Appell, 1891) 以及庞加莱 (1899, 1902) 的研究主题.
+
+% ----------------------------------------------------------------------------
+\hermannbibhead{ch7}
+
+\begin{chapbib}
+  \bibrefitem{ch7:1}{[1]}{N. H. Abel, \textit{Œuvres}, 2 vol., éd. Sylow et Lie, Oslo 1881.}
+  \bibrefitem{ch7:2}{[2]}{M. Briot et M. Bouquet, \textit{Théorie des fonctions doublement périodiques}, Mallet-Bachelier, Paris 1859.}
+  \bibrefitem{ch7:3}{[3]}{A. Clebsch, Ueber diejenigen Curven, deren Coordinaten sich als elliptische Functionen eines Parameters darstellen lassen, \textit{Journ. für die reine und angew. Math.}, t. LXIV, pp. 210--270, 1865.}
+  \bibrefitem{ch7:4}{[4]}{A. Clebsch, Ueber die Anwendung der Abelschen Functionen in der Geometrie, \textit{ibid.}, t. LXIII, pp. 189--243, 1864.}
+  \bibrefitem{ch7:5}{[5]}{G. Eisenstein, \textit{Mathematische Werke}, 2 vol., réimpr. Chelsea, New York 1975.}
+  \bibrefitem{ch7:6}{[6]}{L. Euler, \textit{Opera Omnia}, 4 séries, Teubner et O. Füssli, Leipzig--Berlin--Zürich 1911--1976.}
+  \bibrefitem{ch7:7}{[7]}{L. Euler et C. Goldbach, \textit{Briefwechsel 1729--1764}, ed. Juskevič et Winter, Berlin 1965.}
+  \bibrefitem{ch7:8}{[8]}{C. G. Fagnano, \textit{Produzioni matematiche}, vol. 2, Pesaro 1750.}
+  \bibrefitem{ch7:9}{[9]}{E. Galois, \textit{Écrits et mémoires mathématiques}, éd. Bourgne et Azra, Paris 1962.}
+  \bibrefitem{ch7:10}{[10]}{C. F. Gauss, \textit{Werke}, 12 vol., Göttingen 1870--1927.}
+  \bibrefitem{ch7:11}{[11]}{A. Göpel, Theoriae transcendentium Abelianarum primi ordinis adumbratio levis, \textit{Journ. für die reine und angew. Math.}, t. XXXV, pp. 277--312, 1847.}
+  \bibrefitem{ch7:12}{[12]}{C. Hermite, \textit{Œuvres complètes}, 4 vol., Gauthier-Villars, Paris 1905--1917.}
+  \bibrefitem{ch7:13}{[13]}{A. Hurwitz, \textit{Werke}, 2 vol.}
+  \bibrefitem{ch7:14}{[14]}{C. G. Jacobi, \textit{Gesammelte Werke}, 7 vol., G. Reimer, Berlin 1881--1891.}
+  \bibrefitem{ch7:15}{[15]}{F. Klein, \textit{Gesammelte mathematische Abhandlungen}, 3 vol., Springer, Berlin 1921--1923.}
+  \bibrefitem{ch7:16}{[16]}{L. Kronecker, \textit{Werke}, 5 vol., Teubner, Leipzig 1895--1931.}
+  \bibrefitem{ch7:17}{[17]}{J. L. Lagrange, \textit{Œuvres}, 14 vol., Gauthier-Villars, Paris 1867--1892.}
+  \bibrefitem{ch7:18}{[18]}{J. Landen, Investigation of a General Theorem for finding the Length of any Arc of any Conic Hyperbola, by Means of two Elliptic Arcs, \textit{Philos. Trans.}, t. LXV, p. 283, 1775.}
+  \bibrefitem{ch7:19}{[19]}{A. M. Legendre, \textit{Mémoire sur les transcendantes elliptiques}, Paris 1793.}
+  \bibrefitem{ch7:20}{[20]}{A. M. Legendre, \textit{Exercices de calcul intégral}, 3 vol., Paris 1811--1817.}
+  \bibrefitem{ch7:21}{[21]}{A. M. Legendre, \textit{Traité des fonctions elliptiques}, 3 vol., Paris 1825--1828.}
+  \bibrefitem{ch7:22}{[22]}{J. Liouville, Leçons sur les fonctions doublement périodiques, \textit{Journ. für die reine und angew. Math.}, t. LXXXVIII, pp. 277--310, 1880.}
+  \bibrefitem{ch7:23}{[23]}{H. Poincaré, \textit{Œuvres}, 11 vol., Paris 1916--1956.}
+  \bibrefitem{ch7:24}{[24]}{B. Riemann, \textit{Gesammelte mathematische Werke} (2\textsuperscript{te} Aufl.), Teubner, Leipzig 1892.}
+  \bibrefitem{ch7:25}{[25]}{K. Weierstrass, \textit{Mathematische Werke}, 7 vol., Mayer et Müller, Berlin 1894--1927.}
+\end{chapbib}

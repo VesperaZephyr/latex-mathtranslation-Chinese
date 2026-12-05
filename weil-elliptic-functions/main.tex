@@ -1,0 +1,112 @@
+% !TeX program = xelatex
+\documentclass[
+  BookTitleCN={按 Eisenstein 与 Kronecker 观点的椭圆函数},
+  BookTitleEN={Elliptic Functions according to Eisenstein and Kronecker},
+  OriginalAuthor={Andr\'e Weil},
+  OriginalEdition={Ergebnisse der Mathematik und ihrer Grenzgebiete 88},
+  OriginalPublisher={Springer-Verlag},
+  OriginalYear={1976},
+  Translator={数译},
+  ModelUsed={Gemini 4 Neon},
+  TranslationDate={2 Dec 2026},
+  ShowCompileDate=true,
+  BibStyle=numeric
+]{mathtranslation}
+
+\addbibresource{references.bib}
+
+% ---------- 排版与编号适配 (忠实对应 Weil 原书体例) ----------
+\ctexset{
+  part/name={第 , 部分},
+  part/number=\Roman{part},
+  chapter/name={第 , 章},
+  chapter/number=\Roman{chapter},
+}
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theequation}{\arabic{equation}}
+
+% 防止目录中罗马数字章号 (如 "第 VIII 章") 与标题碰撞
+\makeatletter
+\patchcmd{\l@chapter}{1.5em}{2.8em}{}{}
+\makeatother
+
+% 术语首次引入改用英文半角括号, 符合全书半角标点规范
+\makeatletter
+\renewcommand{\newterm}[3]{%
+  \@ifundefined{MT@seen@#1}{%
+    \expandafter\gdef\csname MT@seen@#1\endcsname{}%
+    \phantomsection
+    \label{term:#1}%
+    \protected@write\@auxout{}{%
+      \string\MTRegisterTerm{\unexpanded{#2}}{\unexpanded{#3}}{term:#1}%
+    }%
+  }{}%
+  {\termfont #2} (#3)%
+}
+\makeatother
+
+% 原书各章内无标题的 §1., §2., ... 节号 (带可点击锚点与页眉标记)
+\newcommand{\weilsec}{%
+  \par\medskip
+  \refstepcounter{section}%
+  \markright{第 \thechapter\ 章\quad \S\thesection}%
+  \noindent{\headfont\S\thesection.}\enspace
+  \ignorespaces
+}
+
+% ---------- Weil 原书数学记号宏 ----------
+\newcommand{\esum}{\sideset{}{_e}\sum}
+\newcommand{\ee}{\mathbf{e}}
+\newcommand{\RR}{\mathbf{R}}
+\newcommand{\CC}{\mathbf{C}}
+\newcommand{\ZZ}{\mathbf{Z}}
+\newcommand{\QQ}{\mathbf{Q}}
+\newcommand{\NN}{\mathbf{N}}
+\newcommand{\TT}{\mathbf{T}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\renewcommand{\BibliographyNote}{%
+  以下文献列表出自原书第~\ref{chap:7}~章末尾, 汇总于此以便检索与交叉引用.%
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\makecover
+\hypersetup{pageanchor=true}
+
+\frontmatter
+\input{preface}
+
+\makecontents
+
+\mainmatter
+
+\part{Eisenstein}
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+
+\part{Kronecker}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+
+\backmatter
+\input{chapters/notations}
+
+\nocite{*}
+\makebibliography
+\printterminology
+
+\end{document}
