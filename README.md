@@ -16,7 +16,8 @@ Chinese translation manuscripts.
   `*.def`、`*.bst`、`*.ist`、`README*`。
 - **排除工程 / OCR 文件**（见 `.gitignore`）：`*.png`/`*.jpg`（扫描页）、`*.py`、
   `*.json`（OCR 转储）、`*.txt`、`tools/`、`_ocr_compare/`、`.workbuddy/`、
-  以及构建产物（`*.aux`/`*.log` 和编译得到的整书 PDF 等）。正文实际引用的图片、矢量图和必需的索引处理辅助文件随源码保留。
+  以及构建中间产物（`*.aux`/`*.log` 等）。正文实际引用的图片、矢量图和必需的索引处理辅助文件随源码保留。
+- **最终编译 PDF 随源码分发**：各项目的中文译本定稿以 `*-cn.pdf`（多册项目按册命名，如 `dat-lectures/01-galois/01-galois-cn.pdf`）置于对应源码目录，方便不编译 LaTeX 的读者直接阅读；其余构建中间产物仍不入库。
 - 若某译本确需非 TeX Live 自带的矢量图（`*.pdf`/`*.svg`）或字体文件，单独白名单放行。
 - 各项目可能包含自己的 `LICENSE` 文件；请查看对应目录及文末许可说明。
 
