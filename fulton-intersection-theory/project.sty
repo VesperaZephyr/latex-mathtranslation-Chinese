@@ -1,0 +1,40 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{project}[2026/12/17 Fulton, Intersection Theory]
+\RequirePackage{enumitem}
+% Digital proof: no blank versos. Preserve the class paper, margins and leading.
+\let\cleardoublepage\clearpage
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\hypersetup{pdftitle={交叉理论 | Intersection Theory (第 2 版, 中文译本)},
+  pdfauthor={William Fulton},pdfsubject={交叉理论, 中文译本}}
+% Keep the original class and its title-page credit line intact.
+\patchcmd{\makecover}{\BookTitleEN\par}{\BookTitleEN\par
+  \vspace{0.9cm}{\normalfont\small\color{ThemeColor}\FultonScope\par}}%
+  {}{\PackageError{project}{Cover patch failed}{Use mathtranslation v3.3}}
+\patchcmd{\newterm}{（#3）}{\space(#3)}%
+  {}{\PackageError{project}{Term patch failed}{Use mathtranslation v3.3}}
+\patchcmd{\longprooflink}{（第~\pageref*{longproof:#1}~页）}{\space(第~\pageref*{longproof:#1}~页)}{}{}
+\patchcmd{\longproof}{证明（#2）}{证明 (#2)}{}{}
+
+% The source can give the same number to items of different types.
+% Keep independent hyperlink IDs even when the printed numbers coincide.
+\newcommand{\FultonKind}{}
+\theoremstyle{mtfang}\newtheorem{fultonfang}{\FultonKind}
+\theoremstyle{mtsong}\newtheorem{fultonsong}{\FultonKind}
+\theoremstyle{mtfang}
+\def\theHfultonfang{\arabic{fultonfang}}
+\def\theHfultonsong{\arabic{fultonsong}}
+\newenvironment{sourceitem}[3]{%
+  \renewcommand{\FultonKind}{#1}%
+  \renewcommand{\thefultonfang}{#2}%
+  \renewcommand{\thefultonsong}{#2}%
+  \ifboolexpr{test {\ifstrequal{#1}{例}} or test {\ifstrequal{#1}{问题}} or
+    test {\ifstrequal{#1}{习题}}}{\def\FultonEnv{fultonsong}}{\def\FultonEnv{fultonfang}}%
+  \begin{\FultonEnv}\label{#3}\ignorespaces
+}{\end{\FultonEnv}}
+% No fallback destination: a future reference remains the exact printed text.
+\DeclareRobustCommand{\sourceref}[2]{%
+  \@ifundefined{r@#1}{\typeout{FULTON-PENDING: #1}#2}{\hyperref[#1]{#2}}}
+\pdfstringdefDisableCommands{\def\sourceref#1#2{#2}}
+\endinput

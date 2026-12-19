@@ -1,67 +1,51 @@
-# LaTeX 中文翻译合集 / Chinese Translations of Mathematical Texts
+# 数学著作中文译本
 
-本仓库集中存放**数学著作的中文翻译**（LaTeX 排版），与重排仓库
-[`latex-remake`](https://github.com/VesperaZephyr/latex-remake) 分离管理：
-重排仓库只放「忠于原版版式的 LaTeX 重排源码」，本仓库只放「中文翻译稿」。
+本仓库收录 34 个项目。点击书名查看源码结构与编译方法，点击 PDF 阅读成品。多册讲义按册列出。
 
-This repository collects **Chinese translations** (typeset in LaTeX) of mathematical
-works. It is kept separate from the retypeset repository
-[`latex-remake`](https://github.com/VesperaZephyr/latex-remake):
-that one holds faithful LaTeX retypesets of original texts, while this one holds
-Chinese translation manuscripts.
+[查看原文重排](https://github.com/VesperaZephyr/latex-remake)
 
-## 收录说明 / What is included
+## 书目
 
-- 仅纳入**可独立编译的必要源码**：`*.tex`、`*.bib`、`*.cls`、`*.sty`、`*.fd`、
-  `*.def`、`*.bst`、`*.ist`、`README*`。
-- **排除工程 / OCR 文件**（见 `.gitignore`）：`*.png`/`*.jpg`（扫描页）、`*.py`、
-  `*.json`（OCR 转储）、`*.txt`、`tools/`、`_ocr_compare/`、`.workbuddy/`、
-  以及构建中间产物（`*.aux`/`*.log` 等）。正文实际引用的图片、矢量图和必需的索引处理辅助文件随源码保留。
-- **最终编译 PDF 随源码分发**：各项目的中文译本定稿以 `*-cn.pdf`（多册项目按册命名，如 `dat-lectures/01-galois/01-galois-cn.pdf`）置于对应源码目录，方便不编译 LaTeX 的读者直接阅读；其余构建中间产物仍不入库。
-- 若某译本确需非 TeX Live 自带的矢量图（`*.pdf`/`*.svg`）或字体文件，单独白名单放行。
-- 各项目可能包含自己的 `LICENSE` 文件；请查看对应目录及文末许可说明。
-
-## 书籍目录 / Books
-
-| 书目 / Project | 仓库说明 / README |
+| 书名与项目说明 | 阅读 |
 |---|---|
-| Riemann Surfaces — Simon K. Donaldson，中文译稿 | [阅读项目说明](donaldson-riemann-surfaces/README.md) |
-| Algebraic Curves and Riemann Surfaces — Rick Miranda，中文译稿 | [阅读项目说明](miranda-algebraic-curves-riemann-surfaces/README.md) |
-| 数学史概略 1700–1900（Abrégé d'histoire des mathématiques，Dieudonné 等），中文译稿 | [你读项目说介位](dieudonne-abrege-histoire/README.md) |
-| Lectures on Riemann Surfaces（GTM 81） — Otto Forster，中文译稿 | [阅读项目说明](forster-riemann-surfaces-gtm81/README.md) |
-| A Course in Minimal Surfaces（极小曲面教程） | [阅读项目说明](minimal-surfaces/README.md) |
-| A Visual Introduction to Differential Forms and Calculus on Manifolds（微分形式与流形上的微积分——可视化导引） | [阅读项目说明](visual-differential-forms/README.md) |
-| Algebra: Chapter 0 — 中文译本 | [阅读项目说明](aluffi-algebra-chapter-0/README.md) |
-| An Introduction to Microlocal Analysis (GTM 304) — 中文译本 | [阅读项目说明](hintz-microlocal-analysis/README.md) |
-| Class Field Theory | [阅读项目说明](milne-class-field-theory/README.md) |
-| Classical Harmonic Analysis（古典调和分析） | [阅读项目说明](classical-harmonic-analysis/README.md) |
-| Elliptic Curves | [阅读项目说明](milne-elliptic-curves/README.md) |
-| Elliptic Functions according to Eisenstein and Kronecker（Weil），中文译稿 | [你读项目说介位](weil-elliptic-functions/README.md) |
-| Functional Analysis, Sobolev Spaces and Partial Differential Equations — 中文译本 | [阅读项目说明](brezis-functional-analysis/README.md) |
-| Jean-François Dat 数学讲义（七册）中文译本 | [阅读项目说明](dat-lectures/README.md) |
-| Lecture Notes in Analysis (2011) | [阅读项目说明](klainerman-lecture-notes-analysis/README.md) |
-| Lectures on Bochner-Riesz Means | [阅读项目说明](bochner-riesz-means/README.md) |
-| Lectures on Étale Cohomology | [阅读项目说明](milne-etale-cohomology/README.md) |
-| Lineare Algebra | [阅读项目说明](bosch-linear-algebra/README.md) |
-| MAT 449 Representation Theory | [阅读项目说明](morel-representation-theory/README.md) |
-| Étale 代数与 Galois 理论（Grothendieck），中文译稿 | [你读项目说介位](grothendieck-etale-galois/README.md) |
-| Oscillatory Integrals in Fourier Analysis（傅里叶分析中的振动积分） | [阅读项目说明](stein-lectures/README.md) |
-| Profinite Groups and Galois Cohomology (thesis) | [阅读项目说明](chevalley-profinite-groups/README.md) |
-| Représentations p-adiques ordinaires de GL2(Qp) et compatibilité local-global（Breuil–Emerton 讲义） | [阅读项目说明](breuil-emerton/README.md) |
-| Stacks and Moduli | [阅读项目说明](stacks-and-moduli/README.md) |
-| Suprematism in Harmonic Analysis | [阅读项目说明](cordoba-suprematism-harmonic/README.md) |
-| Séminaire de Géométrie Algébrique (SGA) | [阅读项目说明](sga/README.md) |
-| Tensor Products (Part I) | [阅读项目说明](tensor-product/README.md) |
-| The Geometry of Fractal Sets | [阅读项目说明](fractal-sets-falconer/README.md) |
-| 收获与播种（Récoltes et Semailles） | [阅读项目说明](%E6%94%B6%E8%8E%B7%E4%B8%8E%E6%92%AD%E7%A7%8D/%E6%94%B6%E8%8E%B7%E4%B8%8E%E6%92%AD%E7%A7%8D/README.md) |
-| 数值线性代数及其应用 (Numerical Linear Algebra and Its Applications) | [阅读项目说明](Numerical%20Linear%20Algebra%20and%20Its%20Applications%20%28Second%20Edition%29/Numerical%20Linear%20Algebra%20and%20Its%20Applications%20%28Second%20Edition%29/README.md) |
-| 调和分析入门——为深入理解函数的性质 | [阅读项目说明](harmonic-analysis-intro-zeno/README.md) |
+| [数值线性代数及其应用 (Numerical Linear Algebra and Its Applications)](Numerical%20Linear%20Algebra%20and%20Its%20Applications%20%28Second%20Edition%29/README.md) | [PDF](Numerical%20Linear%20Algebra%20and%20Its%20Applications%20%28Second%20Edition%29/numerical-linear-algebra-cn.pdf) |
+| [Algebra: Chapter 0](aluffi-algebra-chapter-0/README.md) | [PDF](aluffi-algebra-chapter-0/aluffi-algebra-chapter-0-cn.pdf) |
+| [Lectures on Bochner-Riesz Means](bochner-riesz-means/README.md) | 源码 |
+| [线性代数 · Siegfried Bosch](bosch-linear-algebra/README.md) | [PDF](bosch-linear-algebra/bosch-linear-algebra-cn.pdf) |
+| [Représentations p-adiques ordinaires de GL2(Qp) et compatibilité local-global（Breuil–Emerton 讲义）](breuil-emerton/README.md) | [PDF](breuil-emerton/breuil-emerton-cn.pdf) |
+| [Functional Analysis, Sobolev Spaces and Partial Differential Equations](brezis-functional-analysis/README.md) | [PDF](brezis-functional-analysis/brezis-functional-analysis-cn.pdf) |
+| [Profinite Groups and Galois Cohomology (thesis)](chevalley-profinite-groups/README.md) | [PDF](chevalley-profinite-groups/chevalley-profinite-groups-cn.pdf) |
+| [古典调和分析 · 薮田公三等](classical-harmonic-analysis/README.md) | [PDF](classical-harmonic-analysis/classical-harmonic-analysis-cn.pdf) |
+| [Suprematism in Harmonic Analysis](cordoba-suprematism-harmonic/README.md) | [PDF](cordoba-suprematism-harmonic/cordoba-suprematism-harmonic-cn.pdf) |
+| [Jean-François Dat 数学讲义（七册）中文译本](dat-lectures/README.md) | [01-galois](dat-lectures/01-galois/01-galois-cn.pdf) · [02-modular](dat-lectures/02-modular/02-modular-cn.pdf) · [03-semisimple-lie](dat-lectures/03-semisimple-lie/03-semisimple-lie-cn.pdf) · [04-lie](dat-lectures/04-lie/04-lie-cn.pdf) · [05-number-theory](dat-lectures/05-number-theory/05-number-theory-cn.pdf) · [06-algebraic-geometry](dat-lectures/06-algebraic-geometry/06-algebraic-geometry-cn.pdf) · [07-finite-groups](dat-lectures/07-finite-groups/07-finite-groups-cn.pdf) |
+| [数学史概略 1700–1900（Abrégé d'histoire des mathématiques，Dieudonné 等）](dieudonne-abrege-histoire/README.md) | [PDF](dieudonne-abrege-histoire/dieudonne-abrege-histoire-cn.pdf) |
+| [Riemann Surfaces — Simon K. Donaldson](donaldson-riemann-surfaces/README.md) | [PDF](donaldson-riemann-surfaces/donaldson-riemann-surfaces-cn.pdf) |
+| [3264 与计数几何 · 代数几何进阶 · David Eisenbud、Joe Harris](eisenbud-harris-3264/README.md) | [PDF](eisenbud-harris-3264/eisenbud-harris-3264-cn.pdf) |
+| [Lectures on Riemann Surfaces（GTM 81） — Otto Forster](forster-riemann-surfaces-gtm81/README.md) | [PDF](forster-riemann-surfaces-gtm81/forster-riemann-surfaces-gtm81-cn.pdf) |
+| [The Geometry of Fractal Sets](fractal-sets-falconer/README.md) | [PDF](fractal-sets-falconer/fractal-sets-falconer-cn.pdf) |
+| [相交理论（第 2 版） · William Fulton](fulton-intersection-theory/README.md) | [PDF](fulton-intersection-theory/fulton-intersection-theory-cn.pdf) |
+| [Étale 代数与 Galois 理论 · A. Grothendieck](grothendieck-etale-galois/README.md) | [PDF](grothendieck-etale-galois/grothendieck-etale-galois-cn.pdf) |
+| [调和分析入门——为深入理解函数的性质](harmonic-analysis-intro-zeno/README.md) | [PDF](harmonic-analysis-intro-zeno/harmonic-analysis-intro-zeno-cn.pdf) |
+| [An Introduction to Microlocal Analysis (GTM 304)](hintz-microlocal-analysis/README.md) | [PDF](hintz-microlocal-analysis/hintz-microlocal-analysis-cn.pdf) |
+| [Lecture Notes in Analysis (2011)](klainerman-lecture-notes-analysis/README.md) | [klainerman-ipam](klainerman-lecture-notes-analysis/klainerman-ipam-cn.pdf) · [klainerman-lecture-notes-analysis](klainerman-lecture-notes-analysis/klainerman-lecture-notes-analysis-cn.pdf) |
+| [Class Field Theory](milne-class-field-theory/README.md) | [PDF](milne-class-field-theory/milne-class-field-theory-cn.pdf) |
+| [Elliptic Curves](milne-elliptic-curves/README.md) | [PDF](milne-elliptic-curves/milne-elliptic-curves-cn.pdf) |
+| [Étale 上同调讲义 · J. S. Milne](milne-etale-cohomology/README.md) | [PDF](milne-etale-cohomology/milne-etale-cohomology-cn.pdf) |
+| [A Course in Minimal Surfaces（极小曲面教程）](minimal-surfaces/README.md) | 源码 |
+| [Algebraic Curves and Riemann Surfaces — Rick Miranda](miranda-algebraic-curves-riemann-surfaces/README.md) | [PDF](miranda-algebraic-curves-riemann-surfaces/miranda-algebraic-curves-riemann-surfaces-cn.pdf) |
+| [表示论 · MAT 449 · Sophie Morel](morel-representation-theory/README.md) | [PDF](morel-representation-theory/morel-representation-theory-cn.pdf) |
+| [Séminaire de Géométrie Algébrique (SGA)](sga/README.md) | [PDF](sga/SGA1/sga1-cn.pdf) |
+| [Stacks and Moduli](stacks-and-moduli/README.md) | [PDF](stacks-and-moduli/stacks-and-moduli-cn.pdf) |
+| [Oscillatory Integrals in Fourier Analysis（傅里叶分析中的振动积分）](stein-lectures/README.md) | [PDF](stein-lectures/stein-lectures-cn.pdf) |
+| [Tensor Products (Part I)](tensor-product/README.md) | [PDF](tensor-product/tensor-product-cn.pdf) |
+| [大学生数学竞赛（1995–2016） · Volodymyr Brayman、Alexander Kukush](undergraduate-mathematics-competitions/README.md) | [PDF](undergraduate-mathematics-competitions/undergraduate-mathematics-competitions-cn.pdf) |
+| [微分形式与流形上的微积分 · 可视化导引 · Jon Pierre Fortney](visual-differential-forms/README.md) | [PDF](visual-differential-forms/visual-differential-forms-cn.pdf) |
+| [Elliptic Functions according to Eisenstein and Kronecker（Weil）](weil-elliptic-functions/README.md) | [PDF](weil-elliptic-functions/weil-elliptic-functions-cn.pdf) |
+| [收获与播种（Récoltes et Semailles）](%E6%94%B6%E8%8E%B7%E4%B8%8E%E6%92%AD%E7%A7%8D/README.md) | [PDF](%E6%94%B6%E8%8E%B7%E4%B8%8E%E6%92%AD%E7%A7%8D/%E6%94%B6%E8%8E%B7%E4%B8%8E%E6%92%AD%E7%A7%8D/%E6%94%B6%E8%8E%B7%E4%B8%8E%E6%92%AD%E7%A7%8D-cn.pdf) |
 
-书目链接指向仓库实际的项目说明；多册项目与嵌套目录的源码入口见各自 README。翻译状态和构建条件以各项目记录为准。
+## 本地编译
 
-## 本地编译 / Building locally
-
-请先查看对应项目 README，进入其所列源码入口所在目录；各书使用的编译器、索引工具和字体可能不同。
+下载整本书的目录，保留子目录结构。多数项目使用 XeLaTeX。若涉及书目或索引，请按该书说明运行 Biber、MakeIndex 或 texindy，再次编译以更新目录和交叉引用。
 
 ## 支持作者 / Support the Authors
 
@@ -106,3 +90,4 @@ The prior repository-wide statement specifies **CC BY 4.0**; some subdirectories
 - Only requirement: **Attribution** — give appropriate credit to the original authors and translators, provide a link to the license, and indicate if changes were made.
 - No ShareAlike or NonCommercial restriction applies.
 - Some book directories include a `LICENSE` file; consult the relevant project before reuse.
+

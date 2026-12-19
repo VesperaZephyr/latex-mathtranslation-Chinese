@@ -20,11 +20,19 @@
 \usepackage{chngcntr}       % \counterwithout
 \usepackage{tikz-cd}        % 交换图
 \usepackage{imakeidx}
+\usepackage{needspace}
 \usepackage[bookmarksnumbered=true]{hyperref}
 \usetikzlibrary{calc}       % 封面坐标计算
 
 % ============ 编号体系 ============
 \counterwithout{chapter}{part}                  % 章(原书小节)编号 1-34 跨两部分连续
+\counterwithout{footnote}{chapter}            % 保持原书：前件及每一部分内脚注连续编号
+% 避免 ntheorem 在页末先写入锚点、标题却移到下一页.
+\newcommand{\AJTheoremReserve}{5\baselineskip}
+\newcommand{\AJReserveTheoremSpace}[1]{\BeforeBeginEnvironment{#1}{\Needspace{\AJTheoremReserve}}}
+\forcsvlist{\AJReserveTheoremSpace}{theorem,proposition,lemma,corollary,definition,conjecture,example,remark,aside,question,exercise,note}
+\renewcommand{\labelenumi}{(\alph{enumi})} % 原书的分条为 (a), (b), ...; 显式罗马编号不受影响
+
 \renewcommand{\AJchapterttl}[1]{#1}             % 章号显示为阿拉伯数字(与原书 "1 Introduction" 一致)
 
 % 天眉: "2 平展态射". AJbook.cls 在 \AtBeginDocument 里定义 \chaptermark, 故此处覆盖须放在其之后
@@ -34,7 +42,7 @@
 
 % ============ 超链接 ============
 \hypersetup{
-    pdfauthor={J.S. Milne},
+    pdfauthor={J.S. Milne; Chinese translation: Fingolfin},
     pdftitle={平展上同调讲义 (Lectures on Étale Cohomology)},
     pdfsubject={代数几何},
     colorlinks=true,
@@ -51,6 +59,13 @@
 \newcommand{\Qell}{\mathbb{Q}_{\ell}}           % ℓ 进数域
 \newcommand{\Zell}{\mathbb{Z}_{\ell}}           % ℓ 进整数环
 \newcommand{\etale}{平展}                        % (备用, 直接写中文亦可)
+% 独立编校注编号, 不改变原作者脚注的计数.
+\newcounter{editorialnote}
+\newcommand{\editorialnote}[1]{%
+  \stepcounter{editorialnote}%
+  \begingroup\renewcommand{\thefootnote}{校\arabic{editorialnote}}%
+  \footnote{#1}\endgroup\addtocounter{footnote}{-1}}
+
 
 % 索引 (intoc=false: 目录条目由 titlesec 无号章 after-code 添加, 避免重复)
 \makeindex[columns=2, intoc=false, title={索引}]

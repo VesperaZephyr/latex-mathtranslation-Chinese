@@ -1,0 +1,820 @@
+\chapter{参数空间的紧化}\label{ch:8}
+\origpage{289}
+
+\noindent\textbf{导读问题}
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item\label{keyq:8.a} (五二次曲线问题) 给定五条一般的平面二次曲线 $C_1,\ldots,C_5\subset\mathbb P^2$, 有多少条光滑二次曲线 $C\subset\mathbb P^2$ 与这五条曲线都相切? (答案见\sourceref{stmt:8.9}{第~308~页}.)
+\item\label{keyq:8.b} 给定平面中 $11$ 个一般点 $p_1,\ldots,p_{11}\in\mathbb P^2$, 有多少条有理四次曲线 $C\subset\mathbb P^2$ 包含这 $11$ 个点? (答案见\sourceref{answer:8.b}{第~321~页}.)
+\end{enumerate}
+
+相交理论在计数几何中的种种应用, 都使用这样一个事实: 直线、超曲面等有趣的代数簇本身可以由一个代数簇的点参数化, 这个代数簇称为\emph{参数空间}. 我们一直尝试在这些空间上计数相交. 但要运用相交理论计数, 参数空间必须是射影的 (或至少紧合的), 才有\sourceref{ch:1}{第~1~章}中定义的度映射. 本书讨论的第一个例子是射影空间中固定维数的线性子空间族, 自然的参数空间是 Grassmann 簇. 正因为这一空间是射影的, Schubert 演算才如此适合计数. 研究超曲面上的线性空间时, 我们同样考虑了射影的参数空间: Grassmann 簇 $\mathbb G(k,n)$, 以及在讨论超曲面族时用到的超曲面的射影空间 $\mathbb P^N$. 这些空间还有一个重要特征: 存在所研究的几何对象的万有族, 或等价地, 这些空间表出一个我们懂得的函子. 这一性质有许多用处, 首先可用来理解切空间, 进而处理横截性问题.
+
+然而, 在许多有趣的情形中, 问题的“自然”参数空间并不是射影的. 为用相交理论的工具计数, 必须向参数空间添加一些点, 将其补成射影簇 (或至少紧合的簇). 习惯上称这些新点为\emph{边界}, 尽管这并不是
+\origpage{290}%
+通常拓扑意义下的边界: 边界点的局部情形可能和空间中其他的点毫无区别. 而给扩大的空间取的名字倒比较贴切, 称为原空间的一个\emph{紧化}. 幸运时, 紧化的边界点仍能参数化某种我们理解的几何对象, 于是可利用这一结构解决几何问题. 但正如我们将看到的, 即使边界似乎颇为自然, 它也会带来障碍. 此时可以另找一个“更好的”紧化; 至于如何找到它, 主要凭的是技巧, 而不是现成的规则.
+
+计数几何中最早显出这一矛盾的问题或许就是五二次曲线问题. \sourceref{bib:steiner-1848}{Steiner [1848]} 曾用朴素的方法解它, 没有顾及这个困难, 因此得出了错误的答案; 后来 \sourceref{bib:chasles-1864}{Chasles [1864]} 作了更细致的处理, 得出了正确的答案. 在这一问题中, 可以用一个优美的经典构造得到好的参数空间, 即\emph{完全二次曲线空间}. 本章将考察这一构造, 并略谈两个更一般的构造: Hilbert 概形和 Kontsevich 空间.
+
+\section{求解五二次曲线问题的方法}\label{sec:8.1}
+再重述这个问题: 给定五条一般的平面二次曲线 $C_1,\ldots,C_5$, 有多少条光滑二次曲线与这五条都相切? 以下是一种朴素的办法.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item 平面二次曲线由 $\mathbb P^5$ 参数化. 与每条给定的 $C_i$ 相切的二次曲线形成不可约超曲面 $Z_i\subset\mathbb P^5$. 为看出这一点, 考虑关联对应
+\[
+ \begin{gathered}
+ I_i=\{(C,p)\in\mathbb P^5\times C_i\mid C\text{ 是在 }p\text{ 与 }C_i\text{ 相切的二次曲线}\},\\
+ \begin{tikzcd}[column sep=2.0em,row sep=1.4em]
+ &I_i\arrow[dl]\arrow[dr,"\pi_2"']\\
+ Z_i&&C_i
+ \end{tikzcd}
+ \end{gathered}
+\]
+并注意, $\pi_2$ 的纤维都是 $\mathbb P^5$ 中的三维线性子空间. (这里“在 $p$ 与 $C_i$ 相切”指 $m_p(C\cdot C_i)\ge2$, 即把 $C$ 的定义方程限制到 $C_i$ 上, 所得方程在 $p$ 处的消失阶至少为 $2$.)
+\item $Z_i$ 的度是 $6$. 为证明这一点, 用 $\mathbb P^5$ 中的一条一般直线截 $Z_i$, 即取一个一般的二次曲线束, 数出其中与 $C_i$ 相切的曲线数. $C_i$ 可视为由次数 $2$ 的完全线性系将 $\mathbb P^1$ 嵌入 $\mathbb P^2$ 的像. 因此一个一般的二次曲线束在 $C_i$ 上截出一个次数 $4$ 的一般线性系, 而 $Z_i$ 的度是此族中不同点不足四个的除子的个数. 这一线性系定义了一个次数 $4$ 且分支点两两不同的一般映射 $C_i\to\mathbb P^1$. 由 Riemann--Hurwitz 定理 (\sourceref{sec:7.7}{\S~7.7}), 该映射的分支点数为六.
+\origpage{291}
+\item 因此, 若 $Z_1,\ldots,Z_5$ 横截相交, 则它们的交点数为 $6^5=7776$.
+\end{enumerate}
+
+可惜 $7776$ 并不是所问问题的答案. 问题并不难发现: 这些超曲面 $Z_i$ 不仅不横截, 它们的交甚至不是有限集! 当然, 在光滑二次曲线的开集 $U\subset\mathbb P^5$ 内, 交 (也就是我们所要数的部分) 是有限的, 甚至是横截的, 下文会验证这一点. 困难来自紧化: 我们用的是所有二次曲线 (可能奇异) 的空间, 而 $Z_i$ 沿边界发生了\emph{超额相交}.
+
+更详细地说, 超曲面 $Z_i$ 是与 $C_i$ 相切的光滑二次曲线 $C$ 的轨迹在 $\mathbb P^5$ 中的闭包. 一条光滑二次曲线 $C$ 与 $C_i$ 相切, 当且仅当其定义方程 $F$ 限制到 $C_i\cong\mathbb P^1$ 上后, 视为 $\mathbb P^1$ 上的四次多项式时有重根. 将这一刻画推广到任意二次曲线 $C$, 可见二重直线与任意二次曲线相切. 因此, 五个超曲面 $Z_1,\ldots,Z_5\subset\mathbb P^5$ 都包含二重直线的轨迹 $S\subset\mathbb P^5$, 它是二次曲线的 $\mathbb P^5$ 中的一个 Veronese 曲面. 我们将看到, 交 $\bigcap_i Z_i$ 是 $S$ 与同那五条 $C_i$ 都相切的光滑二次曲线组成的有限集的并. 由于有额外的分量 $S$, 所求的数与相交积 $\prod_i[Z_i]\in A^5(\mathbb P^5)$ 没有什么直接关系.
+
+处理这一困难至少有三种行之有效的办法.
+
+\paragraph{沿超额轨迹爆破.}
+设我们考察的是某个拟射影簇 $U$ 内的相交, 并已取 $U$ 的一个紧化 $V$; 在上例中, $U$ 是光滑二次曲线的空间, $V$ 是所有二次曲线的空间. 可以沿边界 $V\setminus U$ 内的某个轨迹作爆破, 得到新的紧化. 若不希望给定簇的某些子簇彼此相交, 这是分开它们的经典方法. 对五二次曲线问题, 在 $\mathbb P^5$ 中沿曲面 $S$ 爆破, 并考虑各超曲面 $Z_i$ 在爆破 $X=\operatorname{Bl}_S\mathbb P^5$ 中的严格变换 $\widetilde Z_i$. 如果顺利 (此处确是如此), 超额相交就被消除了: $\widetilde Z_i$ 在爆破的例外除子 $E\subset X$ 中不会再有交点. (若仍有交点, 就必须沿公共交集 $\bigcap_i\widetilde Z_i\cap E$ 再作爆破.) 在我们的情形, 各 $\widetilde Z_i$ 横截相交, 且只在 $U$ 中相交. 为完成论证, 可求出爆破的周环 $A(X)$, 确定 $\widetilde Z_i$ 的类 $\zeta\in A^1(X)$ (它们属于一个由 $\mathbb P^5$ 的开子集参数化的族, 所以类相同), 再求乘积 $\zeta^5\in A^5(X)$.
+
+想自行计算的读者可在\sourceref{sec:13.6}{\S~13.6}找到爆破周环的描述; \sourceref{bib:griffiths-and-harris-1994}{Griffiths 与 Harris [1994, Section 6.1]} 也完整地介绍了这一方法.
+
+该办法的好处是, 至少原则上能普遍适用: 循环相交中的任何分量都可借反复爆破来消除. 但爆破常常很难解释为某种性质良好的几何
+\origpage{292}%
+对象的参数空间, 这使计算失去直观性, 有时也很繁复. 例如, 若用这种办法计数满足九个相切条件的三次曲线 (十九世纪 Maillard 与 Zeuthen 曾启发式地求解此问题, 严格解答见 \sourceref{bib:aluffi-1990}{Aluffi [1990]} 及 \sourceref{bib:kleiman-and-speiser-1991}{Kleiman 与 Speiser [1991]}), 就要在三次曲线空间 $\mathbb P^9$ 中作多次爆破和复杂的计算.
+
+\paragraph{超额相交公式.}
+早在 1847 年, Salmon 就考虑过超额相交问题, Cayley 约在 1868 年作了大幅推广. Fulton 与 MacPherson 的超额相交公式 (见 \sourceref{bib:fulton-1984}{Fulton [1984, Chapter 9]}) 将这些情形统一起来. 这是一条普遍公式, 给交 $\bigcap_i Z_i\subset X$ 的每个连通分量指定一个适当维数的类, 使得这些类的和 (通过包含映射视为环境簇 $X$ 上的类) 等于参与相交的循环类的乘积. 这一公式适用的条件是: 除至多一个子簇 $Z_i$ 外, 其余 $Z_i$ 在 $X$ 中都是局部完全交. 在本例中它们都是超曲面. 我们会在\sourceref{ch:13}{第~13~章}阐述这一公式, 并在\sourceref{sec:13.3.5}{\S~13.3.5}说明如何应用于五二次曲线问题; 最初计算见 \sourceref{bib:fulton-and-macpherson-1978}{Fulton 与 MacPherson [1978]}.
+
+一般而言, 超额相交公式往往比爆破更有效. 但与爆破法一样, 使用它们需要了解所涉各轨迹的法丛 (或更一般的法锥).
+
+\paragraph{改换参数空间.}
+如前所述, 对某个给定问题, 如何认出“合适”的紧化是一门技巧. 五二次曲线问题问的是相切, 这一点可给我们一些启示. 一个非奇异二次曲线的所有切线在对偶空间中再次形成一条二次曲线 (下文将显式确定它). 但当二次曲线退化为两条直线的并或一条二重直线时, 对偶二次曲线似乎消失了, 因为直线的对偶只是一点! 由此可以问: 能否给光滑二次曲线的空间取一个紧化, 同时记录切线的极限位置?
+
+至少有两种办法构造一个能记录所需信息的紧化. 一种是用 Kontsevich 空间. 它不参数化 $\mathbb P^2$ 的子概形, 而参数化映射 $f:C\to\mathbb P^2$, 其中 $C$ 是算术亏格 $0$ 的结点曲线. 这是一个重要的构造, 可推广到任意簇中任何次数、任何亏格的曲线的参数化. 我们在本章后半部分会作非正式讨论. 但即便只证明 Kontsevich 空间的存在性, 也需要不少准备, 此处不走这条路. 读者可看 \sourceref{bib:fulton-and-pandharipande-1997}{Fulton 与 Pandharipande [1997]} 的说明.
+
+构造一个保留相切信息的光滑二次曲线空间的紧化, 另一种途径是使用完全二次曲线的思想. 
+\origpage{293}%
+完全二次曲线的空间性质很好, 本章前半部分将讨论这一优美构造. 我们所构造的空间同构于二次曲线的 Kontsevich 空间 (事实上, 也同构于 $\mathbb P^5$ 沿二重直线曲面 $S$ 的爆破 $\operatorname{Bl}_S\mathbb P^5$), 但推广的方向不同. 对于任意维数的二次超曲面、线性变换 (“完全共线变换”), 乃至更一般的对称空间, 都有类似的构造 (见 De Concini 与 Procesi [\sourceref{bib:de-concini-and-procesi-1983}{1983}; \sourceref{bib:de-concini-and-procesi-1985}{1985}]、\sourceref{bib:de-concini-et-al-1988}{De Concini 等 [1988]} 及 \sourceref{bib:bifet-et-al-1990}{Bifet 等 [1990]}), 但不能推广到更高次数或亏格的曲线. (有一个类似的构造, 但如我们在\sourceref{sec:8.2.2}{\S~8.2.2}末将指出的, 所构造的空间一般有很强的奇异性, 人们还未很好地理解它.)
+
+\section{完全二次曲线}\label{sec:8.2}
+先作非正式讨论, 随后将在本节中给出严谨论证. 回顾光滑二次曲线 $C\subset\mathbb P^2$ 的\emph{对偶}是与 $C$ 相切的直线集合, 视作曲线 $C^*\subset\mathbb P^{2*}$. 我们将看到 $C^*$ 也是光滑二次曲线 (在特征 $2$ 时则并非如此!).
+
+\subsection{非正式描述}\label{sec:8.2.1}
+\paragraph{对偶曲线的退化.}
+考察光滑二次曲线退化为奇异二次曲线时, 即退化为两条不同直线的并或退化为二重直线时, 对偶曲线如何变化. 也就是说, 设 $\mathcal C\to B$ 是用 $t$ 参数化的单参数二次曲线族, $t\ne0$ 时 $C_t$ 光滑. 把每条曲线 $C_t$ 映到对偶曲线 $C_t^*\subset\mathbb P^{2*}$, 就从去心圆盘 $B\setminus\{0\}$ 得到一个到 $\mathbb P^{2*}$ 中二次曲线的空间 $\mathbb P^{5*}$ 的正则映射. (若 $\mathbb P^2=\mathbb PV$, $\mathbb P^{2*}=\mathbb PV^*$, 则二者中二次曲线的空间分别是 $\mathbb P\operatorname{Sym}^2 V^*$ 与 $\mathbb P\operatorname{Sym}^2 V$. 特别地, 二者自然互为对偶, 所以前者记作 $\mathbb P^5$ 时, 后者宜记作 $\mathbb P^{5*}$.) 因为 $\mathbb P^{2*}$ 中所有二次曲线的空间 $\mathbb P^{5*}$ 紧合, 这个映射扩张为整个 $B$ 上的正则映射. 换言之, 有良定义的二次曲线 $C_0^*=\lim_{t\to0}C_t^*$. 但我们将看到, 这个极限一般不仅依赖于曲线 $C_0$, 也依赖于族 $\mathcal C$: 即 $C_t^*$ 的极限并不由 $C_t$ 的极限决定.
+
+为构造能够反映这一现象的光滑二次曲线空间 $U$ 的紧化, 将 $U$ 实现为 $\mathbb P^5\times\mathbb P^{5*}$ 的局部闭子集. 我们在下一节会看到, 映射 $C\mapsto C^*$ 在光滑二次曲线上是正则的. 所以 $U$ 同构于把光滑二次曲线 $C$ 映到其对偶的映射 $U\to\mathbb P^{5*}$ 的图像. 即令
+\[
+ U=\left\{(C,C^*)\in\mathbb P^5\times\mathbb P^{5*}\ \middle|\
+ \begin{array}{l}
+ C\text{ 为 }\mathbb P^2\text{ 中的光滑二次曲线,}\\
+ C^*\subset\mathbb P^{2*}\text{ 为其对偶}
+ \end{array}\right\}.
+\]
+所求紧化, 即完全二次曲线所成的簇, 是闭包
+\[
+ X=\overline U\subset\mathbb P^5\times\mathbb P^{5*}.
+\]
+
+\origpage{294}
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.56\linewidth]{figures/ch08-fig-8-1.pdf}
+ \caption{特化为秩 $2$ 的二次曲线 $C_0=L\cup M$ 的二次曲线族.}\label{fig:8.1}
+\end{figure}
+
+我们随即会看到, 光滑二次曲线的对偶的对偶就是原来的二次曲线 (事实上, 这一结论对一般得多的一类簇都成立, 将在\sourceref{sec:10.6}{\S~10.6}证明). 所以集合 $U$ 在交换 $\mathbb P^5$ 和 $\mathbb P^{5*}$ 时对称, 因而 $X$ 也是对称的. (这一对称性的一个推论是: 若 $(C,C^*)\in X$ 且 $C$ 或 $C^*$ 光滑, 则另一个也光滑.) 光滑二次曲线所成的集合 $U\subset\mathbb P^5$ 依定义在 $X$ 中稠密, 所以 $X$ 也不可约且为五维.
+
+$C$ 变成奇异曲线时, $C^*$ 会发生什么变化? 先考虑光滑二次曲线族 $\{C_t\}$ 趋于秩 $2$ 的二次曲线 $C_0$ 的情形, 即 $C_0=L\cup M$ 为两条不同直线的并. 例如, 考虑下面在 $\mathbb P^2$ 的仿射坐标中给出的曲线族:
+\[
+ \mathcal C=\{(t,x,y)\in B\times\mathbb P^2\mid y^2=x^2-t\},
+\]
+如\sourceref{fig:8.1}{图~8.1}所示. 从图中不难猜出结果: 如果一族直线 $\{L_t\}$ 满足 $t\ne0$ 时 $L_t$ 与 $C_t$ 相切, 则它趋于过交点 $p=L\cap M$ 的一条直线 $L_0$. 反之, 任一过 $p$ 的直线 $L_0$ 都是 $C_t$ 的切线 $L_t$ 的极限. (事实上, 既然 $C'_0=\lim_{t\to0}C_t^*$ 是一维的, 第二个断言便可由第一个推出.) 因 $C'_0$ 依定义为二次曲线, 它必是 $\mathbb P^{2*}$ 中与点 $p$ 对偶的直线的二重, 与用来构造它的族 $\{C_t\}$ 及 $L$、$M$ 的位置无关.
+
+更有趣的是光滑二次曲线族 $\{C_t\subset\mathbb P^2\}$ 特化到二重直线 $C_0=2L$ 的情形. 问对偶二次曲线 $C_t^*\subset\mathbb P^{2*}$ 的极限 $\lim_{t\to0}C_t^*$ 是什么. 实现这样一个二次曲线族的一种办法, 是取映射族 $\varphi_t:\mathbb P^1\to\mathbb P^2$ 的像. 这样一个映射族由三元多项式组 $(f_t(x),g_t(x),h_t(x))$ 给出, 其中 $x=(x_0,x_1)$, 三者都是 $x$ 的二次齐次多项式, 系数是 $t$ 的正则函数. 在目前的情形, 假设意味着当 $t\ne0$ 时 $f_t,g_t,h_t$ 线性独立 (故张成 $H^0(\mathcal O_{\mathbb P^1}(2))$); 当 $t=0$ 时它们只张成二维向量空间 $W\subset H^0(\mathcal O_{\mathbb P^1}(2))$. 暂且另假设线性系 $\mathcal W=(\mathcal O_{\mathbb P^1}(2),W)$ 无基点, 有基点的情况下文再讨论.
+
+\origpage{295}
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.56\linewidth]{figures/ch08-fig-8-2.pdf}
+ \caption{二次曲线族 $y^2=t(x^2-2y)$.}\label{fig:8.2}
+\end{figure}
+
+为看出此时 $C_t^*$ 的极限, 设 $u,v\in\mathbb P^1$ 为 $W$ 所关联的映射 $\varphi_W:\mathbb P^1\to\mathbb P^1$ 的分歧点 (注意, $\varphi_0$ 正是此映射再复合将其目标 $\mathbb P^1$ 嵌为直线 $L\subset\mathbb P^2$ 的映射), 令 $p=\varphi_0(u)$、$q=\varphi_0(v)\in L$ 为相应的像. 我们断言, 在此情形, 对偶二次曲线的极限 $\lim_{t\to0}C_t^*$ 是二次曲线 $C_0^*=p^*+q^*\subset\mathbb P^{2*}$, 即由过 $p$ 的直线和过 $q$ 的直线组成的二次曲线.
+
+为证明这一点, 取 $r\in\mathbb P^2$, 假设它不在 $L$ 上也不在任何 $C_t$ 上. 设 $\pi:\mathbb P^2\to L$ 为从 $r$ 到 $L$ 的投影. 复合映射 $\pi\circ\varphi_t:\mathbb P^1\to L\cong\mathbb P^1$ 的次数为 $2$. 设 $u_t,v_t\in\mathbb P^1$ 为它的分歧点, $p_t,q_t\in L$ 为相应的分支点. 假设 $\pi\circ\varphi_t$ 是与线束 $\mathcal W_t=(\mathcal O_{\mathbb P^1}(2),W_t)$ 对应的映射, 其中 $W_t\subset H^0(\mathcal O_{\mathbb P^1}(2))$ 是二维向量空间. 当 $t\to0$ 时, 线性系 $\mathcal W_t$ 趋于 $\mathcal W$; 相应地, 除子 $u_t+v_t$ 趋于 $u+v$, 而 $p_t+q_t$ 趋于 $p+q$. 换言之, $C_t$ 的过 $r$ 的切线, 即 $\overline{r,\varphi_t(u_t)}=\overline{r,p_t}$ 和 $\overline{r,\varphi_t(v_t)}=\overline{r,q_t}$, 趋于直线 $\overline{r,p}$ 和 $\overline{r,q}$; 其中点 $p,q$ 的选取与投影中心 $r$ 无关. 所以每条过 $p$ 或 $q$ 的直线都是 $C_t$ 的切线的极限, 反之亦然.
+
+必须注意, 在这种情形下, 与 $C_0$ 为两条不同直线之并的情形不同, 对偶二次曲线 $C_t^*$ 的极限并不由二次曲线 $C_0$ 决定. 如\sourceref{sec:8.2.2}{\S~8.2.2}所示, $p$ 和 $q$ 可以是 $L$ 上的任意一对点, 这取决于 $C_t$ 趋向 $C_0$ 的路径.
+
+余下的情形是, 映射 $\pi\circ\varphi_t$ 的分支点 $p_t,q_t\in L$ 趋于同一个点 $p\in L$. (这通常对应于 $\mathcal W$ 有基点的情形: 若 $\mathcal W$ 有基点 $u$, 则 $\mathcal W$ 的分歧集中于此点, 所以 $t\to0$ 时, $\mathcal W_t$ 的两个分歧点 $u_t,v_t$ 都必趋于 $u$.) 此时, 同一论证表明, 对偶二次曲线 $C_t^*$ 的极限将是二重直线 $2p^*$, 其中 $p^*\subset\mathbb P^{2*}$ 是与约去公因子后的映射在 $u$ 处的取值 $p\in L$ 对偶的直线.
+
+\origpage{296}
+\paragraph{完全二次曲线的类型.}
+综上, 完全二次曲线, 即 $X$ 中的点 $(C,C')$, 有四种类型:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $(C,C')\in U$, 即 $C,C'$ 都光滑且 $C'=C^*$. 称其为\emph{光滑完全二次曲线}.
+\item $C=L\cup M$ 的秩为 $2$, 且 $C'=2p^*$, 其中 $p^*\subset\mathbb P^{2*}$ 是与 $p=L\cap M$ 对偶的直线.
+\item $C=2L$ 的秩为 $1$, 而 $C'=p^*\cup q^*$ 是 $\mathbb P^{2*}$ 中与两点 $p,q\in L$ 对偶的直线的并.
+\item $C=2L$ 的秩为 $1$, 而 $C'=2p^*$ 是 $\mathbb P^{2*}$ 中与点 $p\in L$ 对偶的直线的二重.
+\end{enumerate}
+
+若互换 $C$ 和 $C'$, 以上描述完全相同, 只是第二和第三种类型互换. 还要注意, 每一类型的点都构成 $X$ 的一个局部闭子集, 其中第一种开, 第四种闭. 四种类型也都是 $\operatorname{PGL}_3$ 在 $\mathbb P^5\times\mathbb P^{5*}$ 上作用的轨道.
+
+如前所述, (a) 型完全二次曲线的轨迹同构于 $U$, 特别地, 其维数为 $5$. 易见 (b) 型由一对直线 $L,M$ 所确定, 因而构成一个四维集合. 由对称性 (或直接验证), (c) 型也是如此. 最后, (d) 型由直线 $L$ 和点 $p\in L$ 确定, 所以形成一个三维集合, 它恰是 (b) 型与 (c) 型所描述的点集的闭包的交.
+
+\subsection{严谨描述}\label{sec:8.2.2}
+现在用轨迹 $X\subset\mathbb P^5\times\mathbb P^{5*}$ 的定义方程验证上述所有断言. 可以写出显式坐标, 但若用一点多重线性代数, 会省去不少笔墨. 不熟悉这一知识的读者, 可参看 \sourceref{bib:eisenbud-1995}{Eisenbud [1995]} 的附录 2, 其中的背景已绰绰有余. 多重线性代数使我们不费额外工夫就能处理任意维数中的一些基本性质, 因此先给出一组关于二次超曲面对偶的一般结果.
+
+\paragraph{二次超曲面的对偶.}
+设 $V$ 为向量空间. 回顾我们假定基域 $\Bbbk$ 的特征不为 $2$, 所以下列三种数据等价:
+\begin{itemize}
+\item 对称线性映射 $\varphi:V\to V^*$;
+\item 二次映射 $q:V\to\Bbbk$;
+\item 元素 $q'\in\operatorname{Sym}^2(V^*)$.
+\end{itemize}
+具体说来, 从对称映射 $\varphi:V\to V^*$ 出发, 取 $q(x)=\langle\varphi(x),x\rangle$; 而 $q'\in\operatorname{Sym}^2(V^*)$ 则来自 $\operatorname{Sym}(V^*)$ 与 $V$ 上的多项式函数环的等同.
+
+\origpage{297}
+其中任一对象若非零, 都定义了二次超曲面 $Q\subset\mathbb PV$, 即 $q$ 的零点轨迹 $Q=V(q)$, 或等价地, 轨迹
+\[
+ \{v\in\mathbb PV\mid\langle\varphi(v),v\rangle=0\}.
+\]
+(在这里及下文, 略微滥用记号, 同用 $v$ 表示非零向量 $v\in V$ 和它在 $\mathbb PV$ 中所对应的点.) $Q\subset\mathbb PV$ 光滑, 当且仅当 $\varphi$ 是同构. 更一般地, $Q$ 的奇异轨迹就是 $\varphi$ 的核的射影化. $Q$ 的秩定义为线性映射 $\varphi$ 的秩, 亦即 $n-\dim Q_{\mathrm{sing}}$ (暂约定 $\dim\varnothing=-1$). 也可如此刻画: 秩 $k$ 的二次超曲面是以线性空间 $Q_{\mathrm{sing}}\cong\mathbb P^{n-k}\subset\mathbb P^n$ 为顶点、以光滑二次超曲面 $\overline Q\subset\mathbb P^{k-1}$ 为底的锥.
+
+现在, 任意簇 $X\subset\mathbb P^n$ 的对偶定义为与 $X$ 相切 (即包含某个光滑点 $p\in X$ 处的切空间 $\mathbb T_pX$) 的超平面所成轨迹在 $\mathbb P^{n*}$ 中的闭包. (在\sourceref{sec:10.6}{\S~10.6}中会更详细地说明这一构造.) 根据上一段用锥来描述秩 $k$ 的二次超曲面 $Q$ 的方法, 可知秩 $k$ 的二次超曲面的对偶的维数为 $k-2$. 那么, 在这些记号下, $Q$ 的对偶具体是什么?
+
+为陈述结果, 回顾若 $\varphi:V\to W$ 是两个 $(n+1)$ 维向量空间之间的任一映射, 则有一个\emph{余子式映射} $\varphi^c:W\to V$, 其矩阵的各元素为 $\varphi$ 的带符号的 $n\times n$ 子式, 并满足 $\varphi\circ\varphi^c=\det(\varphi)\operatorname{Id}_W$ 与 $\varphi^c\circ\varphi=\det(\varphi)\operatorname{Id}_V$. 用不依赖坐标的方式, 可把 $\varphi^c$ 写为复合
+\[
+ W\cong\bigwedge^n W^*
+ \xrightarrow{\ \bigwedge^n\varphi^*\ }\bigwedge^nV^*\cong V ,
+\]
+其中 $W\cong\bigwedge^nW^*$ 与 $\bigwedge^nV^*\cong V$ 的等同, 分别由一维空间 $\bigwedge^{n+1}W^*$ 与 $\bigwedge^{n+1}V^*$ 中选定的非零向量给出. 注意, 若 $\varphi$ 的秩小于 $n$, 则 $\varphi^c=0$.
+
+\begin{srcitem}{命题}{8.1}{stmt:8.1}
+设 $Q\subset\mathbb P(V)=\mathbb P^n$ 是与对称映射 $\varphi:V\to V^*$ 对应的二次超曲面. 设 $v\in V$ 为满足 $\langle\varphi(v),v\rangle=0$ 的非零向量, 即 $v\in Q$. 若 $\varphi(v)\ne0$, 则 $v$ 是光滑点, $Q$ 在 $v$ 处的切超平面为\footnote{原印在这里没有注明 $\varphi(v)\ne0$; 在奇异点, 右端的线性方程恒为零, 并不定义超平面.}
+\[
+ \mathbb T_vQ=\{w\in\mathbb P(V)\mid\langle\varphi(v),w\rangle=0\}.
+\]
+因此 $Q$ 的对偶是
+\[
+ Q^*=\{\varphi(v)\in\mathbb P(V^*)\mid v\in Q\text{ 且 }\varphi(v)\ne0\}.
+\]
+特别地, 若 $Q$ 非奇异 (即 $\varphi$ 的秩是 $n+1$), 则 $Q^*$ 是 $Q$ 在诱导映射 $\varphi:\mathbb PV\to\mathbb PV^*$ 下的像 $\varphi(Q)$, 并且 $Q^*$ 就是与余子式映射 $\varphi^c$ 对应的二次超曲面.
+\origpage{298}
+
+另一方面, 若 $Q$ 的秩是 $n$, 并令 $Q^c$ 为与余子式映射 $\varphi^c$ 对应的二次超曲面, 则 $Q^c$ 是包含 $Q^*$ 的唯一二重超平面, 即 $Q^c$ 的支集是 $Q$ 的奇异点的零化空间所对应的超平面.
+\end{srcitem}
+
+\begin{proof}
+对任一 $w\in V$, $v,w$ 张成的直线 $\overline{v,w}\subset\mathbb PV$ 在 $v$ 处与 $Q$ 相切, 当且仅当
+\[
+ \langle\varphi(v+\epsilon w),v+\epsilon w\rangle=0\bmod(\epsilon^2).
+\]
+展开即得
+\[
+ \langle\varphi(w),v\rangle+\langle\varphi(v),w\rangle=0.
+\]
+由 $\varphi$ 的对称性和基域特征不为 $2$ 的假设, 这当且仅当
+\[
+ \langle\varphi(v),w\rangle=0.
+\]
+第一条断言得证, 同时也得出了对偶簇 $Q^*=\varphi(Q)$.
+
+设 $Q$ 的秩为 $n$ 或 $n+1$. 令 $\varphi^c$ 是 $\varphi$ 的余子式矩阵, 于是 $\varphi^c\varphi=(\det\varphi)I$, 其中 $I$ 是恒等映射. 由于 $\operatorname{rank}Q=\operatorname{rank}\varphi\ge n$, 映射 $\varphi^c$ 非零. 二次超曲面 $Q^c$ 依定义由满足 $\langle w,\varphi^c(w)\rangle=0$ 的各 $w\in V^*$ 给出. 若 $v\in Q$, 则
+\[
+ \langle\varphi(v),\varphi^c\varphi(v)\rangle
+ =(\det\varphi)\langle\varphi(v),v\rangle=0,
+\]
+所以 $\varphi(Q)$ 包含于 $Q^c$.
+
+若 $\operatorname{rank}\varphi=n+1$, 即 $\varphi$ 为同构, 则 $Q^*=\varphi(Q)$ 仍为二次超曲面, 故必有 $Q^*=Q^c$. 若 $\operatorname{rank}\varphi=n$, 则由 $\varphi^c\varphi=0$ 知 $\varphi^c$ 的秩是 $1$, 因而对应的二次超曲面是一个二重超平面. 另一方面, $Q$ 是以 $\mathbb P^{n-1}$ 中的一个非奇异二次超曲面为底的锥, 而 $Q^*$ 是这个二次超曲面在 $\mathbb P^{n*}$ 的一个超平面 (对应 $Q$ 的顶点) 中的对偶. 因而 $Q^*$ 张成 $Q^c$ 所包含的超平面.
+\end{proof}
+
+以下直接推论将用于五二次曲线问题.
+
+\begin{srcitem}{推论}{8.2}{stmt:8.2}
+若 $Q,Q'$ 为光滑二次超曲面, 则 $Q$ 和 $Q'$ 在某个交点 $v\in Q\cap Q'$ 有相同的切超平面 $l=0$, 当且仅当 $Q^*$ 和 $Q'^*$ 在交点 $l\in Q^*\cap Q'^*$ 有公共切超平面 $v=0$.
+\end{srcitem}
+
+特别地, 若 $D$ 为光滑平面二次曲线, 则由所有满足 $C$ 光滑且与 $D$ 相切的完全二次曲线 $(C,C')$ 所成集合的闭包给出的除子 $Z_D\subset X$, 等于从对偶二次曲线 $D^*$ 出发类似地定义的除子. 后者是满足 $C'\subset\mathbb P^{2*}$ 光滑且与对偶二次曲线 $D^*$ 相切的各 $(C,C')$ 所成集合的闭包.
+
+\origpage{299}
+\begin{proof}
+设 $Q,Q'$ 分别对应于对称映射 $\varphi,\psi$. 因为二者在 $v$ 的切超平面相同, \sourceref{stmt:8.1}{命题~8.1}表明 $\varphi(v)=\psi(v)\in Q^*\cap Q'^*$ (作为射影点). 而 $v=\varphi^{-1}(\varphi(v))=\psi^{-1}(\psi(v))\sim\psi^{-1}(\varphi(v))$, 所以 $Q^*$ 与 $Q'^*$ 确实在 $\varphi(v)$ 处相切. (除了对偶交换点与超平面之外, 我们实际还证出了 $Q^*$ 的对偶是 $Q$, 对 $Q'$ 亦然. 如\sourceref{sec:10.6}{\S~10.6}将见, 一般非退化簇也有类似性质.)
+\end{proof}
+
+\paragraph{完全二次曲线簇的方程.}
+现在回到 $\mathbb P^2$ 中的二次曲线, 并假设 $V$ 为三维.
+
+\begin{srcitem}{命题}{8.3}{stmt:8.3}
+完全二次曲线所成的簇
+\[
+ X\subset\mathbb P(\operatorname{Sym}^2V^*)\times
+ \mathbb P(\operatorname{Sym}^2V)=\mathbb P^5\times\mathbb P^{5*}
+\]
+光滑且不可约. 将 $(\varphi,\psi)\in\mathbb P^5\times\mathbb P^{5*}$ 视为由一对对称矩阵 $\varphi:V\to V^*$、$\psi:V^*\to V$ 给出. 那么定义概形 $X$ 的理想 $I$ 由八个双线性方程生成: 要求乘积 $\psi\circ\varphi$ 的对角元彼此相等 (两个方程), 非对角元为零 (六个方程).
+\end{srcitem}
+
+(给熟悉这部分内容的读者: 由命题知, 理想 $I$ 的余维为 $5$, 且它在双齐次意义下的饱和是素理想. 计算表明, 多项式环模 $I$ 是 Cohen--Macaulay 环. 再结合命题, 可知 $I$ 本身就是素理想. 特别地, 交换因子 $\varphi,\psi$ 保持 $I$; 单从方程的形式并不容易看出这一点.)
+
+\begin{proof}
+设 $Y$ 为给定方程定义的子概形. 先证明, 至少在满足 $\operatorname{rank}\varphi\ge2$ 或 $\operatorname{rank}\psi\ge2$ 的点 $(\varphi,\psi)$ 所成的轨迹上, $Y$ 与 $X$ 集合论地一致. 这就是 $\varphi$ 或 $\psi$ 对应于一条光滑二次曲线或两条不同直线之并的情形. 在光滑二次曲线的轨迹上, $\varphi$ 的秩为 $3$, 此时 $(\varphi,\psi)\in Y$ 当且仅当 $\psi$ 与 $\varphi^{-1}$ 相差标量因子. 因此由\sourceref{stmt:8.1}{命题~8.1}, 对偶二次曲线由 $\psi$ 定义. 又若 $\varphi$ 的秩为 $2$ 且 $(\varphi,\psi)\in Y$, 则由方程推出 $\psi\circ\varphi=0$. 此时惟一可能是 $\psi=\varphi^c$ (不计标量因子), 再由\sourceref{stmt:8.1}{命题~8.1}, 相应的二次曲线 $C'$ 是包含通常射影对偶 $C^*$ 的唯一二重直线, 也就是此处的极限对偶二次曲线.\footnote{原印称 $C'$ 为 $C$ 的对偶. 若 $C$ 是两条不同直线的并, 则按通常射影对偶的定义, $C^*$ 只是两点.}
+用矩阵验证这一唯一性 (相差标量因子) 如下: 取适当的基使
+\[
+ \varphi=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix},
+\]
+则零化其像的对称矩阵都形如
+\[
+ \psi=\begin{pmatrix}0&0&0\\0&0&0\\0&0&a\end{pmatrix}=a\varphi^c.
+\]
+
+\origpage{300}
+交换对称矩阵 $\varphi,\psi$ 也保持定义方程: $\varphi\psi=(\psi\varphi)^{\mathsf T}$. 因此当 $\operatorname{rank}\psi=2$ 时, 同理 $\varphi$ 与 $\psi^c$ 相差一个非零标量; 此时 $\varphi$ 的秩为 $1$, 不能反过来写 $\psi=\varphi^c$. 当 $\operatorname{rank}\psi=3$ 时, 则仍是同一对互为对偶的光滑二次曲线.
+
+$X$ 定义为 $\mathbb P^5\times\mathbb P^{5*}$ 中由所有满足 $C$ 光滑的对 $(C,C^*)$ 构成的轨迹 $U$ 的闭包; 上述论证特别表明 $X\subset Y$. 接着, 证明 $Y$ 在 $\varphi$ 及 $\psi$ 的秩都为 $1$ 的每个点 $(\varphi,\psi)\in Y$ 附近是光滑的, 且维数为 $5$. 我们将由此推出 $Y$ 处处光滑、维数为 $5$.
+
+为此, 设 $(\varphi,\psi)\in Y$, 且 $\varphi,\psi$ 的秩均为 $1$. $Y$ 在点 $(\varphi,\psi)$ 处的切空间可描述为满足以下条件的对称矩阵对 $\alpha:V\to V^*$、$\beta:V^*\to V$ 所成的轨迹:
+\[
+ (\psi+\epsilon\beta)\circ(\varphi+\epsilon\alpha)\bmod(\epsilon^2)
+\]
+的对角元相等, 非对角元为零. 由于 $\varphi,\psi$ 的秩都为 $1$, $\psi\circ\alpha+\beta\circ\varphi$ 的秩至多为 $2$. 因此, 这一条件等价于
+\[
+ \psi\circ\alpha+\beta\circ\varphi=0.
+\]
+须证明矩阵对 $(\alpha,\beta)$ 的元素满足的这一线性条件等价于五个独立的线性条件. 在适当的坐标下, $\varphi,\psi$ 的矩阵分别为
+\[
+ \varphi=\begin{pmatrix}1&0&0\\0&0&0\\0&0&0\end{pmatrix},
+ \qquad
+ \psi=\begin{pmatrix}0&0&0\\0&1&0\\0&0&0\end{pmatrix}.
+\]
+相乘即得
+\[
+ \psi\circ\alpha=\begin{pmatrix}
+ 0&0&0\\\alpha_{2,1}&\alpha_{2,2}&\alpha_{2,3}\\0&0&0
+ \end{pmatrix},
+ \qquad
+ \beta\circ\varphi=\begin{pmatrix}
+ \beta_{1,1}&0&0\\\beta_{2,1}&0&0\\\beta_{3,1}&0&0
+ \end{pmatrix}.
+\]
+故方程 $\psi\alpha+\beta\varphi=0$ 等价于
+$\alpha_{2,1}+\beta_{2,1}=0$ 和 $\alpha_{2,2}=\alpha_{2,3}=\beta_{1,1}=\beta_{3,1}=0$, 共五个独立的线性条件, 如所求.
+
+其余各秩层也可直接验证. 若一个矩阵秩为 $3$, 则两个矩阵都可逆, 且 $Y$ 在此开集上是求逆映射的图像, 因而光滑且为五维. 对秩 $(2,1)$ 的点, 取
+\[
+ \varphi=\operatorname{diag}(1,1,0),\qquad
+ \psi=\operatorname{diag}(0,0,1).
+\]
+此时 $\psi\alpha+\beta\varphi$ 为标量矩阵, 当且仅当
+\[
+ \beta_{12}=0,\quad \alpha_{31}+\beta_{31}=0,\quad
+ \alpha_{32}+\beta_{32}=0,\quad
+ \beta_{11}=\alpha_{33},\quad \beta_{22}=\alpha_{33}.
+\]
+这也是五个独立条件; 交换两因子处理秩 $(1,2)$ 的情形. 这些线性条件均可在对称矩阵的仿射锥上计算, 再除去两个独立的标量方向, 故相应的射影切空间均为五维.
+
+在秩 $(2,1)$ 及 $(1,1)$ 的上述代表处, 分别考察如下矩阵对:
+\[
+ \bigl(\operatorname{diag}(1,1,t),\operatorname{diag}(t,t,1)\bigr),\qquad
+ \bigl(\operatorname{diag}(1,t^2,t),\operatorname{diag}(t^2,1,t)\bigr).
+\]
+当 $t\ne0$ 时它们可逆、乘积是标量矩阵, 所以属于 $U$; 当 $t=0$ 时恰特化到相应的代表. 在 $V,V^*$ 上同时更换互为对偶的基, 也保持方程, 因而这些秩层的各点都在五维闭包 $X$ 中. 于是 $Y$ 在这些点的局部维数至少为五, 结合切空间维数即知 $Y$ 光滑且为五维.\footnote{原印借助正交群作退化, 但一般的坐标伸缩不是正交变换, 正交共轭也不保持任意对角矩阵. 正文改用显式族和切空间计算.}
+
+\origpage{301}
+最后, 为说明 $Y$ 与 $X$ 概形论地相等, 只须证明 $Y$ 的开子集 $U$ 在 $Y$ 中稠密. 使用这样的事实: $Y$ 的每个点 $(\varphi,\psi)$ 都对应于唯一一对二次曲线 $(Q,Q')$. 当 $\varphi$ 的秩为 $2$ 时, $Q$ 对应于一对不同直线, $Q'$ 被唯一确定, 所以此集合四维. $\psi$ 为秩 $2$ 的情形同样如此. 另一方面, 若 $\varphi,\psi$ 的秩都为 $1$, 则 $Q$ 为某一直线 $L$ 的二重, 且 $Q'$ 为与 $L$ 上一点对应的直线的二重, 所以此集合只有三维. 由于 $Y$ 处处光滑、维数为 $5$, $Y$ 的每个分量必须与 $\varphi,\psi$ 都为秩 $3$ 的集合相交, 如所求.
+\end{proof}
+
+原书\sourceref{srcp:296}{第~296~页}将 $X$ 的点分为四种类型, 可由\sourceref{stmt:8.3}{命题~8.3}推出.
+
+\begin{srcitem}{推论}{8.4}{stmt:8.4}
+若 $(\varphi,\psi)\in X$, 则符合以下之一:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item (光滑完全二次曲线) 若 $\varphi$ 为秩 $3$, 则 $\psi$ 必为它的逆.
+\item 若 $\varphi$ 为秩 $2$, 则 (由 $X$ 的对称性) $\psi\circ\varphi$ 与 $\varphi\circ\psi$ 都必为零. 由此可知 $\psi$ 是唯一 (不计标量因子) 的核为 $\varphi$ 的像且像为 $\varphi$ 的核的对称映射 $V^*\to V$.
+\item 若 $\varphi$ 为秩 $1$, 则 $\psi$ 的秩可为 $1$ 或 $2$. 后一情形中, $\psi$ 可以是任一核为 $\varphi$ 的像且像为 $\varphi$ 的核的对称映射 $V^*\to V$.
+\item 若 $\varphi$ 和 $\psi$ 均为秩 $1$, 则只须满足 $\psi$ 的核包含 $\varphi$ 的像, 反之亦然.
+\end{enumerate}
+\end{srcitem}
+
+\paragraph{与 $\mathbb P^5$ 的爆破的关系.}
+本章开头已提到, 五二次曲线问题的超额相交困难有另一种处理方法, 即沿超额分量爆破, 也就是转到 $Z=\operatorname{Bl}_S\mathbb P^5$, 其中 $S\subset\mathbb P^5$ 是二重直线曲面. 自然会问: 完全二次曲线的空间 $X$ 与爆破 $Z$ 有何关系?
+
+答案是它们实际上是同一空间. 为说明这一点, 可回顾 \sourceref{bib:eisenbud-and-harris-2000}{Eisenbud 与 Harris [2000, Proposition IV-22]} 对爆破的描述. 对仿射概形 $Y$ 及理想为 $(f_1,\ldots,f_k)$ 的子概形 $A\subset Y$, $Y$ 沿 $A$ 的爆破 $\operatorname{Bl}_A Y\to Y$ 就是由 $[f_1,\ldots,f_k]$ 给出的映射 $Y\setminus A\to\mathbb P^{k-1}$ 的图像在 $Y\times\mathbb P^{k-1}$ 中的闭包. 还可将它整体化: 设 $Y$ 是任意概形, $A\subset Y$ 是子概形. 若 $\mathcal L$ 是 $Y$ 上的线丛, 截面 $s_1,\ldots,s_k\in H^0(\mathcal L)$ 生成子层 $\mathcal I_{A/Y}\otimes\mathcal L$, 则由 $[s_1,\ldots,s_k]$ 给出的映射 $Y\setminus A\to\mathbb P^{k-1}$ 的图像的闭包, 就是 $Y$ 沿 $A$ 的爆破 $\operatorname{Bl}_A Y\to Y$.
+
+这恰好就是完全二次曲线空间 $X$ 的构造. 仍把二次曲线的空间 $\mathbb P^5$ 视为对称 $3\times3$ 矩阵 $M$ 的空间, 把二重直线的 Veronese 曲面 $S\subset\mathbb P^5$ 视为秩 $1$ 矩阵的轨迹. $M$ 的六个子式 $\sigma_i$ 是生成 $\mathcal I_{S/\mathbb P^5}(2)$ 的 $\mathcal O_{\mathbb P^5}(2)$ 的截面. \origpage{302}
+因而 $\operatorname{Bl}_S\mathbb P^5$ 就是映射 $[\sigma_1,\ldots,\sigma_6]:\mathbb P^5\setminus S\to\mathbb P^{5*}$ 的图像的闭包. 但刚已看到, 这就是把二次曲线映到它的对偶的映射, 所以图像的闭包是完全二次曲线所成的簇 $X$.
+
+还有一点: 把任一光滑曲线 $C\subset\mathbb P^2$ 对应到其对偶曲线, 可为任意次数 $d$ 的光滑平面曲线的空间 $U\subset\mathbb P^N$ 作类似的紧化. 这给出一个正则映射 $U\to\mathbb P^M$, 其中 $\mathbb P^M$ 是次数 $d(d-1)$ 的平面曲线的空间. 取该映射的图像在 $\mathbb P^N\times\mathbb P^M$ 中的闭包, 就得到 $U$ 的紧化. 这样得到的空间有很强的奇异性: 当 $d=3$ 时, \sourceref{bib:aluffi-1990}{Aluffi [1990]} 给出了在 $\mathbb P^9$ 上依次作五次爆破的解消方案. 所以这通常不是有效的方法.
+
+\subsection{五二次曲线问题的解答}\label{sec:8.2.3}
+现在已经证明完全二次曲线空间 $X$ 光滑且射影, 可以用它来解五二次曲线问题. 对任一光滑二次曲线 $D\subset\mathbb P^2$, 赋予它除子 $Z=Z_D\subset X$, 定义为满足 $C$ 光滑并与 $D$ 相切的对 $(C,C^*)\in X$ 的轨迹在 $X$ 中的闭包. 令 $\zeta=[Z_D]\in A^1(X)$ 为它的类. 需要逐一解决以下问题:
+\begin{itemize}
+\item 从光滑二次曲线空间 $U$ 的朴素紧化 $\mathbb P^5$ 转到较精细的紧化 $X$ 后, 确实消除了多余的交: 对五条一般的二次曲线 $C_i$, 除子 $Z_{C_i}\subset X$ 只相交于 $C$ 和 $C'=C^*$ 都光滑的点 $(C,C')\in X$.
+\item 五个除子 $Z_{C_i}$ 在它们的每个交点处都横截.
+\item 确定 $X$ 的周环, 或至少确定 $A(X)$ 中包含所需相交的超曲面 $Z_{C_i}$ 的类 $\zeta$ 的一个子环的结构.
+\item 确定该环中的类 $\zeta$, 并求其五次幂 $\zeta^5\in A^5(X)$ 的度.
+\end{itemize}
+
+\paragraph{与五条一般二次曲线相切的完全二次曲线是光滑的.}
+先回顾, $X$ 在交换因子 $\mathbb P^5$ 及 $\mathbb P^{5*}$ 的操作下是对称的.
+
+先证明没有 (b) 型完全二次曲线 $(C,C')$ 属于与五条一般二次曲线相联系的除子的交. 为此先刻画对一个光滑二次曲线 $D$, 哪些 (b) 型点 $(C,C')$ 位于 $Z_D$. 这很直接: 若秩 $2$ 的二次曲线 $C=L\cup M$ 是与 $D$ 相切的光滑二次曲线的极限, 则 $C$ 和 $D$ 也必有一个相交重数至少为 $2$ 的交点. 因此, 或者 $L,M$ 之一是 $D$ 的切线, 或者点 $p=L\cap M$ 在 $D$ 上. (注意, 由对称性, (c) 型的点也有类似描述: 完全二次曲线 $(2L,p^*+q^*)$ 落在 $Z_D$ 上, 只可能因为 $L$ 与 $D$ 相切, 或因为 $p$ 或 $q$ 在 $D$ 上.)
+
+\origpage{303}
+现设 $(C,C')$ 是位于五条一般二次曲线 $C_i$ 所对应的除子 $Z_i=Z_{C_i}$ 的交中的 (b) 型完全二次曲线. 写作 $C=L\cup M$, 并令 $p=L\cap M$. 由于各 $C_i$ 都是一般的, 不会有三条通过同一点, 所以 $p$ 至多落在其中两条上. 分三种情况:\footnote{译注: 原印下三项将该完全二次曲线简写为 $(L\cup M,p)$; 依前文 (b) 型实际是 $(L\cup M,2p^*)$.}
+\begin{itemize}
+\item $p$ 不在任何 $C_i$ 上. 这是最直接的情形: 对偶曲线 $C_i^*$ 也是一般的, 没有三条通过同一点. 换言之, 平面中的任何直线至多与其中两条 $C_i$ 相切. 所以 $(L\cup M,2p^*)$ 至多在对应于四条 $C_i$ 的 $Z_{C_i}$ 中.
+\item $p$ 在其中两条上, 不妨设为 $C_1,C_2$. 因 $C_3,C_4,C_5$ 相对于 $C_1,C_2$ 一般, 与 $C_3,C_4,C_5$ 中两条相切的有限多条直线都不经过 $C_1\cap C_2$ 中的点. 因此 $L$ 和 $M$ 各至多与 $C_3,C_4,C_5$ 中的一条相切, 从而 $(L\cup M,2p^*)$ 仍至多在对应于四条 $C_i$ 的 $Z_{C_i}$ 中.
+\item $p$ 恰在一条曲线 $C_i$ 上, 不妨设为 $C_1$. 由于 $C_1$ 相对于 $C_2,C_3,C_4,C_5$ 是一般的, 与后四条中两条相切的直线的两两交点只有有限个, 且都不在 $C_1$ 上. 因此 $L$ 和 $M$ 不可能各与 $C_2,\ldots,C_5$ 中的两条相切. 所以 $(L\cup M,2p^*)$ 也至多在对应于四条 $C_i$ 的 $Z_{C_i}$ 中.
+\end{itemize}
+于是没有 (b) 型完全二次曲线落在所有 $Z_{C_i}$ 的交中. 由对称性, (c) 型同样没有.
+
+剩下须验证, 没有 (d) 型完全二次曲线 $(C,C')$ 落在交 $\bigcap_i Z_{C_i}$ 中. 同样先刻画一个循环 $Z=Z_D$ 与 (d) 型完全二次曲线的轨迹的交.
+
+把任一 (d) 型完全二次曲线写作 $(2M,2q^*)$, 其中 $q\in M$. 若 $(2M,2q^*)\in Z_D$, 则存在单参数族 $(C_t,C_t')\in Z_D$, 当 $t\ne0$ 时 $C_t$ 光滑且 $C_t'=C_t^*$, 而 $(C_0,C_0')=(2M,2q^*)$. 令 $p_t\in C_t\cap D$ 为 $C_t$ 与 $D$ 的切点, 令 $p=\lim_{t\to0}p_t\in M$. $C_t$ 在 $p_t$ 的切线 $\mathbb T_{p_t}C_t=\mathbb T_{p_t}D$ 的极限, 是 $D$ 在 $p$ 的切线 $L$, 所以 $L\in q^*$. 因此 $p,q$ 都在 $L$ 和 $M$ 上. 若 $p=q$, 特别地有 $q\in D$. 另一方面, 若 $p\ne q$, 则必有 $M=\overline{p,q}=L$, 因而 $M\in D^*$. 我们得出结论, 一个 (d) 型完全二次曲线 $(2M,2q^*)$ 要落在 $Z_D$ 中, 只可能是因为 $q\in D$ 或 $M\in D^*$.
+
+由此可见, 第一条件 $q\in C_i$ 至多对两条 $C_i$ 成立, 后一条件 $M\in C_i^*$ 也至多对两条成立. 因此不可能有 (d) 型完全二次曲线 $(2M,2q^*)$ 位于所有 $i=1,\ldots,5$ 所对应的 $Z_{C_i}$ 中.
+
+\paragraph{横截性.}
+要证明 $C_1,\ldots,C_5$ 一般时 $Z_{C_i}\subset X$ 横截相交, 需要描述各 $Z_{C_i}$ 在 $\bigcap_i Z_{C_i}$ 的点处的切空间. 刚刚已证明, 这样的点由光滑二次曲线表示, 而且无论
+\origpage{304}%
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.68\linewidth]{figures/ch08-fig-8-3.pdf}
+ \caption{与 $D$ 相切的两种 (d) 型完全二次曲线 $(2M,2q^*)$.}\label{fig:8.3}
+\end{figure}
+在 $\mathbb P^5$ 还是在完全二次曲线空间中, 参数化光滑二次曲线的开子概形都是同一个. 因此可以用 $\mathbb P^5$ 的几何来表述答案.
+
+\begin{srcitem}{引理}{8.5}{stmt:8.5}
+设 $D\subset\mathbb P^2$ 为光滑二次曲线, $Z_D^\circ\subset\mathbb P^5$ 为与 $D$ 相切的光滑平面二次曲线 $C$ 所成的簇.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item 若 $C$ 在 $p$ 处与 $D$ 简单相切, 在其余交点处均横截, 则 $Z_D^\circ$ 在 $[C]$ 处光滑.
+\item 此时 $Z_D^\circ$ 在 $[C]$ 的射影切空间 $\mathbb T_{[C]}Z_D^\circ$, 就是由包含点 $p$ 的二次曲线所成的超平面 $H_p\subset\mathbb P^5$.
+\end{enumerate}
+\end{srcitem}
+\begin{proof}
+先将 $D$ 与 $\mathbb P^1$ 等同, 考虑限制映射
+\[
+ H^0(\mathcal O_{\mathbb P^2}(2))\to H^0(\mathcal O_D(2))
+ =H^0(\mathcal O_{\mathbb P^1}(4)).
+\]
+该映射满射, 核是由表示 $D$ 的截面本身张成的一维子空间. 写成射影空间的记号, 限制诱导一个有理映射
+\[
+ \pi_D:\mathbb P^5=\mathbb PH^0(\mathcal O_{\mathbb P^2}(2))
+ \dashrightarrow\mathbb PH^0(\mathcal O_{\mathbb P^1}(4))=\mathbb P^4
+\]
+(就是从点 $D\in\mathbb P^5$ 到 $\mathbb P^4$ 的线性投影). 所以 $Z_D^\circ$ 在 $\mathbb P^5$ 中的闭包是以 $D\in\mathbb P^5$ 为顶点、以线性系 $|\mathcal O_{\mathbb P^1}(4)|$ 中的奇异除子所成的超曲面 $\mathcal D\subset\mathbb P^4$ 为底的锥. \sourceref{stmt:8.5}{引理~8.5}直接由下一结论得到.
+\end{proof}
+
+\begin{srcitem}{命题}{8.6}{stmt:8.6}
+令 $\mathbb P^d=\mathbb PH^0(\mathcal O_{\mathbb P^1}(d))$ 为 $\mathbb P^1$ 上次数 $d$ 的多项式的空间, $\mathcal D\subset\mathbb P^d$ 为判别式超曲面, 即有重根的多项式的轨迹. 若 $F\in\mathcal D$ 对应于恰有一个二重根 $p$ 及 $d-2$ 个单根的多项式, 则 $\mathcal D$ 在 $F$ 光滑, 切空间是所有在 $p$ 处为零的多项式所成的空间.
+\end{srcitem}
+\begin{proof}
+这一断言我们已经见过, 即\sourceref{stmt:7.21}{命题~7.21}的内容 (在\sourceref{sec:7.7.3}{\S~7.7.3}中作为拓扑的 Hurwitz 公式的推论给出). 再给一个局部坐标中的证明: 引入关联对应, 并在 $\mathbb P^d\times\mathbb P^1$ 的局部坐标 $(a,x)$ 中写出其方程. 关联对应 $\Psi$ 定义如下:
+\[
+ \Psi=\{(F,p)\in\mathbb P^d\times\mathbb P^1\mid\operatorname{ord}_p(F)\ge2\},
+\]
+\origpage{305}%
+具体地说, 方程由以下两个多项式给出:
+\[
+ R(a,x)=a_dx^d+a_{d-1}x^{d-1}+\cdots+a_1x+a_0
+\]
+及
+\[
+ S(a,x)=da_dx^{d-1}+(d-1)a_{d-1}x^{d-2}+\cdots+2a_2x+a_1.
+\]
+在满足 $a_1=a_0=x=0$ 的一般点 $(a,x)$ 处, $R$ 和 $S$ 的各偏导数均为零, 下列偏导数除外:
+\[
+ \begin{pmatrix}
+ \dfrac{\partial R}{\partial a_1}&\dfrac{\partial R}{\partial a_0}&
+  \dfrac{\partial R}{\partial x}\\[5pt]
+ \dfrac{\partial S}{\partial a_1}&\dfrac{\partial S}{\partial a_0}&
+  \dfrac{\partial S}{\partial x}
+ \end{pmatrix}
+ =
+ \begin{pmatrix}0&1&0\\1&0&2a_2\end{pmatrix}.
+\]
+前两列组成的 $2\times2$ 子式非零, 保证 $\Psi$ 在该点光滑. 由 $a_2\ne0$ 及特征不为 $2$ 可知, 投影 $\pi:\Psi\to\mathbb P^d$ 的微分 $d\pi:T_{(a,0)}\Psi\to T_a\mathbb P^d$ 单射, 像为满足 $da_0=0$ 的切超平面.\footnote{原印把投影的源写作 $\mathcal D$; 此处是带重根的关联簇 $\Psi$.} 投影是适当且拟有限的, 因为 $\Psi$ 是乘积中的闭子簇, 任一非零多项式只有有限个重根. 因而它是有限态射. 在恰有一个二重根且其余根均单的点, 纤维由单个点组成, 其切空间又由 $d\pi$ 的核给出, 因而纤维是既约点. 由 Nakayama 引理, $\mathcal O_{\mathbb P^d}\to\pi_*\mathcal O_\Psi$ 在该像点的某邻域内为满射. 所以 $\pi$ 在这里把 $\Psi$ 同构地映到其概形论像 $\mathcal D$, 后者光滑且有上述切空间.
+\end{proof}
+
+回到\sourceref{stmt:8.5}{引理~8.5}. 若二次曲线 $C\subset\mathbb P^2$ 在 $p$ 处与 $D$ 简单相切, 在其余交点处均横截, 则由\sourceref{stmt:8.6}{命题~8.6}, $\mathcal D$ 在 $\mathbb P^4$ 中的像点处光滑, 切空间为在 $p$ 处为零的多项式所成的空间. 因为 $Z_D$ 是以 $\mathcal D$ 为底的锥, 所以 $Z_D$ 在 $C$ 处光滑, 关于切空间的断言同样随之成立. \hfill$\square$
+
+为了应用\sourceref{stmt:8.5}{引理~8.5}, 还需要说明与五条一般二次曲线相切的二次曲线的几项性质.
+
+\begin{srcitem}{引理}{8.7}{stmt:8.7}
+设 $C_1,\ldots,C_5\subset\mathbb P^2$ 是一般二次曲线, $C\subset\mathbb P^2$ 是同这五条都相切的任一光滑二次曲线. 每条 $C_i$ 在一个点 $p_i$ 与 $C$ 简单相切, 在其余交点处均横截, 且各点 $p_i\in C$ 两两不同.
+\end{srcitem}
+\begin{proof}
+令 $U$ 为光滑二次曲线的集合, 考虑关联对应
+\[
+ \begin{aligned}
+ \Phi&=\{(C_1,\ldots,C_5;C)\in U^5\times U
+              \mid\text{每条 }C_i\text{ 均与 }C\text{ 相切}\}\\
+ &\subset\Phi'
+   =\{(C_1,\ldots,C_5;C)\in (\mathbb P^5)^5\times U
+              \mid\text{每条 }C_i\text{ 均与 }C\text{ 相切}\}.
+ \end{aligned}
+\]
+$\Phi$ 是 $\Phi'$ 的开子集. 固定一条光滑二次曲线 $C_0$, 利用 $\operatorname{PGL}_3$ 在光滑二次曲线的空间 $U$ 上传递地作用, 可从不可约簇 $\operatorname{PGL}_3\times(Z_{C_0})^5$ 满射到 $\Phi'$. 因而 $\Phi'$ 不可约; 其到五维 $U$ 的纤维 $(Z_C)^5$ 是二十维的, 故 $\Phi'$ 以及非空开集 $\Phi$ 都是二十五维的.
+
+\origpage{306}
+在 $\Phi$ 中当然有满足引理条件的点: 任取一条二次曲线 $C$, 再取与它相切的五条一般的二次曲线 $C_i$ 即可. 因此 $\Phi$ 中不满足引理条件的 $(C_1,\ldots,C_5;C)$ 形成一个真闭子集, 其维数至多为 $24$, 在向第一因子的投影下不可能占优于 $U^5$. 引理得证.
+\end{proof}
+
+为完成横截性的论证, 设 $[C]\in\bigcap_i Z_{C_i}$ 是二次曲线 $C\subset\mathbb P^2$ 所对应的点. 由\sourceref{stmt:8.7}{引理~8.7}, $C$ 与各 $C_i$ 的切点 $p_i$ 是 $C$ 上互不相同的点. 由于 $C$ 是过这五点的唯一二次曲线, 各 $Z_{C_i}$ 在 $[C]$ 的切空间的交
+\[
+ \bigcap_i\mathbb T_{[C]}Z_{C_i}=\bigcap_iH_{p_i}=\{[C]\}
+\]
+是零维的, 从而证得横截性.
+
+\subsection{完全二次曲线空间的周环}\label{sec:8.2.4}
+既已确认交 $\bigcap_i Z_{C_i}$ 的性质良好, 现在转而计算这个相交数. 先描述周群 $A(X)$ 中所需的子群.
+
+首先, 令 $\alpha,\beta\in A^1(X)$ 分别为 $\mathbb P^5$ 与 $\mathbb P^{5*}$ 上的超平面类拉回到 $X\subset\mathbb P^5\times\mathbb P^{5*}$ 后得到的类. 它们分别由除子
+\[
+ \begin{aligned}
+ A_p&=\{(C,C^*)\mid p\in C\},&& p\in\mathbb P^2,\\
+ B_L&=\{(C,C^*)\mid L\in C^*\},&& L\in\mathbb P^{2*}
+ \end{aligned}
+\]
+表示.
+
+再令 $\gamma,\varphi\in A^4(X)$ 分别为曲线 $\Gamma,\Phi$ 的类, 后两者分别由 $\mathbb P^5$ 与 $\mathbb P^{5*}$ 中的一般直线拉回到 $X$ 得到. 也就是说, 它们是满足下列条件的完全二次曲线 $(C,C^*)$ 的轨迹的类: 对前者, $C$ 包含平面中的四个一般点; 对后者, $C^*$ 包含四个点 $L_i\in\mathbb P^{2*}$ (即 $C$ 与 $\mathbb P^2$ 中四条直线相切).
+
+\begin{srcitem}{引理}{8.8}{stmt:8.8}
+$X$ 上的除子类群 $A^1(X)$ 的秩为 $2$, 在有理数域上由 $\alpha,\beta$ 生成. 它们与 $\gamma,\varphi$ 的相交数由下表给出:
+\[
+ \begin{array}{c@{\;}cc}
+     &\alpha&\beta\\[-2pt]
+ \gamma &\multicolumn{2}{c}{\smash{\left(\begin{array}{cc}1&2\\2&1\end{array}\right)}}\\
+ \varphi&&
+ \end{array}
+\]
+\end{srcitem}
+\begin{proof}
+先证明 $A^1(X)$ 的秩至多为 $2$. 由 $C,C^*$ 都光滑的各对 $(C,C^*)$ 组成的开子集 $U\subset X$, 同构于 $\mathbb P^5$ 中的一个超曲面的补集, 故其 Picard 群为挠群: $U$ 上的任一线丛都可扩张为 $\mathbb P^5$ 上的线丛, 这个扩张的某个幂可由支在补集 $\mathbb P^5\setminus U$ 上的除子表示.
+
+\origpage{307}
+因此, 若 $\mathcal L$ 是 $X$ 上的任一线丛, 则 $\mathcal L$ 的某个幂在 $U$ 上平凡, 所以可由支在补集 $X\setminus U$ 上的除子表示. 而 $U$ 在 $X$ 中的补集只有两个不可约分量, 即 (b) 型和 (c) 型完全二次曲线各自的轨迹的闭包 $D_2$ 和 $D_3$. 因此 $X$ 上任一除子类都是 $D_2,D_3$ 的类的有理线性组合, 从而 $X$ 的 Picard 群的秩至多为 $2$.
+
+因为经过一点对二次曲线是一个线性条件, 所以 $\deg(\alpha\gamma)=1$, 对偶地有 $\deg(\beta\varphi)=1$. 类似地, 一般的二次曲线束在直线 $L\subset\mathbb P^2$ 上截出一个度为 $2$ 的线束, 它有两个分支点. 因而 $\deg(\alpha\varphi)=2$, 再取对偶知 $\deg(\beta\gamma)=2$. 由于 $\alpha,\beta$ 与 $\gamma,\varphi$ 的交矩阵非奇异, 可知 $\alpha,\beta$ 生成 $\operatorname{Pic}(X)\otimes\mathbb Q$.
+\end{proof}
+
+事实上, $\alpha,\beta$ 也在 $\mathbb Z$ 上生成 $A^1(X)$, 这可由将 $X$ 实现为 $\mathbb P^5$ 的爆破看出.
+
+\paragraph{与 $C$ 相切的完全二次曲线的除子类.}
+由\sourceref{stmt:8.8}{引理~8.8}可写 $\zeta=p\alpha+q\beta\in A^1(X)\otimes\mathbb Q$, 其中 $p,q\in\mathbb Q$. 为计算 $p,q$, 利用除子 $Z$ 限制到开集 $U\subset X$ 后是六次超曲面的事实. 由此可知 $\deg(\zeta\gamma)=p+2q=6$. 交换两个射影因子, 除子 $Z_D$ 变为对偶平面中的 $Z_{D^*}$; 后者的同一计算给出 $\deg(\zeta\varphi)=q+2p=6$. 因而
+\[
+ \zeta=2\alpha+2\beta\in A^1(X)\otimes\mathbb Q .
+\]
+所以 $\deg(\zeta^5)=32\deg((\alpha+\beta)^5)$, 只须求 $i=0,\ldots,5$ 时类 $\alpha^{5-i}\beta^i\in A^5(X)$ 的度. 由对称性, 只考虑 $i=0,1,2$.
+
+首先, $X\subset\mathbb P^5\times\mathbb P^{5*}$ 向第一因子的投影在由满足 $\operatorname{rank}C\ge2$ 的各对 $(C,C')$ 组成的集合 $U_1$ 上是同构. (将光滑二次曲线 $C$ 映到其对偶的映射 $U\to\mathbb P^{5*}$ 实际上可以正则地延拓到 $U_1$, 将秩 $2$ 的二次曲线 $C=L\cup M$ 映到二重直线 $2p^*\in\mathbb P^{5*}$, 其中 $p=L\cap M$.) 因为经过三个给定一般点的所有二次曲线的秩都至少为 $2$, 所需的交只发生在 $U_1$ 中. 由于零维相交的度就是相交概形的度, 计算可以在 $\mathbb P^5$ 中进行, 不必在 $X$ 中进行. 为此使用 Bézout 定理:
+\begin{itemize}
+\item $i=0$: 经过一点对二次曲线是线性条件. 有唯一的二次曲线经过五个一般点, 而 $\mathbb P^5$ 中五个超平面的交的度为 $1$, 故 $\deg(\alpha^5)=1$.
+\item $i=1$: 与给定直线相切的二次曲线在 $\mathbb P^5$ 中形成一个二次超曲面. 经过四个一般点的二次曲线构成一个一维线性空间, 其中并非所有曲线都与一条一般直线相切. 因而 $\deg(\alpha^4\beta)=2$.
+\origpage{308}
+\item $i=2$: 类似地, 经过三个给定一般点且与一条一般直线相切的二次曲线, 在 $U_1\subset\mathbb P^5$ 中形成一条二次曲线. 这些二次曲线并不都与另一条给定的一般直线相切. (例如, 选定坐标后, 可把圆视为过无穷远直线上两点 $\pm\sqrt{-1}$ 的二次曲线. 自然有圆经过给定一点且与给定的一条直线相切, 却不与另一给定直线相切.) 因此 $\deg(\alpha^3\beta^2)$ 是一个平面与两个二次超曲面的零维交的度, 即 $4$.
+\end{itemize}
+于是
+\[
+ \begin{aligned}
+ \deg((\alpha+\beta)^5)
+ &=\binom50+2\binom51+4\binom52+4\binom53+2\binom54+\binom55\\
+ &=1+10+40+40+10+1\\
+ &=102,
+ \end{aligned}
+\]
+相应地,
+\[
+ \zeta^5=2^5\cdot102=3264.
+\]
+这就证明了:
+\begin{srcitem}{定理}{8.9}{stmt:8.9}
+与五条一般的平面二次曲线分别相切的光滑平面二次曲线恰有 $3264$ 条.
+\end{srcitem} 这回答了\sourceref{keyq:8.a}{导读问题 (a)}.
+
+当然, 要求同二次曲线相切只是任意选取的一个条件. 如习题 \sourceref{stmt:8.11}{8.11} 和 \sourceref{stmt:8.12}{8.12} 所示, 也可利用完全二次曲线空间来计数与任意次数的五条一般平面曲线相切的二次曲线. 甚至可以推广到要求与奇异曲线相切的情形, 见习题 \sourceref{stmt:8.14}{8.14}--\sourceref{stmt:8.16}{8.16}. \sourceref{bib:fulton-et-al-1983}{Fulton 等 [1983]} 中有一个普遍公式, 计算 $k$ 维簇族中与 $k$ 个给定簇都相切的成员的个数.
+
+\paragraph{完全二次曲线空间上的其他除子类.}
+也简述一下完全二次曲线空间 $X$ 上另外两个重要除子的类. 这两个除子是 (b) 型与 (c) 型完全二次曲线各自所成层的闭包 $E,G$. 如本章开头所述, 通过投影 $X\subset\mathbb P^5\times\mathbb P^{5*}\to\mathbb P^5$, 可以把 $X$ 实现为 $\mathbb P^5$ 沿二重直线的 Veronese 曲面 $S\subset\mathbb P^5$ 的爆破, 对偶地也可看作 $\mathbb P^{5*}$ 的一个爆破. 在这两种描述中, $G,E$ 分别是这两个爆破映射的例外除子.
+
+用确定 $Z_D$ 的类的方法, 也就是计算与曲线 $\Gamma,\Phi$ 的相交数, 可以描述 $E,G$ 的类 $\epsilon,\xi$. 对 $E$, 一个普通的平面二次曲线束恰有三个奇异成员, 所以 $\deg(\epsilon\gamma)=3$ (即 $E$ 在 $\mathbb P^5$ 中的像是三次超曲面). 而 $E$ 在 $\mathbb P^{5*}$ 中的像的余维是 $3$, 因而不与 $\mathbb P^{5*}$ 中的一般直线相交, 故 $\deg(\epsilon\varphi)=0$. 求解得\footnote{译注: 原印把两式中的 $\alpha,\beta$ 对调了. 由上文的配对矩阵, 若 $\epsilon=a\alpha+b\beta$, 则 $a+2b=3$, $2a+b=0$, 故 $a=-1,b=2$. 下一页的式子 $\beta=2\alpha-\xi$ 也印证此更正.}
+\[
+ \epsilon=2\beta-\alpha,\qquad\text{对偶地}\qquad \xi=2\alpha-\beta.
+\]
+
+\origpage{309}
+另一种论证是这样的: 在二次曲线空间 $\mathbb P^5$ 中, 与给定直线 $L\subset\mathbb P^2$ 相切的光滑二次曲线的轨迹的闭包 $B_L$ 是包含二重直线的 Veronese 曲面的二次超曲面. 它在 $S$ 上的重数必为 $1$ (因为 $\mathbb P^n$ 中二次超曲面的奇异轨迹包含于 $\mathbb P^n$ 的一个真线性子空间), 所以它的严格变换的类是 $\beta=2\alpha-\xi$, 从而得到上述关系.
+
+\section{完全二次超曲面}\label{sec:8.3}
+完全二次曲线空间的构造有一些优美的推广, 可用于 $\mathbb P^n$ 中的二次超曲面及更一般的双线性型或同态. \sourceref{bib:laksov-1987}{Laksov [1987]} 一文对此有很好的说明和许多参考文献. 此处简述其开端. 如往常一样, 我们限于特征 $0$ 的情形, 虽然只要基域特征不为 $2$, 以下描述也成立.
+
+正如二次曲线的情形, 用一个对称变换 $\varphi:V\to V^*$, 或等价地用 $\operatorname{Sym}^2 V^*$ 中的一个对称双线性型, 表示 $\mathbb P^n=\mathbb PV$ 中的一条二次超曲面. 把这个变换对应到一列对称变换
+\[
+ \varphi_i:\bigwedge^i V\to\bigwedge^i(V^*)=(\bigwedge^i V)^*,
+ \qquad i=1,\ldots,n.
+\]
+这里 $\bigwedge^i(V^*)=(\bigwedge^iV)^*$ 的等同是典范的, 例如见 \sourceref{bib:eisenbud-1995}{Eisenbud [1995, Section A2.3]}.
+
+视 $\varphi_i$ 为 $\operatorname{Sym}^2(\bigwedge^iV^*)$ 的一个元素. 定义 $\mathbb P^n$ 中的\emph{完全二次超曲面所成的簇} $\Phi$ 为光滑二次超曲面的集合在映射 $\varphi\mapsto(\varphi_1,\ldots,\varphi_n)$ 下的像在
+\[
+ \prod_{i=1}^n\mathbb P\bigl(\operatorname{Sym}^2(\bigwedge^iV^*)\bigr)
+\]
+中的闭包.
+
+与 $\varphi_i$ 对应的二次超曲面所在的空间 $\mathbb P(\bigwedge^iV)$, 是 $\mathbb P^n$ 中 $(i-1)$ 维线性子空间的 Grassmann 簇 $G_i=\mathbb G(i-1,n)$ 的 Plücker 嵌入的环境空间.\footnote{原印的环境空间作 $\mathbb P(\bigwedge^iV^*)$; 对偶只出现在二次型所在的系数空间, 不在它的定义域.}
+事实上, 一个 $(i-1)$ 维线性子空间 $\Lambda\subset\mathbb P^n$ 与 $Q$ 相切, 当且仅当点 $[\Lambda]\in G_i$ 属于这个二次超曲面.
+
+由定义可见, $\Phi$ 有一个开集 $U$, 同构于 $\mathbb P^n$ 上二次型的射影空间中相应的光滑二次超曲面开集. 同完全二次曲线的情形一样, 对不在 $U$ 中的点也有一个优美的描述.
+
+首先令 $\mathbb P^n=\mathbb PV$, 并取 $V$ 中一条任意长度 $r$、维数集为 $k=\{k_1<\cdots<k_r\}$ 的子空间旗 $\mathcal V$:
+\[
+ 0\subset V_{k_1}\subset V_{k_2}\subset\cdots\subset V_{k_r}\subset V.
+\]
+现考虑由对 $(\mathcal V,Q)$ 组成的簇 $F_k$, 其中 $\mathcal V$ 是如上的旗, $Q=(Q_1,\ldots,Q_{r+1})$, 而每个 $Q_i$ 是射影空间 $\mathbb P(V_{k_i}/V_{k_{i-1}})$ 中的光滑二次超曲面, 其中 $V_{k_0}=0$, $V_{k_{r+1}}=V$. 这给出在旗 $\mathcal V$ 所成的簇上若干射影丛的乘积的一个开子集. 于是有:
+
+\origpage{310}
+\begin{srcitem}{命题}{8.10}{stmt:8.10}
+$\Phi$ 有一个分层, 各层是簇 $F_k$, 其中 $k$ 取遍严格递增序列 $0<k_1<\cdots<k_r<n+1$.\footnote{原印最后一个上界写成旗的长度 $r$, 应为 $\dim V=n+1$.}
+\end{srcitem}
+
+还可描述光滑二次超曲面族 $q_t\in U=F_\varnothing$ 趋于秩为 $n+1-k$ 的二次超曲面 $q_0$ 时的极限. 例如
+\[
+ \varphi_t=\begin{pmatrix}tI_k&0\\0&I_{n+1-k}\end{pmatrix}.
+\]
+极限位于层 $F_{\{k\}}$, 在这一层中, 旗只有一个中间子空间 $0\subset V_k\subset V$. $k$ 维子空间 $V_k$ 是 $\varphi_0$ 的核. $\mathbb P(V/V_k)$ 上的二次超曲面 $Q_2$ 是由 $Q_0$ 在商空间中诱导的二次超曲面, 而 $Q_1$ 是 $\mathbb PV_k$ 上与极限
+\[
+ \lim_{t\to0}\frac{\varphi_t|_{V_k}}{t}
+\]
+相对应的二次超曲面.
+
+一般地, 层 $F_k$ 包含于 $F_l$ 的闭包, 当且仅当 $l\subset k$. 利用上述例子, 可归纳地确定各层的特化关系.
+
+\section{曲线的参数空间}\label{sec:8.4}
+本章至此研究的是光滑二次曲线的参数空间的紧化. 最直接的紧化也许是 $\mathbb P^5$, 可以将其视为 $\mathbb P^2$ 中纯维数为 $1$、度为 $2$ (因而算术亏格为 $0$) 的全部子概形所成的空间. 我们已经说明, 在处理与相切有关的问题时, 用完全二次曲线所作的紧化更有用. 这里用到了光滑二次曲线的对偶仍是光滑二次曲线这一事实. 如果问题涉及的是 $\mathbb P^3$ 中的扭三次曲线, 而不是 $\mathbb P^2$ 中的二次曲线, 情况就会不同. 例如, 可以问有多少条扭三次曲线与 $12$ 条直线都相交, 或与 $12$ 个平面都相切, 或像一个经典例子那样, 与 $12$ 个二次超曲面都相切. 这时甚至一开始如何构造参数空间及其紧化, 也不再明显.
+
+本节讨论为一般曲线构造参数空间的两种普遍方法: 曲线的 Hilbert 概形, 以及稳定映射的 Kontsevich 空间. (在一些特殊情形还可用别的方法. 例如, 关于扭三次曲线的情况可见 \sourceref{bib:cavazzani-2016}{Cavazzani [2016]}.) 正如我们将看到的, Hilbert 概形与 Kontsevich 空间各有利弊.
+
+\subsection{Hilbert 概形}\label{sec:8.4.1}
+回顾\sourceref{sec:6.3}{\S~6.3}, Hilbert 概形 $\mathcal H_P(\mathbb P^n)$ 是 $\mathbb P^n$ 中 Hilbert 多项式为 $P$ 的子概形的参数空间. 对于曲线 (一维子概形),
+\origpage{311}%
+这意味着取所有度和算术亏格固定的子概形. 先描述参数化 $\mathbb P^2$、$\mathbb P^3$ 中二次及三次曲线的 Hilbert 概形; 到讨论 Kontsevich 空间时, 再用同样的例子作对比.
+
+\paragraph{$\mathbb P^2$ 中二次及三次曲线的 Hilbert 概形.}
+如前所见, 这两个概形就是与 $\mathbb P^2$ 上的二次、三次齐次多项式的向量空间对应的射影空间 $\mathbb P^5$ 与 $\mathbb P^9$, 分别参数化 $\mathbb P^2$ 中 Hilbert 多项式为 $2m+1$ 及 $3m$ 的子概形.
+
+\paragraph{$\mathbb P^3$ 中平面二次曲线的 Hilbert 概形.}
+下一章会更详细地讨论这个空间 (尤其将证明此处所有断言). 简言之, $\mathbb P^3$ 中 Hilbert 多项式为 $2m+1$ 的任意子概形必是一个平面与一个二次曲面的完全交叉, 其中的平面自然是唯一的. 因此 Hilbert 概形有一个到对偶射影空间 $\mathbb P^{3*}$ 的映射; 点 $H\in\mathbb P^{3*}$ 上的纤维就是 $H\cong\mathbb P^2$ 中二次曲线的 $\mathbb P^5$. (正是这个 $\mathbb P^5$ 丛结构使我们能算出它的周环. 我们将用这一信息解决 $\mathbb P^3$ 中与给定八条一般直线都相交的二次曲线的计数问题.) 总之, $\mathbb P^3$ 中平面二次曲线的 Hilbert 概形不可约、光滑且为八维.
+
+\paragraph{扭三次曲线的 Hilbert 概形.}
+考察参数化 $\mathbb P^3$ 中扭三次曲线的 Hilbert 概形 (即参数化 $\mathbb P^3$ 中 Hilbert 多项式为 $3m+1$ 的子概形) 时, 开始看到一般 Hilbert 概形可能遇到的一些反常现象. 它有一个十二维分量, 一般点对应于一条扭三次曲线. 但它还有第二个分量, 一般点对应于一条平面三次曲线 $C\subset\mathbb P^2\subset\mathbb P^3$ 与一点 $p\in\mathbb P^3$ 的并. 而且, 第二个分量十五维 (选平面有三个自由度, 选平面里的三次曲线还有九个, 选点再给三个). 两分量交于一个十一维子概形, 其点对应于具有位于奇点的嵌入点的奇异平面三次曲线 $C$, 而该嵌入点不包含在 $C$ 所张成的平面中 (见 \sourceref{bib:piene-and-schlessinger-1985}{Piene 与 Schlessinger [1985]}).
+
+\subsection{Hilbert 概形的优缺点}\label{sec:8.4.2}
+从某些角度看, Hilbert 概形是通常可用于射影概形的最自然的参数空间. 它有若干优点: 如\sourceref{sec:6.3}{\S~6.3}所示, 它表出一个易于理解的函子. 它的切空间有一个有用的上同调描述, 进一步还有一套形变理论, 有时可以用来描述它的局部结构. \sourceref{bib:hartshorne-1966}{Hartshorne [1966]} 在特征 $0$ 中证明,
+\origpage{312}%
+\sourceref{bib:pardue-1996}{Pardue [1996]} 在正特征中也证明了它连通 (另一个证明见 \sourceref{bib:peeva-and-stillman-2005}{Peeva 与 Stillman [2005]}). \sourceref{bib:reeves-1995}{Reeves [1995]} 证明, 其不可约分量的关联图的半径至多为所参数化的簇的维数加一. 当然, 给定 Hilbert 概形的一点, 就有环 $\Bbbk[x_0,\ldots,x_n]$ 中相应的齐次理想及其自由分解所提供的全部丰富结构.
+
+不过, 作为光滑曲线空间的紧化, Hilbert 概形也有一些缺点, 有时很难使用:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item \emph{它有额外的分量, 且常常彼此不同维.} 上述扭三次曲线的例子已出现这一现象. 当然可只取光滑曲线的轨迹在 Hilbert 概形中的闭包 $\mathcal H^\circ$, 但会丧失某些好性质, 如切空间的描述. (所以, 尽管描述 $\mathcal H$ 的奇异轨迹相对容易, 一般却不知怎样描述 $\mathcal H^\circ$ 与其他分量相交处的奇异轨迹. 对扭三次曲线, 直到 \sourceref{bib:piene-and-schlessinger-1985}{Piene 与 Schlessinger [1985]} 才知道 $\mathcal H^\circ$ 是光滑的.)
+
+事实上, 对更高次数的曲线, 我们不知道有多少这样的额外分量, 也不知道它们的维数. 当 $r\ge3$ 且 $d$ 很大时, $\mathbb P^r$ 中度为 $d$ 的零维子概形的 Hilbert 概形已有数目未知、维数未知的额外分量, 而这使得曲线的 Hilbert 概形有更多的额外分量.
+\item \emph{光滑曲线的轨迹的闭包中究竟有哪些点, 目前并不清楚.} 若决定只处理光滑曲线的轨迹的闭包 $\mathcal H^\circ$, 而不处理整个 Hilbert 概形 (似乎非这样做不可), 就会面临另一个问题: 除了少数特殊情形, 不能判断 Hilbert 概形的一个给定点是否属于该闭包. 也就是说, 不一定知道如何判断一个给定的一维奇异概形 $C\subset\mathbb P^r$ 是否可光滑化.
+\item \emph{它有许多奇异点.} 在一个明确的意义下, Hilbert 概形的奇异性可任意坏. \sourceref{bib:vakil-2006b}{Vakil [2006b]} 已证明, 任一仿射局部 $\Bbbk$-代数的完备化 (允许添上一些变量) 都会作为某个曲线 Hilbert 概形上的局部环的完备化出现.
+\end{enumerate}
+
+\subsection{Kontsevich 空间}\label{sec:8.4.3}
+对于一个簇中的曲线, Kontsevich 空间提供另一种紧化. \sourceref{bib:fulton-and-pandharipande-1997}{Fulton 与 Pandharipande [1997]} 对这个对象有严谨的论述. 在这里仅给出非正式的介绍, 略述它的一些性质并说明用法, 希望能使感兴趣的读者对它有所了解.
+
+\origpage{313}
+Kontsevich 空间 $\overline M_{g,0}(\mathbb P^r,d)$ 参数化到 $\mathbb P^r$ 的次数 $d$、亏格 $g$ 的\emph{稳定映射}. 它们是态射
+\[
+ f:C\longrightarrow\mathbb P^r,
+\]
+其中 $C$ 是算术亏格为 $g$ 且奇异点只有结点的连通曲线, $C$ 的基本类的像 $f_*[C]$ 在 $A_1(\mathbb P^r)$ 中等于直线类的 $d$ 倍. 还有一个附加条件: 映射 $f$ 的自同构群有限, 即满足 $f\circ\varphi=f$ 的曲线 $C$ 的自同构 $\varphi$ 只有有限个. (若 $f$ 是有限映射, 则自动满足最后一条条件. 这一条件只对在 $C$ 的某个不可约分量上为常值的映射有实际作用, 它意味着每一个使 $f$ 为常值的光滑有理分量 $C_0$ 都必须与 $C$ 的其余部分至少相交于三点.)%
+\footnote{译注: 在一般亏格中, 稳定性以自同构群有限为准. 例如被压缩的光滑亏格一分量至少需有一个特殊点, 而有理归一化上的结点原像也须计入特殊点.}
+若存在同构 $\alpha:C\to C'$ 使 $f'\circ\alpha=f$, 则称两个这样的映射 $f:C\to\mathbb P^r$ 与 $f':C'\to\mathbb P^r$ 相同. 稳定映射族有类似定义, 而 Kontsevich 空间 $\overline M_{g,0}(\mathbb P^r,d)$ 是稳定映射族函子的一个粗模空间. 注意, 这里对源的自同构取商, 但不对目标的自同构取商. 所以 $\overline M_{g,0}(\mathbb P^r,d)$ 与 Hilbert 概形 $\mathcal H_{dm-g+1}(\mathbb P^r)$ 有一个共同开子集, 参数化 $\mathbb P^r$ 中度为 $d$、亏格为 $g$ 的光滑曲线 $C$.
+
+有若干自然变体. 例如, $\overline M_{g,n}(\mathbb P^r,d)$ 参数化映射 $f:C\to\mathbb P^r$, 其中 $C$ 是带有 $n$ 个两两不同的标记光滑点 $p_1,\ldots,p_n\in C$ 的结点曲线. (此时 $f$ 的自同构是固定各 $p_i$ 且与 $f$ 交换的 $C$ 的自同构. 因此稳定性条件是, 每个使 $f$ 为常值的光滑有理分量 $C_0$ 必须至少有三个特殊点, 包括标记点及与 $C$ 的其余部分的交点.) 更一般地, 设 $X$ 是任意射影簇, $\beta\in\operatorname{Num}_1(X)$ 是数值等价类, 则有空间 $\overline M_{g,n}(X,\beta)$, 参数化满足基本类的前推 $f_*[C]=\beta$ 的映射 $f:C\to X$; 这里 $C$ 仍是结点曲线, $f$ 的自同构群仍有限.
+
+一个值得注意的事实是 Kontsevich 空间紧合. 换言之, 若 $\mathcal C\subset\mathcal D\times\mathbb P^r$ 是由光滑一维基空间 $\mathcal D$ 参数化的 $\mathbb P^r$ 的子概形的平坦族, 且 $t\ne0$ 时 $C_t$ 为光滑曲线, 则不论 $C_0$ 有何种奇异点, 诸包含映射 $\iota_t:C_t\hookrightarrow\mathbb P^r$ 在粗模空间中有唯一的极限点, 对应于某个稳定映射 $f:\widetilde C_0\to\mathbb P^r$. 若要得到稳定映射族本身的延拓, 可能须先作有限基变换.\footnote{原印将粗模空间中极限点的唯一性与映射族的延拓合在一句. 后者是稳定约化问题, 可需有限基变换.} 注意, 这个极限稳定映射 $f:\widetilde C_0\to\mathbb P^r$ 依赖于整个族, 而不仅依赖于概形 $C_0$. 实践中这意味着, Kontsevich 空间在局部常是 Hilbert 概形沿比结点更坏的奇异曲线的轨迹作爆破所得. (这并不是说一般都有从 Kontsevich 空间到 Hilbert 概形的正则映射. 如下列例子所见, 反过来极限稳定映射 $f:\widetilde C_0\to\mathbb P^r$ 也未必决定平坦极限 $C_0$.) 下面看这些现象在上面与 Hilbert 概形有关的四个相对简单的例子中如何发生.
+
+\origpage{314}
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.78\linewidth]{figures/ch08-fig-8-4.pdf}
+ \caption{像为一条直线的二次稳定映射.}\label{fig:8.4}
+\end{figure}
+
+\paragraph{平面二次曲线.}
+Kontsevich 空间很有用的一个迹象是, 对于 $\overline M_0(\mathbb P^2,2)$ (也就是平面二次曲线) 的情形, Kontsevich 空间实际上等于完全二次曲线的空间.
+
+首先, 若 $C\subset\mathbb P^2$ 是秩 $2$ 或 $3$ 的二次曲线 (即不是二重直线), 则包含映射 $\iota:C\hookrightarrow\mathbb P^2$ 是稳定映射. 因而这样的二次曲线在 $\mathbb P^5$ 中所成的开集 $W$, 同样是 Kontsevich 空间 $\overline M_0(\mathbb P^2,2)$ 的开子集.
+
+但若单参数二次曲线族 $\mathcal C\subset\mathcal D\times\mathbb P^2$ 特化为二重直线 $C_0=2L$, 则极限稳定映射是一个有限二次映射 $f:C\to L$, 其中 $C$ 同构于 $\mathbb P^1$, 或同构于两个交于一点的 $\mathbb P^1$ 的并. 这类映射由它的分支除子 $B\subset L$ 刻画, 不计源曲线的自同构; $B$ 是次数 $2$ 的除子. (若 $B$ 由两个不同点组成, 则 $C\cong\mathbb P^1$; 若对某个 $p\in L$ 有 $B=2p$, 则 $C$ 可约.) 因此给出极限稳定映射的数据, 就等价于指明极限对偶曲线.
+
+这提示了一条确实成立的结论: Kontsevich 空间 $\overline M_0(\mathbb P^2,2)$ 与 Hilbert 概形 $\mathcal H_{2m+1}(\mathbb P^2)=\mathbb P^5$ 的共同开子集 $W$ 上的等同延拓为正则态射, 并给出 $\overline M_0(\mathbb P^2,2)$ 与完全二次曲线的空间 $X$ 的双正则同构, 与投影 $X\to\mathbb P^5$ 交换:
+\[
+ \begin{tikzcd}[column sep=2.7em,row sep=1.9em]
+ \overline M_0(\mathbb P^2,2)\arrow[rr,"\cong"]\arrow[dr]&&X\arrow[dl]\\
+ &\mathcal H_{2m+1}(\mathbb P^2)=\mathbb P^5 .
+ \end{tikzcd}
+\]
+不在此验证这些断言; 根据\sourceref{sec:8.2.1}{\S~8.2.1}对二次曲线及其对偶的极限的分析, 不难证明它们.
+
+\origpage{315}
+\paragraph{$\mathbb P^3$ 中的平面二次曲线.}
+与此相反, 空间二次曲线的 Hilbert 概形与 Kontsevich 空间 $\overline M_0(\mathbb P^3,2)$ 之间的两个方向都没有自然的正则映射. 当然, 二者有共同的开集 $U$: 其中的点对应于嵌入 $\mathbb P^3$ 的度为 $2$ 的既约连通曲线; 这样的曲线要么是一个平面中的光滑二次曲线, 要么是两条共面直线之并. 为看出在此开集上的等同不向任何一个方向延拓为正则映射, 先注意和前面一样, 若 $\mathcal C\subset\mathcal D\times\mathbb P^3$ 是特化到二重直线 $C_0$ 的二次曲线族, 则极限稳定映射是有限的二次覆叠 $f:C\to L$, 而这一覆叠并不由概形 $C_t\subset\mathbb P^3$ 的平坦极限 $C_0$ 决定. 因此 $U$ 上的恒等映射不能延拓为从 Hilbert 概形到 Kontsevich 空间的正则映射. 另一方面, 概形 $C_0$ 包含在唯一包含各曲线 $C_t$ 的平面的极限平面中. 又由于 $C_0$ 的度是 $2$, 包含它的平面唯一. 但这个平面不由映射 $f$ 的数据决定. 因此 $U$ 上的恒等映射也不能延拓为从 Kontsevich 空间到 Hilbert 概形的正则映射.
+
+Hilbert 概形与 Kontsevich 空间的双有理等价, 属于高维双有理几何中经常出现的一类. 从 Hilbert 概形 $\mathcal H$ 出发先沿二重直线的轨迹爆破, 再沿例外除子的另一条直纹方向收缩, 便得到 Kontsevich 空间. (沿二重直线轨迹爆破 $\mathcal H$, 同构于沿二次覆叠到直线上的稳定映射所成的轨迹爆破 $\overline M_0(\mathbb P^3,2)$. 两者都可描述为各对 $(H;(C,C^*))$ 所成的空间, 其中 $H\subset\mathbb P^3$ 为平面, $(C,C^*)$ 为 $H\cong\mathbb P^2$ 内的完全二次曲线.) 此处 Hilbert 概形与 Kontsevich 空间的双有理同构, 是高维双有理几何中所谓\emph{翻转}的一例.
+
+\paragraph{平面三次曲线.}
+这时确有一个从 Kontsevich 空间 $\overline M_1(\mathbb P^2,3)$ 到 Hilbert 概形 $\mathcal H_{3m}(\mathbb P^2)\cong\mathbb P^9$ 的正则映射, 它有一些有趣的性质: 与平面二次曲线的例子类似, 它沿三重直线的轨迹作爆破, 也沿由一条二重直线和一条直线组成的三次曲线的轨迹作爆破. 不过, 它还沿有尖点的三次曲线的轨迹, 及由二次曲线和一条切线组成的三次曲线的轨迹作爆破, 这就更微妙了. 例如, 沿有尖点的三次曲线的轨迹作爆破, 既可用三次以光滑中心作的爆破实现, 也可用一次沿支在此轨迹上的非既约概形的爆破实现.
+
+这里要说明的其实是, Kontsevich 空间 $\overline M_{1,0}(\mathbb P^2,3)$ 不可约性不成立, 事实上它甚至不是九维的! 例如取映射 $f:C\to\mathbb P^2$, 其中 $C$ 由椭圆曲线 $E$ 与一个 $\mathbb P^1$ 组成, $f$ 将 $\mathbb P^1$ 映为平面结点三次曲线 $C_0$, 将 $E$ 映为 $C_0$ 的一个光滑点. 这类稳定映射形成一个十维族; 事实上, 它们构成 $\overline M_1(\mathbb P^2,3)$ 的第二个不可约分量的一个开子集, 如\sourceref{fig:8.5}{图~8.5}所示.
+
+\origpage{316}
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.57\linewidth]{figures/ch08-fig-8-5.pdf}
+ \caption{$\overline M_{1,0}(\mathbb P^2,3)$ 的十维分量中的典型点.}\label{fig:8.5}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.58\linewidth]{figures/ch08-fig-8-6.pdf}
+ \caption{$\overline M_{1,0}(\mathbb P^2,3)$ 的第三个分量的一般成员.}\label{fig:8.6}
+\end{figure}
+
+还有第三个分量, 它的一般成员画在\sourceref{fig:8.6}{图~8.6}中.
+
+\paragraph{扭三次曲线.}
+这里情形正好相反. 如前所见, Hilbert 概形 $\mathcal H=\mathcal H_{3m+1}$ 除真正扭三次曲线的轨迹的闭包 $\mathcal H_0$ 外, 还有第二个不可约分量. 这一分量给使用带来了困难. 例如, 不易看出 $\mathcal H_0$ 光滑, 因为我们不能简单地描述它的切空间; 细节见 \sourceref{bib:piene-and-schlessinger-1985}{Piene 与 Schlessinger [1985]}. 与此相反, Kontsevich 空间不可约, 且只有相对温和的 (有限商) 奇异性.
+
+\subsection{Kontsevich 空间的优缺点}\label{sec:8.4.4}
+和 Hilbert 概形一样, 运用 Kontsevich 空间时也有困难:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item \emph{它有额外的分量.} 它们的产生方式与 Hilbert 概形中的额外分量完全不同, 但确实存在. Kontsevich 空间 $\overline M_g(\mathbb P^r,d)$ 的额外分量的一个典型例子由这样的映射 $f:C\to\mathbb P^r$ 组成: $C$ 是有理曲线 $C_0\cong\mathbb P^1$ 与任意亏格 $g$ 的曲线 $C_1$ 的并, $C_1$ 与 $C_0$ 交于一点, $f$ 将 $C_0$ 映到 $\mathbb P^r$ 中一条度为 $d$ 的有理曲线, 并且在 $C_1$ 上为常值. 若 $C_1$ 本身不允许到 $\mathbb P^r$ 的次数 $d$ 的非退化映射, 则整个映射不可光滑化.
+
+\origpage{317}
+所以, 不用 Hilbert 概形而用 Kontsevich 空间并不能解决这个问题, 但它给出了一个时常有用的替代办法. 有些情形 Kontsevich 空间有额外分量而 Hilbert 概形没有, 例如上面描述的平面三次曲线; 也有正好相反的情形, 例如扭三次曲线.
+\item \emph{光滑曲线的轨迹的闭包中究竟有哪些点, 目前并不清楚.} 不幸的是, 对 Kontsevich 空间而言, 这仍是个问题. 即使是参数化平面曲线的空间 $\overline M_g(\mathbb P^2,d)$, 也会遇到这一点. 原本或许希望, 与把参数化既约不可约、度为 $d$、几何亏格为 $g$ 的平面曲线的 Severi 簇直接在所有度 $d$ 的平面曲线的空间 $\mathbb P^N$ 中取闭包相比, Kontsevich 空间能给出更好的紧化. 但我们不知道哪些稳定映射可光滑化, 这对使用该空间是个实在的障碍.
+\item \emph{它有些点对应于高度奇异的概形, 这些点本身也往往是 $\overline M_g(\mathbb P^r,d)$ 的高度奇异点.} 这一点同样成立, 但至少在某种程度上, Kontsevich 空间可以说比 Hilbert 概形好处理: 即使稳定映射 $f:C\to\mathbb P^r$ 的像 $f(C)$ 高度奇异, 源曲线最坏也只有结点, 因而映射的形变理论相对可控.
+\end{enumerate}
+
+最后提到 Kontsevich 空间的另一个好处: 常常不必改变空间, 就可处理相切条件并排除边界上的超额相交.\footnote{原印作无条件的断言. 这里的逆像判据便于作一般位置和维数估计, 但并非对任意目标与任意给定相切条件都自动排除过量相交.} 理由很简单. 若 $X\subset\mathbb P^r$ 为光滑超曲面, 则与 $X$ 相切的嵌入曲线的轨迹在 $\overline M_g(\mathbb P^r,d)$ 中的闭包 $Z_X$, 包含于满足原像 $f^{-1}(X)$ 非既约或有正维数的映射 $f:C\to\mathbb P^r$ 的轨迹. 例如, $\overline M_g(\mathbb P^2,d)$ 中与一条多重曲线相对应的点, 即一个到其像为多对一的映射 $f:C\to\mathbb P^2$, 并不必然在 $Z_X$ 内.
+
+\section{Kontsevich 空间的应用: 有理平面曲线}\label{sec:8.5}
+Kontsevich 空间确实性质良好的一个情形是 $g=0$. 此时 $\overline M_0(\mathbb P^r,d)$ 不可约, 没有额外分量; 而且它的奇异点最坏也是有限商奇异点 (事实上, 它是一个光滑 Deligne--Mumford 叠的粗模空间). 用 Kontsevich 空间求解射影空间中有理曲线的计数问题, 效果极好. 本章将以一个这样的例子收尾. 具体来说, 要回答\sourceref{keyq:8.b}{第二个导读问题}, 以及更一般的问题: $\mathbb P^2$ 中有多少条度为 $d$ 的有理曲线 $C$ 经过平面中的 $3d-1$ 个一般点?
+
+\origpage{318}
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.98\linewidth]{figures/ch08-fig-8-7.pdf}
+ \caption{将 $C_1$ 收缩的一族映射.}\label{fig:8.7}
+\end{figure}
+由于我们还没有严格定义 Kontsevich 空间, 以下分析很不完整. \sourceref{bib:fulton-and-pandharipande-1997}{Fulton 与 Pandharipande [1997]} 一文提供了补全论证所需的背景.
+
+在计算之前, 先看为什么预期答案有限. 从 $\mathbb P^1$ 到 $\mathbb P^2$ 的次数为 $d$ 的映射, 由无公共零点的三个 $d$ 次齐次多项式 $(F,G,H)$ 给出. 如将同时乘一个非零标量的三元组暂时视为不同, 则参数空间 $U$ 的维数为 $3d+3$. 在映射到其像为双有理的稠密开集上, 同一条度为 $d$ 的有理曲线的各组参数化, 相差一个共同的非零标量及一个 $\mathbb P^1$ 的自同构. 故一般纤维四维, 有理曲线的参数空间维数为 $3d-1$.\footnote{原印同时使用射影三元组的方括号和未模去共同标量的维数, 且未限定它所述的纤维是双有理参数化的纤维. 若计入所有映射, 则可用前推循环 $f_*[\mathbb P^1]$ (而非既约像) 保持次数为 $d$.} 特别地, 没有度为 $d$ 的有理曲线经过 $3d$ 个一般点. 经过 $3d-1$ 个一般点的有理曲线预计只有有限条; 用 $N(d)$ 记其数目.
+
+在四标记稳定映射的空间 $M_d:=\overline M_{0,4}(\mathbb P^2,d)$ 上进行计算. 忘掉映射而保留四个标记, 再收缩不稳定分量, 给出态射
+\[
+ \mathrm{st}:M_d\longrightarrow\overline M_{0,4}\cong\mathbb P^1.
+\]
+记这个交比为 $\varphi$. 若源曲线为不可约的 $\mathbb P^1$, 关于仿射坐标 $z$ 有
+\[
+ \varphi=\frac{(z_1-z_2)(z_3-z_4)}{(z_1-z_3)(z_2-z_4)},\qquad z_i=z(p_i).
+\]
+忘掉映射后所得的四标记稳定曲线有三个边界点, 对应以下三个分割:
+\[
+ \begin{array}{c|ccc}
+ \text{分割}&12\mid34&13\mid24&14\mid23\\
+ \hline
+ \varphi&0&\infty&1 .
+ \end{array}
+\]
+例如, 若两个源分量各带两个标记, 其中一分量带 $p_1,p_2$, 则 $\varphi=0$. 也可用平滑族里收缩一个源分量的画法理解交比的极限 (见\sourceref{fig:8.7}{图~8.7}). 若四标记稳定化所得的曲线光滑, 交比不等于这三个值.\footnote{原印用标记“重合”描述边界. 在稳定映射本身, 标记始终彼此不同并且光滑; 边界值由忘掉映射后的四标记稳定化确定.}
+
+\origpage{319}
+以下设 $d\ge2$. 现在引入一条曲线 $B\subset M_d$, 在其上进行计算. 固定一点 $p\in\mathbb P^2$ 及两条过 $p$ 的直线 $L,M$. 再固定两个一般点 $q,r\in\mathbb P^2$ 及由 $3d-4$ 个一般点组成的集合 $\Gamma\subset\mathbb P^2$. 考虑轨迹
+\[
+ B=\left\{f:(C;p_1,p_2,p_3,p_4)\to\mathbb P^2\ \middle|\
+ \begin{array}{l}
+ f(p_1)=q,\ f(p_2)=r,\\
+ f(p_3)\in L,\ f(p_4)\in M,\\
+ \Gamma\subset f(C)
+ \end{array}\right\}\subset M_d.
+\]
+如前所述, $\mathbb P^2$ 中度 $d$ 的有理曲线空间的维数是 $3d-1$, 这里要求我们族中的曲线经过 $3d-2$ 个点 (点 $q,r$ 与 $\Gamma$ 的 $3d-4$ 个点), 故 $B$ 是一条曲线.
+
+先确定 $B$ 中映射的像与源可能有哪些分量. 若其既约像为 $D_1\cup\cdots\cup D_k$, 其中 $\deg D_i=d_i$, 则 $\sum_i d_i\le d$, 而 $D_i$ 至多包含 $\Gamma\cup\{q,r\}$ 中的 $3d_i-1$ 个点. 因此
+\[
+ 3d-2\le\sum_{i=1}^k(3d_i-1)\le3d-k.
+\]
+这不仅说明 $k\le2$, 还说明 $\sum_i d_i=d$: 若 $\sum_i d_i\le d-1$, 则右边至多为 $3d-4$. 所以每个像分量来自唯一的正度源分量, 且该分量到其像为双有理.\footnote{原印的不等式方向有误, 并把像的分量直接等同于带标记的源分量. 正文先确定正度分量, 再处理允许携带标记的压缩分量.}
+
+为计算有几个正度分量, 可忘掉标记并稳定化; 但用于取交比的仍是原来的带标记映射. 在一个亏格零曲线上, 一棵与其余曲线只接在一个结点的压缩子树至少须携带两个标记; 若它连接两个正度分量, 则至少须携带一个标记. 否则这棵子树必有一个压缩分量的特殊点不足三个.
+
+若有两个正度分量, 则各 $D_i$ 必恰含固定点中的 $3d_i-1$ 个, 此类像只有有限多条. 对每个给定的有序点集分配, 有 $N(d_1)N(d_2)$ 种像的选择. 由\sourceref{stmt:8.18}{习题~8.18}, 两个像在 $d_1d_2$ 个点横截相交; 选其中一点, 将两条像的正规化在该点粘合, 即给出相应的不带标记的稳定映射. 可以取 $L,M$ 避开这些有限多个交点, 而 $q,r$ 各落在唯一一个分量上并非结点. 因而没有标记可以落在压缩桥上. 也不能有携带两个标记的压缩尾: 唯一允许有相同像的标记是 $p_3,p_4$, 而它们的共同像须为 $p=L\cap M$. 两分量的曲线不可能再经过这个一般点, 因为至多已能通过 $3d-2$ 个一般点.
+
+若只有一个正度分量, 则唯一可能的压缩子树是接在映到 $p$ 的点上的一条压缩尾, 携带 $p_3,p_4$. 此尾有恰好三个特殊点, 因而没有额外的模参数. 此时四标记的稳定化属于分割 $12\mid34$, 对 $\varphi$ 贡献一个零点. 这样的像恰为经过 $p,q,r$ 及 $\Gamma$ 中所有点的度 $d$ 有理曲线. 这些点是一般的; 在所计曲线上它们是光滑点, 故各有唯一的原像. 因而这一型的零点有 $N(d)$ 个. 没有压缩尾的单正度情形不会产生交比的零点或极点.
+\origpage{320}这些点以及下述两正度分量的零点和极点均按重数一计. 说明如下. 可给 $\Gamma$ 中每个点添一个标记并施加求值条件; 在所计的映射处, 对应的点在像上光滑且原像唯一, 这不改变局部计数. 对经过 $3e-1$ 个一般点的度 $e$ 有理曲线, 其双有理参数化 $f_e:\mathbb P^1\to\mathbb P^2$ 是浸入 (参数空间中非浸入轨迹为真闭子集, 经过这些一般点所需的条件数排除了它), 并有法线丛 $\mathcal N_{f_e}\cong\mathcal O_{\mathbb P^1}(3e-2)$. 因此在固定点原像处的法向赋值是同构: 在 $3e-1$ 个互异点消失的截面只能为零, 而两边维数相等. 添标记的切向变化负责固定点条件的另一个方向.
+
+在单正度分量兼有压缩尾的边界上, $p_3,p_4$ 的像相同, 两个一般线条件便等价于把尾的附着像规定为 $p$. 所有点条件由上述法向赋值横截切出. 在两正度分量的边界上, 相同论证分别适用于两分量; 像在选作结点的点处横截相交, 可唯一地随两条像的微小变化确定粘合点; 另两个标记则因各自与 $L,M$ 的交横截而被局部唯一确定. 故在这两个边界型上, 所施条件都横截切出零维点. 亏格零稳定映射到 $\mathbb P^2$ 的结点光滑化无阻碍, 单结点的边界有一个光滑化参数, 该参数在忘掉映射后的四标记稳定化中也是所计边界点的局部参数. 因而 $\varphi$ 的零、极点均为简单的.\footnote{原印略去重数验证. 此处所计映射没有非平凡自同构: 正度分量上的映射双有理, 压缩尾上的三个特殊点也不能移动. 因此这些局部重数在模叠及其粗模空间上的计算相同.}
+
+对于 $B$ 中与 $f:(C;p_1,p_2,p_3,p_4)\to\mathbb P^2$ 对应且 $C=C_1\cup C_2$ 可约的点, 又会得到哪些零点和极点? 如前所见, 此处得到 $\varphi$ 的零点恰在 $p_1,p_2$ 落在 $C$ 的一个分量上, 且 $p_3,p_4$ 落在另一分量上时. 有多少这样的点? 令 $d_1$ 为包含 $p_1,p_2$ 的 $C$ 的分量 $C_1$ 的度, $d_2=d-d_1$ 为另一分量 $C_2$ 的度. 则 $f(C_1)$ 必须包含 $q,r$ 以及 $\Gamma$ 中的 $3d_1-3$ 个点, 而 $f(C_2)$ 包含 $\Gamma$ 中余下的 $3d-4-(3d_1-3)=3d_2-1$ 个点. 对每个由 $3d_1-3$ 个点组成的 $\Gamma$ 的子集, 这样的平面曲线有 $N(d_1)N(d_2)$ 条. 每条这样的平面曲线有 $d_2$ 种选 $p_3\in C_2\cap f^{-1}(L)$ 的方法, $d_2$ 种选 $p_4\in C_2\cap f^{-1}(M)$ 的方法, 并有 $d_1d_2$ 种选 $f(C_1\cap C_2)\in f(C_1)\cap f(C_2)$ 的方法. 这样得到的 $\varphi$ 的零点数总计为
+\[
+ \sum_{d_1=1}^{d-1}d_1d_2^3\binom{3d-4}{3d_1-3}N(d_1)N(d_2).
+\]
+
+$\varphi$ 的极点类似地计数. 极点只可能出现在 $B$ 中与 $f:(C;p_1,p_2,p_3,p_4)\to\mathbb P^2$ 对应且 $C=C_1\cup C_2$ 可约的点, 此时 $p_1,p_3$ 在 $C$ 的一个分量上, $p_2,p_4$ 在另一分量上. 仍令 $d_1$ 为包含 $p_1,p_3$ 的分量 $C_1$ 的度, $d_2=d-d_1$ 为另一分量 $C_2$ 的度. 则 $f(C_1)$ 必须包含 $q$ 和 $\Gamma$ 的 $3d_1-2$ 个点, 而 $f(C_2)$ 必须包含 $\Gamma$ 的其余 $3d-4-(3d_1-2)=3d_2-2$ 个点以及 $r$. 对每一个由 $3d_1-2$ 个点组成的 $\Gamma$ 的子集, 有 $N(d_1)N(d_2)$ 条这样的平面曲线. 每条这样的曲线有 $d_1$ 种选 $p_3\in C_1\cap f^{-1}(L)$ 的方法,%
+\footnote{译注: 原书此处写 $C_2$, 按本段分配, $p_3$ 所在分量为 $C_1$.}
+有 $d_2$ 种选 $p_4\in C_2\cap f^{-1}(M)$ 的方法, 也有 $d_1d_2$ 种选 $f(C_1\cap C_2)\in f(C_1)\cap f(C_2)$ 的方法. 因此这样得到的 $\varphi$ 的极点数总计为
+\[
+ \sum_{d_1=1}^{d-1}d_1^2d_2^2\binom{3d-4}{3d_1-2}N(d_1)N(d_2).
+\]
+由于 $B$ 在紧合的稳定映射空间中是闭的, 且 $\varphi^{-1}(0)$ 与 $\varphi^{-1}(\infty)$ 在 $B$ 中都有限, 交比在 $B$ 上的零点与极点具有相同的总重数 (可在各曲线分量的正规化上计算). 综计两种点的数目, 得
+\[
+ N(d)=\sum_{d_1=1}^{d-1}d_1d_2
+ \left[d_1d_2\binom{3d-4}{3d_1-2}-d_2^2\binom{3d-4}{3d_1-3}\right]
+ N(d_1)N(d_2).
+\]
+这是一条递推公式, 已知 $d'<d$ 时的 $N(d')$, 便可确定 $N(d)$.
+
+\origpage{321}
+为说明它的用法, 先利用过两点有唯一一条直线, 过五个一般点有唯一一条二次曲线, 所以 $N(1)=N(2)=1$. 其次取 $d=3$, 则
+\[
+ N(3)=2\left[2\binom51-4\binom50\right]
+      +2\left[2\binom54-\binom53\right]=12.
+\]
+事实上, 这在\sourceref{stmt:7.4}{命题~7.4}中已经见过: 包含八个一般点 $p_1,\ldots,p_8\in\mathbb P^2$ 的所有三次曲线的集合构成一般的线束, 所算的就是这一线束中奇异成员的数目.
+
+继续取 $d=4$, 则
+\[
+ \begin{aligned}
+ N(4)&=3\cdot12\left[3\binom81-9\binom80\right]
+       +4\left[4\binom84-4\binom83\right]\\
+     &\quad+3\cdot12\left[3\binom87-\binom86\right]=620 .
+ \end{aligned}
+\]
+\phantomsection\label{answer:8.b}由此回答了\sourceref{keyq:8.b}{导读问题 (b)}: 经过 $\mathbb P^2$ 中 $11$ 个一般点的有理四次曲线共有 $620$ 条.
+
+习题 \sourceref{stmt:8.19}{8.19} 与 \sourceref{stmt:8.20}{8.20} 给出一些可用稳定映射的空间解决的其他问题.
+
+\section{习题}\label{sec:8.6}
+\begin{srcitem}{习题}{8.11}{stmt:8.11}
+设 $D\subset\mathbb P^2$ 为度 $d$ 的光滑曲线, 令 $Z_D\subset X$ 为与 $D$ 相切的光滑二次曲线的轨迹在完全二次曲线空间 $X$ 中的闭包. 求循环 $Z_D$ 的类 $[Z_D]\in A^1(X)$.
+\end{srcitem}
+
+\begin{srcitem}{习题}{8.12}{stmt:8.12}
+设 $D_1,\ldots,D_5\subset\mathbb P^2$ 是度分别为 $d_1,\ldots,d_5$ 的一般曲线. 证明对应的循环 $Z_{D_i}\subset X$ 横截相交, 且交包含于光滑二次曲线的开集 $U$ 中.
+\end{srcitem}
+
+\begin{srcitem}{习题}{8.13}{stmt:8.13}
+结合\sourceref{stmt:8.11}{8.11} 与 \sourceref{stmt:8.12}{8.12}, 求与 $\mathbb P^2$ 中五条一般曲线 $D_i$ 都相切的光滑二次曲线数.
+\end{srcitem}
+
+\begin{srcitem}{习题}{8.14}{stmt:8.14}
+设 $D\subset\mathbb P^2$ 为度 $d$ 的曲线, 有 $\delta$ 个结点和 $\kappa$ 个普通尖点 (尖点的定义见\sourceref{sec:11.4.1}{\S~11.4.1}), 其余各点光滑. 令 $Z_D\subset X$ 为在 $D$ 的光滑点与 $D$ 相切的光滑二次曲线的轨迹在完全二次曲线空间 $X$ 中的闭包. 求循环 $Z_D$ 的类 $[Z_D]\in A^1(X)$.
+\end{srcitem}
+
+\begin{srcitem}{习题}{8.15}{stmt:8.15}
+设 $\{D_t\}$ 为度 $d$ 的一族平面曲线, 当 $t\ne0$ 时 $D_t$ 光滑, $D_0$ 在点 $p$ 有结点. 当 $t\to0$ 时, 循环 $Z_{D_t}$ 的极限是什么?
+\end{srcitem}
+
+\begin{srcitem}{习题}{8.16}{stmt:8.16}
+下面是一种很有十九世纪风格的\sourceref{stmt:8.11}{习题~8.11}的解法. 设 $\{D_t\}$ 是度 $d$ 的平面曲线的线束, 当 $t$ 一般时 $D_t$ 光滑, 而 $D_0$ 是平面中 $d$ 条一般直线的并. 利用\sourceref{stmt:8.15}{上一题}中对 $t\to0$ 时循环 $Z_{D_t}$ 的极限的描述, 求 $t$ 一般时的循环 $Z_{D_t}$ 的类.
+\end{srcitem}
+
+\origpage{322}
+\begin{srcitem}{习题}{8.17}{stmt:8.17}
+判断正误: Kontsevich 空间 $\overline M_0(\mathbb P^3,3)$ 中只有有限多个 $\operatorname{PGL}_4$ 的轨道.
+\end{srcitem}
+
+\begin{srcitem}{习题}{8.18}{stmt:8.18}
+设 $\Gamma_1,\Gamma_2$ 是 $\mathbb P^2$ 中分别由 $3d_1-1$ 个与 $3d_2-1$ 个一般点组成的集合, $D_i\subset\mathbb P^2$ 是过 $\Gamma_i$ 的有限条度 $d_i$ 的有理曲线中的任一条. 证明 $D_1$ 与 $D_2$ 横截相交.
+\end{srcitem}
+
+\begin{srcitem}{习题}{8.19}{stmt:8.19}
+设 $p_1,\ldots,p_7\in\mathbb P^2$ 为一般点, $L\subset\mathbb P^2$ 为一般直线. 有多少条有理三次曲线既经过 $p_1,\ldots,p_7$, 又与 $L$ 相切?
+\end{srcitem}
+
+\begin{srcitem}{习题}{8.20}{stmt:8.20}
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item 设 $M=\overline M_0(\mathbb P^2,d)$ 为平面有理曲线的 Kontsevich 空间, 令 $U\subset M$ 为到其像为双有理的浸入 $f:\mathbb P^1\to\mathbb P^2$ 所成的开集. 对光滑曲线 $D\subset\mathbb P^2$, 令 $Z_D^\circ\subset U$ 为满足 $f(\mathbb P^1)$ 在自身某个光滑点与 $D$ 相切的映射 $f:\mathbb P^1\to\mathbb P^2$ 的轨迹, 令 $Z_D\subset M$ 为其闭包. 证明 $Z_D$ 包含于满足 $f^{-1}(D)$ 非既约或有正维数的映射 $f:C\to\mathbb P^2$ 的轨迹.%
+\footnote{编校注: 原印的目标空间为 $\mathbb P^r$, 按本题上下文应为 $\mathbb P^2$.}
+\item 由此证明, 对一般的曲线 $D_1,\ldots,D_{3d-1}$, 交 $\bigcap_i Z_{D_i}$ 包含于 $U$.
+\end{enumerate}
+\end{srcitem}

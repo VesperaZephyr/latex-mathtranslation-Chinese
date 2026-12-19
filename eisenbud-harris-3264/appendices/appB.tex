@@ -1,0 +1,812 @@
+\chapter{前推层、上同调与基变换}\label{ch:B}
+\origpage{520}
+\section{能否用纤维定义一个丛?}\label{sec:B.1}
+
+在 \sourceref{sec:5.1}{5.1~节} 研究三次曲面上的直线时, 我们要在 $\mathbb P^3$ 的直线 Grassmann 簇上构造“那个”向量丛: 它在代表直线 $L$ 的点处的纤维是 $L$ 上三次型组成的空间. 单凭这一描述至多确定丛的秩. 那个例子还需要一个条件: 从 $\mathbb P^3$ 上的三次型空间到 $L$ 上的限制映射, 应由 Grassmann 簇上的丛映射诱导. 换言之, 构造应当在适当的意义下具有函子性.
+
+为了在这个例子和许多类似情形中说得更精确, 我们把所要的层构造为前推层, 再用上同调与基变换定理证明它们有预期性质. 本附录从较初等的角度介绍这些重要观念. 很多材料来自 \sourceref{bib:mumford-2008}{Mumford [2008]}; 另见 \sourceref{bib:arbarello-et-al-1985}{Arbarello 等 [1985, Chapter 4]}.
+
+把问题说得更一般些. 假定给定一族由基簇 $B$ 的点 $b$ 参数化的簇 $X_b$, 以及其上的层 $\mathcal F_b$. 与往常一样, 一族簇指映射 $\pi\colon X\to B$, 族的“成员”是纤维 $X_b=\pi^{-1}(b)$. 类似地, 一族层指 $X$ 上的层 $\mathcal F$, 其成员是 $\mathcal F|_{X_b}$. 只有这些成员在适当的意义下组成一个整体, 才能期望有良好的结论; 我们通常要求 $\mathcal F$ 在 $B$ 上平坦. 在这些条件下, 问能否函子性地构造 $B$ 上的层 $\mathcal G$, 使得 $\mathcal G_b$ 是 $\mathcal F_b$ 的整体截面空间.
+
+\origpage{521}
+这样的层 $\mathcal G$ 未必存在, 下文马上就会看到. 但在很一般的情形下都可以定义 $B$ 上的层 $\pi_*\mathcal F$, 称为 $\mathcal F$ 在 $\pi$ 下的\emph{前推层}. 它关于 $\mathcal F$ 具有函子性, 并对每个 $b\in B$ 自带典范映射
+\[
+ \varphi_b\colon(\pi_*\mathcal F)_b\longrightarrow H^0(\mathcal F|_{X_b}).
+\]
+上同调与基变换定理给出使每个 $\varphi_b$ 都为同构的条件; 此时取 $\mathcal G=\pi_*\mathcal F$ 即有所求的性质.
+
+我们将给出三个版本的上同调与基变换定理. 第一个 (也是最常用的!) 是 \sourceref{stmt:B.5}{定理~B.5}; 一个有用的推广见 \sourceref{stmt:B.9}{定理~B.9}. 最一般的版本是 \sourceref{stmt:B.11}{定理~B.11}; 看似矛盾, 它反而最简单, 并能轻易推出其他版本. 在完成若干准备后, 将在 \sourceref{sec:B.5}{B.5~节} 证明这些结果.
+
+陈述结果之前, 先说明一个贯穿本附录的例子.
+
+\begin{srcitem}{例}{B.1}{stmt:B.1}
+\textup{($\mathbb P^2$ 中的两点与三点).} 设 $\{p,q\}\subset\mathbb P^2$ 是两个不同的点. 对任意 $d\in\mathbb Z$, 有 $h^0(\mathcal O_{\{p,q\}}(d))=2$ 和 $h^1(\mathcal O_{\{p,q\}}(d))=0$. 从短正合列
+\[
+ 0\longrightarrow\mathcal I_{\{p,q\}}\longrightarrow
+ \mathcal O_{\mathbb P^2}\longrightarrow\mathcal O_{\{p,q\}}\longrightarrow0
+\]
+所得的上同调长正合列立即给出
+\[
+ \begin{aligned}
+ h^0(\mathcal I_{\{p,q\}}(d))
+ &=\begin{cases}
+       \binom{2+d}{2}-2&d\ge1,\\
+       0&d\le0,
+    \end{cases}\\
+ h^1(\mathcal I_{\{p,q\}}(d))
+ &=\begin{cases}
+       0&d\ge1,\\
+       1&d=0,\\
+       2&d<0.
+    \end{cases}
+ \end{aligned}
+\]
+同理可用正合列
+\[
+ 0\longrightarrow\mathcal I_{\{p,q,r\}}\longrightarrow
+ \mathcal O_{\mathbb P^2}\longrightarrow\mathcal O_{\{p,q,r\}}\longrightarrow0
+\]
+讨论三个不同点 $\{p,q,r\}$ 的理想层, 但有一点不同: $d=1$ 时, 要根据是否存在一个同时在三点处消失的线性型来分两种情形:
+\[
+ h^0(\mathcal I_{\{p,q,r\}}(1))=h^1(\mathcal I_{\{p,q,r\}}(1))
+ =\begin{cases}
+    1&r\text{ 在直线 }\overline{p,q}\text{ 上},\\
+    0&\text{否则}.
+  \end{cases}
+\]
+因此不妨考察三个不同点 $\{p,q,r\}$ 的理想层随其中一个点穿过连接另外两点的直线而变动所成的族.
+
+为在射影族内工作, 固定 $\mathbb P^2$ 中的点 $p,q$, 让 $r$ 沿一条既不含 $p$ 也不含 $q$ 的直线 $B\subset\mathbb P^2$ 移动. 为此, 在 $B\times\mathbb P^2$ 中考虑三个点族: 包含于 $B\times\mathbb P^2$ 的两个常值族
+\[
+ \Gamma_p=B\times\{p\},\qquad \Gamma_q=B\times\{q\},
+\]
+以及一个点沿 $B$ 移动的族, 即对角线
+\[
+ \Delta=\{(r,r)\in B\times\mathbb P^2\mid r\in B\}\subset B\times B.
+\]
+
+\origpage{522}
+\begin{center}
+\begin{tikzpicture}[scale=.82]
+ \draw (0,0) rectangle (4,2.8) node[above right] {$\mathbb P^2$};
+ \draw (.25,.55)--(3.74,.55) node[pos=0,above] {$B$};
+ \draw (.25,-.58)--(3.74,-.58) node[pos=0,above] {$B$};
+ \fill (1.55,2.32) circle (1.5pt) node[left] {$p$};
+ \fill (1.95,1.47) circle (1.5pt) node[left] {$q$};
+ \fill (.85,.55) circle (1.5pt) node[above] {$r$};
+ \fill (.85,-.58) circle (1.5pt) node[above] {$r$};
+\end{tikzpicture}
+\par\smallskip
+\phantomsection\label{fig:B.1}
+\small 图 B.1. $\Gamma'\subset\Gamma$ 在 $r\in B$ 上的纤维是集合
+ $\{p,q\}\subset\{p,q,r\}\subset\mathbb P^2$.
+\end{center}
+取 $\Gamma=\Gamma_p\cup\Gamma_q\cup\Delta\subset B\times\mathbb P^2$. 经投影 $\pi\colon\Gamma\to B$ 将其视作 $B$ 上的族, 在 $r\in B$ 上的纤维是三点集 $\{p,q,r\}\subset\mathbb P^2$. 令 $\Gamma'=\Gamma_p\cup\Gamma_q\subset B\times\mathbb P^2$ 为平凡子族, 其在 $B$ 的每一点上的纤维都是固定的两点 $\{p,q\}$. 见 \sourceref{fig:B.1}{图~B.1}.
+
+给定整数 $d$, 我们问: $B$ 上是否存在层 $\mathcal G,\mathcal G'$, 使它们在 $r\in B$ 的纤维分别为在 $\Gamma$ 和 $\Gamma'$ 上消失的 $d$ 次型的空间, 并且有映射 $\mathcal G\to\mathcal G'$ 诱导这些型空间之间显然的包含映射?
+
+为看出这个问题确实是前面一般问题的实例, 令 $\mathcal F\subset\mathcal F'$ 为 $\Gamma,\Gamma'$ 在 $B\times\mathbb P^2$ 中的理想层. 稍滥用记号, 把 $\mathbb P^2$ 上的 $\mathcal O_{\mathbb P^2}(d)$ 拉回到 $B\times\mathbb P^2$ 所得的层仍记为 $\mathcal O_{\mathbb P^2}(d)$, 以 $\mathcal F(d)$ 表示 $\mathcal F\otimes\mathcal O_{\mathbb P^2}(d)$. 于是
+\[
+ \mathcal F(d)|_{\pi^{-1}(r)}=\mathcal I_{\{p,q,r\}}(d),
+\]
+是 $\{p,q,r\}$ 在 $\mathbb P^2$ 中的理想层的第 $d$ 次扭转; $\mathcal F'(d)$ 同理.
+
+答案是: $d\ne1$ 时这样的层存在 (由 \sourceref{stmt:B.5}{定理~B.5}, 可以取为下面将定义的 $\pi_*\mathcal F(d),\pi_*\mathcal F'(d)$). 但 $d=1$ 时, 不存在这样的 $\mathcal G\to\mathcal G'$!
+
+由上面对 $H^0(\mathcal I_{\{p,q,r\}}(1))$ 的计算, $\mathcal G$ 将是集中在直线 $B$ 和直线 $\overline{p,q}$ 的唯一交点 $r_0$ 处的摩天楼层. 又
+$H^0(\mathcal I_{\{p,q,r_0\}}(1))\to H^0(\mathcal I_{\{p,q\}}(1))$
+是同构, 因此函子性将要求纤维映射 $\mathcal G_{r_0}\to\mathcal G'_{r_0}$ 为同构.
+
+另一方面, $\mathcal G'$ 的纤维都等于一维向量空间 $H^0(\mathcal I_{\{p,q\}}(1))$, 故 $\mathcal G'$ 将是线丛. 从摩天楼层到线丛的唯一映射是零映射, 矛盾, 所以所要求的函子性构造不可能存在! 正如 \sourceref{stmt:B.10}{例~B.10} 将看到的, $\pi_*\mathcal F(1)=0$, 从而纤维 $(\pi_*\mathcal F(1))_{r_0}$ 不等于 $H^0(\mathcal F(1)|_{\pi^{-1}(r_0)})$.\footnote{原印这两处漏写扭转. 本段取理想层的前推时, $\pi$ 指环境投影 $B\times\mathbb P^2\to B$, 它限制到 $\Gamma$ 才是开头的族态射.}
+\end{srcitem}
+
+\origpage{523}
+\section{前推层}\label{sec:B.2}
+提醒读者: 按我们贯穿全书的约定, 无特别说明时, “层”指凝聚层.
+
+若再列出一项自然要求, $\pi_*\mathcal F$ 的定义就很清楚了. 在 $\pi_*\mathcal F$ 的纤维确为 $H^0(\mathcal F|_{X_b})$ 的情形, 我们希望 $H^0(\mathcal F|_{X_b})$ 中元素的代数族给出 $\mathcal F$ 的截面, 且和 $\mathcal G_b$ 与 $H^0(\mathcal F|_{X_b})$ 之间的等同相容. 这里把“元素的代数族”理解为“在 $B$ 的某个开集的原像上定义的 $\mathcal F$ 的截面”\footnote{原印此处写 $\mathcal G$; 在 $X$ 上应取 $\mathcal F$ 的截面.}.
+
+\begin{srcitem}{定义}{B.2}{stmt:B.2}
+给定概形态射 $\pi\colon X\to B$ 和 $X$ 上的层 $\mathcal F$, 定义 $\mathcal F$ 的\emph{前推层} $\pi_*\mathcal F$ 为 $B$ 上的层,\footnote{原印直接称其为拟凝聚层. 若 $\mathcal F$ 拟凝聚且 $\pi$ 拟紧、拟分离, 例如本附录中的仿射态射或射影态射, 前推保持拟凝聚性.} 它把每个开集 $U\subset B$ 送到 $\mathcal F$ 在开集 $\pi^{-1}(U)$ 上的截面空间, 即
+\[
+ (\pi_*\mathcal F)(U)=\mathcal F(\pi^{-1}(U)).
+\]
+\end{srcitem}
+显然 $\mathcal F$ 若为层, 则 $\pi_*\mathcal F$ 是层; 这一构造关于 $\mathcal F$ 具有函子性.
+
+若把预层 $\mathcal F$ 看作反变函子
+\[
+ \mathcal U\longrightarrow(\text{集合}),\qquad U\longmapsto\mathcal F(U),
+\]
+其中 $\mathcal U$ 的对象是 $X$ 的开集、态射是包含映射, 那么这个定义尤其自然. 由于 $\pi$ 诱导从 $B$ 的开集范畴到 $X$ 的开集范畴的协变函子 $V\mapsto\pi^{-1}(V)$, 只须作复合便得到预层 $\pi_*\mathcal F=\mathcal F\circ\pi^{-1}$.
+
+注意, 按定义
+\[
+ H^0(\pi_*\mathcal F)=(\pi_*\mathcal F)(B)=\mathcal F(X)=H^0(\mathcal F).
+\]
+
+当 $X,B$ 是仿射簇, 或更一般地当 $\pi$ 是仿射态射 (例如有限映射) 时, $\pi_*\mathcal F$ 很容易理解. 给定 $\mathcal F$ 等价于给定一个 $\mathcal O_X$-模; 由定义立即知道, $\pi_*\mathcal F$ 对应同一个模, 只是通过环 (层) 同态 $\pi^*\colon\mathcal O_B\to\mathcal O_X$ 把它视为 $\mathcal O_B$-模. 特别地, 即便 $\mathcal F$ 凝聚, $\pi_*\mathcal F$ 也可能只是拟凝聚的.
+
+当 $\pi$ 是射影态射时, 情形很不相同. Serre 的一个基本结果 (\sourceref{stmt:B.8}{定理~B.8}) 表明, 若 $\mathcal F$ 为凝聚层且 $\pi$ 是射影态射, 则 $\pi_*\mathcal F$ 凝聚. (回忆射影态射的意思是能分解成 $X$ 作为某个 $B\times\mathbb P^n$ 的闭子集的包含映射与到 $B$ 的投影的复合. 又因为任意态射可以经其图像分解, 所以射影簇间的任意态射都是射影态射.) 略加论证, 这些结果都可推广到紧合态射; 见 \sourceref{bib:grothendieck-1963}{Grothendieck [1963, Theorem 3.2.2.1]}.
+
+\origpage{524}
+上同调与基变换定理既描述前推层的纤维, 也描述更一般的拉回 (“基变换”). 下面把问题放在这一更一般的背景下讨论.
+
+可以把 $\pi$ 在点 $b$ 上的纤维 $X_b$ 看成下列拉回图, 或称\emph{基变换}图的产物:
+\[
+ \begin{tikzcd}
+ X_b\arrow[r,"\rho'"]\arrow[d,"\pi'"'] & X\arrow[d,"\pi"]\\
+ \{b\}\arrow[r,"\rho"']&B .
+ \end{tikzcd}
+\]
+$\mathcal F$ 在 $X_b$ 上的限制也可视为 $\rho'^*(\mathcal F)$; 由 $\pi'_*$ 的定义, 有
+$\pi'_*(\mathcal F|_{X_b})=H^0(\mathcal F|_{X_b})$. 因而上同调与基变换定理比较的是 $\pi'_*(\rho'^*\mathcal F)$ 和 $\rho^*(\pi_*\mathcal F)$.
+
+更一般地, 对任意映射 $\rho\colon B'\to B$, 可以考虑族 $X\to B$ 到 $B'$ 的拉回:
+\[
+ \begin{tikzcd}
+ X'=X\times_B B'\arrow[r,"\rho'"]\arrow[d,"\pi'"']&X\arrow[d,"\pi"]\\
+ B'\arrow[r,"\rho"']&B .
+ \end{tikzcd}
+\]
+称映射 $\pi'\colon X'\to B'$ 和层 $\mathcal F'=\rho'^*\mathcal F$ 是从映射 $\pi\colon X\to B$ 及层 $\mathcal F$ 经基变换所得到的. 在这种情形下有一个自然映射
+\[
+ \varphi_{B'}\colon\rho^*(\pi_*\mathcal F)\longrightarrow\pi'_*(\rho'^*\mathcal F),
+\]
+构造如下.
+
+应用定义可知, $\rho^*(\pi_*\mathcal F)$ 在开集 $U'\subset B'$ 上的截面模是下列 $\mathcal O_{B'}$-模对所有满足 $\rho^{-1}(U)\supset U'$ 的开集 $U\subset B$ 所取的直极限:
+\[
+ A_U=\mathcal O_{U'}\otimes\mathcal O_B\bigl(\mathcal F(\pi^{-1}(U))\bigr).
+\]
+另一方面, $\pi'_*(\rho'^*\mathcal F)$ 在 $U'$ 上的截面模是
+\[
+ \rho'^*(\mathcal F)(\pi'^{-1}(U')),
+\]
+即下列 $\mathcal O_{X'}$-模对所有满足 $\rho^{-1}(V)\supset\pi'^{-1}(U')$ 的开集 $V\subset X$ 所取的极限:
+\[
+ B_V=\mathcal O_{\pi^{-1}(U')}\otimes_{\mathcal O_X}\mathcal F(V).
+\]
+前一个极限中的每个开集 $U$ 都给出一个进入后一个极限的 $V=\pi^{-1}(U)$. 又因 $\mathcal O_{\pi^{-1}(U')}$ 是 $\mathcal O_{U'}$-模, 有诱导映射 $A_U\to B_{\pi^{-1}(U)}$. 两个极限之间诱导的自然映射就是 $\varphi_{B'}$.\footnote{此段公式照底本: 按图, $X'$ 上应写 $\rho'^{-1}(V)$ 和 $\pi'^{-1}(U')$. $A_U$ 的张量也应读为沿 $\mathcal O_B$ 的拉回. 可用预层的张量与直极限再层化, 或直接由 $(\rho^*,\rho_*)$ 的伴随与 $\pi_*\rho'_*\cong\rho_*\pi'_*$ 来定义该比较态射.}
+
+\origpage{525}
+当 $B'=\{b\}$ 是 $B$ 的一个闭点时, 把 $\varphi_{\{b\}}$ 简记为 $\varphi_b$. 此时 $\rho^*(\pi_*\mathcal F)$ 是 $\pi_*\mathcal F$ 在 $b$ 处的纤维, 而 $\pi'_*(\rho'^*\mathcal F)$ 是 $\mathcal F$ 在纤维 $X_b$ 上的整体截面空间. 因此 $\varphi_b$ 的像恰为 $\mathcal F|_{X_b}$ 上能延拓到 $X$ 中 $X_b$ 的某个开邻域上的整体截面. 另一方面, 核由如下截面给出: 它定义在 $\pi^{-1}(b)$ 的某个小邻域 $V$ 上, 在 $\pi^{-1}(b)$ 上消失, 但不能用 $b$ 的小邻域上在 $b$ 处消失的函数的拉回来表示.\footnote{这里依原文叙述; 严格地说, 核是这些在纤维上消失的截面之芽模去可由此种拉回函数生成的芽.}
+
+一般来说, 我们要问自然映射 $\varphi_{B'}$ 何时为同构, 也就是问取 $\mathcal F$ 的前推层何时与基变换交换.
+
+有两种情形很容易处理:
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $\pi$ 仿射, 则对任意拟凝聚层 $\mathcal F$, $\varphi_{B'}$ 都是同构. (直接由上面对仿射态射的 $\pi_*$ 的描述得到.)
+\item \phantomsection\label{loc:flat-base-change}若 $\rho\colon B'\to B$ 平坦, 则 $\varphi_{B'}$ 都是同构. (直接证明见 \sourceref{bib:hartshorne-1977}{Hartshorne [1977, Proposition III.9.3]}.)\footnote{原印称这也是定理 B.11 的直接推论, 但 B.11 假设 $\mathcal F$ 在 $B$ 上平坦. 一般情形可用仿射 Čech 复形配合平坦拉回.} 因为一点的包含一般并不平坦, 所以这个情形实际用处不大.
+\end{enumerate}
+
+最简单的射影态射是有限态射. 下面的命题概括了这个情形.
+
+\begin{srcitem}{命题}{B.3}{stmt:B.3}
+若 $\pi\colon X\to B$ 是拟射影簇之间的有限态射, $\mathcal F$ 是 $X$ 上的凝聚层, 则 $\pi_*\mathcal F$ 为 $B$ 上的凝聚层, 且对所有闭点 $b\in B$, 映射
+$\varphi\colon(\pi_*\mathcal F)_b\to H^0(\mathcal F|_{X_b})$
+为同构. 此外下列条件等价:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\pi_*\mathcal F$ 是 $B$ 上的向量丛.
+\item $\mathcal F$ 在 $B$ 上平坦.
+\item $H^0(\mathcal F|_{X_b})$ 作为剩余域 $\kappa(b)$ 上向量空间的维数不依赖于闭点 $b\in B$.
+\end{enumerate}
+\end{srcitem}
+\begin{proof}
+层是局部定义的, 而有限态射下仿射子集的原像仍为仿射子集, 所以起初便可假定 $X,B$ 都仿射. 令 $X=\operatorname{Spec}R$, $B=\operatorname{Spec}S$, 令 $M=H^0(\mathcal F)$ 为对应于 $\mathcal F$ 的 $R$-模. 由于这些簇是仿射的, $\pi_*\mathcal F$ 由 $M$ 经同态 $\pi^*\colon S\to R$ 视为 $S$-模而给出. 由假设, $R$ 是有限生成 $S$-模, 所以 $M$ 也是有限生成 $S$-模. 设 $\mathfrak m_b\subset S$ 是对应于 $b$ 的极大理想, 则 $(\pi_*\mathcal F)|_b$ 和 $H^0(\mathcal F|_{X_b})$ 都可典范地等同于 $M/\mathfrak m_bM$, 故 $\varphi_b$ 为同构. (同样的证明表明, 对任意闭集 $B'$, $\varphi_{B'}$ 为同构.) (a) 与 (c) 的等价性将在下文 \sourceref{stmt:B.15}{命题~B.15} 证明; (a) 与 (b) 的等价性见 \sourceref{bib:eisenbud-1995}{Eisenbud [1995, Exercise 6.2]}.
+\end{proof}
+
+\origpage{526}
+\begin{srcitem}{例}{B.4}{stmt:B.4}
+\textup{($\mathcal O_{\Gamma'}(d)$ 与 $\mathcal O_{\Gamma}(d)$ 的前推层).}
+回到 \sourceref{stmt:B.1}{例~B.1}. 注意 $\Gamma'$、$\Gamma$ 两个族在 $B$ 上有限. 对任意 $p,q,r,d$, $\mathcal O_{\{p,q\}}(d)$ 的整体截面空间二维, 而 $\mathcal O_{\{p,q,r\}}(d)$ 的整体截面空间三维. 由 \sourceref{stmt:B.3}{命题~B.3}, $\pi_*\mathcal O_{\Gamma'}(d)$ 与 $\pi_*\mathcal O_\Gamma(d)$ 分别为秩 $2$ 和 $3$ 的向量丛. 包含 $\Gamma'\subset\Gamma$ 诱导这些丛之间的包含.\footnote{由闭浸入本身得到的是结构层的限制满射; 这里可借助下文的不交分解, 把 $\mathcal O_{\Gamma'}(d)$ 作为直和项嵌入.} 由于可固定 $\Gamma'$ 的纤维上函数的一个基, 且从第二因子拉回的 $\mathcal O_{\mathbb P^2}(d)$ 在 $\Gamma'$ 上平凡, $\pi_*\mathcal O_{\Gamma'}(d)$ 就是平凡丛 $\mathcal O_B^2$.
+
+有 $\mathcal O_\Gamma(d)=\mathcal O_{\Gamma'}(d)\oplus\mathcal O_\Delta(d)$, 其中如前 $\Delta=\{(r,r)\in B\times\mathbb P^2\}$, 投影到每个因子上都给出同构. 因此, 从第二因子拉回的 $\mathcal O_\Delta(d)$, 对每个 $d$ 都沿第一因子前推为 $\mathcal O_B(d)$; $\pi_*\mathcal O_\Gamma(d)\cong\mathcal O_B^2\oplus\mathcal O_B(d)$, 在 $d\ne0$ 时是非平凡丛.\footnote{原印不区分 $d=0$, 且颠倒了全族扭转所来自的第二因子与沿之前推的第一因子. 这里“到每个因子”指 $\Delta\subset B\times B$ 的两个投影; 到 $\mathbb P^2$ 自身的投影像为 $B$.}
+\end{srcitem}
+
+对于更一般的射影态射, \sourceref{stmt:B.3}{命题~B.3} 的 (b) 或 (c) 单独均不能推出 $\pi_*\mathcal F$ 为向量丛, 也不能推出 $\varphi_b$ 为同构. 但若 (b)、(c) 都成立, 两个结论均成立. 这是上同调与基变换定理 (\sourceref{stmt:B.9}{定理~B.9}) 最常用的特例.
+
+\begin{srcitem}{定理}{B.5}{stmt:B.5}
+\textup{(上同调与基变换, 版本 1).} 设 $\pi\colon X\to B$ 为簇之间的射影态射, $\mathcal F$ 为 $X$ 上在 $B$ 上平坦的凝聚层. 若 $H^0(\mathcal F|_{\pi^{-1}(b)})$ 的维数不依赖于闭点 $b\in B$, 则 $\pi_*\mathcal F$ 为秩等于 $h^0(\mathcal F|_{\pi^{-1}(b)})$ 的向量丛, 且比较映射
+\[
+ \varphi_b\colon(\pi_*\mathcal F)_b\longrightarrow H^0(\mathcal F|_{\pi^{-1}(b)})
+\]
+对每个闭点 $b\in B$ 都为同构. 更一般地, 若 $B'$ 是任意概形, $\rho\colon B'\to B$ 为态射, 且
+\[
+ \begin{tikzcd}
+ X'=X\times_B B'\arrow[r,"\rho'"]\arrow[d,"\pi'"']&X\arrow[d,"\pi"]\\
+ B'\arrow[r,"\rho"']&B
+ \end{tikzcd}
+\]
+是拉回图, 则自然映射
+$\varphi_{B'}\colon\rho^*\pi_*\mathcal F\longrightarrow\pi'_*\rho'^*\mathcal F$
+是同构.
+\end{srcitem}
+\sourceref{stmt:B.5}{定理~B.5} 包含于 \sourceref{stmt:B.9}{定理~B.9} 中, 后者将在 \sourceref{sec:B.5}{B.5~节} 证明.
+
+注意, 虽然允许 $B'$ 为任意概形, 但上面的陈述需要假设 $B$ 是簇 (既约便足够).
+
+下面将用到如下自然的“伴随”映射. 对任意概形态射 $\pi\colon X\to B$, 作如下定义.
+
+\origpage{527}
+\begin{enumerate}[label=(\alph*)]
+\item 若 $\mathcal F$ 是 $X$ 上的拟凝聚层, 有自然映射
+$\epsilon_\mathcal F\colon\pi^*\pi_*\mathcal F\to\mathcal F$.
+它在开集 $U\subset B$ 的原像上, 由把 $1\otimes\sigma$ 送到 $\sigma$ 的映射
+\[
+ \mathcal O_X(\pi^{-1}(U))
+ \otimes_{\mathcal O_Y(U)}\mathcal F(\pi^{-1}(U))
+ \longrightarrow \mathcal F(\pi^{-1}(U))
+\]
+给出.\footnote{基底在本节记作 $B$, 分母 $\mathcal O_Y(U)$ 照原印, 当读作 $\mathcal O_B(U)$. 此类截面公式先在仿射局部写下即可给出层态射.} 由于 $\mathcal F(\pi^{-1}(U))$ 是 $\mathcal O_X(\pi^{-1}(U))$-模, 这一定义良好.
+\item 给定 $B$ 上拟凝聚层 $\mathcal G$, 有自然映射
+$\eta_\mathcal G\colon\mathcal G\to\pi_*\pi^*\mathcal G$.
+定义它在任意开集 $U\subset B$ 上为如下映射:
+\[
+ \begin{gathered}
+ \mathcal G(U)=\mathcal O_B(U)\otimes_{\mathcal O_B(U)}\mathcal G(U)
+ \xrightarrow{\pi^*\otimes1}
+ \mathcal O_X(\pi^{-1}(U))\otimes_{\mathcal O_B(U)}\mathcal G(U)\\
+ =\pi^*(\mathcal G)(\pi^{-1}(U))=(\pi_*\pi^*\mathcal G)(U).
+ \end{gathered}
+\]
+\end{enumerate}
+例如 $\pi^*\mathcal O_B=\mathcal O_X$, 所以 $\eta_{\mathcal O_B}$ 是映射 $\mathcal O_B\to\pi_*\mathcal O_X$.
+
+作为一个不涉及基变换的应用, 推出 \sourceref{ch:9}{第~9~章} 研究射影丛时用到的关于线丛的结论.
+
+\begin{srcitem}{推论}{B.6}{stmt:B.6}
+设 $\pi\colon X\to B$ 为平坦射影态射, $\pi$ 的所有纤维均既约且连通.\footnote{下文的证明在本书的基底为既约簇、可在代数闭域上的闭点检查纤维的语境中使用 B.5. 若改用一般底域, 在这里应采用非空几何既约且几何连通的纤维条件.}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\eta_{\mathcal O_B}\colon\mathcal O_B\to\pi_*\mathcal O_X$ 是同构.
+\item 若 $\mathcal L,\mathcal L'$ 为 $X$ 上的线丛, 则对所有 $b\in B$ 都有 $\mathcal L|_{\pi^{-1}(b)}\cong\mathcal L'|_{\pi^{-1}(b)}$, 当且仅当对 $B$ 上某个线丛 $\mathcal M$ 有 $\mathcal L\cong(\pi^*\mathcal M)\otimes\mathcal L'$, 即 $\mathcal L$ 与 $\mathcal L'$ 只相差一个从 $B$ 拉回的线丛的张量因子.
+\end{enumerate}
+\end{srcitem}
+
+\noindent\textbf{注.} 不作平坦假设, 结论不成立, 例如 $\pi$ 是 $B$ 的真闭子概形的嵌入时.
+
+\begin{proof}
+$X$ 在 $B$ 上平坦就是说 $\mathcal O_X$ 在 $B$ 上平坦. 平坦性是局部性质, 所以 $X$ 上任意线丛也在 $B$ 上平坦, 可对 $X$ 上线丛应用 \sourceref{stmt:B.9}{定理~B.9}.
+
+(a) $\eta_{\mathcal O_B}$ 将 $\mathcal O_B$ 的整体截面 $1$ 送到 $\pi_*\mathcal O_X$ 中的整体截面 $1$. 由于 $X$ 平坦, $1\in\pi_*\mathcal O_X$ 不被 $\mathcal O_B$ 的任何非零 (局部) 截面零化, 故 $\eta_{\mathcal O_B}$ 是单射. 对每个 $b\in B$, $\pi^{-1}(b)$ 是既约连通的射影簇, 所以向量空间 $H^0(\mathcal O_X|_{\pi^{-1}(b)})=H^0(\mathcal O_{\pi^{-1}(b)})$ 为一维. 由 \sourceref{stmt:B.5}{定理~B.5}, $\pi_*\mathcal O_X$ 是线丛, 纤维是 $H^0(\mathcal O_{\pi^{-1}(b)})$. 因此 $\eta_{\mathcal O_B}$ 限制到任意纤维上都是满射. 由 Nakayama 引理, $\eta_{\mathcal O_B}$ 自身也是满射.
+
+\origpage{528}
+(b) 先设对 $B$ 上某个线丛 $\mathcal M$, 有 $\mathcal L'=\mathcal L\otimes\pi^*\mathcal M$. 则
+\[
+ \begin{aligned}
+ \mathcal L'|_{\pi^{-1}(b)}
+ &=(\mathcal L\otimes\pi^*\mathcal M)|_{\pi^{-1}(b)}\\
+ &=\mathcal M_b\otimes\mathcal L|_{\pi^{-1}(b)}
+ \cong\mathcal L|_{\pi^{-1}(b)}.
+ \end{aligned}
+\]
+反之, 给定 $\mathcal L,\mathcal L'$, 同乘 $\mathcal L'^{-1}$, 可化归到 $\mathcal L'=\mathcal O_X$ 的情形. 此时每个 $b\in B$ 上的 $\mathcal L|_{\pi^{-1}(b)}$ 均平凡. 故 $H^0(\mathcal L|_{\pi^{-1}(b)})$ 对每个 $b\in B$ 都是一维的. 由 \sourceref{stmt:B.9}{定理~B.9}, $\pi_*\mathcal L$ 是线丛.
+
+为完成证明, 只须说明 $\epsilon_\mathcal L\colon\pi^*\pi_*\mathcal L\to\mathcal L$ 是同构. 源与靶都是线丛, 故只须证 $\epsilon_\mathcal L$ 满射; 由 Nakayama 引理, 可限制到纤维. 由 \sourceref{stmt:B.5}{定理~B.5}, $\pi_*\mathcal L$ 在 $b$ 的纤维是 $H^0(\mathcal L|_{\pi^{-1}(b)})$, 所以 $(\pi^*\pi_*\mathcal L)|_{\pi^{-1}(b)}$ 是秩 $1$ 的平凡线丛, 可用任意非零整体截面 $\sigma$ 对应的 $1\otimes\sigma$ 生成. 又 $\epsilon_\mathcal L$ 把 $1\otimes\sigma$ 送到 $\sigma$, 而 $\mathcal L|_{\pi^{-1}(b)}$ 是平凡线丛, 因此 $\epsilon_\mathcal L$ 限制到每个纤维上都是同构.
+\end{proof}
+
+\section{高阶前推层}\label{sec:B.3}
+设 $\pi\colon X\to B$ 为态射, $\mathcal F$ 为 $X$ 上的层. 前推函子 $\mathcal F\mapsto\pi_*\mathcal F$ 推广了把层送到它的整体截面向量空间的函子. 高阶前推函子 $\mathcal F\mapsto R^i\pi_*\mathcal F$ 与高阶上同调也有相同关系. 可将它们定义为 $\pi_*$ 的右导出函子, 也可定义为预层 $U\mapsto H^i(\mathcal F|_{\pi^{-1}(U)})$ 的层化 ($i=0$ 时不需层化); 参见 \sourceref{bib:hartshorne-1977}{Hartshorne [1977, Section III.8]}. 这里采取较具体的处理, 通过 Čech 复形定义右导出函子; 为简单起见, 只讨论射影态射.
+
+正如层的高阶上同调有助于了解整体截面, 高阶前推层也有助于了解前推层自身. 还有别的应用. 例如 \sourceref{ch:14}{第~14~章} 用高阶前推层来研究跳跃直线.
+
+下文将同时用到层的上同调和复形的同调. 为少混淆, 用 $H^i$ 表示施于层的第 $i$ 个 Čech 上同调函子, 而用 $\mathrm H^i$ 表示复形的第 $i$ 个同调.
+
+设 $\pi\colon X\to B$ 为射影态射, 即 $\pi$ 可分解为闭浸入 $X\subset B\times\mathbb P^n$ 后接投影 $B\times\mathbb P^n\to B$. 若 $\mathcal F$ 是 $X$ 上的层, 可把 $\mathcal F$ 视为 $\mathbb P=B\times\mathbb P^n$ 上的层. 写 $\mathbb P=\operatorname{Proj}(S)$, 其中 $S$ 是分次代数层 $\mathcal O_B[x_0,\ldots,x_n]$, 因此 $\mathcal F$ 由一个分次 $S$-模层层化得到.
+
+\origpage{529}
+在基底的仿射开集 $U=\operatorname{Spec}A$ 上, 记 $S=A[x_0,\ldots,x_n]$, 取表示 $\mathcal F$ 的分次 $S$-模 $M$. 令 $U_j=D_+(x_j)$ 为射影空间的标准仿射开集. 分次局部化的 Čech 复形 $\mathcal C^\bullet$ 在第 $p$ 次的项为
+\[
+ \mathcal C^p=\bigoplus_{j_0<\cdots<j_p}S_{x_{j_0}\cdots x_{j_p}}.
+\]
+微分为交替的限制映射. 对系数 $M$ 取零次部分, 得到复形
+\[
+ K_U^p(\mathcal F)
+ =(M\otimes_S\mathcal C^p)_0
+ =\bigoplus_{j_0<\cdots<j_p}(M_{x_{j_0}\cdots x_{j_p}})_0.
+\]
+各项正是 $\mathcal F$ 在相应的标准仿射开集及其交上的截面; 例如 $U_j$ 在 $U$ 上的坐标环是 $A[x_0/x_j,\ldots,\widehat{x_j/x_j},\ldots,x_n/x_j]$. 因此, 在 $U$ 上将 $R^i\pi_*\mathcal F$ 定义为 $\mathrm H^i(K_U^\bullet(\mathcal F))$ 对应的拟凝聚层. 特别地, $R^0\pi_*\mathcal F=\pi_*\mathcal F$. 仿射 Čech 复形给出
+\[
+ \Gamma(U,R^i\pi_*\mathcal F)
+ \cong H^i(\pi^{-1}(U),\mathcal F|_{\pi^{-1}(U)}).
+\]
+这一性质连同限制态射刻画了 $R^i\pi_*\mathcal F$, 也表明其定义不依赖于所选的嵌入 $X\subset B\times\mathbb P^n$.\footnote{原印以开集上的层限制记分次局部化, 并在上一显示式左端误将定义在 $B$ 上的前推层限制到 $X$ 上的 $\pi^{-1}(U)$. 此处用标准分次局部化定义复形, 左端取在基底的开集 $U$ 上的截面.}
+
+设 $b\in U$ 是一点, 记 $\mathcal F_b=\mathcal F|_{X_b}$. 局部化以及取分次的零次部分与基变换交换, 因而
+\[
+ H^i(X_b,\mathcal F_b)
+ \cong \mathrm H^i\bigl(\kappa(b)\otimes_A K_U^\bullet(\mathcal F)\bigr).
+\]
+这一般不同于高阶前推层的纤维
+\[
+ (R^i\pi_*\mathcal F)_b
+ \cong \kappa(b)\otimes_A\mathrm H^i\bigl(K_U^\bullet(\mathcal F)\bigr).
+\]
+但闭链和边缘链张量后仍分别为闭链和边缘链, 所以存在比较映射\footnote{原印同时写“一点或子簇”而一律使用剩余域 $\kappa(b)$, 且把比较映射先写成从基底上的层到纤维上的上同调群. 此处的 $b$ 指一点, 比较映射直接在该点的纤维上定义; 一般基变换改用相应的基底代数.}
+\[
+ \varphi_b^i\colon(R^i\pi_*\mathcal F)_b\longrightarrow H^i(X_b,\mathcal F_b),
+ \qquad c\otimes[z]\longmapsto[c\otimes z].
+\]
+
+上一节问过, $H^i(\mathcal F|_{X_b})$ 何时是某个层的纤维, 而该层又何时是向量丛. 这里同样给出充分条件, 使 $\varphi_b^i$ 为同构, 并使 $R^i\pi_*\mathcal F$ 为向量丛.
+
+先说明层 $R^i\pi_*\mathcal F$ 的一些性质.
+
+\origpage{530}
+\begin{srcitem}{命题}{B.7}{stmt:B.7}
+设 $\pi\colon X\to B$ 为射影态射.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(限制到开集.)} 设 $U\subset B$ 开, 令 $\pi'\colon\pi^{-1}(U)\to U$ 为 $\pi$ 的限制. 若 $\mathcal F$ 是 $X$ 上任意拟凝聚层, 则
+\[
+ (R^i\pi_*\mathcal F)|_U=R^i\pi'_*(\mathcal F|_{\pi^{-1}(U)}).
+\]
+\item \textup{(长正合列.)} $\pi_*$ 左正合, $R^i\pi_*$ 是 $\pi_*$ 的右导出函子. 特别地, 若
+\[
+ \epsilon:\quad
+ 0\longrightarrow\mathcal F\xrightarrow{\alpha}\mathcal G
+ \xrightarrow{\beta}\mathcal H\longrightarrow0
+\]
+是 $X$ 上拟凝聚层的短正合列, 则有自然的“连接同态” $\eta_i$, 使下面的序列正合:
+\[
+ \begin{aligned}
+ \cdots\longrightarrow R^i\pi_*\mathcal F
+ &\xrightarrow{R^i\pi_*\alpha}R^i\pi_*\mathcal G
+ \xrightarrow{R^i\pi_*\beta}R^i\pi_*\mathcal H\\[-2pt]
+ &\xrightarrow{\eta_i} R^{i+1}\pi_*\mathcal F\longrightarrow\cdots.
+ \end{aligned}
+\]
+\item \textup{(推拉公式.)} 若 $\mathcal E$ 是 $B$ 上的向量丛, $\mathcal F$ 是 $X$ 上的拟凝聚层, 则
+\[
+ R^i\pi_*(\pi^*\mathcal E\otimes\mathcal F)\cong\mathcal E\otimes R^i\pi_*\mathcal F.
+\]
+\end{enumerate}
+\end{srcitem}
+\begin{proof}
+(a) $\mathcal O_U$ 在 $\mathcal O_B$ 上平坦, 故限制到 $U$ 与取同调交换.
+
+(b) 在基底的仿射开集 $U$ 上, 取标准仿射覆盖及其各仿射交. 在这些开集上对拟凝聚层取截面保持正合性; 因此短正合列 $\epsilon$ 逐项给出三个 Čech 复形的短正合列, 从而得到同调层的长正合列. 长正合列始于
+$0\longrightarrow\pi_*\mathcal F\longrightarrow\pi_*\mathcal G\longrightarrow\cdots$,
+所以 $\pi_*$ 左正合.
+
+为说明 $R^i\pi_*$ 是 $\pi_*$ 的第 $i$ 个右导出函子, 只须证明当 $\mathcal F$ 内射 (\sourceref{bib:eisenbud-1995}{Eisenbud [1995, Appendix A3.9]}), 或更一般地为松软层时, $R^i\pi_*\mathcal F=0$.\footnote{由上下文, 消失只指 $i>0$.} 只须在限制到仿射开集 $U\subset B$ 后证明. 松软层在开集上的限制仍松软, 故由上同调中的相应事实得到.
+
+(c) 在 $U=\operatorname{Spec}A$ 上令 $E=\Gamma(U,\mathcal E)$. 拉回张量后的 Čech 复形为 $E\otimes_A K_U^\bullet(\mathcal F)$; 又 $E$ 平坦, 与它张量可和取同调交换, 得
+\[
+ \mathrm H^i\bigl(E\otimes_A K_U^\bullet(\mathcal F)\bigr)
+ \cong E\otimes_A\mathrm H^i\bigl(K_U^\bullet(\mathcal F)\bigr).
+\]
+将此同构层化即得公式.
+\end{proof}
+
+\begin{srcitem}{定理}{B.8}{stmt:B.8}
+\textup{(Serre 凝聚性定理).} 若 $\pi\colon X\to B$ 为射影态射, $\mathcal F$ 为 $X$ 上的凝聚层, 则对每个 $i$, $R^i\pi_*\mathcal F$ 凝聚.
+\end{srcitem}
+证明用到同调交换代数中的一些有用思想.
+
+\origpage{531}
+\begin{proof}
+因为取 $R^i\pi_*\mathcal F$ 与限制到基底的开集交换, 只须考虑 $B=\operatorname{Spec}A$ 仿射的情形. Čech 复形 $\mathcal C^\bullet$ 是各个 Koszul 复形的对偶的直极限, 这些 Koszul 复形是理想 $(x_0^m,\ldots,x_n^m)\subset S$ 的 $S$-自由分解; 又直极限与取同调交换. 故设 $M$ 是表示层 $\mathcal F$ 的任意有限生成分次 $S=A[x_0,\ldots,x_n]$-模, 有
+\[
+ R^i\pi_*\mathcal F=\varinjlim_m
+ \operatorname{Ext}^i_S((x_0^m,\ldots,x_n^m),M)_0.
+\]
+令 $\mathfrak m=(x_0,\ldots,x_n)\subset S$ 为“无关”理想. 对每个 $m$ 有整数 $N(m)$, 使 $\mathfrak m^{N(m)}\subset(x_0^m,\ldots,x_n^m)\subset\mathfrak m^m$. 因此
+\[
+ \varinjlim_m\operatorname{Ext}^i_S((x_0^m,\ldots,x_n^m),M)
+ =\varinjlim_m\operatorname{Ext}^i_S(\mathfrak m^m,M).
+\]
+直极限中每项 $\operatorname{Ext}^i_S(\mathfrak m^m,M)$ 均为有限生成 $S$-模, 所以其零次部分为有限生成 $A$-模. 因而只须证对充分大的 $m$, 自然映射
+\[
+ \operatorname{Ext}^i_S(\mathfrak m^m,M)_0
+ \longrightarrow\operatorname{Ext}^i_S(\mathfrak m^{m+1},M)_0
+\]
+是同构. 由 $\operatorname{Ext}_S$ 的长正合列, 并注意 $\mathfrak m^m/\mathfrak m^{m+1}$ 是若干个 $A(-m)$ 的直和 (这里 $A(-m)$ 是生成元的次数为 $m$ 的秩一自由 $A$-模), 可知只须证明当 $m$ 充分大时, $\operatorname{Ext}^j_S(A(-m),M)_0=0$ ($j=i,i+1$).\footnote{原印只列次数 $i$; 长正合列中该自然映射两端分别用到 $i$ 与 $i+1$ 的消失. 下文的论证对两个次数均适用.} 将次数平移写开, 有
+\[
+ \operatorname{Ext}^i_S(A(-m),M)_0=
+ \operatorname{Ext}^i_S(A,M)(m)_0=\operatorname{Ext}^i_S(A,M)_m.
+\]
+但是 $A$ (作为 $S$-模) 被 $\mathfrak m$ 零化, 故 $\operatorname{Ext}^i_S(A,M)$ 也被 $\mathfrak m$ 零化. 它是有限生成 $S$-模, 因此只能在有限多个次数上非零, 所以当 $m$ 充分大时 $\operatorname{Ext}^i_S(A,M)_m=0$.
+\end{proof}
+
+用 Castelnuovo--Mumford 正则性的概念, 可以由 $M$ 的自由分解的数据, 给出使 $\operatorname{Ext}^i_S(A,M)_m=0$ 的次数 $m$ 的界 (类似 \sourceref{bib:smith-2000}{Smith [2000]}). 因此以上证明可以实际计算 $R^i\pi_*\mathcal F$. 另一证明见 \sourceref{bib:hartshorne-1977}{Hartshorne [1977, Theorem III.8.8]}.
+
+\begin{srcitem}{定理}{B.9}{stmt:B.9}
+\textup{(上同调与基变换, 版本 2).} 设 $\pi\colon X\to B$ 是概形的射影态射, $B$ 连通且拟射影, $\mathcal F$ 是 $X$ 上的凝聚层.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item 若 $B$ 既约, 则有稠密开集 $U\subset B$, 使 $R^i\pi_*\mathcal F|_U$ 为向量丛, 且对所有闭点 $b\in U$, 纤维 $(R^i\pi_*\mathcal F|_U)_b$ 等于 $H^i(\mathcal F|_{X_b})$.
+\item 假定 $\mathcal F$ 在 $B$ 上平坦. 设 $i$ 是整数. 若对所有 $j>i$ 和所有闭点 $b\in B$ 有 $H^j(\mathcal F|_{X_b})=0$, 则对每个闭点 $b\in B$, 比较映射
+\[
+ \varphi_b^i\colon(R^i\pi_*\mathcal F)_b\longrightarrow H^i(\mathcal F|_{X_b})
+\]
+是同构.
+
+\origpage{532}
+\item 假定 $\mathcal F$ 在 $B$ 上平坦且 $B$ 既约. 若对某个 $i$, 函数
+$b\mapsto\dim_{k(b)}H^i(\mathcal F|_{X_b})$ 为常数, 则 $R^i\pi_*\mathcal F$ 为秩等于 $\dim_{k(b)}H^i(\mathcal F|_{X_b})$ 的向量丛, 并且对每个闭点 $b\in B$, 比较映射
+\[
+ \begin{aligned}
+ \varphi_b^i&\colon(R^i\pi_*\mathcal F)_b\longrightarrow H^i(\mathcal F|_{X_b}),\\
+ \varphi_b^{i-1}&\colon(R^{i-1}\pi_*\mathcal F)_b\longrightarrow H^{i-1}(\mathcal F|_{X_b})
+ \end{aligned}
+\]
+均为同构. 更一般地, 若 $B'$ 为任意概形, $\rho\colon B'\to B$ 是态射, 且
+\[
+ \begin{tikzcd}
+ X'=X\times_B B'\arrow[r,"\rho'"]\arrow[d,"\pi'"'] & X\arrow[d,"\pi"]\\
+ B'\arrow[r,"\rho"'] & B
+ \end{tikzcd}
+\]
+是拉回图, 则自然映射
+\[
+ \varphi^i_{B'}\colon\rho^*R^i\pi_*\mathcal F
+ \longrightarrow R^i\pi'_*\rho'^*\mathcal F
+\]
+是同构.
+\end{enumerate}
+\end{srcitem}
+\sourceref{stmt:B.9}{定理~B.9} 将在 \sourceref{sec:B.5}{B.5~节} 证明.
+
+\begin{srcitem}{例}{B.10}{stmt:B.10}
+\textup{(\sourceref{stmt:B.1}{例~B.1} 续).} 用 \sourceref{stmt:B.9}{定理~B.9} 不难计算 \sourceref{stmt:B.1}{例~B.1} 中引入的层 $R^i\pi_*\mathcal I_\Gamma(d)$ 和 $R^i\pi_*\mathcal I_{\Gamma'}(d)$. 由于 $\mathcal I_\Gamma,\mathcal I_{\Gamma'}$ 无挠, 它们在 $B\cong\mathbb P^1$ 上平坦 (例如见 \sourceref{bib:eisenbud-and-harris-2000}{Eisenbud 和 Harris [2000, Theorem II-29]}). $\Gamma_b'$ 本身不随 $b$ 变动, 故对所有 $d$, $b\mapsto h^i(\mathcal I_{\Gamma_b'}(d))$ 为常数. \sourceref{stmt:B.1}{例~B.1} 中的计算表明, 只要 $d\geq2$, $\mathcal I_{\Gamma_b}(d)$ 也具有同样性质. 因此对 $d\ge1$,
+\[
+ \begin{aligned}
+ R^0\mathcal I_{\Gamma'}(d)&=\mathcal O_B^{\binom{d+2}{2}-2},\\
+ R^1\mathcal I_{\Gamma'}(d)&=0;
+ \end{aligned}
+\]
+而对 $d\geq2$,
+\[
+ \begin{aligned}
+ R^0\mathcal I_\Gamma(d)&\simeq
+  \mathcal O_B^{\binom{d+2}{2}-d-3}\oplus\mathcal O_B(-1)^{\oplus d},\\
+ R^1\mathcal I_\Gamma(d)&=0.
+ \end{aligned}
+\]
+\footnote{原印第一组式未限 $d\ge1$; 当 $d\le0$ 时 $R^0=0$, 且 $R^1$ 在 $d=0$ 为 $\mathcal O_B$, 在 $d<0$ 为 $\mathcal O_B^{\oplus2}$. 原印还将第二个 $R^0$ 误作平凡丛. 对 $d\ge2$, 把 $B$ 上的 $d$ 次型延拓后, 可加上 $B$ 的线性方程乘一个 $d-1$ 次型, 令延拓在 $p,q$ 处均消失. 因此求值的核是这一步限制的常值核, 加上 $H^0(\mathcal O_B(d))\otimes\mathcal O_B\to\mathcal O_B(d)$ 的核 $\mathcal O_B(-1)^{\oplus d}$. 这里 $R^i\mathcal I$ 简记 $R^i\pi_*\mathcal I$.}
+另一方面, 若 $d=1$, 我们将证明
+\[
+ R^0\mathcal I_\Gamma(d)=0,\qquad R^1\mathcal I_\Gamma(d)=\mathcal O_{r_0}.
+\]
+为此先运用 \sourceref{stmt:B.9}{定理~B.9}: 每个 $R^i\pi_*\mathcal O_{B\times\mathbb P^2}(1)$ 都是向量丛, 在 $r\in B$ 上的纤维是 $H^i(\mathcal O_{\mathbb P^2}(1))$, 而 $R^0\pi_*\mathcal O_\Gamma(1)$ 是秩 $3$ 的向量丛, 在 $r$ 上的纤维是 $\{p,q,r\}$ 上的函数空间. 此时用 \sourceref{stmt:B.7}{命题~B.7}(b) 得正合列
+\[
+ \begin{gathered}
+ 0\longrightarrow R^0\mathcal I_\Gamma(1)
+ \longrightarrow R^0\pi_*\mathcal O_{B\times\mathbb P^2}(1)
+ \xrightarrow{e}R^0\pi_*\mathcal O_\Gamma(1)\\[-2pt]
+ \longrightarrow R^1\mathcal I_\Gamma(1)\longrightarrow0.
+ \end{gathered}
+\]
+
+\origpage{533}
+标为 $e$ 的映射限制到 $r$ 上的纤维后, 在选定坐标下就是映射 $\mathbb K^3\to\mathbb K^3$: 将 $\mathbb P^2$ 上的线性型送到它在三个点 $p,q,r$ 的齐次坐标上取值所成的向量. 当三点不共线时此映射为同构. 向量丛的映射若在一般点为同构, 则作为层映射是单射, 故 $R^0\mathcal I_\Gamma(1)=\ker e=0$. $e$ 的秩下降的唯一纤维在 $r_0$ 上, 且此处 $e$ 秩为 $2$. 也就是说, 在 $r_0$ 上的纤维上映射的像二维. 因此 $R^1\mathcal I_\Gamma(1)=\operatorname{coker}e$ 是集中在 $r_0$ 处、长度为 $1$ 的摩天楼层, 如所断言.\footnote{长度为 $1$ 还要用 $e$ 的行列式在 $r_0$ 处为单零点: $p,q$ 固定时, 该行列式是沿 $B$ 取值的一个非零一次式. 只知道秩下降为 $2$ 不足以断定长度.}
+\end{srcitem}
+
+\section{前推复形}\label{sec:B.4}
+现在转向基变换与上同调定理最一般也最简单的版本. 为了简化记号, 把仿射概形 $B=\operatorname{Spec}A$ 上的拟凝聚层与它的整体截面模相等同.
+
+\begin{srcitem}{定理}{B.11}{stmt:B.11}
+\textup{(上同调与基变换, 版本 3).} 设 $\pi\colon X\to B$ 是到仿射概形 $B=\operatorname{Spec}A$ 的射影态射, $B$ 为 Noether 概形, $\mathcal F$ 是 $X$ 上在 $B$ 上平坦的凝聚层.\footnote{原印只称层. 此处有限生成射影复形的陈述需要凝聚性等有限性假设; 在本文 Noether 情形下取平坦凝聚层即可.} 假定 $\pi$ 的纤维的最大维数是 $n$. 则存在有限生成射影 $A$-模的复形
+\[
+ \mathcal P^\bullet:\quad\cdots\longrightarrow P^0
+ \longrightarrow\cdots\longrightarrow P^n\longrightarrow0,
+\]
+使得:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item 对所有 $i$, 有 $R^i\pi_*(\mathcal F)\cong\mathrm H^i(\mathcal P^\bullet)$.
+\item 对每个 $b\in B$、$i\in\mathbb Z$ 有同构
+\[
+ H^i(\mathcal F|_{X_b})\cong\mathrm H^i(\kappa(b)\otimes_A\mathcal P^\bullet).
+\]
+更一般地, 对于每个 $B'=\operatorname{Spec}A'$ 的拉回图
+\[
+ \begin{tikzcd}
+ X'=X\times_B B'\arrow[r,"\rho'"]\arrow[d,"\pi'"']&X\arrow[d,"\pi"]\\
+ B'\arrow[r,"\rho"']&B ,
+ \end{tikzcd}
+\]
+有\footnote{原印左端将 $\mathcal F$ 写作 $\mathcal P^\bullet$; 后者是 $B$ 上的复形, 不能按此式沿 $\rho'$ 从 $X$ 拉回.}
+\[
+ R^i\pi'_*\rho'^*\mathcal F
+ \cong\mathrm H^i(A'\otimes_A\mathcal P^\bullet).
+\]
+\end{enumerate}
+此外, 若 $B$ 既约, 则可选择 $\mathcal P^\bullet$ 使 $P^i=0$ 当 $i<0$.
+\end{srcitem}
+\sourceref{stmt:B.11}{定理~B.11} 在本节末证明. 基底 $B$ 是任意拟射影概形的版本见 \sourceref{stmt:B.18}{习题~B.18}.
+
+(b) 的第二个断言还可加强: $L\rho^*R\pi_*\mathcal F$ 与 $R\pi'_*\rho'^*\mathcal F$ 拟同构 (等价地, 在导出范畴中同构).\footnote{原印左端写普通拉回, 右端漏写撇号. 对一般基变换须取导出拉回, 右端沿 $\pi'$ 前推.}
+
+\origpage{534}
+\sourceref{stmt:B.11}{定理~B.11} 中的复形 $\mathcal P^\bullet$ 在同构意义下不唯一, 但在由诱导同调同构的复形映射生成的等价关系 (称为拟同构) 下唯一. 对本例中这种右有界的射影复形, 这就是说同伦等价. $\mathcal P^\bullet$ 的拟同构类称为 $\mathcal F$ 的\emph{前推复形}, 记作 $R\pi_*\mathcal F$, 通常看作 $B$ 上凝聚层的 (右有界) 复形所成导出范畴的一个对象. 我们说 $\mathcal P^\bullet$ 表示 $R\pi_*\mathcal F$.
+
+\sourceref{stmt:B.11}{定理~B.11} 看来虽抽象, 对规模适中的例子却可显式构造 $R\pi_*\mathcal F$, 例如用计算机代数软件 Macaulay2, 见 \sourceref{stmt:B.20}{习题~B.20}.
+
+正如下节将看到的, \sourceref{stmt:B.11}{定理~B.11} 让其他大多数基变换断言很容易证明. 先看一个例子.
+
+\begin{srcitem}{推论}{B.12}{stmt:B.12}
+设 $\pi\colon X\to B$ 为 Noether 概形之间的射影态射, $\mathcal F$ 为在 $B$ 上平坦的 $X$ 上的凝聚层. 对每个 $i$, 维数函数
+\[
+ B\ni b\longmapsto\dim_{\kappa(b)}H^i(\mathcal F|_{X_b})
+\]
+上半连续 (特别地, 在某个开集上达到最小值). 此外, Euler 示性数
+\[
+ \chi(\mathcal F|_{X_b})=\sum_i(-1)^i\dim_{\kappa(b)}H^i(\mathcal F|_{X_b})
+\]
+在 $B$ 的每个连通分量上为常数.
+\end{srcitem}
+\begin{proof}
+只须证明 $B$ 仿射且连通的情形, 写作 $B=\operatorname{Spec}A$. 设 $\mathcal P^\bullet$ 为有限生成射影 $A$-模的复形, 具有 \sourceref{stmt:B.11}{定理~B.11} 给出的性质. 限制到 $B$ 上适当的小开集, 可假定 $\mathcal P^\bullet$ 是有限生成自由模的复形. 对每个 $b\in B$, 取 $\mathcal P^\bullet$ 在 $b$ 处的纤维, 得到向量空间的复形. $\mathcal P^\bullet$ 中的映射 $\varphi^i\colon P^i\to P^{i+1}$ 由 $A$ 上的矩阵给出, 因而 $\varphi_b^i=\kappa(b)\otimes_A\varphi^i$ 的秩是 $b$ 的半连续函数. 由此
+\[
+ \dim_{\kappa(b)}\mathrm H^i(\mathcal P^\bullet|_b)=
+ \dim_{\kappa(b)}P^i|_b-\operatorname{rank}\varphi_b^{i-1}-
+ \operatorname{rank}\varphi_b^i
+\]
+是 $b$ 的半连续函数.\footnote{原印写成降指标的 $\varphi^i$; 正文统一用上同调复形的升指标记法, 采用 $P^{i-1}\to P^i$、$P^i\to P^{i+1}$ 的秩. 矩阵秩下半连续, 因而此维数上半连续.} 此外, Euler 示性数
+\[
+ \begin{aligned}
+ \chi(\mathcal F|_{X_b})
+ &=\sum_i(-1)^i\dim_{\kappa(b)}\mathrm H^i(\mathcal P^\bullet|_b)\\
+ &=\sum_i(-1)^i\dim_{\kappa(b)}(P^i|_b)
+  =\sum_i(-1)^i\operatorname{rank}P^i
+ \end{aligned}
+\]
+是 $b$ 的常数函数.
+\end{proof}
+
+\begin{srcitem}{例}{B.13}{stmt:B.13}
+\textup{(\sourceref{stmt:B.1}{例~B.1} 再续).} 上面的工具可以化为计算凝聚层的前推复形的算法 (见 \sourceref{stmt:B.20}{习题~B.20}), 但有时不计算也能明白结果.
+
+\origpage{535}
+$\mathbb P^1$ (或任意光滑曲线) 上凝聚层的有界复形的导出范畴 $\mathrm D^b(\mathbb P^1)$ 是\emph{形式的}, 也就是说, 任一局部自由层的有界复形都拟同构于它的同调层的直和, 或等价地拟同构于这些同调层的局部自由分解的直和 (见 \sourceref{stmt:B.17}{习题~B.17}).
+
+因此, 若 $\mathcal F$ 是簇族 $\pi\colon X\to C$ 上的一族层, 其中 $C$ 为光滑曲线, $\mathcal F$ 在 $C$ 上平坦且支集的相对维数为 $n$, 则前推复形可直接取为凝聚层 $R^0\pi_*\mathcal F,\allowbreak R^1\pi_*\mathcal F,\ldots,\allowbreak R^n\pi_*\mathcal F$ 的局部自由分解的直和, 每个分解放在适当的同调次数里.
+
+回到 \sourceref{stmt:B.1}{例~B.1}, 例如前推复形 $R\pi_*\mathcal I_{\Gamma'}(1)$ 是 $0\to\mathcal O_B\to0$ 的拟同构类, 非零项位于上同调次数 $0$. 而 $R\pi_*\mathcal I_\Gamma(1)$ 是
+$0\to\mathcal O_B(-1)\xrightarrow{\sigma}\mathcal O_B\to0$
+的拟同构类, 其中 $\mathcal O_B$ 位于上同调次数 $1$, 微分是乘以一个在 $r_0$ 处消失的截面 (相差标量唯一). 此外, $\mathcal I_\Gamma(1)\subset\mathcal I_{\Gamma'}(1)$ 诱导下图所示的态射; 下行改用另一拟同构代表 $\mathcal O_B\xrightarrow{\sigma}\mathcal O_B(1)$, 其唯一非零上同调仍为次数 $1$ 的 $\mathcal O_{r_0}$.
+\[
+ \begin{tikzcd}[column sep=large]
+ R\pi_*(\mathcal I_{\Gamma'}(1)):\ &[0.2em]0\arrow[r]&\mathcal O_B\arrow[r]&0\arrow[r]&0\\
+ R\pi_*(\mathcal I_\Gamma(1)):\arrow[u]&[0.2em]0\arrow[r]&
+ \mathcal O_B\arrow[u]\arrow[r,"\sigma"]&\mathcal O_B(1)\arrow[u]\arrow[r]&0 .
+ \end{tikzcd}
+\]
+\end{srcitem}
+
+下例说明 \sourceref{stmt:B.11}{定理~B.11} 中的平坦性假设不可省去.
+
+\begin{srcitem}{例}{B.14}{stmt:B.14}
+设 $B=\mathbb A^2$, 令 $\pi\colon X\to B$ 为 $B$ 在原点的爆破. 设 $\mathbb P^1\cong E\subset X$ 为例外除子, 令 $\mathcal F$ 为线丛 $\mathcal O(E)$. 注意 $\mathcal F$ 在 $B$ 上不平坦. 当 $b\ne0$ 时, $\chi(\mathcal F|_b)=1$, 但 $\mathcal F|_0=\mathcal O_{\mathbb P^1}(-1)$, 故 $H^0(\mathcal F|_b)$ 的维数不上半连续, Euler 示性数 $\chi(\mathcal F|_b)$ 也不是常数.
+\end{srcitem}
+
+\section{上同调与基变换各定理的证明}\label{sec:B.5}
+我们需要交换代数中的两个工具. 先是一种证明一个层为向量丛 (即局部自由层) 的基本方法.
+
+\origpage{536}
+\begin{srcitem}{命题}{B.15}{stmt:B.15}
+连通既约概形 $B$ 上的凝聚层 $\mathcal G$ 为向量丛, 当且仅当 $\kappa(b)$-向量空间 $\mathcal G_b$ 的维数对所有点 $b\in B$ 都相同. 若 $B$ 拟射影, 则只须对闭点检查. 特别地, 如果 $\mathcal G$ 有由有限秩向量丛组成的分解
+\[
+ \mathcal P^\bullet:\quad\cdots\longrightarrow P^{-1}\longrightarrow P^0
+ \longrightarrow\mathcal G\longrightarrow0,
+\]
+且对每个 $b\in B$, 与 $\kappa(b)$ 张量后仍为分解, 那么上述条件成立.
+\end{srcitem}
+\begin{proof}
+若 $\mathcal G$ 为向量丛, 则因 $B$ 连通, 它的秩为常数, 即 $\mathcal G_b$ 在 $\kappa(b)$ 上的共同维数.
+
+为证反向, 以及命题最后一项, 注意问题是局部的. 故可设 $B=\operatorname{Spec}A$, 其中 $A$ 是局部环, 极大理想 $\mathfrak m$ 对应闭点 $b_0\in B$, 且 $\mathcal G$ 是有限生成 $A$-模 $G$ 对应的层. 由 Nakayama 引理, 取 $G$ 的一组极小生成元, 得自自由 $A$-模 $F$ 的映射 $f\colon F\to G$, 使所诱导的 $(A/\mathfrak m)\otimes F\to(A/\mathfrak m)\otimes G$ 为同构. 特别地, $F$ 的秩就是 $\dim_{A/\mathfrak m}((A/\mathfrak m)\otimes G)=\dim_{\kappa(b_0)}\mathcal G_{b_0}$.
+
+置 $K=\ker f$, 设 $P$ 为 $A$ 的一个极小素理想. 因 $A$ 既约, $A_P$ 为域. 在 $P$ 处局部化, 得到有限维向量空间的正合列
+$0\to K_P\to F_P\to G_P\to0$,
+从而 $\operatorname{rank}F=\dim_{A_P}G_P+\dim_{A_P}K_P$. 由假设, $\dim_{A_P}G_P=\dim_{A/\mathfrak m}(G/\mathfrak mG)=\operatorname{rank}F$, 故 $K_P=0$. 又因 $A$ 既约, $F$ 的相伴素理想只有 $A$ 的极小素理想, 故 $K\subset F$ 本身必为零.
+
+在拟射影情形, 为证只须假定闭点 $b$ 处的 $\dim\mathcal G_b$ 恒定, 只须证明
+\[
+ \dim_{\kappa(\eta)}\mathcal G_\eta=\min_b\dim_{\kappa(b)}\mathcal G_b,
+\]
+其中 $\eta$ 为普遍点, 最小值取遍 $\eta$ 的闭包中的闭点. 由 Nakayama 引理, $\mathcal G$ 在 $b$ 附近, 因而也在 $\eta$ 附近, 由 $\dim_{\kappa(b)}\mathcal G_b$ 个元素生成; 这立即给出 $\leq$.
+
+反之, 选择 $\mathcal G$ 中的元素 $\{x_i\}$ 使之在 $\mathcal G_\eta$ 中给出 $\kappa(\eta)$-基, 再选 $\mathcal G$ 的一组生成元 $\{y_i\}$. 可以把各 $y_i$ 表示为 $x_i$ 的有理系数线性组合, 只用到有限多个分母. 由 Nullstellensatz, $\eta$ 的闭包中存在使这些分母的积可逆的闭点 $b$. 于是 $x_i$ 张成 $\mathcal G_b$, 因此 $\dim_{\kappa(\eta)}\mathcal G_\eta\geq\dim_{\kappa(b)}\mathcal G_b$, 正如所求.
+
+对命题最后的断言, 假定 $\mathcal G$ 有满足要求的分解 $\mathcal P^\bullet$. 因 $B$ 为局部环 $A$ 的谱, 可将 $\mathcal P^\bullet$ 看作 $G$ 的自由分解. 极小自由分解是任意分解的直和项
+
+\origpage{537}
+(\sourceref{bib:eisenbud-1995}{Eisenbud [1995, Theorem 20.2]}), 故 $G$ 的极小自由分解 $\mathcal P'^\bullet$ 有同一性质. 但与剩余域 $\kappa(b_0)$ 张量后, $\mathcal P'^\bullet$ 的微分都变为零. 由假设, 分解仍无同调, 必有 $P'^0=\mathcal G$, 故 $G$ 自由.
+\end{proof}
+
+证明 \sourceref{stmt:B.11}{定理~B.11} 还需要一个工具: 用性质较好的自由模复形逼近给定复形.
+
+\begin{srcitem}{命题}{B.16}{stmt:B.16}
+设 $A$ 为 Noether 环, 
+\[
+ \mathcal K^\bullet:\quad\cdots\xrightarrow{d}K^i\xrightarrow{d}K^{i+1}\xrightarrow{d}\cdots
+\]
+为 (未必有限生成的) 平坦 $A$-模的复形; 其各同调模均有限生成, 且当 $m\gg0$ 时 $K^m=0$. 则存在有限生成自由 $A$-模的复形 $\mathcal P^\bullet$ 满足 $m\gg0$ 时 $P^m=0$, 并有复形映射 $r\colon\mathcal P^\bullet\to\mathcal K^\bullet$, 使对任意 $A$-模 $M$,
+\[
+ r\otimes_A M\colon\mathcal P^\bullet\otimes_A M\longrightarrow\mathcal K^\bullet\otimes_A M
+\]
+诱导同调同构.
+\end{srcitem}
+\begin{proof}
+先不作平坦假定, 构造一个有限生成自由模的复形 $\mathcal P^\bullet$ 和诱导同调同构的映射 $r\colon\mathcal P^\bullet\to\mathcal K^\bullet$. 再用平坦性说明: 任意这样的 $r$ 与任意模 $M$ 张量后仍诱导同调同构.
+
+对 $i$ 作下降归纳构造 $\mathcal P^\bullet$. 假定已有复形的映射
+\[
+ \begin{tikzcd}[column sep=large]
+ K^{i+1}\arrow[r,"d^{i+1}"]&K^{i+2}\arrow[r,"d^{i+2}"]&\cdots\\
+ P^{i+1}\arrow[u,"r_{i+1}"]\arrow[r,"e^{i+1}"']&
+ P^{i+2}\arrow[u,"r_{i+2}"]\arrow[r,"e^{i+2}"']&\cdots
+ \end{tikzcd}
+\]
+它对 $j\geq i+2$ 诱导同构 $\mathrm H^j(\mathcal P^\bullet)\to\mathrm H^j(\mathcal K^\bullet)$, 并使复合
+$\ker e^{i+1}\to\ker d^{i+1}\to\mathrm H^{i+1}(\mathcal K^\bullet)$
+成为满射. 若 $i$ 足够大, 使对所有 $m\ge i+1$ 有 $K^m=0$, 取 $P^m=0$ 和 $r_m=0$ 就满足条件, 给出归纳起点.
+
+为从 $i+1$ 归纳到 $i$, 取 $P^i$ 为两个射影模的直和 $P_1^i\oplus P_2^i$, 其中 $P_1^i$ 选成映满复合 $\ker e^{i+1}\to\ker d^{i+1}\to\mathrm H^{i+1}(\mathcal K^\bullet)$ 的核, $P_2^i$ 选成映满 $\mathrm H^i(\mathcal K^\bullet)$. 定义微分 $e^i$ 在 $P_1^i$ 上为给定映射, 在 $P_2^i$ 上为零. 又将选出的 $P_2^i\to\mathrm H^i(\mathcal K^\bullet)$ 提升为 $P_2^i\to\ker d^i$, 后接包含 $\ker d^i\subset K^i$, 定义 $r_i$ 在 $P_2^i$ 上的值. 另一方面, $r_{i+1}$ 将 $P_1^i$ 的像送到 $\ker d^{i+1}\to\mathrm H^{i+1}(\mathcal K^\bullet)$ 的核, 依定义即
+
+\origpage{538}
+$\operatorname{im}d^i$. 故可把这个 $P_1^i\to\operatorname{im}d^i$ 提升为 $P_1^i\to K^i$, 定义 $r_i$ 在 $P_1^i$ 上的值. 这给出复形的映射
+\[
+ \begin{tikzcd}[column sep=large]
+ K^i\arrow[r,"d^i"]&K^{i+1}\arrow[r,"d^{i+1}"]&K^{i+2}\arrow[r,"d^{i+2}"]&\cdots\\
+ P^i=P_1^i\oplus P_2^i\arrow[u,"r_i"]\arrow[r,"e^i"']&
+ P^{i+1}\arrow[u,"r_{i+1}"]\arrow[r,"e^{i+1}"']&
+ P^{i+2}\arrow[u,"r_{i+2}"]\arrow[r,"e^{i+2}"']&\cdots .
+ \end{tikzcd}
+\]
+由构造可知 $r_i$ 对 $j\geq i+1$ 诱导同构 $\mathrm H^j(\mathcal P^\bullet)\to\mathrm H^j(\mathcal K^\bullet)$, 而复合 $\ker e^{i+1}\to\ker d^{i+1}\to\mathrm H^{i+1}(\mathcal K^\bullet)$ 是满射, 归纳完成.\footnote{末句的满射条件照原印. 归纳在新一步需要的是 $\ker e^i\to\mathrm H^i(\mathcal K^\bullet)$ 的满射性, 由 $P_2^i$ 的选取得到. 自由模可分别取有限生成自由模映满所需模, 其中第一个目标有限生成用到 Noether 假定.}
+
+现用到 $K^i$ 的平坦性. 假设对一切 $j>i$ 和所有模 $M$, $r_j$ 已诱导同构 $\mathrm H^j(\mathcal P^\bullet\otimes M)\to\mathrm H^j(\mathcal K^\bullet\otimes M)$. 这在 $K^j,P^j$ 皆为零的范围中显然, 所以再次用下降归纳.
+
+取自由 $A$-模 $F$ 的满射 $F\to M$, 核记为 $L$, 得短正合列 $0\to L\to F\to M\to0$. 因 $K^i,P^i$ 都平坦, 与 $\mathcal P^\bullet,\mathcal K^\bullet$ 张量后得到复形的短正合列, 从而得到两个长正合列. 比较映射 $r$ 诱导交换图:
+\[
+ \begin{tikzcd}[every cell/.append style={font=\scriptsize},column sep=8.5pt,row sep=large]
+ H^i(\mathcal K^\bullet\otimes L)\arrow[r]&
+ H^i(\mathcal K^\bullet\otimes F)\arrow[r]&
+ H^i(\mathcal K^\bullet\otimes M)\arrow[r]&
+ H^{i+1}(\mathcal K^\bullet\otimes L)\arrow[r]&H^{i+1}(\mathcal K^\bullet\otimes F)\\
+ H^i(\mathcal P^\bullet\otimes L)\arrow[u,"r_i\otimes L"]\arrow[r]&
+ H^i(\mathcal P^\bullet\otimes F)\arrow[u,"r_i\otimes F","\cong"']\arrow[r]&
+ H^i(\mathcal P^\bullet\otimes M)\arrow[u,"r_i\otimes M"]\arrow[r]&
+ H^{i+1}(\mathcal P^\bullet\otimes L)\arrow[u,"r_{i+1}\otimes L","\cong"']\arrow[r]&
+ H^{i+1}(\mathcal P^\bullet\otimes F)\arrow[u,"r_{i+1}\otimes F","\cong"']
+ \end{tikzcd}
+\]
+其中, 对任意模 $N$, $r_i\otimes N$ 表示 $r_i$ 诱导的 $\mathrm H^i(\mathcal P^\bullet\otimes N)\to\mathrm H^i(\mathcal K^\bullet\otimes N)$. 标 $\cong$ 的映射是同构: $r_i\otimes F$ 和 $r_{i+1}\otimes F$ 为同构是因为 $F$ 自由, $r_{i+1}\otimes L$ 为同构是由归纳假设. 追逐此图 (有时称为“五引理”) 立即得到 $r_i\otimes M$ 满射. 由于 $M$ 任意, $r_i\otimes L$ 也满射. 利用这一点, 再追逐图表即得 $r_i\otimes M$ 单射, 归纳完成.
+\end{proof}
+
+\begin{proof}[\sourceref{stmt:B.11}{定理~B.11} 的证明]
+因 $\pi$ 射影, 可把 $X$ 写成 $X\subset\mathbb P=\mathbb P_A^N$. 取 \sourceref{sec:B.3}{B.3~节} 中标准仿射覆盖所给的 Čech 复形 $K_B^\bullet(\mathcal F)$. 因 $\mathcal F$ 在 $B$ 上平坦, 它在各标准仿射开集的交上的截面都是平坦 $A$-模, 故复形各项平坦. 由 \sourceref{stmt:B.8}{定理~B.8}, 此复形的同调有限生成. 因此可以应用 \sourceref{stmt:B.16}{命题~B.16}, 得到复形 $\mathcal P^\bullet$, 其
+
+\origpage{539}
+第 $i$ 个同调为 $R^i\pi_*\mathcal F$. 对任意 $A$-代数 $A'$, 命题 B.16 将 $A'\otimes_A\mathcal P^\bullet$ 的同调与 $A'\otimes_A K_B^\bullet(\mathcal F)$ 的同调识别; 后者正是基变换后在标准仿射覆盖上计算的同调.\footnote{原印只取 $M=\kappa(b)$, 而定理陈述适用于任意 $A'$. 原印还将环境维数与最大纤维维数 $n$ 都记作 $n$, 未写上端截断: 各纤维中高于 $n$ 的上同调都为零, 从最右端起用 Nakayama 引理和射影性逐次消去分裂满射, 即可使 $P^i=0$ ($i>n$), 且不改变基变换性质.}
+
+最后, 为了说明可以选取在 $i<0$ 时 $P^i=0$ 的 $\mathcal P^\bullet$, 注意不论怎样选取满足命题的 $\mathcal P^\bullet$, 在 $i<0$ 时 $\mathrm H^i(\mathcal P^\bullet)=0$. \sourceref{stmt:B.15}{命题~B.15} 最后一句说明 $P'^0=\operatorname{coker}(P^{-1}\to P^0)$ 是射影模. 映射 $r_0$ 诱导 $P'^0\to\operatorname{coker}(K^{-1}\to K^0)$. 因 $P'^0$ 射影, 可提升为新映射 $r_0'\colon P'^0\to K^0$. 由构造得到复形的映射
+\[
+ \begin{tikzcd}
+ \cdots\arrow[r]&K^{-2}\arrow[r]&K^{-1}\arrow[r]&K^0\arrow[r]&K^1\arrow[r]&\cdots\\
+ \cdots\arrow[r]&0\arrow[u,"0"]\arrow[r]&0\arrow[u,"0"]\arrow[r]&
+ P'^0\arrow[u,"r'_0"]\arrow[r]&P^1\arrow[u]\arrow[r]&\cdots
+ \end{tikzcd}
+\]
+仍诱导同调同构.\footnote{原印左起两个负次项均作 $K^{-1}$, 前一个订为 $K^{-2}$. 此处的目标 Čech 复形本就在负次数为零; 若对任意有负项的 $\mathcal K^\bullet$ 使用相同图式, 需额外保证低次数的链映射与截断兼容.}
+\end{proof}
+
+\begin{proof}[\sourceref{stmt:B.9}{定理~B.9} 的证明]
+断言在 $B$ 上是局部的, 可以一开始就假设 $B$ 仿射. (b) 和 (c) 中假定了 $\mathcal F$ 平坦; 而由一般平坦性定理 (见 \sourceref{bib:eisenbud-1995}{Eisenbud [1995, Section 14.2]}), 总有开集 $U_1\subset B$, 使 $\mathcal F$ 在其上平坦. 因而甚至对 (a) 也可假定 $\mathcal F$ 在 $B$ 上平坦. 取 \sourceref{stmt:B.11}{定理~B.11} 中表示 $R\pi_*\mathcal F$ 的射影模复形 $\mathcal P^\bullet$.
+
+(a) 在既约基底 $B$ 中删去各不可约分量的交, 并分别在余下各整分量上考虑.\footnote{原印两处写 $X$; 一般平坦性和秩的开性应用于基底 $B$, 并非删去 $X$ 的分量之交.} 再缩小开集 $U$, 可以假设复形纤维 $(\mathcal P^\bullet)_b$ 中各映射的秩对所有 $b\in U$ 恒定. 由 \sourceref{stmt:B.15}{命题~B.15}, $\mathcal P^\bullet$ 的各同调模均为向量丛. 故 $\mathcal P^\bullet$ 局部分裂, 取同调与任意拉回交换.
+
+(b) 由于 $\mathrm H^j(\mathcal P^\bullet|_b)=H^j(\mathcal F|_{X_b})$, 当 $j>i$ 时这些空间都为零.\footnote{原印此处等式上标为 $i$, 按假设和随后的截断应为 $j$.} 若 $m$ 为使 $\mathcal P^m\ne0$ 的最大整数且 $m>i$, Nakayama 引理推出 $\mathcal P^{m-1}\to\mathcal P^m$ 满射, 从而分裂. 因此将 $\mathcal P^{m-1}$ 代以 $\mathcal P'^{m-1}=\ker(\mathcal P^{m-1}\to\mathcal P^m)$, 并在此截断, 就能构造拟同构的复形 $\mathcal P'^\bullet$:
+\[
+ \begin{tikzcd}
+ \mathcal P'^\bullet:\quad\cdots\arrow[r]&
+ \mathcal P^{m-2}\arrow[d,equal]\arrow[r]&\mathcal P'^{m-1}\arrow[d,hook]\arrow[r]&0\\
+ \mathcal P^\bullet:\quad\cdots\arrow[r]&
+ \mathcal P^{m-2}\arrow[r]&\mathcal P^{m-1}\arrow[r]&\mathcal P^m\arrow[r]&0 .
+ \end{tikzcd}
+\]
+继续如此, 可假设所有 $j>i$ 都有 $\mathcal P^j=0$. 取余核与拉回交换, 故
+\[
+ \begin{aligned}
+ H^i(\mathcal F|_{\pi^{-1}(b)})
+ &=\operatorname{coker}(\mathcal P_b^{i-1}\to\mathcal P_b^i)\\
+ &=(\operatorname{coker}(\mathcal P^{i-1}\to\mathcal P^i))_b\\
+ &=(R^i\pi_*\mathcal F)_b.
+ \end{aligned}
+\]
+
+\origpage{540}
+(c) 将 $\mathcal P^\bullet$ 的微分记为
+\[
+ \cdots\longrightarrow\mathcal P^{i-1}\xrightarrow{d^{i-1}}
+ \mathcal P^i\xrightarrow{d^i}\mathcal P^{i+1}\longrightarrow\cdots .
+\]
+因为 $d_b^{i-1}$、$d_b^i$ 的秩下半连续, $\dim_{\kappa(b)}H^i(\mathcal F|_{\pi^{-1}(b)})$ 恒定便推出 $d_b^{i-1}$、$d_b^i$ 的秩各自恒定.
+
+在既约的基底上, 纤维秩恒定的映射局部可化为 $\operatorname{diag}(I_r,0)$. 因而 $d^{i-1},d^i$ 的像和核都是相应丛的局部直和项, 且这些像和核的形成与任意拉回交换.\footnote{原印直接说取纤维与取像交换; 一般不成立, 这里需要既约性和恒定秩. 原印还把比较映射画成与定义相反的方向; 该逆向同构本身存在.}
+由此, 对于 $j=i-1$ 和 $j=i$, 从
+\[
+ \mathrm H^j(\mathcal P^\bullet)
+  =\operatorname{coker}\bigl(\mathcal P^{j-1}\to\ker d^j\bigr)
+\]
+及取余核与拉回交换可得比较同构
+\[
+ \varphi^j_{B'}\colon
+ \rho^*R^j\pi_*\mathcal F
+ \longrightarrow R^j\pi'_*\rho'^*\mathcal F .
+\]
+此外, $\operatorname{im}d^{i-1}$ 已是 $\mathcal P^i$ 的局部直和项, 其局部收缩映射限制到 $\ker d^i$ 仍是收缩映射. 所以 $R^i\pi_*\mathcal F=\ker d^i/\operatorname{im}d^{i-1}$ 局部自由. 这就证明了 (c).
+\end{proof}
+
+\noindent\textbf{注.} 在 \sourceref{stmt:B.9}{定理~B.9} 的条件下, 设在点 $b\in B$ 处 $\dim_{\kappa(b)}H^i(\mathcal F|_{X_b})$ 发生“跳跃”, 即它的值大于 $b$ 的任何开邻域中某些点处的值. 因 Euler 示性数 $\chi(\mathcal F|_{X_b})$ 恒定, 必有某个 $j\not\equiv i\pmod2$ 的 $\dim_{\kappa(b)}H^j(\mathcal F|_{X_b})$ 也发生跳跃. 上面的证明还多给出一点: 必有 $d_b^i$ 或 $d_b^{i-1}$ 的秩下降, 因而 $\dim_{\kappa(b)}H^{i+1}(\mathcal F|_{X_b})$ 或 $\dim_{\kappa(b)}H^{i-1}(\mathcal F|_{X_b})$ 必在 $b$ 发生跳跃. 通俗地说, “跳跃出现在相邻的两项”.
+
+\section{习题}\label{sec:B.6}
+\begin{srcitem}{习题}{B.17}{stmt:B.17}
+(a) 设 $R$ 为环. 证明: 若 $\mathcal C:\cdots\to C^{i-1}\to C^i\to C^{i+1}\to\cdots$ 为 $R$-模的复形, 且 $H:=H^i(\mathcal C)$ 有长度 $1$ 的射影分解 $\mathcal P_i:0\to Q^{i-1}\to P^i\to H^i\to0$, 则存在映射 $\mathcal P_i\to\mathcal C$ 在 $H$ 上诱导恒等映射. 推出: 若 $R$ 是 Dedekind 整环, 则任意复形拟同构于其各同调模射影分解的直和, 因而拟同构于各同调模本身的直和. 注意一般没有从各同调模的直和到 $\mathcal C$ 的映射;
+
+\origpage{541}
+而有一个“屋顶”图, 其中两个相反方向的映射都是拟同构:
+\[
+ \begin{tikzcd}[row sep=small]
+ &\displaystyle\bigoplus_i\mathcal P_i\arrow[dl]\arrow[dr]&\\
+ \displaystyle\bigoplus_iH^i(\mathcal C)&&\mathcal C .
+ \end{tikzcd}
+\]
+(b) 现在设 $C$ 为光滑曲线. 给定 $C$ 上的任意凝聚层 $\mathcal H,\mathcal G$, 证明存在凝聚层的分解 $0\to\mathcal P\to\mathcal Q\to\mathcal H\to0$, 使 $\operatorname{Ext}^1(\mathcal P\oplus\mathcal Q,\mathcal G)=0$. 仿照 (a), 证明 $C$ 上每个凝聚层复形都拟同构于其同调.
+\end{srcitem}
+
+\begin{srcitem}{习题}{B.18}{stmt:B.18}
+在 \sourceref{stmt:B.11}{定理~B.11} 中, 为使用射影分解, 我们假设基底仿射; 拟射影基底一般没有射影分解. 证明: 若 $B$ 拟射影且 $\mathcal G$ 为 $B$ 上的凝聚层, 则可以用线丛的直和分解 $\mathcal G$, 且这些丛的扭转次数可以任意负. 用这一点给出适用于拟射影概形的 \sourceref{stmt:B.16}{命题~B.16} 的一个版本. 说明这足以证明 \sourceref{stmt:B.11}{定理~B.11} 的另一个版本, 其中对象 $R\pi_*\mathcal F$ 由各项皆为线丛的直和的复形表示.
+\end{srcitem}
+
+\begin{srcitem}{习题}{B.19}{stmt:B.19}
+设 $B$ 为 $k$ 上亏格 $1$ 的曲线, $p\in B$ 为一点. 令 $X=B\times B$, $\pi\colon X\to B$ 为到第一因子的投影. 设 $\Delta$ 是 $X$ 中的对角线, 考虑线丛 $\mathcal F=\mathcal O_X(\Delta-B\times p)$, 从而 $\mathcal F|_{b\times B}=\mathcal O_B(b-p)$. 证明 $\pi_*\mathcal F=0$, 但自然映射 $\kappa(p)\otimes R^0\pi_*\mathcal F\to H^0(\mathcal F|_{p\times B})$ 不是同构.\footnote{原印箭头反向; 此处按正文的比较映射订正.}
+
+证明 $R^1\pi_*\mathcal F$ 是支在 $p$ 的挠层, 纤维同构于 $H^1(\mathcal F|_{p\times B})$, 且复形 $0\to\mathcal L(-p)\to\mathcal L\to0$ 表示 $R\pi_*\mathcal F$.
+\end{srcitem}
+
+\begin{srcitem}{习题}{B.20}{stmt:B.20}
+从网站 \url{http://www.math.uiuc.edu/Macaulay2/} 获取 Macaulay2, 仿照以下计算, 计算一些前推复形. 在以下代码中使用有理数域 \texttt{QQ}; 较大的计算为提高效率可以用有限域, 如 $\mathbb Z/31003$. 把 $\mathbb P^2\times\mathbb P^1$ 的齐次坐标环表示为两个变量的多项式环 $B$ (对应于基底) 上的三个变量的多项式环 $P$, 从而表示投影 $\mathbb P^2\times\mathbb P^1\to\mathbb P^1$. 理想 $I\subset I'\subset P$ 是族 $\Gamma\supset\Gamma'$ 的双齐次理想. 首先作如下准备:
+\begin{verbatim}
+B = QQ[s,t];
+P = B[x_0,x_1,x_2];
+I' = intersect(ideal(x_0,x_1), ideal(x_0,x_2));
+I = intersect(I', ideal(x_1-x_2, s*x_0-t*x_1));
+\end{verbatim}
+
+\origpage{542}
+现在计算 $d$ 从 $0$ 到 $3$ 的复形 $R\pi_*(\mathcal I_{\Gamma'}(d))$. 计算使用 Macaulay2 的包 \texttt{BGG} 中的代码. Macaulay2 不容许本章中滥用过的记号, 必须明写扭转 $P(d,0)$ 的两个分量: 对平移模, Macaulay2 的写法是 \verb|P^{{d,0}}|. 注意理想 $I'$ 要显式地变成模块. \verb|**| 代表张量积.
+\begin{verbatim}
+needsPackage "BGG";
+for d from 0 to 3 do
+<<directImageComplex(module I'**P^{{d,0}}) << endl<<endl
+\end{verbatim}
+输出大致如下 (实际输出以同调而非上同调指标给复形编号):
+\[
+ \begin{array}{ccccccc}
+ 2&&1&&0&&-1\\
+ 0&\longleftarrow&B&\longleftarrow&0&\longleftarrow&0\\
+ 0&\longleftarrow&0&\longleftarrow&B&\longleftarrow&0\\
+ 0&\longleftarrow&0&\longleftarrow&B^4&\longleftarrow&0\\
+ 0&\longleftarrow&0&\longleftarrow&B^8&\longleftarrow&0
+ \end{array}
+\]
+对 $R\pi_*(\mathcal I_\Gamma(d))$ 可作同样的计算:
+\begin{verbatim}
+for d from 0 to 3 do
+<<directImageComplex(module I**P^{{d,0}}) << endl<<endl
+\end{verbatim}
+得到
+\[
+ \begin{array}{ccccccc}
+ 2&&1&&0&&-1\\
+ 0&\longleftarrow&B^2&\longleftarrow&0&\longleftarrow&0\\
+ 0&\longleftarrow&B&\longleftarrow&B&\longleftarrow&0\\
+ 0&\longleftarrow&0&\longleftarrow&B^3&\longleftarrow&0\\
+ 0&\longleftarrow&0&\longleftarrow&B^8&\longleftarrow&B .
+ \end{array}
+\]
+最后一个复形右边的映射为分裂单射, 故这一复形拟同构于
+\[0\longleftarrow0\longleftarrow B^7\longleftarrow0.\]
+\end{srcitem}

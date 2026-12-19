@@ -54,7 +54,7 @@
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage[centercolon]{mathtools}
-\RequirePackage{dsfont}	% 允许使用 \mathds{1} 作为示性函数
+% \RequirePackage{dsfont}	% 允许使用 \mathds{1} 作为示性函数
 
 % 支持直接引入 PDF 页面
 \RequirePackage{pdfpages}

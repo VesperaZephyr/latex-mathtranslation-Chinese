@@ -1,0 +1,854 @@
+% Eisenbud--Harris (CUP, 2016), printed pp. 13--42.
+\chapter{周环初步}\label{ch:1}
+\origpage{13}
+\subsection*{导读问题}
+
+正如在引言中所说, 本书每章开头都列出一组``导读问题'', 即可用该章介绍的观念和方法解决的具体问题. 通常这些问题的答案就在同一章里. 但这里要等到\sourceref{ch:2}{第二章}, 手头的例子才足以回答以下问题. 现在先把它们列出来, 好让读者预先知道``这门学科有什么用''.
+
+\begin{enumerate}
+\item[(1)] 设 $F_0,F_1,F_2\in\mathbb K[X,Y,Z]$ 是三个一般的三元齐次三次多项式. 在相差非零标量的意义下, 有多少个线性组合 $t_0F_0+t_1F_1+t_2F_2$ 可分解为一个一次多项式与一个二次多项式的积? (答案见\sourceref{answer:2.a}{第 65 页}.)
+\item[(2)] 设 $F_0,F_1,F_2,F_3\in\mathbb K[X,Y,Z]$ 是四个一般的三元齐次三次多项式. 有多少个线性组合 $t_0F_0+t_1F_1+t_2F_2+t_3F_3$ 可分解为三个一次多项式的积? (答案见\sourceref{answer:2.b}{第 65 页}.)
+\item[(3)] 若 $A,B,C$ 是一般的三元齐次二次多项式, 有多少组三元组 $t=(t_0,t_1,t_2)$ 满足
+\[
+ (A(t),B(t),C(t))=(t_0,t_1,t_2)?
+\]
+(解法见\sourceref{answer:2.c}{原书第 55 页}.)\footnote{第~2~章计算的是射影不动点, 而此题按等式计仿射解. 一般的三个二次型没有公共射影零点, 故若 $F(v)=\lambda v$ 对 $v\ne0$ 成立, 则 $\lambda\ne0$. 取 $\lambda^{-1}v$ 即得到该射影点唯一满足 $F(t)=t$ 的代表. 因此七个射影不动点给出七个非零解, 连同零解共八个.}
+\item[(4)] 设 $S\subset\mathbb P^3$ 是光滑三次曲面, $L\subset\mathbb P^3$ 是一般直线. 有多少个包含 $L$ 的平面与 $S$ 相切? (答案见\sourceref{answer:2.e}{第 50 页}.)
+\item[(5)] 设 $L\subset\mathbb P^3$ 是直线, $S,T\subset\mathbb P^3$ 是包含 $L$ 的曲面, 次数分别为 $s,t$. 假设 $S\cap T$ 是 $L$ 与一条光滑曲线 $C$ 的并. $C$ 的次数及亏格是多少? (答案见\sourceref{answer:2.f}{第 71 页}.)
+\end{enumerate}
+
+\origpage{14}
+\section{相交理论的目标}\label{sec:1.1}
+
+相交理论有许多令人意外的应用, 但最基本的作用是提供关于同一个簇的两个子簇之交的信息. 一个早期的例子, 在某种意义上也是相交理论的典范, 就是 Bézout 定理: 若平面曲线 $A,B\subset\mathbb P^2$ 横截相交, 则它们交于 $(\deg A)(\deg B)$ 个点 (见\sourceref{fig:1.3}{原书第 18 页图~1.3}).
+
+若 $A$ 是直线, 这就是 Gauss 的代数基本定理的一个特例: 单复变量多项式 $f(x)$ 按重数计有 $\deg f$ 个根. 19 世纪末, 人们弄清了如何给没有公共分量的任意两条平面曲线的交点赋以重数 (见下文\sourceref{sec:1.3.7}{\S1.3.7}), 从而推广了 Bézout 定理: 两条没有公共分量的平面曲线交于一些点, 这些点的重数之和为 $(\deg A)(\deg B)$.
+
+现代几何需要在更一般的条件下理解子簇的相交. 本书主要考虑光滑环境簇 $X$ 中任意子簇的相交. 本章的目标是引入称为 $X$ 的\emph{周环}的环 $A(X)$, 并给每个子概形 $A\subset X$ 赋予 $A(X)$ 中的一个类 $[A]$, 推广 $\mathbb P^2$ 中曲线的次数. 我们将在\sourceref{sec:1.3.7}{\S1.3.7}阐明 Bézout 定理如下的重要推广.
+\begin{srcitem}{定理}{1.1}{stmt:1.1}
+\textup{(维数横截相交的 Bézout 定理).} 若 $A,B\subset X$ 是光滑簇 $X$ 的两个子簇, 且 $\operatorname{codim}(A\cap B)=\operatorname{codim}A+\operatorname{codim}B$, 则可给 $A\cap B$ 的每个不可约分量 $C_i$ 赋予一个正整数 $m_{C_i}(A,B)$, 使得
+\[
+ [A][B]=\sum_i m_{C_i}(A,B)\cdot[C_i].
+\]
+\end{srcitem}
+整数 $m_{C_i}(A,B)$ 称为 $A$ 与 $B$ 沿 $C_i$ 的\emph{相交重数}. 如何在如此一般的条件下给出正确的定义, 占去了 20 世纪上半叶代数几何学家不少时间.
+
+\sourceref{stmt:1.1}{定理~1.1}限于 $A,B$ 只在余维数 $\operatorname{codim}A+\operatorname{codim}B$ 处相交的情形 (即维数上正常相交), 但对交的各分量具有任意余维数的情形, 也有很有用的推广; 见\sourceref{ch:13}{第 13 章}.
+
+在许多重要的应用中, 子簇是簇 $X$ 上某个向量丛 $\mathcal E$ 的截面的零点轨迹. 这一思想还可以作有力的推广. 可以定义 $A(X)$ 中称为 $\mathcal E$ 的\emph{陈类}的类 $c_i(\mathcal E)$. 陈类理论是相交理论的支柱. 本章正文的最后一节讨论一般理论中一个格外重要、又相对容易说明的特例: 线丛的第一陈类. 借此可以引入\emph{典范类}, 即任一光滑簇周环中的一个特殊元素, 并说明在简单情形下如何计算它. 陈类的一般理论将在\sourceref{ch:5}{第五章}中讲述.
+
+\origpage{15}
+\section{周环}\label{sec:1.2}
+
+接下来定义周环, 介绍其基本性质. 然后引入切除定理和 Mayer--Vietoris 定理, 借以计算许多簇的周环. 尤其重要的是, 我们要说明周环的函子性: 在适当条件下存在前推和拉回映射.
+
+周群给出了拟射影簇的一种同调理论. 也就是说, 给几何对象赋予一个 Abel 群, 这个群由循环群按某种等价关系取商而得. 光滑簇的情形下, 相交积使周群成为分次环, 即周环. 这类似于光滑紧流形的同调上的环结构, 后者可经 Poincaré 对偶从上同调上的自然环结构移植过来.
+
+全书中, 我们在特征 $0$ 的代数闭底域 $\mathbb K$ 上工作. 几乎所有构造都可以在任意域上表述 (但有些断言在特征 $p$ 时不再成立), 我们偶尔会加以说明.
+
+\subsection{循环}\label{sec:1.2.1}
+
+设 $X$ 为任意代数簇 (或更一般地, 任意概形). $X$ 上的\emph{循环群} $Z(X)$ 是以 $X$ 的所有子簇 (既约不可约子概形) 为基的自由 Abel 群. $Z(X)$ 按维数分次: 记 $Z_k(X)$ 为 $k$ 维子簇的形式线性组合所成的群, 其元素称为 $k$-循环. 于是 $Z(X)=\bigoplus_k Z_k(X)$. 若循环 $Z=\sum_i n_iY_i$ 的各系数 $n_i$ 均非负, 则称该循环为\emph{有效}的. 纯 $n$ 维概形上的 $(n-1)$-循环称为\emph{除子} (有时称为 Weil 除子). 由定义得 $Z(X)=Z(X_{\mathrm{red}})$, 即 $Z(X)$ 看不见 $X$ 的非既约结构.
+
+给每个闭子概形 $Y\subset X$ 赋予一个有效循环 $\langle Y\rangle$. 设 $Y_1,\ldots,Y_s$ 是既约概形 $Y_{\mathrm{red}}$ 的不可约分量. 由于这些概形都是 Noether 概形, 每个局部环 $\mathcal O_{Y,Y_i}$ 都有有限合成列. 把它的长度记为 $l_i$, 根据 Jordan--Hölder 定理 (\sourceref{stmt:0.3}{定理~0.3}), 其长度是良好定义的. 定义 $\langle Y\rangle$ 为形式和 $\sum_i l_iY_i$. (系数 $l_i$ 称为概形 $Y$ 沿不可约分量 $Y_i$ 的\emph{重数}, 记为 $\operatorname{mult}_{Y_i}(Y)$. 我们将在\sourceref{sec:1.3.8}{\S1.3.8}讨论这个概念及它与相交重数的关系.)
+
+在此意义下, 可以把循环看作子概形的粗略近似.
+
+\origpage{16}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.75\linewidth]{figures/ch01-01.pdf}
+\caption{$X$ 上两个循环 $\omega_0,\omega_\infty$ 之间的有理等价.}\label{fig:1.1}
+\end{figure}
+\subsection{有理等价与周群}\label{sec:1.2.2}
+
+$X$ 的\emph{周群}是 $X$ 的循环群按\emph{有理等价}取商得到的群. 粗略地说, 两个循环 $A_0,A_1\in Z(X)$\emph{有理等价}, 是指存在一个有理参数的循环族将它们连接起来. 也就是说, 在 $\mathbb P^1\times X$ 上有一个循环, 它在两个纤维 $\{t_0\}\times X$ 和 $\{t_1\}\times X$ 上的限制分别为 $A_0,A_1$. 正式定义如下.
+\begin{srcitem}{定义}{1.2}{stmt:1.2}
+设 $\operatorname{Rat}(X)\subset Z(X)$ 为由下列形式的差生成的子群:
+\[
+ \langle\Phi\cap(\{t_0\}\times X)\rangle-\langle\Phi\cap(\{t_1\}\times X)\rangle,
+\]
+其中 $t_0,t_1\in\mathbb P^1$, 而 $\Phi$ 是 $\mathbb P^1\times X$ 的一个子簇, 不包含在任何纤维 $\{t\}\times X$ 内. 若两个循环之差属于 $\operatorname{Rat}(X)$, 则称它们\emph{有理等价}. 若两个子概形所对应的循环有理等价, 则称这两个子概形\emph{有理等价}. 见\sourceref{fig:1.1}{图~1.1}和\sourceref{fig:1.2}{图~1.2}.
+\end{srcitem}
+
+\begin{srcitem}{定义}{1.3}{stmt:1.3}
+$X$ 的\emph{周群}是商群
+\[
+ A(X)=Z(X)/\operatorname{Rat}(X),
+\]
+即 $X$ 上循环的有理等价类所成的群. 若 $Y\in Z(X)$ 是循环, 把它的有理等价类记为 $[Y]\in A(X)$. 若 $Y\subset X$ 是子概形, 则略微滥用记号, 仍用 $[Y]$ 表示与 $Y$ 对应的循环 $\langle Y\rangle$ 的类.
+\end{srcitem}
+
+由主理想定理 (\sourceref{stmt:0.1}{定理~0.1}) 可知, 周群按维数分次.
+
+\origpage{17}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.50\linewidth]{figures/ch01-02.pdf}
+\caption{$\mathbb P^2$ 中一条双曲线与两条直线的并之间的有理等价.}\label{fig:1.2}
+\end{figure}
+
+\begin{srcitem}{命题}{1.4}{stmt:1.4}
+若 $X$ 是概形, 则 $X$ 的周群按维数分次, 即
+\[
+ A(X)=\bigoplus_k A_k(X),
+\]
+其中 $A_k(X)$ 是 $k$-循环的有理等价类所成的群.
+\end{srcitem}
+\begin{proof}
+若 $\Phi\subset\mathbb P^1\times X$ 是一个不可约簇, 且不包含在纤维中,\footnote{译注: 底本此处写作 \emph{fiber over $X$}; 由\sourceref{stmt:1.2}{定义~1.2}及以下证明可知, 此处指 $\{t\}\times X$.} 则在适当的仿射开集 $\Phi\cap(\mathbb A^1\times X)\subset\Phi$ 内, 概形 $\Phi\cap(\{t_0\}\times X)$ 由单个非零因子 $t-t_0$ 的消失定义. 故这个交的所有分量在 $\Phi$ 中均恰有余维数 $1$. $\Phi\cap(\{t_1\}\times X)$ 同理. 因而 $\Phi$ 所定义的有理等价涉及的所有子簇维数相同.
+\end{proof}
+
+若 $X$ 是等维的, 可以定义子簇 $Y\subset X$ 的余维数为 $\dim X-\dim Y$, 因此也能让周群按余维数分次. 若 $X$ 还是光滑的, 我们将群 $A_{\dim X-c}(X)$ 记为 $A^c(X)$, 将它看成余维数为 $c$ 的循环按有理等价取商所成的群. (在 $X$ 奇异的情形下, 有时也很想采用这一记号, 但这与既有的惯例冲突. 见下文\sourceref{sec:2.5}{\S2.5}的讨论.)
+
+\subsection{横截性与周环}\label{sec:1.2.3}
+
+前面说过, 我们想在相交理论中做的许多工作, 都以经典的 Bézout 定理为范本: 若次数分别为 $d,e$ 的平面曲线 $A,B\subset\mathbb P^2$ 横截相交, 则它们有 $de$ 个交点. 这个结果有两点引人注目. 首先,
+\origpage{18}交点数并不取决于曲线的具体选择, 只要知道它们的次数和两者横截相交即可. 一旦有了这个不变性, 定理就可由一个显然的事实得到: $d$ 条一般直线的并与 $e$ 条一般直线的并交于 $de$ 个点 (见\sourceref{fig:1.3}{图~1.3}).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.62\linewidth]{figures/ch01-03.pdf}
+\caption{两条二次曲线交于四点.}\label{fig:1.3}
+\end{figure}
+
+其次, 答案 $de$ 是一个积, 暗示背后可能有某种环结构. 过去二百年代数几何的许多发展, 都与理解、推广和应用这些观念的努力有关. 由此, 人们精确地说明了子簇的交在什么意义下类似于乘法. 周群之所以有用, 是因为在适当情形下, 两个子簇 $A,B$ 的交的有理等价类, 只取决于 $A,B$ 各自的有理等价类. 这便给光滑簇的周群赋予了乘积结构.
+
+为了准确陈述这一点, 要先给出几个定义. 若 $A,B,X$ 在 $p$ 处都光滑, 且 $A$ 与 $B$ 在 $p$ 处的切空间共同张成 $X$ 在 $p$ 处的切空间, 就说簇 $X$ 的子簇 $A,B$ 在点 $p$ 处\emph{横截相交}. 也就是说,
+\[
+ T_pA+T_pB=T_pX,
+\]
+或者等价地,
+\[
+ \operatorname{codim}(T_pA\cap T_pB)
+ =\operatorname{codim}T_pA+\operatorname{codim}T_pB.
+\]
+若 $A,B\subset X$ 在交 $A\cap B$ 的每个分量 $C$ 的一般点处横截相交, 就说 $A,B$ \emph{在一般点横截}, 或说它们\emph{在一般点横截相交}. 这个术语是恰当的, 因为 $A\cap B$ 中 $A,B$ 横截的点构成开集. 对循环 $A=\sum_i n_iA_i$ 与 $B=\sum_jm_jB_j$, 若每个 $A_i$ 与每个 $B_j$ 都在一般点横截, 就说这两个循环在一般点横截.
+
+更一般地, 若 $p\in X$ 是光滑点, 还是所有子簇 $A_i\subset X$ 的光滑点, 且
+$\operatorname{codim}(\bigcap_i T_pA_i)=\sum_i\operatorname{codim}T_pA_i$, 则称各 $A_i$ 在 $p$ 处\emph{横截相交}. 若它们在交的一个稠密子集上横截, 则称它们在一般点横截相交.
+
+例如, 若 $A,B$ 在 $X$ 中维数互补 (即 $\dim A+\dim B=\dim X$), 则它们在一般点横截当且仅当它们处处横截. 换言之, 它们的交由有限多个点组成, 且在每个点处均横截. (此时我们相应地略去``在一般处''一语.) 若 $\operatorname{codim}A+\operatorname{codim}B>\dim X$, 则 $A,B$ 在一般点横截当且仅当它们不交.
+
+\origpage{19}
+\begin{srcitem}{定理兼定义}{1.5}{stmt:1.5}
+若 $X$ 是光滑拟射影簇, 则在 $A(X)$ 上存在唯一的乘积结构满足下述条件:
+\begin{enumerate}
+\item[($*$)] 若 $X$ 的两个子簇 $A,B$ 在一般点横截, 则 $[A][B]=[A\cap B]$.
+\end{enumerate}
+这个结构使
+\[
+ A(X)=\bigoplus_{c=0}^{\dim X} A^c(X)
+\]
+成为按余维数分次的结合、交换环, 称为 $X$ 的\emph{周环}.
+\end{srcitem}
+\sourceref{bib:fulton-1984}{Fulton [1984]} 在任意域上的任意光滑簇上直接构造了循环的乘积, 并证明有理等价的循环的乘积有理等价. 在移动引理的前一半 (下面的\sourceref{stmt:1.6}{定理~1.6}) 成立的情形下, 例如代数闭域上的光滑拟射影簇, 这一乘积可以用\sourceref{stmt:1.5}{定理兼定义~1.5}中的条件 ($*$) 来刻画.
+
+即使 $X$ 光滑, 且子簇 $A,B$ 的交 $A\cap B$ 的每个分量具有预期余维数 $\operatorname{codim} A+\operatorname{codim} B$, 也不能把 $[A][B]\in A(X)$ 定义为 $[A\cap B]$, 因为决定 $[A\cap B]$ 所需的信息并不只限于 $A,B$ 的有理等价类. 给交的各分量赋予相交重数, 就可以解决这一问题; 见\sourceref{sec:1.3.7}{\S1.3.7}.
+
+\subsection{移动引理}\label{sec:1.2.4}
+
+历史上, \sourceref{stmt:1.5}{定理兼定义~1.5}的证明以移动引理为基础. 引理有两部分.
+\begin{srcitem}{定理}{1.6}{stmt:1.6}
+\textup{(移动引理).} 设 $X$ 是光滑拟射影簇.
+\begin{enumerate}
+\item[(a)] 对任意 $\alpha,\beta\in A(X)$, 存在在一般点横截的循环 $A,B\in Z(X)$, 满足 $[A]=\alpha$, $[B]=\beta$.
+\item[(b)] 类 $[A\cap B]$ 与这样的循环 $A,B$ 的选择无关.
+\end{enumerate}
+\end{srcitem}
+第一部分在\sourceref{sec:A.1}{附录~A}中证明, 它足以确立 $A(X)$ 上满足\sourceref{stmt:1.5}{定理兼定义~1.5}之条件 ($*$) 的环结构的唯一性.
+
+第二部分在历史上被用来证明\sourceref{stmt:1.5}{定理兼定义~1.5}的存在性部分, 却比较棘手. 据我们所知, 在 \sourceref{bib:fulton-1984}{Fulton [1984]} 出版之前还没有完整的证明.
+
+\origpage{20}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.37\linewidth]{figures/ch01-04.pdf}
+\caption{循环 $L_0$ 可以``移动''到与它有理等价的循环 $L_1$, 后者与给定子簇 $C$ 横截.}\label{fig:1.4}
+\end{figure}
+移动引理的第一部分有助于理解相交积, 有时也可以拿来证明关于相交积的断言. 我们会在适当时用到它.
+
+移动引理在奇异簇上可能失效. 例如, 若 $X\subset\mathbb P^3$ 是二次锥面, 则任何两个代表 $X$ 上一条直线的类的循环都交于锥顶; 锥顶是 $X$ 的奇异点, 所以两个循环不可能在一般点横截 (见\sourceref{stmt:1.36}{习题~1.36}). 此外, \sourceref{stmt:1.5}{定理兼定义~1.5}中的光滑性假设不能去掉. 我们将在\sourceref{sec:2.5}{\S2.5}看到一些簇 $X$, 其上无法定义满足\sourceref{stmt:1.5}{定理兼定义~1.5}的基本条件 ($*$) 的相交积. 不过结果并非全是负面的: 若对所涉及的类加以限制, 仍可在奇异簇上定义相交积, 见\sourceref{stmt:1.31}{命题~1.31}.
+
+\subsubsection*{Kleiman 横截性定理}
+
+有一种情形下, 移动引理的第一部分比较容易证明: 当一个足够大的自同构群作用于 $X$ 时, 可以利用自同构移动循环, 使之横截. 下面是 Kleiman 的一个结果的特例.
+\begin{srcitem}{定理}{1.7}{stmt:1.7}
+\textup{(特征 $0$ 的 Kleiman 定理).} 设代数群 $G$ 在特征 $0$ 的代数闭域上的簇 $X$ 上传递地作用, $A\subset X$ 为子簇.
+\begin{enumerate}
+\item[(a)] 若 $B\subset X$ 是另一子簇, 则存在由 $g\in G$ 组成的稠密开集, 使 $gA$ 与 $B$ 在一般点横截.
+\item[(b)] 更一般地, 若 $\varphi:Y\to X$ 为簇之间的态射, 则对一般的 $g\in G$, 原像 $\varphi^{-1}(gA)$ 在一般点既约, 且与 $A$ 具有相同的余维数.
+\item[(c)] 若 $G$ 连通且仿射, 则对任意 $g\in G$, 有 $[gA]=[A]\in A(X)$.\footnote{编校注: 原印仅写仿射. 若允许不连通的代数群, 结论一般不成立, 例如 $(\operatorname{PGL}_2\times\operatorname{PGL}_2)\rtimes(\mathbb Z/2)$ 作用于 $\mathbb P^1\times\mathbb P^1$, 最后一因子交换两个纤维类.}
+\end{enumerate}
+\end{srcitem}
+\begin{proof}
+(a) 这是 (b) 中 $Y=B$ 的特例.
+
+(b) 设 $X,A,Y,G$ 的维数分别为 $n,a,b,m$. 对 $x\in X$, 映射 $G\to X$, $g\mapsto gx$ 是满射, 且纤维是 $x$ 在 $G$ 中的稳定子群的陪集. 这些纤维的维数都相同, 所以必为 $m-n$. 令
+\[
+ \Gamma=\{(x,y,g)\in A\times Y\times G\mid gx=\varphi(y)\}.
+\]
+
+\origpage{21}
+由 $G$ 在 $X$ 上的传递作用, 投影 $\pi:\Gamma\to A\times Y$ 是满射. 它的纤维是 $X$ 上各点的稳定子群的陪集, 维数为 $m-n$. 因此
+\[
+ \dim\Gamma=a+b+m-n.
+\]
+另一方面, 投影 $\Gamma\to G$ 在 $g$ 上方的纤维同构于 $\varphi^{-1}(gA)$. 因此, 对一般的 $g$, 这个交要么为空, 要么维数为 $a+b-n$, 正合要求.
+
+因为 $X$ 是簇, 它在一般点光滑. $G$ 的作用传递, 所以 $X$ 上所有的点都一样, 因而 $X$ 光滑. 特征 $0$ 下任意代数群都是光滑的 (例如见 \sourceref{bib:mumford-1966}{Mumford [1966]} 第 25 讲), 所以到 $A\times Y$ 的投影的纤维也是光滑的, 因此 $\Gamma$ 在 $A_{\mathrm{sm}}\times Y_{\mathrm{sm}}$ 上方本身光滑. 特征 $0$ 下的域扩张可分, 所以投影 $(\Gamma\setminus\Gamma_{\mathrm{sing}})\to G$ 在 $G$ 的某个非空开集上方光滑, 这里 $\Gamma_{\mathrm{sing}}$ 是 $\Gamma$ 的奇异轨迹. 也就是说, 投影 $\Gamma\to G$ 的一般纤维在 $\Gamma_{\mathrm{sing}}$ 之外光滑. 若 $\Gamma_{\mathrm{sing}}\to G$ 不是支配态射, 则对一般的 $g$, $\varphi^{-1}(gA)$ 光滑.
+
+为完成一般点横截性的证明, 可以设 $\Gamma_{\mathrm{sing}}\to G$ 是支配态射. 由于 $G$ 光滑, 主理想定理说明 $\Gamma\to G$ 的任一纤维的任一分量余维数均 $\leq\dim G$, 于是一般纤维的每个分量在 $\Gamma$ 中都恰有余维数 $\dim G$. 由于 $\Gamma_{\mathrm{sing}}\to G$ 是支配态射, 它的一般纤维的维数为 $\dim\Gamma_{\mathrm{sing}}-\dim G<\dim\Gamma-\dim G$, 所以一般纤维的任何分量都不可能包含在 $\Gamma_{\mathrm{sing}}$ 中. 故对一般的 $g\in G$, $\varphi^{-1}(gA)$ 在一般点既约.
+
+(c) 我们只在 $G$ 为若干个 $\mathrm{GL}_n$ 的积的情形下证明这部分, 因为本书只用到这个情形. 一般结果见 \sourceref{bib:borel-1991}{Borel [1991, 定理 18.2]}.
+
+此时 $G$ 是若干矩阵空间的积 $M$ 的开子集. 令 $L$ 为 $M$ 中连接 $1$ 和 $g$ 的直线. 子簇
+\[
+ Z=\{(g,x)\in(G\cap L)\times X\mid g^{-1}x\in A\}
+\]
+给出了 $A$ 与 $gA$ 之间的有理等价.
+\end{proof}
+正特征下, 即便对 Grassmann 簇, 这个结论也可能不成立; 例子见 \sourceref{bib:kleiman-1974}{Kleiman [1974]} 和 \sourceref{bib:roberts-1972b}{Roberts [1972b]}. 不过, Kleiman 证明了若加强假设, 要求 $G$ 在 $X$ 的非零切向量上传递地作用, 则结论一般仍成立. (Grassmann 簇的每个切空间自然地认同于一个同态空间, 见\sourceref{sec:3.2.4}{\S3.2.4}; 自同构保持这些同态的秩, 因而在切向量上的作用并不传递.)
+
+\origpage{22}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.74\linewidth]{figures/ch01-05.pdf}
+\caption{循环 $A$ 与它自身的一个一般平移在一般点横截相交.}\label{fig:1.5}
+\end{figure}
+\section{计算周环的若干方法}\label{sec:1.3}
+\subsection{基本类}\label{sec:1.3.1}
+
+若 $X$ 为概形, 则 $X$ 的\emph{基本类}是 $[X]\in A(X)$. 它总不为零. 我们可以立即证明这一点, 还能证明更多一点; 这些初步结果足以计算零维概形的周环.
+\begin{srcitem}{命题}{1.8}{stmt:1.8}
+设 $X$ 是概形.
+\begin{enumerate}
+\item[(a)] $A(X)=A(X_{\mathrm{red}})$.
+\item[(b)] 若 $X$ 不可约且维数为 $k$, 则 $A_k(X)\cong\mathbb Z$, 由 $X$ 的基本类生成.\footnote{译注: 此处生成元应为 $[X_{\mathrm{red}}]$. 若 $X$ 在普遍点处的重数为 $m$, 则 $[X]=m[X_{\mathrm{red}}]$, 因此 $[X]$ 只有在 $X$ 在一般点既约时才是生成元.} 更一般地, 若 $X_1,\ldots,X_m$ 是 $X$ 的不可约分量, 则 $[X_i]$ 在 $A(X)$ 中生成一个秩为 $m$ 的自由 Abel 子群.
+\end{enumerate}
+\end{srcitem}
+\begin{proof}
+(a) 循环和有理等价都由簇生成, 故有 $Z(X)=Z(X_{\mathrm{red}})$ 及 $\operatorname{Rat}(X)=\operatorname{Rat}(X_{\mathrm{red}})$.
+
+(b) 由定义, 各 $[X_i]$ 均属于 $A(X)$ 的一组生成元. 此外, $\operatorname{Rat}(X)$ 由 $\mathbb P^1\times X$ 中的簇生成, 其中每个簇都包含在某个 $\mathbb P^1\times X_i$ 内.
+\end{proof}
+\begin{srcitem}{例}{1.9}{stmt:1.9}
+\textup{(零维概形).} 由\sourceref{stmt:1.8}{命题~1.8}可知, 零维概形的周群是以各分量为基的自由 Abel 群.
+\end{srcitem}
+
+\subsection{以除子描述有理等价}\label{sec:1.3.2}
+
+接下来最简单的情形是曲线. 不难看出, 曲线的零维循环的周群就是除子类群.
+
+\origpage{23}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.51\linewidth]{figures/ch01-06.pdf}
+\caption{$\mathbb P^1$ 的开集 $y=1$ 中有理函数 $z=y/x$ 的图像, 表明在 $A(\mathbb P^1)$ 中有 $[V(y)]-[V(x)]=0$.}\label{fig:1.6}
+\end{figure}
+
+更一般地, 对任意簇 $X$, 可以用除子类来描述与零有理等价的循环所成的群 $\operatorname{Rat}(X)$. 首先设 $X$ 是仿射簇. 若 $f\in\mathcal O_X$ 是 $X$ 上的非零函数, 则由 Krull 主理想定理 (\sourceref{stmt:0.1}{定理~0.1}), $f$ 所定义的子概形的各不可约分量均为余维数 $1$, 故其对应的循环是一个除子. 我们称它为 $f$ 的\emph{除子}, 记为 $\operatorname{Div}(f)$. 若 $Y$ 是 $X$ 的任一余维数 $1$ 的不可约子概形, 则用 $\operatorname{ord}_Y(f)$ 表示 $f$ 沿 $Y$ 的消失阶, 于是
+\[
+ \operatorname{Div}(f)
+ =\sum_{\substack{Y\subset X\\Y\text{ 不可约}}}
+    \operatorname{ord}_Y(f)\langle Y\rangle.
+\]
+若 $f,g$ 是 $X$ 上的函数而 $\alpha=f/g$, 则定义 $\operatorname{Div}(\alpha)=\operatorname{Div}(f/g)$ 为 $\operatorname{Div}(f)-\operatorname{Div}(g)$; 见\sourceref{fig:1.6}{图~1.6}. 这个定义是良好的, 因为定义在开集上的任意函数满足 $\operatorname{ord}_Y(ab)=\operatorname{ord}_Y(a)+\operatorname{ord}_Y(b)$. 我们分别用 $\operatorname{Div}_0(\alpha)$ 和 $\operatorname{Div}_\infty(\alpha)$ 表示 $\operatorname{Div}(\alpha)$ 的正部与负部, 也就是 $\alpha$ 的零点除子与极点除子.
+
+我们把有理函数的除子的定义如下推广到非仿射簇 $X$. $X$ 的有理函数域与它的任意非空仿射开子集 $U$ 的有理函数域相同; 若 $\alpha$ 是 $X$ 上的有理函数, 限制 $\alpha$ 就得到每个这样的 $U$ 上的除子 $\operatorname{Div}(\alpha|_U)$. 这些除子在交叠处相同, 因而定义了 $X$ 本身的除子 $\operatorname{Div}(\alpha)$. 我们将看到, 对应 $\alpha\mapsto\operatorname{Div}(\alpha)$ 是从非零有理函数乘法群到 $X$ 上除子加法群的同态.
+\begin{srcitem}{命题}{1.10}{stmt:1.10}
+若 $X$ 是任意概形, 则群 $\operatorname{Rat}(X)\subset Z(X)$ 由 $X$ 的所有子簇上的一切有理函数的除子生成. 特别地, 若 $X$ 不可约且维数为 $n$, 则 $A_{n-1}(X)$ 等于 $X$ 的除子类群.
+\end{srcitem}
+证明见 \sourceref{bib:fulton-1984}{Fulton [1984, 命题 1.6]}.
+
+\origpage{24}
+\begin{srcitem}{例}{1.11}{stmt:1.11}
+由\sourceref{stmt:1.10}{命题~1.10}知, 曲线 $C$ (此处指一维簇) 上的两个零维循环有理等价, 当且仅当它们之差是某个有理函数的除子. 特别地, $C$ 上两个点所对应的循环有理等价, 当且仅当 $C$ 与 $\mathbb P^1$ 双有理等价, 而双有理对应由定义该有理等价的有理函数给出.
+\end{srcitem}
+\begin{srcitem}{例}{1.12}{stmt:1.12}
+若 $X$ 是坐标环 $R$ 没有唯一分解性质的仿射簇, 则把 $X$ 上的有理函数 $\alpha$ 写成分式时, 可能并没有``最佳''的选择; 甚至可能不存在一种表达式 $\alpha=f/g$, 使得 $\operatorname{Div}_0(\alpha)=\operatorname{Div}(f)$. 例如在锥面 $Q=V(XZ-Y^2)\subset\mathbb A^3$ 上, 有理函数 $\alpha=X/Y$ 的除子为 $L-M$, 其中 $L$ 是 $X=Y=0$ 的直线, $M$ 是 $Y=Z=0$ 的直线. 但读者可以验证, 在 $Q$ 的顶点 $(0,0,0)$ 的任何邻域内, 都不能写成 $\alpha=f/g$ 且 $\operatorname{Div}(f)=L$, $\operatorname{Div}(g)=M$.
+\end{srcitem}
+
+\subsection{仿射空间}\label{sec:1.3.3}
+
+仿射空间是许多有理簇的基本构件, 例如射影空间和 Grassmann 簇. 它们的周群容易直接算出.
+\begin{srcitem}{命题}{1.13}{stmt:1.13}
+$A(\mathbb A^n)=\mathbb Z\cdot[\mathbb A^n]$.
+\end{srcitem}
+\begin{proof}
+设 $Y\subset\mathbb A^n$ 为真子簇. 选取 $\mathbb A^n$ 的坐标 $z=(z_1,\ldots,z_n)$, 使 $Y$ 不含原点. 令
+\[
+ \begin{aligned}
+ W^\circ&=\{(t,tz)\in(\mathbb A^1\setminus\{0\})\times\mathbb A^n\mid z\in Y\}\\
+ &=V(\{f(z/t)\mid f(z)\text{ 在 }Y\text{ 上消失}\}).
+ \end{aligned}
+\]
+$W^\circ$ 在点 $t\in\mathbb A^1\setminus\{0\}$ 上方的纤维为 $tY$, 即 $Y$ 在乘法自同构 $z\mapsto tz$ 下的像. 令 $W\subset\mathbb P^1\times\mathbb A^n$ 为 $W^\circ$ 在 $\mathbb P^1\times\mathbb A^n$ 中的闭包. $W^\circ$ 是 $(\mathbb A^1\setminus\{0\})\times Y$ 的像, 因而不可约; 所以 $W$ 也不可约.
+
+$W$ 在 $t=1$ 上方的纤维就是 $Y$. 另一方面, $\mathbb A^n$ 的原点不在 $Y$ 中, 因此存在多项式 $g(z)$ 在 $Y$ 上消失且常数项 $c\ne0$. $(\mathbb A^1\setminus\{0\})\times\mathbb A^n$ 上的函数 $G(t,z)=g(z/t)$ 延拓为 $(\mathbb P^1\setminus\{0\})\times\mathbb A^n$ 上的正则函数, 在纤维 $\{\infty\}\times\mathbb A^n$ 上恒取值 $c$. 因此 $W$ 在 $t=\infty\in\mathbb P^1$ 上方的纤维为空, 从而 $Y\sim0$ (见\sourceref{fig:1.7}{图~1.7}).
+\end{proof}
+有关这一思想的系统讨论, 见\sourceref{sec:3.5.2}{\S3.5.2}. 如果你想知道 $W$ 在 $t=0$ 上方的纤维是什么, 请看\sourceref{stmt:1.34}{习题~1.34}.
+
+\subsection{Mayer--Vietoris 与切除}\label{sec:1.3.4}
+
+我们将结合下面的命题和\sourceref{stmt:1.13}{命题~1.13}, 寻找射影空间和 Grassmann 簇的周群的生成元.
+
+\origpage{25}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.45\linewidth]{figures/ch01-07.pdf}
+\caption{标量乘法给出不含原点的仿射簇与空集之间的有理等价.}\label{fig:1.7}
+\end{figure}
+由\sourceref{stmt:1.10}{命题~1.10}显然可知, 若 $Y\subset X$ 是闭子概形, 则把 $\mathbb P^1\times Y$ 上的循环视为 $\mathbb P^1\times X$ 上的循环, 会诱导映射 $\operatorname{Rat}(Y)\to\operatorname{Rat}(X)$, 从而诱导 $A(Y)\to A(X)$ (这是``紧合前推''的一个特例, 见\sourceref{sec:1.3.6}{\S1.3.6}). 另一方面, $X$ 的子簇与开集 $U=X\setminus Y$ 的交是 $U$ 的子簇 (或空集), 所以有限制同态 $Z(X)\to Z(U)$. 有理等价也可以限制, 所以有周群的同态 $A(X)\to A(U)$ (这是``平坦拉回''的一个特例, 见\sourceref{sec:1.3.6}{\S1.3.6}).
+\begin{srcitem}{命题}{1.14}{stmt:1.14}
+设 $X$ 是概形.
+\begin{enumerate}
+\item[(a)] (Mayer--Vietoris) 若 $X_1,X_2$ 是 $X$ 的闭子概形, 则有右正合列
+\[
+ A(X_1\cap X_2)\longrightarrow A(X_1)\oplus A(X_2)
+ \longrightarrow A(X_1\cup X_2)\longrightarrow0.
+\]
+\item[(b)] (切除) 若 $Y\subset X$ 是闭子概形, $U=X\setminus Y$ 是它的补集, 则循环的包含映射和限制映射给出右正合列
+\[
+ A(Y)\longrightarrow A(X)\longrightarrow A(U)\longrightarrow0.
+\]
+若 $X$ 光滑, 则 $A(X)\to A(U)$ 是环同态.
+\end{enumerate}
+\end{srcitem}
+证明前先注意, 周群的定义也可改述为存在右正合列
+\[
+ Z(\mathbb P^1\times X)\longrightarrow Z(X)\longrightarrow A(X)\longrightarrow0,
+\]
+其中左侧映射在子簇 $\Phi\subset\mathbb P^1\times X$ 包含于某个纤维时把它映为 $0$, 否则映为
+\[
+ \langle\Phi\cap(\{t_0\}\times X)\rangle-\langle\Phi\cap(\{t_1\}\times X)\rangle.
+\]
+
+\origpage{26}
+\begin{proof}[\sourceref{stmt:1.14}{命题~1.14}的证明]
+(b) 有交换图
+\[
+\begin{tikzcd}[column sep=small,row sep=small]
+0\arrow[r]& Z(Y\times\mathbb P^1)\arrow[r]\arrow[d,"\partial_Y"']&
+ Z(X\times\mathbb P^1)\arrow[r]\arrow[d,"\partial_X"']&
+ Z(U\times\mathbb P^1)\arrow[r]\arrow[d,"\partial_U"']&0\\
+0\arrow[r]&Z(Y)\arrow[r]\arrow[d]&Z(X)\arrow[r]\arrow[d]&Z(U)\arrow[r]\arrow[d]&0\\
+ &A(Y)\arrow[r]\arrow[d]&A(X)\arrow[r]\arrow[d]&A(U)\arrow[d]&\\
+ &0&0&0&
+\end{tikzcd}
+\]
+其中 $Z(Y)\to Z(X)$ 把 $Y$ 的子簇 $A$ 的类 $[A]\in Z(Y)$ 映为 $[A]$ 自身, 但将它视为 $X$ 中的类, 而 $Z(Y\times\mathbb P^1)\to Z(X\times\mathbb P^1)$ 同理. 映射 $Z(X)\to Z(U)$ 把每个自由生成元 $[A]$ 映为生成元 $[A\cap U]$, $Z(X\times\mathbb P^1)\to Z(U\times\mathbb P^1)$ 也如此. 前两条非平凡横行与三列显然正合. 图追逐表明 $A(X)\to A(U)$ 为满射, 且上图最下面一行右正合, 即为 (b).
+
+(a) 令 $Y=X_1\cap X_2$. 可以设 $X=X_1\cup X_2$. 用下图可作与 (b) 完全相同的论证:
+\[
+\begin{tikzcd}[column sep=small,row sep=small]
+0\arrow[r]& Z(Y\times\mathbb P^1)\arrow[r]\arrow[d,"\partial"']&
+ Z(X_1\times\mathbb P^1)\oplus Z(X_2\times\mathbb P^1)
+ \arrow[r]\arrow[d,"\partial\oplus\partial"']&
+ Z(X\times\mathbb P^1)\arrow[r]\arrow[d,"\partial"']&0\\
+0\arrow[r]&Z(Y)\arrow[r]\arrow[d]&Z(X_1)\oplus Z(X_2)\arrow[r]\arrow[d]&Z(X)\arrow[r]\arrow[d]&0\\
+&A(Y)\arrow[r]&A(X_1)\oplus A(X_2)\arrow[r]&A(X)\arrow[r]&0
+\end{tikzcd}
+\]
+例如, $Z(Y)\to Z(X_1)\oplus Z(X_2)$ 把生成元 $[A]\in Z(Y)$ 映为 $([A],-[A])\in Z(X_1)\oplus Z(X_2)$, $Z(X_1)\oplus Z(X_2)\to Z(X)$ 则是求和映射.
+\end{proof}
+
+(b) 中的映射 $A(Y)\to A(X)$ 把 $Y$ 的子簇 $Z$ 的类 $[Z]\in A(Y)$ 映为同一子簇被视为 $X$ 的子簇时的类 $[Z]\in A(X)$. 如\sourceref{sec:1.3.6}{\S1.3.6}所述, 这是任一紧合映射 $f:Y\to X$ 所关联的前推映射 $f_*:A(Y)\to A(X)$ 的特例. 而 $A(X)\to A(U)$ 将 $X$ 的子簇 $Z$ 的类 $[Z]\in A(X)$ 映到 $Z$ 与 $U$ 的交的类 $[Z\cap U]\in A(U)$, 是拉回映射的特例, 也将在\sourceref{sec:1.3.6}{\S1.3.6}描述.
+\begin{srcitem}{推论}{1.15}{stmt:1.15}
+若 $U\subset\mathbb A^n$ 是非空开集, 则 $A(U)=A_n(U)=\mathbb Z\cdot[U]$.
+\end{srcitem}
+
+\subsection{仿射分层}\label{sec:1.3.5}
+
+一般说来, 我们对一个簇的周群只知道一部分. 但当 $X$ 有一个仿射分层, 即一种特殊的分解, 把它写成仿射空间的并时, 我们可以完全确定它的周群. 这将有助于计算射影空间、Grassmann 簇以及许多有意思的有理簇的周群.
+
+\origpage{27}
+若概形 $X$ 是有限多个不可约局部闭子概形 $U_i$ 的无交并, 并且任一 $U_i$ 的闭包都是某些 $U_j$ 的并 (换言之, 若 $\overline U_i$ 与 $U_j$ 相交, 则 $\overline U_i$ 包含 $U_j$), 就说 $X$ 由这些 $U_i$ \emph{分层}. $U_i$ 称为这个分层的\emph{层}, 而其闭包 $Y_i:=\overline U_i$ 称为\emph{闭层}. (需要强调区别时, 即便 $U_i$ 并不在 $X$ 中开, 也有时称其为分层的\emph{开层}.) 从闭层 $Y_i$ 可以恢复分层, 因为
+\[
+ U_i=Y_i\setminus\bigcup_{Y_j\subsetneq Y_i}Y_j.
+\]
+\begin{srcitem}{定义}{1.16}{stmt:1.16}
+称层为 $U_i$ 的 $X$ 的分层是:
+\begin{itemize}
+\item \emph{仿射}的, 若每个开层都同构于某个 $\mathbb A^k$;
+\item \emph{拟仿射}的, 若每个 $U_i$ 都同构于某个 $\mathbb A^k$ 的开子集.
+\end{itemize}
+\end{srcitem}
+例如, 子空间的完全旗 $\mathbb P^0\subset\mathbb P^1\subset\cdots\subset\mathbb P^n$ 给出了射影空间的仿射分层; 闭层就是各 $\mathbb P^i$, 开层则为仿射空间 $U_i=\mathbb P^i\setminus\mathbb P^{i-1}\cong\mathbb A^i$.
+\begin{srcitem}{命题}{1.17}{stmt:1.17}
+若概形 $X$ 具有拟仿射分层, 则 $A(X)$ 由闭层的类生成.
+\end{srcitem}
+\begin{proof}[\sourceref{stmt:1.17}{命题~1.17}的证明]
+对层 $U_i$ 的个数归纳. 若只有一个层, 则这正是\sourceref{stmt:1.15}{推论~1.15}.
+
+令 $U_0$ 为极小层. 由于 $U_0$ 的闭包是若干层的并, $U_0$ 本身必是闭的. 因此 $U:=X\setminus U_0$ 由 $U_0$ 之外的那些层分层. 由归纳假设, $A(U)$ 由这些层的闭包的类生成; 由\sourceref{stmt:1.15}{推论~1.15}, $A(U_0)$ 由 $[U_0]$ 生成. 由切除 (\sourceref{stmt:1.14}{命题~1.14} (b)), 序列
+\[
+ \mathbb Z\cdot[U_0]=A(U_0)\longrightarrow A(X)
+ \longrightarrow A(X\setminus U_0)\longrightarrow0
+\]
+右正合. $U$ 的各闭层在 $A(U)$ 中的类, 来自这些层在 $X$ 中的闭包的类; 因而 $A(X)$ 由诸闭层的类生成.
+\end{proof}
+一般说来, 概形 $X$ 的拟仿射分层中的层的类, 在 $A(X)$ 中可能是零. 例如, 仿射直线 $\mathbb A^1$ 满足 $A(\mathbb A^1)=\mathbb Z$, 而一个点及其补集也给出了一个拟仿射分层; 我们已看到, 这个点的类为零. 但若是仿射分层, 则这些类不仅非零, 而且线性无关.
+
+\origpage{28}
+\begin{srcitem}{定理}{1.18}{stmt:1.18}
+\textup{(\sourceref{bib:totaro-2014}{Totaro [2014]}).} 概形 $X$ 的仿射分层的层的类构成 $A(X)$ 的一组基.
+\end{srcitem}
+我们将常常使用这个深刻定理的推论, 不过对于我们所需的情形, 可以给出初等得多的证明, 后面就会看到.
+
+\subsection{函子性}\label{sec:1.3.6}
+
+使用周群的关键之一, 是了解它们对簇间态射的反应. 我们先从同调和上同调的类似情形猜想可能的结果. (复) 维数 $n$ 的光滑复射影簇是紧的定向 $2n$ 维流形, 因而可以把 $H_{2m}(X,\mathbb Z)$ 与 $H^{2n-2m}(X,\mathbb Z)$ (奇异同调与上同调) 自然认同. 若把 $A(X)$ 看成类似于 $H_*(X,\mathbb Z)$ 的对象, 便预期借助保持维数的某种前推映射, $A_m(X)$ 会构成由光滑射影簇到群的协变函子. 若把 $A(X)$ 看成类似于 $H^*(X,\mathbb Z)$ 的对象, 便预期借助保持余维数的某种拉回映射, $A(X)$ 会构成由光滑射影簇到环的反变函子. 这两项预期都能实现.
+
+\subsubsection*{紧合前推}
+
+若 $f:Y\to X$ 是概形的紧合态射, 则子簇 $A\subset Y$ 的像 $f(A)\subset X$ 是子簇. 首先很可能会猜, 可把前推定义为将 $A$ 的类映到 $f(A)$ 的类, 这个猜想已与正确答案相去不远. 但这样不能保持有理等价 (见\sourceref{fig:1.8}{图~1.8}中的例子), 还必须计入重数.
+
+若 $A\subset Y$ 是子簇且 $\dim A=\dim f(A)$, 则 $f|_A:A\to f(A)$ 是\emph{在一般处有限的}, 即有理函数域 $\mathbb K(A)$ 是 $\mathbb K(f(A))$ 的有限扩张. (这是因为两者都是底域上的有限生成域, 且超越次数同为 $\dim A$.) 从几何上说, 这一条件等价于对一般点 $x\in f(A)$, 其在 $A$ 中的原像 $y:=(f|_A)^{-1}(x)$ 为有限概形. 此时, 有理函数域扩张的次数 $n=[\mathbb K(A):\mathbb K(f(A))]$ 对一个稠密开集中的 $x\in f(A)$ 等于 $y$ 在 $x$ 上的次数, 这一共同的数 $n$ 称为 $A$ 覆盖 $f(A)$ 的\emph{次数}. 在前推循环中, 必须按重数 $n$ 计入 $f(A)$.
+\begin{srcitem}{定义}{1.19}{stmt:1.19}
+\textup{(循环的前推).} 设 $f:Y\to X$ 是概形之间的紧合态射, $A\subset Y$ 是子簇.
+\begin{enumerate}
+\item[(a)] 若 $f(A)$ 的维数严格小于 $A$ 的维数, 则令 $f_*\langle A\rangle=0$.
+\item[(b)] 若 $\dim f(A)=\dim A$, 且 $f|_A$ 的次数为 $n$, 则令 $f_*\langle A\rangle=n\cdot\langle f(A)\rangle$.
+\item[(c)] 将 $f_*$ 线性延拓到 $Y$ 上所有循环; 即对任意一族子簇 $A_i\subset Y$, 令
+\[
+ f_*\left(\sum_i m_i\langle A_i\rangle\right)=\sum_i m_if_*\langle A_i\rangle.
+\]
+\end{enumerate}
+\end{srcitem}
+
+\origpage{29}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.73\linewidth]{figures/ch01-08.pdf}
+\caption{有理等价的循环的前推仍有理等价.}\label{fig:1.8}
+\end{figure}
+由这个定义得出的循环前推保持有理等价.
+\begin{srcitem}{定理}{1.20}{stmt:1.20}
+若 $f:Y\to X$ 是概形之间的紧合态射, 则上面定义的 $f_*:Z(Y)\to Z(X)$ 对每个 $k$ 都诱导出群同态 $f_*:A_k(Y)\to A_k(X)$.
+\end{srcitem}
+证明见 \sourceref{bib:fulton-1984}{Fulton [1984, \S1.4]}.
+
+要证明 $A(X)$ 中一个给定的类非零往往不容易, 不过前推映射的良好定义提供了一个起点.
+\begin{srcitem}{命题}{1.21}{stmt:1.21}
+若 $X$ 在 $\operatorname{Spec}\mathbb K$ 上紧合, 则有唯一的映射 $\deg:A(X)\to\mathbb Z$, 将每个闭点 $p\in X$ 的类 $[p]$ 映为 $1$, 并在任意纯维数 $>0$ 的循环的类上取零值.
+\end{srcitem}
+
+\sourceref{stmt:1.21}{命题~1.21}的陈述用到了底域代数闭这一贯穿全书的假设. 去掉这一限制后, 每个 (闭) 点要按其剩余域在底域上的扩张次数来数.
+
+我们通常把这一命题与相交积结合使用: 若 $A$ 是光滑射影簇 $X$ 的 $k$ 维子簇, $B$ 是 $X$ 的余维数 $k$ 的子簇, $A\cap B$ 是非空有限集, 则映射
+\[
+ A_k(X)\longrightarrow\mathbb Z,\qquad[Z]\longmapsto\deg([Z][B])
+\]
+将 $[A]$ 映成非零整数. 因此 $[A]$ 的任何非零整数倍 $m[A]$ 都不能是零.
+
+\subsubsection*{拉回}
+
+现在来看拉回. 设 $f:Y\to X$ 是态射, $A\subset X$ 是余维数 $c$ 的子簇. 一个好的循环拉回映射 $f^*:Z(X)\to Z(Y)$ 应当保持有理等价, 而且在最好的情形下, 例如 $f^{-1}(A)$ 在一般点既约且余维数为 $c$ 时, 应当具有如下几何意义:
+\origpage{30}
+\[
+ f^*\langle A\rangle=\langle f^{-1}(A)\rangle.
+\]
+这个等式并非对所有循环成立, 但当 $A$ 是 Cohen--Macaulay 簇时成立. (回忆一下, 如果一个概形的所有局部环都是 Cohen--Macaulay 环, 就称这个概形是 Cohen--Macaulay 的. 关于 Cohen--Macaulay 环, 见 \sourceref{bib:eisenbud-1995}{Eisenbud [1995, 第 18 章]}.)
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.32\linewidth]{figures/ch01-09.pdf}
+\caption{$2[p]=f_*([P][C])=f_*([f^*L_1][C])=[L_1]f_*[C]=[L_1][2L_2]$.}\label{fig:1.9}
+\end{figure}
+先给出一个定义.
+\begin{srcitem}{定义}{1.22}{stmt:1.22}
+设 $f:Y\to X$ 为光滑簇之间的态射. 若原像 $f^{-1}(A)$ 在一般点既约, 且 $\operatorname{codim}_Y(f^{-1}(A))=\operatorname{codim}_X(A)$, 就称子簇 $A\subset X$ 与 $f$ \emph{在一般点横截}.
+\end{srcitem}
+现在有下面这个基本定理.
+\begin{srcitem}{定理}{1.23}{stmt:1.23}
+设 $f:Y\to X$ 是光滑拟射影簇之间的映射.
+\begin{enumerate}
+\item[(a)] 存在唯一的群同态 $f^*:A^c(X)\to A^c(Y)$, 使得只要子簇 $A\subset X$ 与 $f$ 在一般点横截, 就有
+\[
+ f^*([A])=[f^{-1}(A)].
+\]
+只要 $\operatorname{codim}_Y(f^{-1}(A))=\operatorname{codim}_X(A)$ 且 $A$ 是 Cohen--Macaulay 的, 即使没有在一般点横截的假设, 等式也仍成立. $f^*$ 是环同态, 并使 $A$ 成为由光滑射影簇范畴到分次环范畴的反变函子.
+\item[(b)] (前推--拉回公式) 若 $f$ 紧合,\footnote{编校注: 原印此处未重申紧合性; 前推在定理1.20中需此假设.} 则映射 $f_*:A(Y)\to A(X)$ 是分次环 $A(X)$ 上的分次模的同态. 更明确地, 若 $\alpha\in A^k(X)$, $\beta\in A_l(Y)$, 则
+\[
+ f_*(f^*\alpha\cdot\beta)=\alpha\cdot f_*\beta\in A_{l-k}(X).
+\]
+\end{enumerate}
+\end{srcitem}
+这一定理的最后一条, 是在集合等式 $f(f^{-1}(A)\cap B)=A\cap f(B)$ 中计入适当重数而得到的; 见\sourceref{fig:1.9}{图~1.9}.
+
+\origpage{31}
+闭子簇的包含映射 $i:Y\hookrightarrow X$ 是射影情形的一个简单例子. 当 $X,Y$ 光滑时, 从相交和拉回的定义可直接看出, 若 $A$ 是 $X$ 的任一子簇, 则 $[A][Y]$ 与 $i^*([A])$ 由同一循环代表, 只是把这个循环视为不同簇上的类. 更准确地说,
+\[
+ [A][Y]=i_*(i^*[A]).
+\]
+在这一情形下, \sourceref{stmt:1.23}{定理~1.23}的额外内容, 是这一循环不只在 $X$ 上有良好定义, 在 $Y$ 上也有良好定义. \sourceref{bib:fulton-1984}{Fulton [1984, \S8.1]} 进一步表明, 它甚至作为 $A\cap Y$ 上的类也有良好定义.\footnote{译注: 原印为 $X\cap Y$, 但这里 $Y\subset X$, 因而按上下文应为相交轨迹 $A\cap Y$.} 更一般地, 他证明了紧合局部完全交态射的这种精细拉回的存在性 (光滑射影簇之间的映射便是个例子).
+
+将移动引理与下述结果结合起来, 立即就得到\sourceref{stmt:1.23}{定理~1.23}的唯一性断言.
+\begin{srcitem}{定理}{1.24}{stmt:1.24}
+若 $f:Y\to X$ 是光滑拟射影簇之间的态射, 则存在有限个子簇 $X_i\subset X$, 使得若子簇 $A\subset X$ 与每个 $X_i$ 都在一般点横截, 则 $A$ 与 $f$ 在一般点横截.
+\end{srcitem}
+(见\sourceref{stmt:A.6}{定理~A.6}.) 注意, 这个结果依赖特征 $0$ 的假设; 若 $f$ 在一般处不可分, 就可能失效.
+
+\subsubsection*{平坦情形下的拉回}
+
+平坦情形比射影情形简单, 有两个原因. 一是余维数为 $k$ 的子簇的原像总是余维数 $k$; 二是目标上的有理函数可以拉回为源上的有理函数. 我们将用平坦情形来分析仿射空间丛的映射.
+\begin{srcitem}{定理}{1.25}{stmt:1.25}
+设 $f:Y\to X$ 是概形之间的平坦映射. 在循环上由
+\[
+ f^*(\langle A\rangle):=\langle f^{-1}(A)\rangle
+ \qquad\text{对每个子簇 }A\subset X
+\]
+定义的映射保持有理等价, 因而诱导周群同态 $f^*:A(X)\to A(Y)$, 保持按余维数的分次.
+\end{srcitem}
+若 $X,Y$ 光滑且 $f$ 平坦, 则两种拉回映射相同, 由\sourceref{stmt:1.23}{定理~1.23}的唯一性立即可知.
+
+\subsection{维数横截性与重数}\label{sec:1.3.7}
+
+光滑簇 $X$ 的两个子簇 $A,B$ 在一般点横截相交时, 有
+\begin{equation}
+ [A][B]=[A\cap B]\in A(X).\tag{$*$}\label{eq:1.3.7-star}
+\end{equation}
+
+\origpage{32}
+这个公式能成立得更一般吗? 显然, 只有在交 $A\cap B$ 具有预期维数时才有可能.
+\begin{srcitem}{定理}{1.26}{stmt:1.26}
+设 $A,B\subset X$ 是光滑簇 $X$ 的子簇, 且交 $A\cap B$ 的每个不可约分量 $C$ 都具有余维数 $\operatorname{codim}C=\operatorname{codim}A+\operatorname{codim}B$. 则对每个这样的分量 $C$ 都有一个正整数 $m_C(A,B)$, 称为 $A$ 与 $B$ 沿 $C$ 的相交重数, 满足:
+\begin{enumerate}
+\item[(a)] $[A][B]=\sum_C m_C(A,B)[C]\in A(X)$.
+\item[(b)] $m_C(A,B)=1$ 当且仅当 $A,B$ 在 $C$ 的一般点处横截相交.
+\item[(c)] 若 $A,B$ 在 $C$ 的一般点处都是 Cohen--Macaulay 的, 则 $m_C(A,B)$ 是交概形 $A\cap B$ 中支在 $C$ 上的分量的重数. 特别地, 若 $A,B$ 处处 Cohen--Macaulay, 则
+\[
+ [A][B]=[A\cap B].
+\]
+\item[(d)] $m_C(A,B)$ 仅依赖 $A,B$ 在 $C$ 的一般点处的局部结构.
+\end{enumerate}
+\end{srcitem}
+这一结果的进一步讨论见 \sourceref{bib:hartshorne-1977}{Hartshorne [1977, 附录 A]}, 完整论述见 \sourceref{bib:fulton-1984}{Fulton [1984, 第 7 章]}. 考虑到\sourceref{stmt:1.26}{定理~1.26}, 给出下述定义.
+\begin{srcitem}{定义}{1.27}{stmt:1.27}
+若簇 $X$ 的两个子概形 $A,B$ 的交 $A\cap B$ 的每个不可约分量 $C$ 都满足 $\operatorname{codim} C=\operatorname{codim}A+\operatorname{codim}B$, 则称 $A,B$ \emph{维数横截}.
+\end{srcitem}
+读者应当注意, 文献中常将这里的``维数横截''称为``正常相交''. 我们更倾向于用``维数横截'', 因为它能提示含义 (而且英文的 \emph{proper} 有太多不同的意思!).
+
+回顾一下, 若 $X$ 光滑而 $C$ 是 $A\cap B$ 的一个分量, 则由\sourceref{stmt:0.2}{定理~0.2}有 $\operatorname{codim} C\leq\operatorname{codim} A+\operatorname{codim} B$. 所以此时维数横截要求 $A,B$ 的交达到可能的最小维数. (但注意 $A\cap B$ 也可能为空, 这种情形同样算是横截.)
+
+(c) 中的 Cohen--Macaulay 假设必不可少: 在\sourceref{stmt:2.6}{例~2.6}中我们会看到, 相交重数不一定由交概形各分量的重数给出.
+
+既然有时 $[A\cap B]\ne[A][B]$, 自然会去寻找修正项. Jean-Pierre Serre 找到了这个修正项. 我们将在\sourceref{stmt:2.6}{例~2.6}之后的\sourceref{stmt:2.7}{定理~2.7}中描述它.
+
+值得注意的是, 即使子簇 $A,B\subset X$ 不维数横截, 往往也能对它们的相交积 $[A][B]$ 作几何描述. 见\sourceref{ch:13}{第 13 章}.
+
+正如在每对 $A_i,B_j$ 都在一般点横截时称循环 $A=\sum_i m_iA_i$ 与 $B=\sum_jn_jB_j$ 在一般点横截一样, 若每对 $A_i,B_j$ 都维数横截, 就称 $A,B$ 维数横截.
+
+\origpage{33}
+下面说明在一般点横截比维数横截强多少.
+\begin{srcitem}{命题}{1.28}{stmt:1.28}
+簇 $X$ 的子概形 $A,B$ 在一般点横截, 当且仅当它们维数横截, 且 $A\cap B$ 的每个不可约分量都含有一点, 在该点处 $X$ 光滑、$A\cap B$ 既约.
+\end{srcitem}
+特别地, 这个命题表明: 若 $X$ 光滑, $A,B$ 是维数横截的子概形, 且它们的交是子簇 $C$, 则 $A,B$ 沿 $C$ 在一般点横截. 这里不能去掉 $X$ 光滑的假设. 例如, 在坐标环 $\mathbb K[s^2,st,t^2]$ 中, 理想 $(s^2)$ 定义一条过锥顶的二重直线, 它与 $(st,t^2)$ 定义的既约直线交于一个既约点.
+\begin{proof}
+若 $A,B$ 在一般点横截, 则 $A\cap B$ 的每个不可约分量 $C$ 都包含 $X$ 的一个光滑点 $p$, 在该点处 $A,B$ 光滑且横截. 因此 $C$ 在 $p$ 光滑, 特别地 $C$ 在 $p$ 处既约.
+
+反之, 设 $C$ 为 $A\cap B$ 的一个不可约分量. $X$ 的光滑点组成开集, 由假设这个开集与 $C$ 相交, 故 $X$ 中属于 $C$ 的光滑点构成 $C$ 的一个稠密开集. 由于 $A\cap B$ 在一般点既约, $C$ 既约的开集同样稠密, 因而 $C$ 的光滑轨迹也稠密. 所以存在 $p\in C$, 它既是 $C$ 的光滑点, 又是 $X$ 的光滑点. 我们必须证明 $A,B$ 在 $p$ 也光滑.
+
+$C$ 在 $p$ 处的 Zariski 切空间是 $A,B$ 的 Zariski 切空间 $T_pA,T_pB$ 在 $T_pX$ 中的交. 由于 $C,X$ 在 $p$ 光滑,
+\[
+ \begin{aligned}
+ \dim C&=\dim T_pC=\dim T_pA+\dim T_pB-\dim T_pX\\
+ &=\dim T_pA+\dim T_pB-\dim X.
+ \end{aligned}
+\]
+由假设,
+\[
+ \dim C=\dim A+\dim B-\dim X.
+\]
+因为 $\dim T_pA\geq\dim A$ 且 $\dim T_pB\geq\dim B$, 必有 $\dim T_pA=\dim A$, $\dim T_pB=\dim B$, 故 $A,B$ 在 $p$ 处也光滑. 由于 $A,B,X$ 在 $p$ 的切空间等于相应的 Zariski 切空间, 由上式
+\[
+ \dim T_pC=\dim T_pA+\dim T_pB-\dim T_pX
+\]
+便完成证明.\footnote{译注: 原印第一次直接写等号, 但此时通常只有 $\dim(T_pA\cap T_pB)\geq\dim T_pA+\dim T_pB-\dim T_pX$. 将该不等式与维数横截等式、两条切空间维数下界合用, 得出各处均为等号, 可完成论证.}
+\end{proof}
+
+\subsection{概形在一点处的重数}\label{sec:1.3.8}
+
+承接以上关于相交重数的讨论, 这里汇集有关概形在一点处的重数的一些基本事实; 细节见 \sourceref{bib:eisenbud-1995}{Eisenbud [1995, 第 12 章]}. 我们还要说明相交重数与概形的重数在某些情形下有什么关系.
+
+\origpage{34}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.69\linewidth]{figures/ch01-10.pdf}
+\caption{维数为 $0,1,2,3$ 的超曲面的普通二重点.}\label{fig:1.10}
+\end{figure}
+讨论概形在一点处的重数, 总要从光滑 $n$ 维簇 $Z$ 中超曲面的情形说起. 此时可以说得十分具体. 若 $p\in Z$, 超曲面 $X\subset Z$ 在 $p$ 附近由一个正则函数 $f$ 的零点轨迹给定, 则可在 $p$ 的邻域中选取 $Z$ 的局部坐标 $z=(z_1,\ldots,z_n)$, 并在 $p$ 处展开 $f$, 写为
+\[
+ f(z)=f_0+f_1(z)+f_2(z)+\cdots,
+\]
+其中 $f_k(z)$ 是 $k$ 次齐次式. 当 $f_0=f(p)=0$ 时, 超曲面 $X$ 包含 $p$; 此时若 $f_1=0$, 则 $X$ 在 $p$ 奇异. 一般地, 若 $f_0=\cdots=f_{m-1}=0$ 且 $f_m\ne0$, 则称 $X$ 在 $p$ 的重数为 $m$, 记为 $\operatorname{mult}_p(X)$. (当 $m=2$ 时, 称 $p$ 是 $X$ 的\emph{二重点}; 当 $m=3$ 时, 称为三重点; 依此类推.) 定义 $X$ 在 $p$ 处的\emph{切锥} $TC_pX$ 为 $f_m$ 在坐标为 $(z_1,\ldots,z_n)$ 的仿射空间 $\mathbb A^n$ 中的零点轨迹. 类似地, 定义\emph{射影化切锥} $\mathbb TC_pX$ 为 $\mathbb P^{n-1}$ 中由 $f_m$ 定义的概形.
+
+这完全可以用局部环 $\mathcal O_{Z,p}$ 来表达, 无须引入局部坐标. 若 $\mathfrak m\subset\mathcal O_{Z,p}$ 为极大理想, 则 $X$ 在 $p$ 的重数是满足 $f\in\mathfrak m^m$ 的最大 $m$. 此时可以把 $f_m$ 取为 $f$ 在商 $\mathfrak m^m/\mathfrak m^{m+1}$ 中的像. 注意
+\[
+ \mathfrak m^m/\mathfrak m^{m+1}
+ =\operatorname{Sym}^m(\mathfrak m/\mathfrak m^2)
+ =\operatorname{Sym}^mT_p^*Z,
+\]
+它是 Zariski 切空间 $T_pZ$ 上的 $m$ 次齐次多项式的向量空间. 因此, 可以把射影化切锥看作 $\mathbb PT_pZ$ 的一个子概形. (注意, 即便 $X$ 在 $p$ 既约, 射影化切锥也可能非既约; 例如由 $y^2-x^3$ 的零点轨迹局部定义的尖点.) 重数也可以简单地刻画为射影化切锥的次数.
+
+例如, 超曲面 $X$ 最简单的奇点, 将平面曲线的结点情形推广到高维, 称为\emph{普通二重点}. 它是满足下列条件的点 $p\in X$: 在将 $p$ 取作原点的上述局部坐标中, $X$ 的方程满足 $f_0=f_1=0$, 且 $f_2$ 为非退化二次型. 即 $X$ 在 $p$ 处的射影化切锥是光滑二次超曲面. 光滑二次超曲面上方的锥便是例子, 见\sourceref{fig:1.10}{图~1.10}. (这里特征不为 $2$ 很重要: $\mathbb P^{n-1}$ 中由 $f_2$ 给出的二次超曲面光滑, 当且仅当 $f_2$ 和它的偏导数生成无关理想. 特征不为 $2$ 时, Euler 公式 $2f_2=\sum_i z_i\partial f_2/\partial z_i$ 表明, 等价地只要假设 $f_2$ 的偏导数线性无关, 这是我们常用的性质. 特征 $2$ 时, 对称双线性型也反对称, 不存在变量个数为奇数且具此性质的二次型.)
+
+\origpage{35}
+怎样把定义推广到任意概形 $X$ 呢? 先定义切锥. 设 $Z$ 是包含 $X$ 的光滑环境簇, 用 $Z$ 上的局部坐标 $z=(z_1,\ldots,z_n)$ 可以给出显式的定义: 切锥是 $X$ 在 $p$ 处的理想 $I\subset\mathcal O_{Z,p}$ 的全部元素的最低次非零齐次项在 $\mathbb A^n$ 中定义的子概形, 射影化切锥则是 $\mathbb P^{n-1}$ 中相应的子概形.
+
+和刚才一样, 这一定义不必诉诸局部坐标, 甚至不必选择环境簇 $Z$. 首先, 用极大理想 $\mathfrak m$ 的幂给局部环 $\mathcal O_{X,p}$ 配备滤链:
+\[
+ \mathcal O_{X,p}\supset\mathfrak m\supset\mathfrak m^2
+ \supset\mathfrak m^3\supset\cdots.
+\]
+然后构造相伴分次环
+\[
+ A=\mathbb K\oplus\mathfrak m/\mathfrak m^2
+ \oplus\mathfrak m^2/\mathfrak m^3\oplus\cdots,
+\]
+把切锥与射影化切锥分别定义为 $\operatorname{Spec}A$ 和 $\operatorname{Proj}A$. 因为环 $A$ 由 $1$ 次部分生成, 有满射
+\[
+ \operatorname{Sym}(\mathfrak m/\mathfrak m^2)=\operatorname{Sym}(T_p^*X)
+ \longrightarrow A,
+\]
+所以这两个对象可自然地分别视为 Zariski 切空间 $T_pX$ 及其射影化的子概形. 稍后会看到, 这些构造的一个重要性质是始终有
+\[
+ \dim TC_pX=\dim X,\qquad \dim\mathbb TC_pX=\dim X-1,
+\]
+尽管 Zariski 切空间的维数可能更大.\footnote{译注: 非等维时, 本段及下文用于切锥、Hilbert 多项式的 $\dim X$ 应取点 $p$ 的局部维数. 射影化切锥求度的公式用于正局部维数; 局部维数为零时, 重数取 Artin 局部环的长度.}
+
+现在定义 $X$ 在 $p$ 的\emph{重数} $\operatorname{mult}_p(X)$ 为射影化切锥 $\mathbb TC_pX$ 作为射影空间 $\mathbb PT_pX$ 的子概形的次数. 对此可以直接用分次环 $A$ 的 Hilbert 多项式作纯代数的表述. 令
+\[
+ h_A(m)=\dim_{\mathbb K} A_m.
+\]
+当 $m\gg0$ 时, 函数 $h_A$ 等于一个 $\dim X-1$ 次多项式 $p_A(m)$, 称为 $A$ 的 \emph{Hilbert 多项式}. 于是重数 $\operatorname{mult}_p(X)$ 等于 $p_A(m)$ 的首项系数乘上 $(\dim X-1)!$.
+
+\origpage{36}
+由这一理论可以得到: 概形 $Y$ 沿其不可约分量 $Y_i$ 的重数 $\operatorname{mult}_{Y_i}(Y)$, 即\sourceref{sec:1.2.1}{\S1.2.1}在定义概形的相应循环时引入的那个数, 等于 $Y$ 在 $Y_i$ 的一般点处的重数.
+
+\subsubsection*{切锥与爆破}
+
+射影化切锥还有另一种刻画, 对下面的讨论很有用.
+
+先回顾爆破的几个基本事实. 爆破是这样的运算: 给定任意概形 $Z$ 和子概形 $Y$, 可赋予一个态射 $\pi:B=\operatorname{Bl}_Y(Z)\to Z$. 该运算的一般形式及刻画见 \sourceref{bib:eisenbud-and-harris-2000}{Eisenbud 和 Harris [2000, 第 4 章]}; 此处关注 $Y$ 为 $Z$ 的一个光滑点 $p\in Z$ 的情形.
+
+\emph{例外除子} $E\subset B$ 定义为 $Y$ 在 $B$ 中的原像 $\pi^{-1}(Y)$. 若 $X\subset Z$ 是任意子概形, 定义其\emph{严格变换} $\widetilde X\subset B$ 为 $X$ 在 $Y$ 之外部分的原像 $\pi^{-1}(X\setminus(Y\cap X))$ 在 $B$ 中的闭包.
+
+\phantomsection\label{loc:tangent-cone-blowup}设 $X$ 嵌入 $n$ 维光滑环境簇 $Z$, 考虑 $Z$ 在 $p$ 处的爆破. 此时例外除子 $E$ 同构于 $\mathbb P^{n-1}$. 展开定义可见, $X$ 在 $p$ 处的射影化切锥 $\mathbb TC_pX$ 是 $\widetilde X$ 与 $E\cong\mathbb P^{n-1}$ 的交. 由此立即得到 $\dim\mathbb TC_pX=\dim X-1$.
+
+同样, 可以不用选取光滑 $Z$ 中 $X$ 的嵌入来表述这个结论. 由于爆破对拉回的性质很好 (见 \sourceref{bib:eisenbud-and-harris-2000}{Eisenbud 和 Harris [2000, 命题 IV-21]}), 可以直接说 $\mathbb TC_pX$ 是 $\operatorname{Bl}_p(X)$ 的例外除子.
+
+\subsubsection*{重数与相交重数}
+
+概形在一点处的重数和两个子概形在光滑环境簇中维数横截时的相交重数, 有密切关系: 若 $p\in X\subset\mathbb P^n$ 是纯 $k$ 维子概形上的一个点, $\Lambda\cong\mathbb P^{n-k}\subset\mathbb P^n$ 是通过 $p$ 的一个一般的 $(n-k)$ 维平面, 则 $m_p(X,\Lambda)=\operatorname{mult}_p(X)$.
+
+这个结论可以大大推广.
+\begin{srcitem}{命题}{1.29}{stmt:1.29}
+设 $X,Y$ 是在光滑簇 $Z$ 中维数正常相交的两个子概形, 维数互补, 且 $p\in X\cap Y$ 为任意交点. 若射影化切锥 $\mathbb TC_pX$ 与 $\mathbb TC_pY$ 在 $\mathbb PT_pZ$ 中不交, 则
+\[
+ m_p(X,Y)=\operatorname{mult}_p(X)\cdot\operatorname{mult}_p(Y).
+\]
+\end{srcitem}
+本命题在\sourceref{sec:2.1.10}{\S2.1.10}证明. 一般情形只有不等式 $m_p(X,Y)\geq\operatorname{mult}_p(X)\cdot\operatorname{mult}_p(Y)$; 见 \sourceref{bib:fulton-1984}{Fulton [1984, 第 12 章]}.
+
+\origpage{37}
+\section{线丛的第一陈类}\label{sec:1.4}
+
+周群中许多最有趣、最有用的类是由向量丛经由陈类理论产生的. 最简单的情形是线丛的第一陈类, 现在就来描述它. 我们将在\sourceref{ch:5}{第 5 章}介绍一般的理论.
+
+设 $\mathcal L$ 是簇 $X$ 上的线丛, $\sigma$ 是一个有理截面. 在构成 $X$ 的开覆盖的仿射开集 $U$ 上, 可以把 $\sigma$ 写成 $f_U/g_U$, 并定义 $\operatorname{Div}(\sigma)|_U=\operatorname{Div}(f_U)-\operatorname{Div}(g_U)$. 在两个仿射开集的交叠处, 这个定义一致, 从而定义出 $X$ 上的一个除子, 它是一个 \emph{Cartier 除子} (见 \sourceref{bib:hartshorne-1977}{Hartshorne [1977, \S II.6]}). 而且, 若 $\tau$ 是 $\mathcal L$ 的另一个有理截面, 则 $\alpha=\sigma/\tau$ 是一个良好定义的有理函数, 因此
+\[
+ \operatorname{Div}(\sigma)-\operatorname{Div}(\tau)
+ =\operatorname{Div}(\alpha)\equiv0\pmod{\operatorname{Rat}(X)}.
+\]
+所以对拟射影概形 $X$ 上的任一线丛 $\mathcal L$, 可将\emph{第一陈类}
+\[
+ c_1(\mathcal L)\in A(X)
+\]
+定义为任意一个非零有理截面 $\sigma$ 的除子的有理等价类. (若在任意概形上工作, 则必须要求截面的分子、分母在局部均为非零因子.) 注意, 这个等价类中并没有指定哪个循环. 作为第一个例子, $c_1(\mathcal O_{\mathbb P^n}(d))$ 是任一 $d$ 次超曲面的类; 用\sourceref{sec:2.1}{\S2.1}的记号写就是 $d\zeta$, 其中 $\zeta$ 是超平面的类.
+
+回忆一下, Picard 群 $\operatorname{Pic}(X)$ 定义为 $X$ 上线丛 $\mathcal L$ 的同构类所成的群, 加法律为 $[\mathcal L]+[\mathcal L']=[\mathcal L\otimes\mathcal L']$.
+\begin{srcitem}{命题}{1.30}{stmt:1.30}
+若 $X$ 是 $n$ 维簇, 则 $c_1$ 是群同态
+\[
+ c_1:\operatorname{Pic}(X)\longrightarrow A_{n-1}(X).
+\]
+若 $X$ 光滑, 则 $c_1$ 是同构.
+\end{srcitem}
+若 $Y\subset X$ 是光滑簇 $X$ 上的除子, 则 $Y$ 的理想层是线丛 $\mathcal O_X(-Y)$, 其在 Picard 群中的逆记为 $\mathcal O_X(Y)$. 上述映射 $c_1$ 的逆把 $[Y]$ 映为 $\mathcal O_X(Y)$.
+\begin{proof}[\sourceref{stmt:1.30}{命题~1.30}的证明]
+要说明 $c_1$ 是群同态, 设 $\mathcal L,\mathcal L'$ 是 $X$ 上的线丛. 若 $\sigma,\sigma'$ 分别是 $\mathcal L,\mathcal L'$ 的有理截面, 则 $\sigma\otimes\sigma'$ 是 $\mathcal L\otimes\mathcal L'$ 的一个有理截面, 其除子为 $\operatorname{Div}(\sigma)+\operatorname{Div}(\sigma')$.
+
+现在设 $X$ 是光滑射影簇. 由于 $X$ 的局部环是唯一分解整环, 每个余维数 $1$ 的子簇都是 Cartier 除子; 所以对任一除子, 可以赋予一个唯一的线丛及其一个有理截面. 忘掉截面, 就得到线丛, 于是有除子群到 $\operatorname{Pic}(X)$ 的映射. 由
+\origpage{38}\sourceref{stmt:1.10}{命题~1.10}, 有理等价的除子相差一个有理函数的除子, 因而对应于同一丛的不同有理截面. 因此除子上的映射在 $A_{n-1}(X)$ 上诱导了一个映射, 它是 $c_1$ 的逆.
+\end{proof}
+若 $X$ 奇异, 则 $c_1:\operatorname{Pic}(X)\to A_{n-1}(X)$ 一般既不是单射也不是满射. 例如, 若 $X$ 是带一个结点的不可约平面三次曲线, 则 $c_1:\operatorname{Pic}(X)\to A_0(X)$ 不是单射 (\sourceref{stmt:1.35}{习题~1.35}).\footnote{译注: 此例及\sourceref{stmt:1.35}{习题 1.35} 的原印为 $A_1(X)$; 按前一命题, 曲线的第一陈类所在的群应为 $A_0(X)$.} 另一方面, 若 $X\subset\mathbb P^3$ 是顶点为 $p$ 的二次锥面, 则 $A_1(X)=\mathbb Z$, 由一条直线的类生成, 而 $c_1:\operatorname{Pic}(X)\to A_1(X)$ 的像是 $2\mathbb Z$ (\sourceref{stmt:1.36}{习题~1.36}).
+
+要移动的循环的类形如 $c_1(\mathcal L)$ 时, 移动引理也容易证明. 我们还会得到一个将任意类与 $c_1(\mathcal L)$ 相乘的实用公式.
+\begin{srcitem}{命题}{1.31}{stmt:1.31}
+设 $X$ 为光滑拟射影簇, $\mathcal L$ 为 $X$ 上的线丛. 若 $Y_1,\ldots,Y_n$ 是 $X$ 的任意子簇, 则存在代表 $c_1(\mathcal L)$ 的循环, 与每个 $Y_i$ 都在一般点横截. 若 $X$ 光滑, $Y\subset X$ 是任意子簇, 则
+\[
+ c_1(\mathcal L)\cdot[Y]=c_1(\mathcal L|_Y).
+\]
+\end{srcitem}
+右端的 $c_1(\mathcal L|_Y)$ 实际属于 $A(Y)$. 因此严谨的写法应当是 $i_*(c_1(\mathcal L|_Y))$, 其中 $i:Y\hookrightarrow X$ 是包含映射, $i_*$ 是在\sourceref{stmt:1.14}{命题~1.14}里首次遇到、在\sourceref{sec:1.3.6}{\S1.3.6}中给出一般定义的前推. 这种不严谨反而提示了一个重要的理论事实: 即使 $X$ 是奇异簇 (或概形), 也能形成任一类与线丛的第一陈类的相交积. 当所乘的类是子概形的类时, 可以按上述办法定义 $c_1(\mathcal L)\cdot[Y]=c_1(\mathcal L|_Y)$.
+
+事实上, 这个公式把该相交积定义为 $Y$ 上的类, 而不只是 $X$ 上的类. 这就是 \sourceref{bib:fulton-1984}{Fulton [1984]} 定义的``精细相交积''理论的出发点. 定义向量丛的其他陈类时, 我们将看到同一个构造在更一般的情形也适用.
+
+\sourceref{stmt:1.31}{命题~1.31}中假设 $X$ 光滑, 是因为只有在这种情形才讨论过乘积. 实际上, 可以在更一般的条件下用这个公式定义形如 $c_1(\mathcal L)$ 的类对 $A(X)$ 的作用. Fulton 采取的就是这个观点.
+\begin{proof}[\sourceref{stmt:1.31}{命题~1.31}的证明提纲]
+因为 $X$ 拟射影, $X$ 上有丰沛线丛 $\mathcal L'$. 对充分大的整数 $n$, 线丛 $\mathcal L'^{\otimes n}$ 和 $\mathcal L'^{\otimes n}\otimes\mathcal L$ 都极丰沛. 由 Bertini 定理, 存在截面 $\sigma\in H^0(\mathcal L'^{\otimes n})$ 和 $\tau\in H^0(\mathcal L'^{\otimes n}\otimes\mathcal L)$, 使它们的零点轨迹 $\operatorname{Div}(\sigma)$, $\operatorname{Div}(\tau)$ 与每个 $Y_i$ 均在一般点横截. 类 $c_1(\mathcal L)$ 与循环 $\operatorname{Div}(\sigma)-\operatorname{Div}(\tau)$ 有理等价,\footnote{译注: 这里及紧随其后的两个相交项的次序依原印. 依前一命题, 从 $\tau$ 所在的线丛减去 $\sigma$ 所在的线丛才得到 $\mathcal L$, 所以两式的减法次序应同时反过来.} 这证明了第一条. 此外, 由\sourceref{stmt:1.5}{定理兼定义~1.5},
+\[
+ c_1(\mathcal L)[Y_i]=[\operatorname{Div}(\sigma)\cap Y_i]-[\operatorname{Div}(\tau)\cap Y_i].
+\]
+由于 $\operatorname{Div}(\sigma)\cap Y_i=\operatorname{Div}(\sigma|_{Y_i})$, 而 $\tau$ 同理, 结论得证.
+\end{proof}
+
+\origpage{39}
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\hline
+亏格 & $\deg(K_X)$ & 拓扑 & 曲率 & $\dim\operatorname{Aut}(X)$ & 覆叠空间 & 有理点\\
+\hline
+$0$ & $<0$ & $\chi>0$ & $>0$ & $3$ & $\mathbb{CP}^1$ & 无限\\
+$1$ & $0$ & $\chi=0$ & $0$ & $1$ & $\mathbb C$ & 无限\\
+$\geq2$ & $>0$ & $\chi<0$ & $<0$ & 有限 & $\Delta$ & 有限\\
+\hline
+\end{tabular}
+\caption{$\deg(K_X)<0$, $\deg(K_X)=0$ 与 $\deg(K_X)>0$ 时曲线的性质.}\label{tab:1.1}
+\end{table}
+\subsection{典范类}\label{sec:1.4.1}
+
+线丛的第一陈类的一个最基本的例子也许就是\emph{典范类}, 我们将在这里给出定义. 下一节描述伴随公式, 它使我们能在许多情形下算出典范类.
+
+设 $X$ 是光滑 $n$ 维簇. $X$ 的\emph{典范丛} $\omega_X$ 是 $X$ 的余切丛 $\Omega_X$ 的最高次外幂 $\bigwedge^n\Omega_X$, 即截面为正则 $n$-形式的线丛. \emph{典范类}指该线丛的第一陈类 $c_1(\omega_X)\in A^1(X)$. 也许是受这门学科早期德语文献的影响, 这个类通常记作 $K_X$.
+
+无论从几何、拓扑还是算术的角度看, 典范类也许是指示 $X$ 的性质最重要的量. 例如, 复数域 $\mathbb C$ 上光滑射影曲线 $X$ 的唯一拓扑不变量是亏格 $g=g(X)$, 而且有
+\[
+ \deg(K_X)=2g-2.
+\]
+按 $\deg K_X$ 为负、为零或为正, 即 $g=0,1$ 或 $g\geq2$, $X$ 在 $\mathbb C$ 上的几何与在 $\mathbb Q$ 上的算术几乎处处有本质区别, 如\sourceref{tab:1.1}{表~1.1}所示. (表中以拓扑 Euler 示性数代表拓扑, 以常曲率度量的曲率代表微分几何, 以万有覆叠空间的复流形同构类代表复分析, 并以 $\mathbb Q$ 的适当大的有限扩张上的有理点个数代表算术.)
+\begin{srcitem}{例}{1.32}{stmt:1.32}
+\textup{(射影空间).} 射影空间的典范类容易求得: 只须在 $\mathbb P^n$ 上写下一个有理 $n$-形式 $\omega$, 并求出它的零点除子和极点除子. 例如, 若 $X_0,\ldots,X_n$ 是 $\mathbb P^n$ 上的齐次坐标,
+\[
+ x_i=\frac{X_i}{X_0},\qquad i=1,\ldots,n
+\]
+是由 $X_0\ne0$ 给出的开集 $U\cong\mathbb A^n\subset\mathbb P^n$ 上的仿射坐标, 则可取在 $U$ 中由下式给出的有理 $n$-形式:
+\[
+ \omega=dx_1\wedge\cdots\wedge dx_n.
+\]
+
+\origpage{40}
+$\omega$ 在 $U$ 内正则且非零, 所以只需求出它沿无穷远超平面 $H=V(X_0)$ 的零点阶或极点阶. 为此令 $U'\subset\mathbb P^n$ 为开集 $X_n\ne0$, 取 $U'$ 的仿射坐标 $y_0,\ldots,y_{n-1}$, 其中 $y_i=X_i/X_n$. 有
+\[
+ x_i=\begin{cases}
+ y_i/y_0,&i=1,\ldots,n-1,\\
+ 1/y_0,&i=n,
+ \end{cases}
+\]
+所以
+\[
+ dx_i=\begin{cases}
+ (1/y_0)\,dy_i-(y_i/y_0^2)\,dy_0,&i=1,\ldots,n-1,\\
+ -(1/y_0^2)\,dy_0,&i=n.
+ \end{cases}
+\]
+取外积, 便得到
+\[
+ \omega=dx_1\wedge\cdots\wedge dx_n
+ =\frac{(-1)^n}{y_0^{n+1}}dy_0\wedge\cdots\wedge dy_{n-1},
+\]
+从而 $\operatorname{Div}(\omega)=-(n+1)H$, 所以
+\[
+ K_{\mathbb P^n}=-(n+1)\zeta,
+\]
+其中 $\zeta\in A^1(\mathbb P^n)$ 是超平面的类.
+\end{srcitem}
+
+\subsection{伴随公式}\label{sec:1.4.2}
+
+仍设 $X$ 是 $n$ 维光滑簇, $Y\subset X$ 是 $(n-1)$ 维光滑子簇. 有一个自然的方法将 $Y$ 的典范类与 $X$ 的典范类相联系. 将 $Y$ 的切丛 $\mathcal T_Y$ 与 $X$ 的切丛 $\mathcal T_X$ 在 $Y$ 上的限制 $\mathcal T_X|_Y$ 比较, 就得到正合列
+\[
+ 0\longrightarrow\mathcal T_Y\longrightarrow\mathcal T_X|_Y
+ \longrightarrow\mathcal N_{Y/X}\longrightarrow0,
+\]
+其中右侧的 $\mathcal N_{Y/X}$ 称为 $Y$ 在 $X$ 中的\emph{法丛}. 取外幂得到线丛的同构
+\[
+ (\bigwedge^n\mathcal T_X)|_Y
+ \cong\bigwedge^{n-1}\mathcal T_Y\otimes\mathcal N_{Y/X},
+\]
+所以
+\[
+ \bigwedge^{n-1}\mathcal T_Y\cong
+ (\bigwedge^n\mathcal T_X)|_Y\otimes\mathcal N_{Y/X}^*.
+\]
+取对偶便有
+\[
+ \omega_Y\cong\omega_X|_Y\otimes\mathcal N_{Y/X}.
+\]
+还可用另一种方法计算 $\mathcal N_{Y/X}$. 有正合列
+\[
+ 0\longrightarrow\mathcal I_{Y/X}/\mathcal I_{Y/X}^2
+ \xrightarrow{\delta}\Omega_X|_Y\longrightarrow\Omega_Y\longrightarrow0,
+\]
+\origpage{41}其中映射 $\delta$ 将函数的芽映到该函数的微分的芽 (例如见 \sourceref{bib:eisenbud-1995}{Eisenbud [1995, 命题 16.3]}). 这将 $\mathcal N_{Y/X}^*$ 与局部自由层 $\mathcal I_{Y/X}/\mathcal I_{Y/X}^2$ 认同起来. 当 $Y$ 是 $X$ 的 Cartier 除子时 (这是我们主要关心的情形), $Y$ 在 $X$ 中的理想层 $\mathcal I_{Y/X}$ 是线丛 $\mathcal O_X(-Y)$, 而 $\mathcal I_{Y/X}/\mathcal I_{Y/X}^2=\mathcal O_Y\otimes\mathcal I_{Y/X}$ 是它在 $Y$ 上的限制, 记为 $\mathcal O_Y(-Y)$. 因而
+\[
+ \mathcal N_{Y/X}\cong\mathcal O_X(Y)|_Y.
+\]
+和前面的表达式结合起来, 便得到通常所说的\emph{伴随公式}.
+\begin{srcitem}{命题}{1.33}{stmt:1.33}
+\textup{(伴随公式).} 若 $Y\subset X$ 是光滑 $n$ 维簇 $X$ 的一个光滑 $(n-1)$ 维子簇, 则
+\[
+ \omega_Y=\omega_X|_Y\otimes\mathcal O_X(Y)|_Y,
+\]
+通常写为 $\omega_X(Y)|_Y$. 特别地, 若 $Y$ 是光滑完备曲面 $X$ 中的光滑曲线, 则 $K_Y$ 的次数由下面的相交积给出:
+\[
+ \deg K_Y=\deg((K_X+[Y])[Y]).
+\]
+\end{srcitem}
+
+\subsection{超曲面和完全交叉的典范类}\label{sec:1.4.3}
+
+把伴随公式与\sourceref{stmt:1.32}{例~1.32}的计算结合起来, 就可以求出射影空间中超曲面以及更一般的完全交叉的典范类. 首先, 设 $X\subset\mathbb P^n$ 是 $d$ 次光滑超曲面. 有
+\[
+ \omega_X=\omega_{\mathbb P^n}(X)|_X=\mathcal O_X(d-n-1).
+\]
+故 $K_X=(d-n-1)\zeta$, 其中 $\zeta=c_1(\mathcal O_X(1))\in A^1(X)$ 是 $X$ 的超平面截面的类.
+
+更一般地, 设
+\[
+ X=Z_1\cap\cdots\cap Z_k
+\]
+是分别具有次数 $d_1,\ldots,d_k$ 的超曲面 $Z_1,\ldots,Z_k$ 的光滑完全交叉. 对逐次的交 $Z_1\cap\cdots\cap Z_i$ 反复应用伴随公式, 就有
+\[
+ \omega_X=\mathcal O_X\Bigl(-n-1+\sum_i d_i\Bigr),
+ \qquad K_X=\Bigl(-n-1+\sum_i d_i\Bigr)\zeta.
+\]
+
+\origpage{42}
+这个论证还不完整, 因为尽管假设了 $X$ 光滑, 逐次的交 $Z_1\cap\cdots\cap Z_i$ 却未必光滑. 一种补足方法是把典范丛推广到可能奇异的完全交叉, 伴随公式在这一更一般的情形也成立. 另一种方法是给超曲面 $Z_i=V(F_i)$ 排序, 使 $d_1\geq\cdots\geq d_k$, 并把 $F_i$ 改为线性组合
+\[
+ F_i'=F_i+\sum_{j=i+1}^k G_jF_j,
+\]
+其中 $G_j$ 为一般的 $d_i-d_j$ 次式. 于是超曲面 $Z_i'=V(F_i')$ 的交仍为 $X$; 由 Bertini 定理, 逐次的交也将光滑.
+
+\section{习题}\label{sec:1.5}
+\begin{srcitem}{习题}{1.34}{stmt:1.34}
+设 $Y\subset\mathbb A^n$ 为不含原点的子簇, $W\subset\mathbb P^1\times\mathbb A^n$ 为轨迹
+\[
+ W^\circ=\{(t,z)\mid z\in t\cdot Y\}
+\]
+的闭包, 与\sourceref{stmt:1.13}{命题~1.13}证明中的记号相同. 证明 $W$ 在 $t=0$ 上方的纤维是以 $0\in\mathbb A^n$ 为顶、以 $\overline Y\cap H_\infty$ 为底的锥, 其中 $\overline Y\subset\mathbb P^n$ 是 $Y$ 在 $\mathbb P^n$ 中的闭包, $H_\infty=\mathbb P^n\setminus\mathbb A^n$ 是无穷远超平面.
+\end{srcitem}
+
+\begin{srcitem}{习题}{1.35}{stmt:1.35}
+若 $X$ 是带一个结点的不可约平面三次曲线, 按下述方法证明 $c_1:\operatorname{Pic}(X)\to A_0(X)$ 不是单射:\footnote{译注: 原印此处作 $A_1(X)$; 已订为 $A_0(X)$, 见原书\sourceref{srcp:38}{第 38 页}的对应译注.} 证明不存在从 $X$ 到 $\mathbb P^1$ 的双正则映射; 用这一事实说明, 若 $p\ne q$ 是 $X$ 的光滑点, 则线丛 $\mathcal O_X(p)$ 和 $\mathcal O_X(q)$ 不同构. 然而, 它们各自唯一 (相差非零标量) 的非零截面的零点轨迹, 即 $p,q$, 却有理等价; 证明之.
+\end{srcitem}
+
+\begin{srcitem}{习题}{1.36}{stmt:1.36}
+若 $X\subset\mathbb P^3$ 是顶点为 $p$ 的二次锥面, 证明 $A_1(X)=\mathbb Z$, 且由一条直线的类生成. 再证明 $c_1:\operatorname{Pic}(X)\to A_1(X)$ 的像是 $2\mathbb Z$: 说明其像恰由 $X$ 上作为 $\mathbb P^3$ 中曲线具有偶数次数的曲线的类组成. 特别地, $X$ 上一条直线的类不在像中.
+
+\textbf{提示:} 证明 $X$ 上没有奇数次数的曲线 $C$ 是 $X$ 上的 Cartier 除子. 若这样的曲线与 $X$ 的一条一般母线在 $p$ 之外交于 $\delta$ 个点, 且它在 $p$ 的重数为 $m$, 则用过 $p$ 的一个一般平面与 $C$ 相交得到 $\deg C=2\delta+m$. 因此 $m$ 是奇数, 故 $C$ 在 $p$ 处不可能是 Cartier 除子. 所以对任意线丛 $\mathcal L$, 母线 $M$ 的类 $[M]$ 都不可能是 $c_1(\mathcal L)$.
+\end{srcitem}
