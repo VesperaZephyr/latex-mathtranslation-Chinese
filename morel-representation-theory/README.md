@@ -1,4 +1,20 @@
-# 表示论 · MAT 449
+# 表示论 / MAT 449: Representation Theory
+
+[PDF](morel-representation-theory-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 表示论 / MAT 449: Representation Theory |
+| 作者或编者 | Sophie Morel |
+| 出版社或来源 | Princeton University（授课机构） |
+| 版次与年份 | 2019 年 4 月 26 日讲义 |
+| 丛书或卷次 | MAT 449 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+从群在线性空间上的作用出发，讨论不可约分解、特征标以及诱导与限制。通过这些构造比较群和子群的表示。
 
 Sophie Morel · 中文译本 · 268 页
 

@@ -1,0 +1,296 @@
+\chapter{拓扑群}\label{app:C}
+\srcpage{517}
+\section{可度量化性}\label{sec:C.1}
+回顾拓扑空间 $X$ 中点 $x$ 的一个邻域族 $\mathcal U$ 称为\emph{邻域基}, 若对任意邻域 $V\ni x$, 存在某个邻域 $U\in\mathcal U$ 使得 $U\subseteq V$. 若每一点都有可数邻域基, 则称拓扑空间是\emph{第一可数的}. 注意度量空间 $(X,d)$ 自动是第一可数的, 因为 $n\in\N$ 的开邻域 $B_{1/n}(x)$ 构成 $x\in X$ 处的可数邻域基.
+
+还回顾拓扑群是带有 Hausdorff 拓扑的群 $G$, 使得关于该拓扑映射 $g\mapsto g^{-1}$ 及 $(g_1,g_2)\mapsto g_1g_2$ 均为连续的.\ednote{原书第二个映射的自变量误印为 $(g_2,g_2)$.} 这意味着
+\begin{itemize}
+\item 若 $U$ 是积 $g_1g_2\in G$ 的邻域, 则存在邻域 $U_1\ni g_1$ 及 $U_2\ni g_2$, 满足 $U_1U_2\subseteq U$;
+\item 若 $U$ 是 $g\in G$ 的邻域, 则存在 $g^{-1}$ 的邻域 $V$, 满足 $V^{-1}\subseteq U$.
+\end{itemize}
+\begin{statement}{引理}{C.1}\textbf{(Birkhoff--Kakutani \citeorig{6,46}).}
+拓扑群 $G$ 的下列性质等价.
+\begin{enumerate}[label=(\arabic*)]
+\item $G$ 具有左不变度量, 即给出 $G$ 的拓扑的度量 $d_\ell$, 它还满足对所有 $g,h_1,h_2\in G$ 有 $d_\ell(gh_1,gh_2)=d_\ell(h_1,h_2)$.
+\item $G$ 可度量化.
+\item $G$ 是第一可数的.
+\item 单位元 $e\in G$ 有可数开邻域基.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+\hyperlink{note:24}{\textsuperscript{(24)}} 显然 (1)$\Rightarrow$(2)$\Rightarrow$(3)$\Rightarrow$(4).
+
+故设 (4) 成立, 并设 $\mathcal V=\{V_1,V_2,\ldots\}$ 是单位元 $e$ 处由开集组成的可数邻域基. 不失一般性地, 可假设
+\[
+V_1\supseteq V_2\supseteq\cdots\supseteq\{e\},
+\]
+\srcpage{518}
+且因 $G$ 是 Hausdorff 的, 有 $\bigcap_{n\ge1}V_n=\{e\}$. 希望构造模仿嵌套度量开集行为的集合. 为此, 利用两个群运算的连续性, 从集合列 $(V_n)$ 归纳地构造单位元的另一个嵌套的开邻域列
+\[
+U_1=G\supseteq U_{2^{-1}}\supseteq U_{2^{-2}}\supseteq\cdots\supseteq\{e\}
+\]
+对于每个 $n\ge1$, 各集合满足
+\[U_{2^{-n}}^{-1}=U_{2^{-n}},\qquad U_{2^{-n}}\subseteq V_n,\qquad U_{2^{-(n+1)}}U_{2^{-(n+1)}}\subseteq U_{2^{-n}},\]
+即每个集合为对称的, 并具有所需的包含关系. 注意 $U_{2^{-1}}U_{2^{-1}}$ 自动包含在 $U_1=G$ 中. 可知
+\begin{equation}
+\bigcap_{n\ge0}U_{2^{-n}}\subseteq\bigcap_{n\ge1}V_n=\{e\}.
+\tag{C.1}\label{eq:C.1}
+\end{equation}
+
+此外, 对于任意二进有理数 $a\in\Z[\frac12]\cap(0,1)$, 定义\ednote{原书写 $(0,1]$, 但 $a=1$ 的有限二进制展开须允许 $n_1=0$; 此处 $U_1=G$ 已单独定义, 因而仅对 $a<1$ 使用 (C.2)--(C.3).}
+\begin{equation}
+U_a=U_{2^{-n_1}}\cdots U_{2^{-n_r}},
+\tag{C.2}\label{eq:C.2}
+\end{equation}
+其中
+\begin{equation}
+a=2^{-n_1}+\cdots+2^{-n_r}
+\tag{C.3}\label{eq:C.3}
+\end{equation}
+为按自然顺序排列的 $a$ 的二进制展开; 即
+\[
+1\le n_1<\cdots<n_r.
+\]
+利用这些邻域, 定义函数
+\[
+\begin{aligned}
+f:G&\longrightarrow[0,1]\\
+g&\longmapsto\inf\{a\in\Z[\tfrac12]\cap(0,1]\mid g\in U_a\}.
+\end{aligned}
+\]
+正如将看到的, $f$ 捕捉了 $a\in\Z[\frac12]\cap(0,1]$ 时集合 $U_a$ 的全部重要信息. 例如, 由定义有
+\begin{equation}
+g\in U_a\Longrightarrow f(g)\le a
+\tag{C.4}\label{eq:C.4}
+\end{equation}
+对所有 $g\in G$ 及 $a\in\Z[\frac12]\cap(0,1]$ 成立.
+利用此函数, 还定义
+\[
+\begin{aligned}
+d_\ell:G\times G&\longrightarrow[0,1]\\
+(g_1,g_2)&\longmapsto\sup_{k\in G}|f(kg_1)-f(kg_2)|.
+\end{aligned}
+\]
+我们的目标是证明 $d_\ell$ 是诱导 $G$ 的拓扑的左不变度量, 如 (1) 中所断言.
+
+从定义容易验证下列性质:
+\begin{enumerate}[label=(\roman*)]
+\item (半正性) $d_\ell(g_1,g_2)\ge0$ 对所有 $g_1,g_2\in G$ 成立.
+\item (对称性) $d_\ell(g_1,g_2)=d_\ell(g_2,g_1)$ 对所有 $g_1,g_2\in G$ 成立.
+\item (三角不等式) $d_\ell(g_1,g_3)\le d_\ell(g_1,g_2)+d_\ell(g_2,g_3)$ 对所有 $g_1,g_2,g_3\in G$ 成立.
+\srcpage{519}
+\item (左不变性) $d_\ell(hg_1,hg_2)=d_\ell(g_1,g_2)$ 对所有 $g_1,g_2,h\in G$ 成立.
+\end{enumerate}
+换言之, $d_\ell$ 定义一个左不变伪度量. 还须证明 $d_\ell$ 是度量且诱导 $G$ 的原拓扑. 为此必须建立 \eqref{eq:C.2} 中所定义的邻域以及函数 $f$ 的进一步性质. 事实上, 断言 $a=k2^{-n}$, 其中 $k,n\in\N$ 且 $k<2^n$, 蕴含
+\begin{equation}
+U_aU_{2^{-n}}\subseteq U_{a+2^{-n}}.
+\tag{C.5}\label{eq:C.5}
+\end{equation}
+此外, 断言邻域是嵌套的, 即
+\begin{equation}
+a<b\Longrightarrow U_a\subseteq U_b
+\tag{C.6}\label{eq:C.6}
+\end{equation}
+对所有 $a,b\in\Z[\frac12]\cap(0,1]$ 成立. 注意这蕴含 \eqref{eq:C.4} 的部分逆命题. 事实上, 结合 \eqref{eq:C.6} 及 $f$ 的定义, 有
+\begin{equation}
+f(g)<b\Longrightarrow g\in U_b
+\tag{C.7}\label{eq:C.7}
+\end{equation}
+对所有 $g\in G$ 和 $b\in\Z[\frac12]\cap(0,1]$ 成立.
+
+为证明 \eqref{eq:C.5}, 注意若在 $a=k2^{-n}$ 与 $2^{-n}$ 的二进制加法中没有进位, 则这正是 \eqref{eq:C.2} 中的定义, 而若有进位, 则利用 $j\le n$ 的 $U_{2^{-j}}$ 的定义性质 (可能不止一次) 得到 \eqref{eq:C.5}.
+
+为了说明 \eqref{eq:C.6}, 假设 $a$ 由 \eqref{eq:C.3} 给出. 如果 $b<a+2^{-n_r}$, 这由定义得出, 因为 $U_b$ 是 $U_a$ 与含有 $e$ 的集合的积. 若 $b=a+2^{-n_r}$, 则由 \eqref{eq:C.5} 得出. 如果 $b>a+2^{-n_r}$, 则由后一情形及对 $n_r$ 的归纳得出结论 (进位后的最末二进位小于 $n_r$).
+
+下一个目标是证明 $d_\ell$ 确实是度量, 意味着它还满足如下性质:
+\begin{enumerate}[label=(\roman*),start=5]
+\item (正定性) 若对某些 $g_1,g_2\in G$ 有 $d_\ell(g_1,g_2)=0$, 则 $g_1=g_2$.
+\end{enumerate}
+故假设某些 $g_1,g_2\in G$ 满足 $d_\ell(g_1,g_2)=0$. 由左不变性, 这等价于 $d_\ell(e,g_1^{-1}g_2)=0$, 由 $d_\ell$ 的定义蕴含
+\[
+|f(e)-f(g_1^{-1}g_2)|=0.
+\]
+由于 $a\in\Z[\frac12]\cap(0,1]$ 的 $U_a$ 是 $e$ 的邻域, 可知 $f(e)=0$, 因此还有 $f(g)=0$ 对 $g=g_1^{-1}g_2$ 成立. 由 \eqref{eq:C.7}, 这表明对所有 $n\in\N$ 有 $g\in U_{2^{-n}}$, 由 \eqref{eq:C.1} 蕴含 $g=e$, 从而 $g_1=g_2$, 如所需.
+
+由于 $d_\ell$ 是左不变度量, $d_\ell$ 所诱导的度量拓扑具有性质: $U$ 是 $e$ 的邻域当且仅当 $gU$ 是 $g$ 的邻域. 由于假设 $G$ 为拓扑群, 这对原拓扑也成立. 故只需比较关于度量和原拓扑的 $e$ 的邻域.
+
+以 $B_r(e)$ 表示关于 $d_\ell$ 的以 $e$ 为中心、半径为 $r>0$ 的度量球. 对于 $n\in\N$ 及 $g\in B_{2^{-n}}(e)$, 有 $f(g)\le d_\ell(g,e)<2^{-n}$, 这与 \eqref{eq:C.7} 结合蕴含 $g\in U_{2^{-n}}$. 利用 $\{U_{2^{-n}}\mid n\in\N\}$ 是原拓扑中的一个邻域基这一事实, 这蕴含下列性质:
+\srcpage{520}
+\begin{enumerate}[label=(\roman*),start=6]
+\item (第一次比较) 原拓扑中 $e$ 的任意邻域也是关于 $d_\ell$ 的度量邻域.
+\end{enumerate}
+故只需证明 (vi) 的逆命题:
+\begin{enumerate}[label=(\roman*),start=7]
+\item (第二次比较) $e$ 的任意度量邻域也是 $G$ 的原拓扑中的邻域.
+\end{enumerate}
+注意 (vii) 由 $U_{2^{-n-1}}\subseteq B_{2^{-n+1}}(e)$ 对 $n\in\N$ 成立而得出. 为说明后者, 设 $g\in U_{2^{-n-1}}$ 及 $k\in G$ 任意. 若
+\[
+f(k)\in[j2^{-(n+1)},(j+1)2^{-(n+1)})
+\]
+对某个 $j\in\N_0$ 成立, 且 $(j+2)2^{-(n+1)}\le1$, 则由 \eqref{eq:C.7} 有 $k\in U_{(j+1)2^{-(n+1)}}$, 从而由 \eqref{eq:C.5} 有 $kg\in U_{(j+2)2^{-(n+1)}}$, 这蕴含
+\[
+f(kg)\le(j+2)2^{-(n+1)}\le f(k)+2^{-n}.
+\]
+\ednote{原书第一不等号写为严格不等号, (C.4) 只保证 $\le$; 末项 $f(h)$ 应为 $f(k)$. 若 $f(k)$ 位于最后的子区间或等于 $1$, 则由 $f(kg)\le1$ 直接得到同样的界.}
+利用 $U_{2^{-n-1}}^{-1}=U_{2^{-n-1}}$ 以及 $k\in G$ 和 $g\in U_{2^{-n-1}}$ 的任意性, 从前一不等式得到 $f(k)\le f(kg)+2^{-n}$. 结合起来得到
+\[
+d_\ell(g,e)=\sup_{k\in G}|f(kg)-f(k)|\le2^{-n}.
+\]
+由于 $g\in U_{2^{-n-1}}$ 任意, 得到 $U_{2^{-n-1}}\subseteq B_{2^{-n+1}}(e)$, 从而因 $n\in\N$ 任意, 得到 (vii).
+\end{proof}
+若 $d_\ell$ 为左不变度量, 则 $d_r(x,y)=d_\ell(x^{-1},y^{-1})$ 是定义相同拓扑的右不变度量. 给出 $G$ 的拓扑且对所有 $x,y,g,h\in G$ 满足
+\[
+d_{\mathrm{bi}}(xgy,xhy)=d_{\mathrm{bi}}(g,h)
+\]
+的双不变度量 $d_{\mathrm{bi}}$ 仅在特殊情形中存在 (见\bookref{C.2}{习题 C.2}). Milnor \citeorig{71} 的一个惊人结果是连通 Lie 群具有双不变度量当且仅当它同构于 $K\times\R^n$, 其中 $K$ 是某个紧 Lie 群.
+\begin{statement}{习题}{C.2}
+(a) 证明可度量化的紧群具有给出其拓扑的双不变度量.
+\par\noindent
+(b) 证明 $G=\mathrm{SL}_d(\R)$ 对于 $d\ge2$ 不能赋予给出其拓扑的双不变度量.
+\end{statement}
+
+\section{商群}\label{sec:C.2}
+与正文一样, 为简洁起见, 将以等号表示某些典范同构. 以下结果包含开映射定理的一个类似结果.
+\begin{statement}{命题}{C.3}\textbf{(商群与开映射).}
+设 $G$ 为局部紧、$\sigma$-紧的度量群, 并设 $H\subseteq G$ 为 $G$ 的闭正规子群.
+\srcpage{521}
+则 $G/H$ 仍为局部紧、$\sigma$-紧的度量群. 典范投影映射
+\[
+p:G\ni g\longmapsto gH\in G/H
+\]
+是连续且开的, $G/H$ 的子集是紧的当且仅当它是 $G$ 中紧子集在 $p$ 下的像. 此外, 若 $\theta:G\to G'$ 为局部紧、$\sigma$-紧度量群 $G$ 与 $G'$ 之间的连续满同态, 则 $\theta$ 是开的, 并诱导拓扑群 $G/\ker\theta$ 与 $G'$ 之间的同构 $\bar\theta$.
+\end{statement}
+\begin{proof}
+回顾 $G/H$ 为群, 因为 $H$ 正规; 集合 $O\subseteq G/H$ 关于商拓扑为开集当且仅当 $p^{-1}(O)\subseteq G$ 为开集. 特别地, 由商拓扑的定义, $p:G\to G/H$ 连续. 若 $U\subseteq G$ 是开集, 则
+\[
+p^{-1}(p(U))=UH=\bigcup_{h\in H}(Uh)
+\]
+在 $G$ 中是开的. 由商拓扑的定义, 这表明 $p(U)$ 在 $G/H$ 中是开的. 即 $p:G\to G/H$ 连续且开.
+
+由于 $G$ 是第二可数的, 且 $p$ 连续且开, 可知 $G/H$ 也是第二可数的. 特别地, 每个 $gH\in G/H$ 均有可数邻域基, 因而只需研究收敛列来描述 $G/H$ 的拓扑.
+
+现假设当 $n\to\infty$ 时 $g_nH\to gH$. 断言可将此收敛提升至 $G$, 即证明存在 $H$ 中某个列 $(h_n)$ 使得 $g_nh_n\to g$ 当 $n\to\infty$. 事实上若非如此, 则存在 $g$ 的邻域 $U$, 对无限多个 $n$ 有 $(g_nH)\cap U=\varnothing$, 这蕴含 $g_nH$ 无限多次位于 $gH$ 的邻域 $p(U)$ 之外, 矛盾.
+
+现假设当 $n\to\infty$ 时 $g_nH\to gH$ 且 $g_nH\to g'H$. 由上面结果, 存在 $H$ 中的列 $(h_n)$ 及 $(h_n')$, 使得 $g_nh_n\to g$ 且 $g_nh_n'\to g'$ 当 $n\to\infty$, 这蕴含
+\[
+h_n^{-1}h_n'=(g_nh_n)^{-1}(g_nh_n')\longrightarrow g^{-1}g'
+\]
+当 $n\to\infty$, 故 $g^{-1}g'\in H$ 且 $gH=g'H$, 因为 $H$ 闭. 因而 $G/H$ 是 Hausdorff 的. 由于 $p$ 开且连续, 现在还可知 $G/H$ 是局部紧且 $\sigma$-紧的.
+
+为说明群运算的连续性, 假设当 $n\to\infty$ 时 $g_nH\to gH$ 且 $g_n'H\to g'H$. 由上面关于提升的断言, 存在 $H$ 中的列 $(h_n)$ 及 $(h_n')$, 满足 $g_nh_n\to g$ 且 $g_n'h_n'\to g'$ 当 $n\to\infty$. 这蕴含 $g_nh_ng_n'h_n'\to gg'$ 且 $(g_nh_n)^{-1}\to g^{-1}$ 当 $n\to\infty$, 从而应用连续投影映射得到 $(g_nH)(g_n'H)\to gg'H$ 及 $(g_nH)^{-1}\to(gH)^{-1}$ 当 $n\to\infty$, 如所需的那样. 由于已得到第二可数性及群运算的连续性, 由\bookref{C.1}{引理 C.1} 还有 $G/H$ 可度量化.\ednote{原书较早应用 Birkhoff--Kakutani 引理; 此处在验证群运算连续性后再应用.}
+
+其次证明 $G/H$ 中的紧子集恰好为某个紧集 $K\subseteq G$ 的像 $p(K)$. 由 $p$ 的连续性, 紧集 $K\subseteq G$ 的像 $p(K)$ 紧. 假设 $K'\subseteq G/H$ 紧. 对每个元素 $gH\in K'$, 选取 $g$ 的开邻域 $U_g$, 其闭包紧. 因此得到 $K'$ 的开覆盖 $\{p(U_g)\mid gH\in K'\}$, 并可选取
+\srcpage{522}
+有限子覆盖 $K'\subseteq p(U_{g_1}\cup\cdots\cup U_{g_n})$. 定义
+\[
+K=(\overline U_{g_1}\cup\cdots\cup\overline U_{g_n})\cap p^{-1}(K'),
+\]
+即得到断言.
+
+现假设 $\theta:G\to G'$ 为如命题最后部分中的满连续同态. 设 $U$ 为 $0\in G$ 的开邻域, 并设 $V=V^{-1}$ 为 $0$ 的紧邻域, 满足 $VV\subseteq U$. 由 $G$ 的 $\sigma$-紧性, 存在 $G$ 中的列 $(g_n)$ 使得 $G=\bigcup_{n=1}^\infty g_nV$. 由 $\theta$ 的满射性, 这蕴含 $G'=\bigcup_{n=1}^\infty\theta(g_n)\theta(V)$, 由 Haar 测度的性质有 $m_{G'}(\theta(V))>0$. 对函数 $f=\One_{\theta(V)}$, 有
+\[
+\begin{aligned}
+f*f(h)&=\int_{G'}\One_{\theta(V)}(k)\underbrace{\One_{\theta(V)}(k^{-1}h)}_{=\One_{\theta(V)}(h^{-1}k)}\dd m_{G'}(k)\\
+&=\langle\One_{\theta(V)},\lambda_h\One_{\theta(V)}\rangle\\
+&=m_{G'}(\theta(V)\cap(h\theta(V)))
+\end{aligned}
+\]
+因为 $\theta(V)=\theta(V)^{-1}$. 利用正则表示的连续性及 Cauchy--Schwarz 不等式, 这蕴含 $f*f\in C_c(G')$ 且 $f*f(0)>0$. 因而
+\[
+(f*f)^{-1}((0,\infty))\subseteq\theta(V)\theta(V)^{-1}=\theta(VV)\subseteq\theta(U)
+\]
+是 $G'$ 中 $0$ 的邻域. 由于 $U$ 是 $G$ 中 $0$ 的任意邻域, 而 $\theta$ 为同态, 这表明 $\theta$ 为开映射.\ednote{原书此段虽采用乘法记号, 却以 $0$ 记两群的单位元; 此处保留原书记号, 即 $f*f(0)$ 指在单位元处取值.}
+
+由 $\bar\theta(g\ker\theta)=\theta(g)$ 定义 $\bar\theta:G/\ker\theta\to G'$. 若 $O\subseteq G'$ 开, 则由 $\theta$ 的连续性有 $\theta^{-1}(O)\subseteq G$ 开, 由商拓扑的定义有 $\bar\theta^{-1}(O)$ 在 $G/\ker\theta$ 中开. 若 $U\subseteq G/\ker\theta$ 开, 则
+\[
+V=p^{-1}(U)=\{g\in G\mid g\ker\theta\in U\}
+\]
+开, 从而由上面结果 $\bar\theta(U)=\theta(V)$ 在 $G'$ 中开. 这就完成证明.
+\end{proof}
+
+\section{局部齐性空间}\label{sec:C.3}
+本卷的一些讨论涉及群 $G$ 在离散子群 $\Gamma$ 的商空间 $\Gamma\backslash G$ 上的作用. 只简要讨论这一设置, 更详细的内容参见 \citeorig{24}, 第 9、11 章及 \citeorig{26}, 第 1 章.
+
+以下假设 $G$ 为局部紧、$\sigma$-紧的度量群, 且 $\Gamma<G$ 为离散子群. 由 Birkhoff--Kakutani 引理 (\bookref{C.1}{引理 C.1}), 可假设 $G$ 上的度量 $d_G$ 是左不变的. 这使我们可通过
+\srcpage{523}
+\begin{equation}
+d_X(\Gamma g_1,\Gamma g_2)=\inf_{\gamma_1,\gamma_2\in\Gamma}d_G(\gamma_1g_1,\gamma_2g_2)
+=\inf_{\gamma\in\Gamma}d_G(g_1,\gamma g_2)
+\tag{C.8}\label{eq:C.8}
+\end{equation}
+定义商空间
+\[
+X=\Gamma\backslash G=\{\Gamma g\mid g\in G\}
+\]
+上的度量 $d_X$, 对所有 $\Gamma g_1,\Gamma g_2\in X$ 成立. 注意两个下确界相等由 $d_G$ 的左不变性 (具体地说, 在 $\Gamma$ 的元素的平移下不变) 得出.
+
+现固定某个 $x=\Gamma h\in X$. 则映射
+\[
+G\ni g\longmapsto hg\longmapsto\Gamma hg=xg
+\]
+为 Lipschitz 的, Lipschitz 常数为 $1$. 事实上, 对于 $g_1,g_2\in G$ 有
+\[
+d_X(xg_1,xg_2)=\inf_{\gamma\in\Gamma}d_G(hg_1,\gamma hg_2)
+\le d_G(hg_1,hg_2)=d_G(g_1,g_2)
+\]
+由 $d_X$ 的定义和 $d_G$ 关于 $h$ 的左不变性得出. 将上述映射限制到单位元 $e\in G$ 周围适当的球 $B_r^G(e)$ 上, 甚至得到等距映射. 为此, 令
+\begin{equation}
+r=\tfrac14\inf_{\gamma\in\Gamma\setminus\{e\}}d_G(e,h^{-1}\gamma h)
+\tag{C.9}\label{eq:C.9}
+\end{equation}
+并注意 $\Gamma$ (从而 $h^{-1}\Gamma h$) 的离散性蕴含 $r>0$.\ednote{若 $\Gamma=\{e\}$, 则任选有限的 $r>0$ 即可; 无需对空集取下确界.} 若现在 $g_1,g_2\in B_r^G(e)$ 及 $\gamma\in\Gamma$ 满足
+\[
+d_G(hg_1,\gamma hg_2)\le d_G(g_1,g_2)<2r,
+\]
+则
+\[
+\begin{aligned}
+d_G(e,h^{-1}\gamma h)&\le d_G(e,g_1)+d_G(g_1,h^{-1}\gamma h)\\
+&<r+d_G(h^{-1}\gamma^{-1}hg_1,e)\\
+&\le r+d_G(h^{-1}\gamma^{-1}hg_1,g_2)+d_G(g_2,e)\\
+&<2r+d_G(hg_1,\gamma hg_2)<4r.
+\end{aligned}
+\]
+然而由 $r$ 的选取, 这蕴含 $\gamma=e$, 从而
+\begin{equation}
+B_r^G(e)\ni g\longmapsto xg\in B_r^X(x)
+\tag{C.10}\label{eq:C.10}
+\end{equation}
+为等距映射. 在此意义下, $X$ 局部等距于群 $G$, 这就是将 $X$ 称为\emph{局部齐性空间}的原因.
+
+注意若 $X$ 紧, 则可找到一致的 $r>0$ (例如使 \eqref{eq:C.9} 中的 $h$ 在一个满足 $X=\Gamma C$ 的紧集 $C\subseteq G$ 中变化), 具有 \eqref{eq:C.10} 对每个 $x\in X$ 均为等距映射的性质. 在此情形下称 $\Gamma$ 为\emph{余紧格点子群}.
+
+回顾我们假设 $G$ 是 $\sigma$-紧的. 因此可找到 $G$ 中元素的列 $(h_n)$ 和正实数列 $(r_n)$, 使得
+\[
+B_{r_n}^G(e)\ni g\longmapsto\Gamma h_ng\in B_{r_n}^X(\Gamma h_n)
+\]
+\srcpage{524}
+对于所有 $n\in\N$ 都是等距的, 且
+\[
+X=\bigcup_{n=1}^\infty B_{r_n}^X(\Gamma h_n).
+\]
+于是可定义可测集
+\[
+F=\bigsqcup_{n=1}^\infty\left(h_nB_{r_n}^G(e)\setminus\bigcup_{k<n}\bigcup_{\gamma\in\Gamma}\gamma h_kB_{r_k}^G(e)\right),
+\]
+它为\emph{基本域}, 即
+\begin{equation}
+F\ni g\longmapsto\Gamma g\in X
+\tag{C.11}\label{eq:C.11}
+\end{equation}
+为双射.
+
+假设 $G$ 幺模, 可定义测度 $m_X$ (也称为 Haar 测度), 为 $m_G$ 限制在 $F$ 上后关于映射 $F\ni g\mapsto\Gamma g\in X$ 的推出测度. 利用 $m_G$ 的左不变性, 可以证明 $m_X$ 不依赖于基本域 $F$ 的选取. 将此与 $m_G$ 的右不变性结合, 可以证明 $m_X$ 在 $G$ 对 $X$ 的自然作用
+\[
+G\times X\ni(g,\Gamma h)\longmapsto\Gamma hg^{-1}\in X
+\]
+下不变.
+\begin{statement}{习题}{C.4}
+(a) 证明 \eqref{eq:C.8} 确实定义了度量, 诱导 $X=\Gamma\backslash G$ 的商拓扑.\ednote{原书此处误引 (C.9), 商度量定义见 (C.8).}
+\par\noindent
+(b) 证明对于紧商空间 $X=\Gamma\backslash G$, 可找到一致的 $r>0$, 使得对所有 $x\in X$, \eqref{eq:C.10} 为等距映射.
+\par\noindent
+(c) 证明 \eqref{eq:C.11} 确实是双射.
+\par\noindent
+(d) 证明测度 $m_X$ 良定义且为 $G$-不变的.\ednote{原书写 $m_G$, 此处应为新定义的商空间测度 $m_X$.}
+\end{statement}

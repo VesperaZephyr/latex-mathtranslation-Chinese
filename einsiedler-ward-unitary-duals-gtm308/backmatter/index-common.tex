@@ -1,0 +1,29 @@
+\newcommand{\indexheading}[1]{\clearpage\phantomsection\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}\begin{center}\LARGE\bfseries #1\end{center}\vspace{8pt}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \gtm_index_pages:n #1
+ {
+  \tl_if_blank:nF {#1}
+   {
+    \clist_set:Nn \l_tmpa_clist {#1}
+    \seq_set_from_clist:NN \l_tmpb_seq \l_tmpa_clist\seq_map_indexed_inline:Nn \l_tmpb_seq
+     {
+      \int_compare:nNnT {##1}>{1}{,\space}
+      \seq_set_split:Nnn \l_tmpa_seq {–}{##2}
+      \seq_map_indexed_inline:Nn \l_tmpa_seq
+       {
+        \int_compare:nNnT {####1}>{1}{--}
+        \tl_set:Nx \l_tmpa_tl {\tl_trim_spaces:n {####2}}
+        \exp_args:Ne \hyperlink {srcp:\l_tmpa_tl}{\l_tmpa_tl}
+       }
+     }
+   }
+ }
+\NewDocumentCommand{\idxentry}{mmmm}
+ {
+  \par\noindent\begingroup
+  \leftskip=\dim_eval:n {0.7em*#1}\hangindent=0.8em
+  \tl_if_blank:nTF{#3}{#2}{#2\space{\footnotesize(#3)}}
+  \tl_if_blank:nF{#4}{,\space\gtm_index_pages:n{#4}}
+  \par\endgroup
+ }
+\ExplSyntaxOff

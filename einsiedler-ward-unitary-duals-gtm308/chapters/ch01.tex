@@ -1,0 +1,2448 @@
+\chapter{酉表示}
+\srcpage{1}
+本章建立酉表示的初步理论, 并讨论主要的例子和构造。
+
+\section{酉表示}\label{sec:1.1}
+\subsection{为什么研究酉表示?}\label{sec:1.1.1}
+首先, 我们从几种不同的角度回答本小节标题中的问题. 回答的次序受作者本人的兴趣影响, 暂且略去许多重要细节.
+\begin{enumerate}
+\item 遍历理论的核心研究对象之一是拓扑群 $G$ 在测度空间 $(X,\mu)$ 上的保测度作用 $(g,x)\mapsto g\cdot x$. 研究这类系统的主要工具之一是与之相伴的 $G$ 在函数 $f\colon X\to\C$ 所构成的空间上的线性作用 $\pi$, 定义为\footnote[2]{读者知道, 记号 $\pi$ 还有一个更为著名的惯用含义, 即 \emph{quantitas in quam cum multiflicetur diameter, proveniet circumferencia} (直径乘以它便得到圆周长的量). 我们不得不同时采用这两种含义, 而且往往相隔很近. 这两种用法都已十分通行, 对此我们只能表示歉意, 并希望上下文足以消除歧义.}
+\[
+(\pi_g(f))(x)=f(g^{-1}\cdot x).
+\]
+作用保持测度 $\mu$ 的假设蕴含
+\[
+\|\pi_g(f)\|_2=\|f\|_2
+\]
+对所有 $f\in L_\mu^2(X)$ 成立, 因而 $\pi$ 定义了 $G$ 在 Hilbert 空间 $\Hh_\pi=L_\mu^2(X)$ 上的酉表示.
+\srcpage{2}
+\item 现代数论大量使用酉表示, 因为许多数论问题中自然出现一个很大的对称群. 这个对称群可能是问题所固有的, 却并不显而易见. 由此产生的酉表示往往又与某些 $L$-函数相联系. 最基本的例子是与 Dirichlet 特征标相伴的 Dirichlet $L$-函数. 与此同时, 拓扑群 $G$ 上的酉特征标 (即连续同态) $\chi\colon G\to\mathbb S^1$ 给出 $G$ 在 Hilbert 空间 $\Hh_\chi=\C$ 上的最基本的酉表示, 定义为
+\[
+v\stackrel{g}{\longmapsto}\chi(g)v
+\]
+其中 $g\in G$ 且 $v\in\C$ 任意.
+\item 给定 $\R^d$ 中具有旋转对称性的问题, 例如涉及球面或球上的 Laplace 算子的偏微分方程, 群 $\mathrm{SO}_d(\R)$ 的酉表示理论可能有助于将该问题化为较低维数的、可能更易处理的子问题.
+\item 物理学中自然出现许多不同的对称群, 有时出现在意想不到的地方. 例如, Lie 群的表示理论可用于解释与氢原子和亚原子粒子有关的数据.
+\item Rudnick 和 Sarnak 的量子唯一遍历性 (QUE) 猜想将上述各个主题 (以及其他主题) 联结在一个优美的框架中 (更多内容见原论文 \citeorig{79} 和 Sarnak 的综述 \citeorig{82}). 量子物理学中的不确定性原理指出, 位置已被确定得极为精确的量子粒子, 其动量必有很大的不确定性, 反之亦然. 将 QUE 猜想专门化到体积有限的双曲宇宙 $M$ 的情形, 可得到远为深刻的结论: 若量子粒子的能量已知且很大, 则粒子的位置与运动方向不仅具有很大的不确定性, 而且近乎等分布于 $M$ 的单位切丛中 (即在位置与方向上都近乎等分布). 用数学语言说, 该猜想涉及 $M$ 上 Laplace--Beltrami 算子 $\Delta$ 的特征函数 $\phi_1,\phi_2,\ldots$ 及其相应特征值 $\lambda_1,\lambda_2,\ldots$, 其中当 $j\to\infty$ 时 $|\lambda_j|\to\infty$. 若 $\mathrm{vol}$ 表示 $M$ 上的体积, 且每个 $\phi_j$ 均归一化使 $\|\phi_j\|_2=1$, 则该猜想特别断言, 当 $j\to\infty$ 时 $|\phi_j|^2\dd\mathrm{vol}\to\dd\mathrm{vol}$ 关于弱$^*$拓扑成立.\ednote{此式中体积测度须归一化为概率测度; 若采用未归一化的体积测度, 右端应为 $\dd\mathrm{vol}/\mathrm{vol}(M)$.} 已知该猜想成立的唯一情形 (在一些温和的附加假设下) 涉及由算术方式定义的双曲曲面, 此时称为算术量子唯一遍历性 (AQUE) 猜想. 这里空间的算术性质给出了额外的对称性, 在这些情形中, Lindenstrauss \citeorig{62} 和 Soundararajan \citeorig{87} 的等分布证明结合了 $\mathrm{SL}_2(\R)$ 的酉表示理论、数论及遍历理论.
+\end{enumerate}
+
+\srcpage{3}
+\subsection{基本假设}\label{sec:1.1.2}
+正式展开讨论之前, 先回顾: \emph{拓扑群}是赋有拓扑的群 $G$, 使得映射 $(g,h)\mapsto gh$ 和 $g\mapsto g^{-1}$ 分别作为 $G\times G\to G$ 与 $G\to G$ 的映射是连续的. \emph{局部紧} (紧、连通等) 群是指其拓扑空间局部紧 (紧、连通等) 的拓扑群. 我们同样将代数性质推广到拓扑群. 回顾前言中的约定: 全书中, 任何紧或局部紧空间均假设为 Hausdorff 空间.
+
+关于拓扑群, 先作如下简单观察. 若 $H,G$ 为拓扑群, $\Psi\colon H\to G$ 为同态, 则 $\Psi$ 连续当且仅当 $\Psi$ 在单位元 $e\in H$ 处连续. 事实上, 若 $\Psi$ 在单位元处连续, 则按如下方式定义的复合映射 $H\to H\to G\to G$
+\[
+h\longmapsto hh_0^{-1}\longmapsto\Psi(hh_0^{-1})
+\longmapsto\Psi(hh_0^{-1})\Psi(h_0)
+\]
+在 $h_0\in H$ 处连续, 因为平移连续. 然而此映射等于 $\Psi$, 故 $\Psi$ 在任意 $h_0\in H$ 处连续, 正如所断言的.
+
+为了研究我们感兴趣的表示论在 Lie 理论、动力系统与数论中的应用, 我们仅采用必需的一般性, 以简化一些讨论并减少预备知识. 例如, 采用如下假设和记号:
+\begin{itemize}
+\item $G$ (有时为 $H$) 表示赋有左不变 Haar\footnote[2]{关于 Haar 测度的讨论, 参见 \citeorig{25, Sec. 10.1}.} 测度的局部紧、$\sigma$-紧的度量群, 该测度记为 $m_G$ (若只涉及一个群, 则记为 $m$). 为简略提示这些基本假设, 我们常说“群 $G$”. 乘法群的单位元记为 $e$, 但在显式给出的矩阵群中单位元记为 $I$. 拓扑群 $G$ 包含单位元的连通分支记为 $G^o$. 对于 Abel 群 $G$, 经常使用惯用的加法记号, 单位元记为 $0$. 群元素记为 $g,h$, 偶尔也用 $k,\ell$ 或 $t$. 当测度明确时, 函数空间 $L_m^p(G)$ 记为 $L^p(G)$; 当积分区域明确时, 简记 $\int_G f(g)\dd m(g)$ 为 $\int f\dd m$.
+\item $X$ (有时为 $Y$) 表示局部紧、$\sigma$-紧的度量空间, 通常带有局部有限的 Borel 测度 $\mu$ (或 $\nu$). 集或映射的可测性总是相对于 $X$ 上的 Borel $\sigma$-代数 $\mathcal B_X$ 而言. 当积分区域由上下文明确给出时, 同样写作 $\int f\dd\mu$.
+\item 对于 $G$ 在 $X$ 上的连续作用, 将 $g\in G$ 的作用记为
+\[
+X\ni x\longmapsto g\cdot x\in X.
+\]
+\srcpage{4}
+与通常一样, “作用”意味着对所有 $x\in X$ 有 $e\cdot x=x$, 对所有 $g,h\in G$ 及 $x\in X$ 有 $(gh)\cdot x=g\cdot(h\cdot x)$; “连续”意味着映射
+\[
+G\times X\ni(g,x)\longmapsto g\cdot x\in X
+\]
+关于 $G\times X$ 上的积拓扑连续.
+\item $\Hh$ 表示可分复 Hilbert 空间, 元素记为 $u,v$ 或 $w$ (偶尔记为 $a,b$), $\B(\Hh)$ 表示有界线性算子 $\Hh\to\Hh$ 所构成的空间. 内积与范数分别记为 $\langle\cdot,\cdot\rangle$ 和 $\|\cdot\|$, 除非需要强调 Hilbert 空间本身, 此时分别记为 $\langle\cdot,\cdot\rangle_{\Hh}$ 和 $\|\cdot\|_{\Hh}$.
+\item 还将 $j,k,\ell,m,n$ 用作指标.
+\end{itemize}
+
+\subsection{酉表示的定义}\label{sec:1.1.3}
+\begin{statement}{定义}{1.1}(酉表示). 拓扑群 $G$ 在复 Hilbert 空间 $\Hh_\pi$ 上的\emph{酉表示} $\pi$ 是映射 $\pi\colon G\to\B(\Hh_\pi)$, 通常记为 $\pi\colon g\mapsto\pi_g$, 满足:
+\begin{enumerate}
+\item $\pi$ 是\emph{表示}, 意味着 $\pi_e=I$ 是恒等算子, 且对所有 $g_1,g_2\in G$ 有 $\pi_{g_1g_2}=\pi_{g_1}\pi_{g_2}$;
+\item $\pi$ 是\emph{酉的}, 意味着对所有 $g\in G$ 有 $\pi_g^*=\pi_g^{-1}=\pi_{g^{-1}}$, 其中 $\pi_g^*$ 表示 $\pi_g$ 的伴随算子; 且
+\item $\pi$ 关于 $\B(\Hh_\pi)$ 上的强算子\footnote[2]{在这里不能采用一致 (即算子) 范数拓扑, 因为许多甚至大多数自然的例子都不满足这一要求 (见\bookref{1.8}{习题 1.8}).}拓扑\emph{连续}, 即对任意 $v\in\Hh_\pi$, 映射 $G\ni g\mapsto\pi_gv\in\Hh_\pi$ 连续.
+\end{enumerate}
+\end{statement}
+如上述定义, 我们将在 Hilbert 空间的记号上添加表示所用的字母作为下标, 以明确 $\pi$ 是 $\Hh_\pi$ 上的酉表示, $\rho$ 是 $\Hh_\rho$ 上的酉表示, 等等. 虽然一般将 $\pi(g)$ 写作 $\pi_g$ 以减少括号的数量, 但若自变量 $g$ 太复杂而不宜放在下标处, 仍写作 $\pi(g)$. 为避免平凡情形, 始终假设 $\Hh_\pi\neq\{0\}$.
+
+最基本的一类酉表示来自如下概念. $G$ 上的\emph{酉特征标}是连续群同态
+\[
+\chi\colon G\longrightarrow\mathbb S^1=\{z\in\C\mid |z|=1\}.
+\]
+它定义了 $G$ 在 $\Hh_\chi=\C$ 上的酉表示, 方法是将 $g\in G$ 的作用定义为映射 $v\mapsto\chi_gv=\chi(g)v$, 其中 $v\in\Hh_\chi$ 任意. 我们也将遇到更一般的特征标. 例如,\footnote[3]{在第 3、4、9 章中, 其他推广将十分重要.} 从 $G$ 到乘法群 $\C^\times=\{z\in\C\mid z\neq0\}$ 的连续群同态称为 $G$ 上的\emph{特征标}.
+
+\srcpage{5}
+我们将在第 2.1 节讨论, 酉特征标十分重要, 并大量存在于 Abel 群上. 然而对于非 Abel 群 $G$, 可能\footnote[2]{特别是, 任何特征标的核都是 $G$ 的正规子群, 而 $G$ 可能是非 Abel 单群 (另见\bookref{A.1}{习题 A.1} 以及\bookref{1.82}{习题 1.82}、\bookref{1.89}{1.89} 和 \bookref{1.91}{1.91}).} $G$ 唯一的酉特征标是平凡特征标, 定义为 $\One_G(g)=\One(g)=1$ ($g\in G$ 任意), 与平凡表示 $\One_G$ 相伴,
+\[
+\C\ni v\stackrel{g}{\longmapsto}\One_G(g)v=v
+\]
+对所有 $g\in G$ 成立. 更一般地, 若酉表示 $\pi$ 对每个 $g\in G$ 均满足 $\pi_g=I$, 则称其为\emph{平凡}的.
+
+本节最后介绍几个基本概念. 为此, 设 $\pi$ 为群 $G$ 的酉表示. 若子空间 $\mathcal V<\Hh_\pi$ 对每个 $g\in G$ 都是 $\pi_g$-不变的, 则简称 $\mathcal V$ 为 $\pi$-不变的 (或简称不变的). 显然若 $\mathcal V$ 不变, 则其闭包 $\overline{\mathcal V}$ 也不变 (因为每个 $g\in G$ 对应的 $\pi_g$ 都是连续算子). 该概念相当简单, 却是后续许多讨论的基础.
+
+若对所有 $g\in G$ 都有 $\pi_gv=v$, 则也称向量 $v\in\Hh_\pi$ 为 $\pi$-不变的. 将不变向量所构成的子空间记为 $\Hh_\pi^G$; 它是 $\Hh_\pi$ 中使 $\pi$ 在 $\Hh_\pi^G$ 上的限制为平凡表示的最大子空间. 它自然是 $\pi$-不变且闭的.
+
+\section{最初的例子与结果}\label{sec:1.2}
+\subsection{连续作用与正则表示}\label{sec:1.2.1}
+如\sref{1.1.1}{第 1.1.1 节}所指出的, 研究酉表示的一个重要动机是如下情形.
+\begin{statement}{定义}{1.2}
+设群 $G$ 连续地\footnote[3]{如\sref{1.1.2}{第 1.1.2 节}所述, 我们隐含地假设 $G$ 和 $X$ 均局部紧、$\sigma$-紧且可度量.}作用于空间 $X$. 若对所有可测集 $B\subseteq X$ 和 $g\in G$ 均有 $\mu(g^{-1}\cdot B)=\mu(B)$, 则称 $G$ 保持 $X$ 上的测度 $\mu$, 或等价地说, $\mu$ 是\emph{不变测度}.
+\end{statement}
+\begin{statement}{命题}{1.3}(作用相伴的表示).
+设群 $G$ 连续地作用于 $X$, 保持 $X$ 上的局部有限 Borel 测度 $\mu$. 则
+\[
+(\pi_g^X(f))(x)=f(g^{-1}\cdot x)
+\]
+对于 $x\in X$, $f\in L_\mu^2(X)$ 及 $g\in G$, 定义了 $G$ 在 $\Hh_{\pi^X}=L_\mu^2(X)$ 上的酉表示 $\pi^X$.
+\end{statement}
+作用与表示之间的这一基本联系出现在多种背景中, 也多次出现在这些思想的发展历史中. 在遍历理论中, 这\srcpage{6}有时称为 Koopman 表示 \citeorig{56} 或 von Neumann 表示 \citeorig{73, 75}, 是因为他们在 20 世纪 30 年代初将其用于研究动力系统的谱性质. 在表示论中, 它与 Mackey 在 20 世纪 50 年代的重要工作 \citeorig{64, 65, 66} 联系最为密切.
+
+请读者自行给出\bookref{1.3}{命题 1.3} 的证明 (其推广见下文). 下面的定义给出了其中一个重要的特例.
+\begin{statement}{定义}{1.4}(正则表示).
+$G$ 的 (左) \emph{正则表示} $\lambda=\lambda^G$ 定义为
+\[
+\lambda_{g_0}(f)(g)=f(g_0^{-1}g)
+\]
+其中 $f\in\Hh_\lambda=L_m^2(G)$ 及 $g_0,g\in G$ 任意.
+\end{statement}
+注意, 令 $G$ 通过左乘作用于自身, (左) 正则表示确是与作用相伴的表示的一个特例. 若 $G$ 是\emph{幺模的} (即左 Haar 测度也是右不变的), 则同样可利用右乘定义右正则表示. 然而一般而言, 右乘仅保持左 Haar 测度的“测度类”, 而不保持测度本身. 因此, 右正则表示以及许多其他例子促使我们推广\bookref{1.3}{命题 1.3}.
+
+为此, 先回顾: 给定可测映射 $T\colon X\to Y$ 与 $X$ 上的测度 $\mu$, 对任意可测集 $B$, 公式
+\[
+T_*\mu(B)=\mu(T^{-1}B)
+\]
+定义了 $Y$ 上的\emph{推前测度} $T_*\mu$. 利用单调收敛定理, 可迅速由定义得到换元公式
+\begin{equation}
+\int_Y f(y)\dd T_*\mu(y)=\int_X f(T(x))\dd\mu(x)
+\tag{1.1}\label{eq:1.1}
+\end{equation}
+对任意可测函数 $f\geqslant0$ 成立. 注意, 若 $Y$ 上赋有测度 $\nu$, 则当 $T_*\mu=\nu$ 时称 $T$ 为\emph{保测度的}.
+
+此外, 回顾 $X$ 上的测度 $\nu$ \emph{关于} $X$ 上另一测度 $\mu$ \emph{绝对连续} (亦记为 $\nu\ll\mu$), 是指对任意可测集 $N\subseteq X$, $\mu(N)=0$ 蕴含 $\nu(N)=0$. 对于 $\sigma$-有限测度 (从而特别对于 $\sigma$-紧空间 $X$ 上的局部有限测度), 这等价于存在 $X$ 上的非负可测函数, 即 Radon--Nikodym 导数 $\frac{\dd\nu}{\dd\mu}$, 具有如下性质:
+\begin{equation}
+\int f\frac{\dd\nu}{\dd\mu}\dd\mu=\int f\dd\nu
+\tag{1.2}\label{eq:1.2}
+\end{equation}
+\srcpage{7}
+对任意可测函数 $f\geqslant0$ 成立 (例如, 见 \citeorig{25, Prop. 3.29}). Radon--Nikodym 导数 $\frac{\dd\nu}{\dd\mu}$ 由性质 \eqref{eq:1.2} 在 $\mu$-几乎处处意义下唯一确定.
+\begin{statement}{定义}{1.5}
+若 $\nu\ll\mu$ 且 $\mu\ll\nu$, 则空间 $X$ 上的两个 $\sigma$-有限测度 $\mu$ 和 $\nu$ 定义相同的\emph{测度类}. 若 $T_*\mu$ 和 $\mu$ 定义相同的测度类, 则称可测映射 $T\colon X\to X$ 保持 $\mu$ 的测度类.
+\end{statement}
+若群中每个元素的作用均保持 $\mu$ 的测度类, 则称该群作用保持 $\mu$ 的测度类. 此时也称 $\mu$ 对该作用是\emph{拟不变的}.
+
+现设 $G$ 连续地作用于 $X$, 保持 $X$ 上的局部有限测度 $\mu$ 的测度类. 对 $g\in G$ 和几乎所有 $x\in X$, 定义
+\[
+J(g,x)=\frac{\dd\mu}{\dd g_*^{-1}\mu}(x).
+\]
+结合 \eqref{eq:1.1} 与 \eqref{eq:1.2}, 可见 $J(g,\cdot)$ 几乎处处由下列性质刻画:
+\begin{equation}
+\begin{aligned}
+\int J(g,g^{-1}\cdot y)f(g^{-1}\cdot y)\dd\mu(y)
+ &=\int J(g,x)f(x)\dd g_*^{-1}\mu(x)\\
+ &=\int f\dd\mu
+\end{aligned}
+\tag{1.3}\label{eq:1.3}
+\end{equation}
+对所有非负可测函数 $f\geqslant0$ 成立. 事实上, 仅考虑可测集 $B\subseteq X$ 的特征函数 $f=\One_B$ 也已足够. 对于 $g_1,g_2\in G$ 和 $f\geqslant0$, 将上述恒等式分别应用于 $g_1$ 与映射 $X\ni y\mapsto J(g_2,g_2^{-1}\cdot y)f(g_2^{-1}\cdot y)$, 以及 $g_2$ 与 $f$, 得到
+\begin{align*}
+&\int J(g_1,g_1^{-1}\cdot z)J(g_2,g_2^{-1}g_1^{-1}\cdot z)
+ f(g_2^{-1}g_1^{-1}\cdot z)\dd\mu(z)\\
+&\qquad=\int J(g_2,g_2^{-1}\cdot y)f(g_2^{-1}\cdot y)\dd\mu(y)\\
+&\qquad=\int f\dd\mu.
+\end{align*}
+将此恒等式与 \eqref{eq:1.3} 中 $g=g_1g_2$ 的刻画结合, 并令 $x=g_2^{-1}g_1^{-1}\cdot z$, 可得
+\begin{equation}
+J(g_1g_2,x)=J(g_1,g_2\cdot x)J(g_2,x)
+\tag{1.4}\label{eq:1.4}
+\end{equation}
+对 $\mu$-几乎所有 $x\in X$ 成立. 可将上闭链方程 \eqref{eq:1.4} 视为 $C^1$-变换的 Jacobian 的链式法则的推广: $g_1g_2$ 在 $x\in X$ 处的 Jacobian 是 $g_1$ 在 $g_2\cdot x$ 处的 Jacobian 与 $g_2$ 在 $x$ 处的 Jacobian 之积 (见\bookref{1.11}{习题 1.11}).
+
+在文献中也可见到上闭链方程的其他定义. 选择哪一种定义在某种程度上取决于个人偏好, 如同选择使用列向量与左作用, 或行向量与右作用一样. 为强调与链式法则的相似性, 我们决定在讨论中采用 \eqref{eq:1.4} 与 \eqref{eq:1.5} 中的表述方式. 这将影响后面许多公式.
+\srcpage{8}
+\begin{statement}{命题}{1.6}(酉归一化表示).
+设群 $G$ 连续地作用于 $X$, $\mu$ 为 $X$ 上的局部有限 Borel 测度, 其测度类由 $G$ 的作用保持. 又设映射 $c\colon G\times X\to\C^\times$ 连续, 满足上闭链方程
+\begin{equation}
+c(g_1g_2,x)=c(g_1,g_2\cdot x)c(g_2,x)
+\tag{1.5}\label{eq:1.5}
+\end{equation}
+对 $g_1,g_2\in G$ 与 $x\in X$ 成立, 且其绝对值的平方几乎处处等于 Radon--Nikodym 导数
+\begin{equation}
+|c(g,\cdot)|^2=J(g,\cdot)=\frac{\dd\mu}{\dd g_*^{-1}\mu}
+\tag{1.6}\label{eq:1.6}
+\end{equation}
+其中 $g\in G$. 则对 $f\in\Hh_{\pi^c}=L_\mu^2(X)$, $g\in G$ 与 $x\in X$,
+\begin{equation}
+(\pi_g^c f)(x)=c(g,g^{-1}\cdot x)f(g^{-1}\cdot x)
+\tag{1.7}\label{eq:1.7}
+\end{equation}
+定义的归一化 (并可能扭曲的) 表示 $\pi^c$ 是酉表示.
+\end{statement}
+如证明将要表明的, 为了得到酉表示, 必须在定义 \eqref{eq:1.7} 中引入 Radon--Nikodym 导数的平方根
+\[
+|c(g,x)|=J(g,x)^{\frac12}
+=\left(\frac{\dd\mu}{\dd g_*^{-1}\mu}(x)\right)^{\frac12}.
+\]
+我们将此称为与作用相伴的 (酉) 归一化表示. 允许函数 $c$ 取复值, 在构造酉表示时便有更大的灵活性. 当 $c$ 确实取复值时, 称为扭曲的归一化表示.
+
+\begin{proof}[\bookref{1.6}{命题 1.6} 的证明]
+为简便起见, 将 $\pi^c$ 记为 $\pi$. 对 $X$ 上的函数 $f$, $g\in G$ 与 $x\in X$, 按命题中的方式定义 $\pi_g(f)(x)=c(g,g^{-1}\cdot x)f(g^{-1}\cdot x)$. 现计算
+\begin{align*}
+\pi_{g_1}(\pi_{g_2}(f))(x)
+&=c(g_1,g_1^{-1}\cdot x)\pi_{g_2}(f)(g_1^{-1}\cdot x)\\
+&=c(g_1,g_1^{-1}\cdot x)c(g_2,g_2^{-1}g_1^{-1}\cdot x)\\
+&\qquad{}\cdot f(g_2^{-1}g_1^{-1}\cdot x)\\
+&=c(g_1g_2,g_2^{-1}g_1^{-1}\cdot x)f((g_1g_2)^{-1}\cdot x)\\
+&=\pi_{g_1g_2}(f)(x)
+\end{align*}
+对 $g_1,g_2\in G$ 与 $x\in X$ 成立, 这里在 $g_2^{-1}g_1^{-1}\cdot x$ 处应用了 \eqref{eq:1.5}. 若 $\|f\|_2<\infty$ 且 $g\in G$, 则根据换元公式 \eqref{eq:1.1} 和 \eqref{eq:1.6}, 还有
+\begin{align*}
+\|\pi_g(f)\|_2^2
+ &=\int_X|c(g,g^{-1}\cdot x)f(g^{-1}\cdot x)|^2\dd\mu(x)\\
+ &=\int_X|c(g,y)f(y)|^2\dd g_*^{-1}\mu(y)\\
+ &=\int_X|f(x)|^2\dd\mu(x).
+\end{align*}
+\srcpage{9}
+这说明 $\pi\colon G\to\B(L_\mu^2(X))$ 是同态, 且对每个 $g\in G$, $\pi_g$ 都是酉算子.
+
+剩下要证明连续性要求. 固定 $f_0\in L_\mu^2(X)$, $\varepsilon>0$ 和 $g_0\in G$. 由 \citeorig{25, Prop. 2.51}, 存在 $f\in C_c(X)$ 满足
+\[
+\|f-f_0\|_2<\varepsilon.
+\]
+令 $U$ 为 $g_0\in G$ 的紧邻域, 并定义 $K=U\cdot\operatorname{supp}f$. 注意, 由 $c$ 的连续性可得
+\[
+U\times K\ni(g,x)\longmapsto c(g,g^{-1}\cdot x)f(g^{-1}\cdot x)
+\]
+一致连续, 且当 $g\in U$ 与 $x\in X\setminus K$ 时, $f(g^{-1}\cdot x)=0$. 现设 $g\in U$ 充分接近 $g_0$, 使得对每个 $x\in K$ 均有
+\[
+|c(g,g^{-1}\cdot x)f(g^{-1}\cdot x)-c(g_0,g_0^{-1}\cdot x)f(g_0^{-1}\cdot x)|
+<\varepsilon\max\{1,\mu(K)\}^{-\frac12}.
+\]
+将该不等式的平方在 $K$ 上积分, 得到
+\[
+\|\pi_g(f)-\pi_{g_0}(f)\|<\varepsilon
+\]
+对 $U$ 中充分接近 $g_0$ 的 $g$ 成立.\ednote{原书此处将 $c(g,g^{-1}\cdot x)$ 误写为 $c(g,x)$, 末句亦遗漏充分接近 $g_0$ 的限制; 此处据定义 (1.7) 校正。分母取 $\max\{1,\mu(K)\}^{1/2}$ 以涵盖零测度的情形.}
+结合上述各式, 对所有充分接近 $g_0$ 的 $g$ 有
+\begin{align*}
+\|\pi_g(f_0)-\pi_{g_0}(f_0)\|_2
+&\leqslant\|\pi_g(f_0-f)\|_2+\|\pi_g(f)-\pi_{g_0}(f)\|_2\\
+&\quad+\|\pi_{g_0}(f-f_0)\|_2<3\varepsilon,
+\end{align*}
+从而得证.
+\end{proof}
+将在第 5.4 节研究\bookref{1.6}{命题 1.6} 的进一步推广.
+
+\begin{statement}{例}{1.7}
+令 $\mathbb S^1$ 为 $\R^2$ 中的一维单位圆, 配备归一化长度测度 $m$. 对 $g\in\mathrm{SL}_2(\R)$ 与 $v\in\mathbb S^1$, 定义作用 $g\cdot v=\frac1{\|gv\|}gv$. 我们断言每个 $g\in\mathrm{SL}_2(\R)$ 都保持 $m$ 的测度类, 并且对 $g\in\mathrm{SL}_2(\R)$ 及任意 $v\in\mathbb S^1$,
+\begin{equation}
+\frac{\dd g_*^{-1}m}{\dd m}(v)=\|gv\|^{-2}
+\tag{1.8}\label{eq:1.8}
+\end{equation}
+是 Radon--Nikodym 导数的一个连续版本.
+
+为证明此断言, 我们进行如下计算; 也可参见\hyperref[fig:1.1]{图 1.1}. 记 $m_{\R^2}$ 为 $\R^2$ 上的二维 Lebesgue 测度. 利用极坐标可知, 对一切可测集 $B\subseteq\mathbb S^1$,
+\[
+m(B)=\tfrac1\pi m_{\R^2}((0,1)B).
+\]
+因此对 $g\in\mathrm{SL}_2(\R)$, 有
+\srcpage{10}
+\begin{center}
+\phantomsection\label{fig:1.1}
+\includegraphics[width=192bp]{figures/ch01-fig1.1.pdf}\par\smallskip
+\begin{minipage}{0.94\linewidth}\small
+\textbf{图 1.1:} $g$ 的作用保持 $\R^2$ 上的 Lebesgue 测度. 因此, 极坐标下的无穷小矩形被映为具有相同测度的区域 (一般为无穷小平行四边形). 由线性性, 径向伸长的倍数为 $\|gv\|$, 故相对于像径向的垂直高度变化的倍数为 $\|gv\|^{-1}$. 将其归一化为角度的变化, 得到倍数 $\|gv\|^{-2}$.
+\end{minipage}
+\end{center}
+\begin{align*}
+g_*^{-1}m(B)&=m(g\cdot B)=\tfrac1\pi m_{\R^2}((0,1)(g\cdot B))\\
+&=\tfrac1\pi m_{\R^2}\bigl(\{tv_1\mid t\in(0,1),\ v_1\in\mathbb S^1,\\
+&\hspace{9em}\text{且 }g^{-1}\cdot v_1\in B\}\bigr)\\
+&=\tfrac1\pi m_{\R^2}\biggl(\biggl\{v\in\R^2\setminus\{0\}\ \bigg|\ \|v\|\leqslant1,\\
+&\hspace{9em}\text{且 }\frac{g^{-1}v}{\|g^{-1}v\|}\in B\biggr\}\biggr)
+\end{align*}
+对任意可测集 $B\subseteq\mathbb S^1$ 成立. 接下来利用 $g\in\mathrm{SL}_2(\R)$ 保持 $m_{\R^2}$, 作代换 $w=g^{-1}v$, 得到
+\[
+g_*^{-1}m(B)=\tfrac1\pi m_{\R^2}\left(\left\{w\in\R^2\setminus\{0\}\ \middle|\ \|gw\|\leqslant1\text{ 且 }\frac{w}{\|w\|}\in B\right\}\right).
+\]
+最后令 $u=\frac1{\|w\|}w$, $r=\|w\|$, 则 $\|gw\|\leqslant1$ 等价于 $r\|gu\|\leqslant1$. 对 $w=ru$ 使用极坐标 $r\geqslant0$ 和 $u\in\mathbb S^1$, 得到
+\[
+g_*^{-1}m(B)=2\int_B\int_0^{\|gu\|^{-1}}r\,\dd r\,\dd m(u)
+=\int_B\|gu\|^{-2}\dd m(u).
+\]
+因为 $B\subseteq\mathbb S^1$ 是任意可测集, 断言得证.
+
+注意, 将此结果与\bookref{1.6}{命题 1.6} 结合, 可以在 $L^2(\mathbb S^1)$ 上定义 $\mathrm{SL}_2(\R)$ 的许多不同酉表示, 我们将在第 9 章进一步研究. 事实上, 对任意 $\xi\in\R$, 可以将\bookref{1.6}{命题 1.6} (见习题 \bookref{1.9}{1.9} 和 \bookref{1.10}{1.10}) 应用于上闭链
+\[
+c(g,v)=\left(\frac{\dd m}{\dd g_*^{-1}m}\right)^{\frac{1+\xi i}2}
+=\left(\frac{\dd g_*^{-1}m}{\dd m}\right)^{-\frac{1+\xi i}2}
+=\|gv\|^{1+\xi i}
+\]
+其中 $(g,v)\in\mathrm{SL}_2(\R)\times\mathbb S^1$, 从而得到 $\mathrm{SL}_2(\R)$ 在 $L^2(\mathbb S^1)$ 上的酉表示 $\pi^{\mathbb S^1,\xi}$ 如下. 对 $g\in\mathrm{SL}_2(\R)$, $f\in L^2(\mathbb S^1)$ 与 $v\in\mathbb S^1$, 有
+\srcpage{11}
+\begin{align*}
+(\pi_g^{\mathbb S^1,\xi} f)(v)
+&=c(g,g^{-1}\cdot v)f(g^{-1}\cdot v)\\
+&=\left\|g\left(\frac1{\|g^{-1}v\|}g^{-1}v\right)\right\|^{1+\xi i}f(g^{-1}\cdot v)\\
+&=\|g^{-1}v\|^{-1-\xi i}f(g^{-1}\cdot v).
+\end{align*}
+\end{statement}
+全书将给出若干习题, 其中部分习题的提示见原书第 525 页起的附录; 标为“必做”的习题将在后续讨论中发挥关键作用.
+
+\begin{statement}{习题}{1.8}
+令 $\lambda$ 为 $\R$ 在 $L^2(\R)$ 上的正则表示. 证明
+\[
+\|\lambda_g-I\|_{\mathrm{op}}\geqslant\frac1{\sqrt2},
+\]
+其中 $\|\cdot\|_{\mathrm{op}}$ 表示算子范数 (或者稍加努力, 证明 $\|\lambda_g-I\|_{\mathrm{op}}=2$), 对所有 $g\in\R\setminus\{0\}$ 成立.
+\end{statement}
+\begin{statement}{习题}{1.9}
+设 $\mu$ 与 $\nu$ 是空间 $X$ 上确定同一测度类的两个 $\sigma$-有限测度. 证明 $\frac{\dd\mu}{\dd\nu}=\bigl(\frac{\dd\nu}{\dd\mu}\bigr)^{-1}$ 几乎处处成立.
+\end{statement}
+\begin{statement}{习题}{1.10}
+证明 \eqref{eq:1.8} 中的函数对任意 $g_1,g_2\in\mathrm{SL}_2(\R)$ 与 $v\in\mathbb S^1$ 满足上闭链方程 \eqref{eq:1.5}.
+\end{statement}
+\begin{statement}{习题}{1.11}
+(a) 令 $d\in\N$, $X\subseteq\R^d$ 为非空开集, 并记 $m_X$ 为 Lebesgue 测度 $m$ 在 $X$ 上的限制. 假定 $G$ 在 $C^1$ 拓扑下连续地作用于 $X$ (即 $x\mapsto g\cdot x$ 可微, 且导数连续依赖于 $(g,x)\in G\times X$). 对 $(g,x)\in G\times X$, 用 Jacobi 行列式表示
+\[
+J(g,x)=\frac{\dd m_X}{\dd g_*^{-1}m_X}(x)
+=\left(\frac{\dd g_*^{-1}m_X}{\dd m_X}(x)\right)^{-1},
+\]
+并推出对任意 $\xi\in\R$, $c_\xi=J^{\frac12+i\xi}$ 满足\bookref{1.6}{命题 1.6} 的假设. 推出项 $J(g,g^{-1}\cdot x)^{\frac12}$ (隐含地出现在酉表示的定义 \eqref{eq:1.7} 中) 是 $g^{-1}$ 的作用在 $x$ 处的绝对 Jacobi 行列式的平方根.\ednote{原书将群 $G$ 误写为 $g$, 并称该项为 Jacobi 行列式; 据定义改为 $|\det D(g^{-1})(x)|^{1/2}$.}
+
+(b) 将此结论推广到 $d$ 维光滑流形 $X$. 为此, 假定 $\mu$ 是 $X$ 上的\emph{光滑测度}, 含义如下: 对定义在开集 $O\subseteq\R^d$ 上的任意坐标映射 $\Psi\colon O\to\Psi(O)\subseteq X$, 存在某个 $D_O\in C(O)$, 满足 $D_O>0$ 且 $\mu|_{\Psi(O)}=\Psi_*(D_O\,\dd m|_O)$.
+\end{statement}
+\begin{statement}{习题}{1.12}
+设 $c\colon G\times X\to\C^\times$ 是\bookref{1.6}{命题 1.6} 所述的上闭链. 证明
+\[
+c(g,g^{-1}\cdot x)=c(g^{-1},x)^{-1}
+\]
+对 $g\in G$ 与 $x\in X$ 成立.
+\end{statement}
+
+\subsection{连续性要求}\label{sec:1.2.2}
+证明酉表示的连续性要求通常并不困难. 为了简化后续诸多例子中的这一过程, 我们从\bookref{1.6}{命题 1.6} 的证明中抽取出一条抽象原理. 对给定复向量空间的子集 $S$, 记其复线性张成为 $\langle S\rangle_{\C}$.
+\srcpage{12}
+\begin{statement}{引理}{1.13}
+\textbf{(连续性的判据).} 设 $\pi\colon G\to\B(\Hh_\pi)$ 是 Hilbert 空间 $\Hh_\pi$ 上取酉算子为值的表示, 即对所有 $g_1,g_2,g\in G$ 有 $\pi_{g_1g_2}=\pi_{g_1}\pi_{g_2}$ 及 $\pi_g^*=\pi_g^{-1}=\pi_{g^{-1}}$. 为了证明\bookref{1.1}{定义 1.1}(3) 中的连续性要求, 只需找到满足以下条件之一的子集 $D\subseteq\Hh_\pi$:
+\begin{enumerate}
+\item 线性张成 $\langle\pi_G D\rangle_{\C}$ 在 $\Hh_\pi$ 中稠密, 且对每个 $v\in D$, 映射 $G\ni g\mapsto\pi_g(v)$ 连续.
+\item 线性张成 $\langle D\rangle_{\C}$ 稠密, 且对每个 $v\in D$, 映射 $G\ni g\mapsto\pi_g(v)$ 在单位元 $e\in G$ 处连续.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+设 $D$ 满足 (1) 中的假设. 向量空间运算与群乘法的连续性说明, 对每个 $\widetilde v\in\widetilde D=\langle\pi_G D\rangle_{\C}$, 函数
+\[
+G\ni g\longmapsto\pi_g(\widetilde v)
+\]
+连续. 对给定的 $w\in\Hh_\pi$, 可以选取 $\widetilde D$ 中的序列 $(v_n)$, 使得 $v_n\to w$ ($n\to\infty$). 现注意到, 由 $\pi_g$ 对一切 $g\in G$ 的酉性, 函数
+\[
+G\ni g\longmapsto\pi_g(v_n)
+\]
+当 $n\to\infty$ 时一致收敛于 $G\ni g\mapsto\pi_g(w)$. 事实上,
+\[
+\sup_{g\in G}\|\pi_g(v_n)-\pi_g(w)\|=\|v_n-w\|\longrightarrow0
+\]
+当 $n\to\infty$ 时成立. 由于连续函数序列 (这里为 $G\ni g\mapsto\pi_g v_n$, $v_n\in\widetilde D$) 的一致极限 (这里为给定 $w\in\Hh_\pi$ 的 $g\mapsto\pi_g w$) 也连续, 可知此表示连续.
+
+现在设与 (2) 一样, 对每个 $v\in D$, $G\ni g\mapsto\pi_g v$ 在 $e\in G$ 处连续. 如上所述, 取线性组合并运用一致收敛, 可将这一性质延拓到 $\overline{\langle D\rangle_{\C}}=\Hh_\pi$ 的所有元素. 剩下要把连续性延拓到整个 $G$. 设 $w\in\Hh$ 与 $g_n\to g\in G$ ($n\to\infty$). 则
+\[
+\pi_{g_n}w-\pi_gw=\pi_g(\pi_{g^{-1}g_n}w-w)\longrightarrow0,
+\]
+因为当 $n\to\infty$ 时 $g^{-1}g_n\to e$, 且 $\pi_g$ 是酉的 (因而连续).
+\end{proof}
+\begin{statement}{习题}{1.14}
+证明\bookref{1.1}{定义 1.1}(3) 中的连续性要求也可以等价地表述为: $\pi$ 是\emph{弱连续的}, 即关于 $\B(\Hh)$ 上的弱算子拓扑连续, 亦即对任意 $u,v\in\Hh$, 映射
+\[
+G\ni g\longmapsto\langle\pi_g u,v\rangle\in\C
+\]
+连续.
+\end{statement}
+
+\srcpage{13}
+\subsection{Haar 测度补述}\label{sec:1.2.3}
+我们希望更详细地讨论右正则表示. 不过, 为此还需回顾 Haar 测度的一些事实 (详见 \citeorig{25, Sec. 10.1}).
+
+左 Haar 测度 $m=m_G$ 的一个基本性质是, 它在相差一个标量倍数的意义下唯一. 若 $\theta\colon G\to G$ 是 $G$ (作为拓扑群) 的自同构, 则 $\theta_*m$ 亦为左 Haar 测度, 因为:
+\begin{itemize}
+\item 对每个紧集 $K\subseteq G$, $(\theta_*m)(K)=m(\theta^{-1}K)<\infty$;
+\item 对每个非空开集 $O\subseteq G$, $(\theta_*m)(O)=m(\theta^{-1}(O))>0$; 以及
+\item 对每个 $g\in G$ 和 Borel 可测集 $B\subseteq G$,
+\[
+\begin{aligned}
+(\theta_*m)(gB)&=m(\theta^{-1}(gB))=m(\theta^{-1}(g)\theta^{-1}B)\\
+&=m(\theta^{-1}B)=\theta_*m(B).
+\end{aligned}
+\]
+\end{itemize}
+因此, 由 Haar 测度的唯一性, 存在标量 $\operatorname{mod}(\theta)>0$, 使得 $\theta_*m=\operatorname{mod}(\theta)m$. 换言之, Radon--Nikodym 导数 $\frac{\dd\theta_*m}{\dd m}$ 为常数, 且等于 $\operatorname{mod}(\theta)$.
+
+将上述结果应用于由 $\theta_{g_0}(g)=g_0gg_0^{-1}$ 定义的内自同构 $\theta_{g_0}\colon G\to G$, 得到\emph{模特征标}, 即函数
+\[
+\Delta_G\colon G\longrightarrow\R_{>0},
+\]
+对所有 $g_0\in G$ 定义为 $\Delta_G(g_0)=\operatorname{mod}(\theta_{g_0})$. 当上下文明确群时, 通常记 $\Delta=\Delta_G$. 还应注意, $G$ 为幺模群当且仅当 $\Delta$ 等于常值函数 $\One_G$.
+
+\begin{statement}{引理}{1.15}
+\textbf{(模特征标).} 模特征标是连续群同态 $\Delta=\Delta_G\colon G\to\R_{>0}$, 对 $G$ 上任意非负可测或可积函数 $f$, 满足
+\[
+\int f(gg_0^{-1})\,\dd m(g)=\Delta(g_0)\int f\,\dd m,
+\]
+或等价地,
+\[
+\Delta(g_0)\int f(gg_0)\,\dd m(g)=\int f\,\dd m.
+\]
+\end{statement}
+\begin{proof}
+令 $g_0,g_1\in G$. 则对一切 $g\in G$,
+\[
+\theta_{g_0g_1}(g)=g_0g_1g(g_0g_1)^{-1}=\theta_{g_0}(\theta_{g_1}(g)),
+\]
+因而
+\begin{align*}
+\Delta(g_0g_1)m&=(\theta_{g_0g_1})_*m=(\theta_{g_0})_*(\theta_{g_1})_*m\\
+&=(\theta_{g_0})_*(\Delta(g_1)m)=\Delta(g_0)\Delta(g_1)m.
+\end{align*}
+\srcpage{14}
+为证明 $\Delta$ 的连续性, 固定 $e\in G$ 的某个紧邻域 $K$ 和正数 $\varepsilon$. 由 $m$ 的正则性, 存在开集 $U\supseteq K$, 满足
+\[
+m(U)<(1+\varepsilon)m(K).
+\]
+由群运算的连续性和 $K$ 的紧性, 存在 $e\in G$ 的某个对称邻域 $V=V^{-1}$, 使得 $VKV\subseteq U$. 这意味着对任意 $g_0\in V$,
+\[
+\Delta(g_0)=\frac{(\theta_{g_0})_*m(K)}{m(K)}
+=\frac{m(g_0^{-1}Kg_0)}{m(K)}
+\leqslant\frac{m(U)}{m(K)}<1+\varepsilon,
+\]
+且由 $V$ 的对称性, 还有 $\Delta(g_0)>(1+\varepsilon)^{-1}$. 由于 $\varepsilon>0$ 任意, 可得 $\Delta$ 在 $e\in G$ 处连续, 进而由\hyperlink{srcp:3}{原书第 3 页}的论证可知 $\Delta$ 连续.
+
+现令 $f$ 为 $G$ 上的非负可测或可积函数. 则
+\begin{align*}
+\int f(gg_0^{-1})\,\dd m(g)
+&=\int f(g_0gg_0^{-1})\,\dd m(g)=\int f(\theta_{g_0}g)\,\dd m(g)\\
+&=\int f\,\dd(\theta_{g_0})_*m=\Delta(g_0)\int f\,\dd m,
+\end{align*}
+引理得证.
+\end{proof}
+有时我们需要使用 $G$ 上的右 Haar 测度, 它借助以下引理与左 Haar 测度相联系.
+
+\begin{statement}{引理}{1.16}
+\textbf{(右 Haar 测度).} $G$ 上的右 Haar 测度 $m_G^{(r)}$ (当群 $G$ 在上下文中明确时记为 $m^{(r)}$) 可以定义为
+\[
+\dd m_G^{(r)}=\dd\iota_*m_G=\Delta^{-1}\dd m_G,
+\]
+其中 $\iota\colon G\to G$ 是将 $g$ 映为 $g^{-1}$ 的求逆映射. 利用此定义, 等价地有
+\[
+\int f\,\dd m^{(r)}=\int f(g^{-1})\,\dd m(g)
+=\int f(g)\Delta(g)^{-1}\,\dd m(g)
+\]
+及
+\begin{equation}
+\int f(g)\,\dd m(g)=\int f(g^{-1})\Delta(g)^{-1}\,\dd m(g)
+\tag{1.9}\label{eq:1.9}
+\end{equation}
+对 $G$ 上任意非负可测函数 $f$ 成立.
+\end{statement}
+\begin{proof}
+首先注意 $\iota_*m$ 是右 Haar 测度, 因为对任意可测集 $B\subseteq G$ 和 $g\in G$,
+\[
+(\iota_*m)(Bg)=m(\iota^{-1}(Bg))=m(g^{-1}\iota^{-1}(B))=\iota_*m(B).
+\]
+此外 $\Delta^{-1}\dd m$ 定义另一个右 Haar 测度. 事实上, 对非负可测函数 $f$, 有
+\srcpage{15}
+\begin{align*}
+\int f(gg_0)\Delta(g)^{-1}\,\dd m(g)
+&=\Delta(g_0)\int f(gg_0)\Delta(gg_0)^{-1}\,\dd m(g)\\
+&=\int f(g)\Delta(g)^{-1}\,\dd m,
+\end{align*}
+这里将\bookref{1.15}{引理 1.15} 应用于 $f\Delta^{-1}$, 从而得到断言.
+
+由右 Haar 测度的唯一性, 测度 $\Delta^{-1}\dd m$ 必为测度 $\iota_*m$ 的标量倍数. 即存在 $\alpha>0$ 使得 $\Delta^{-1}\dd m=\alpha\iota_*m$. 我们断言 $\alpha=1$. 由 $\Delta$ 的连续性, 存在 $e\in G$ 的紧邻域 $V=V^{-1}$, 使得对所有 $g\in V$, $|\Delta(g)^{-1}-1|<\varepsilon$. 结合 $\iota_*m(V)=m(V^{-1})=m(V)$, 这意味着
+\begin{align*}
+|1-\alpha|m(V)&=\left|m(V)-\int_V\Delta^{-1}\,\dd m\right|\\
+&=\left|\int_V(1-\Delta^{-1})\,\dd m\right|<\varepsilon m(V).
+\end{align*}
+除以 $m(V)$ 并注意 $\varepsilon>0$ 任意, 可知 $\alpha=1$, 正如所断言.
+
+将上述结果应用于 $G\ni g\mapsto f(g^{-1})$ ($f$ 为 $G$ 上的非负可测函数), 还得到引理的最后一个公式, 从而完成证明.
+\end{proof}
+
+\begin{statement}{例}{1.17}
+\emph{(一维仿射群).} 作为非幺模群的一个例子, 考虑如下定义的群
+\[
+G=\left\{\begin{pmatrix}a&b\\&1\end{pmatrix}\ \middle|\ a>0,\ b\in\R\right\}.
+\]
+注意 $G$ 称为\emph{一维仿射群}, 或“$ax+b$”群, 因为群 $G$ 的元素经由
+\[
+\begin{pmatrix}a&b\\&1\end{pmatrix}\begin{pmatrix}x\\1\end{pmatrix}
+=\begin{pmatrix}ax+b\\1\end{pmatrix}
+\]
+自然地作用于 $x\in\R$. 我们将在第 5 章详细研究 $G$ 的酉表示.
+
+为描述 $G$ 上的 (左) Haar 测度, 对元素
+\[
+g_{a,b}=\begin{pmatrix}a&b\\&1\end{pmatrix}\in G
+\]
+使用坐标 $a>0$ 与 $b\in\R$. 在这些坐标下, Haar 测度 $m$ 可以通过公式
+\begin{equation}
+\dd m(g_{a,b})=\frac{\dd a}{a^2}\,\dd b,
+\tag{1.10}\label{eq:1.10}
+\end{equation}
+定义, 或等价地, 通过下式定义:
+\srcpage{16}
+\[
+\int_G f\,\dd m=\int_0^\infty\int_{-\infty}^\infty
+f\left(\begin{pmatrix}a&b\\&1\end{pmatrix}\right)\dd b\frac{\dd a}{a^2}
+\]
+对任意可测函数 $f\geqslant0$ 成立. 为了证明这一点, 令 $g_{a_0,b_0}\in G$ 并计算
+\begin{align*}
+\int_G f(g_{a_0,b_0}g)\,\dd m(g)
+&=\int_0^\infty\int_{-\infty}^\infty
+ f\left(\begin{pmatrix}a_0&b_0\\&1\end{pmatrix}
+ \begin{pmatrix}a&b\\&1\end{pmatrix}\right)\dd b\frac{\dd a}{a^2}\\
+&=\int_0^\infty\int_{-\infty}^\infty
+ f\left(\begin{pmatrix}a_0a&a_0b+b_0\\&1\end{pmatrix}\right)
+ \underbrace{\dd b}_{=\frac{\dd\widetilde b}{a_0}}
+ \underbrace{\frac{\dd a}{a^2}}_{=\frac{a_0\dd\widetilde a}{(\widetilde a)^2}}\\
+&=\int_G f\,\dd m
+\end{align*}
+其中利用了代换 $\widetilde b=a_0b+b_0$ 与 $\widetilde a=a_0a$. 由于这对所有可测函数 $f\geqslant0$ 成立, 可知 \eqref{eq:1.10} 确实定义了 $G$ 上的 Haar 测度.
+
+接下来证明对 $g_{a_0,b_0}\in G$,
+\begin{equation}
+\Delta(g_{a_0,b_0})=a_0^{-1}.
+\tag{1.11}\label{eq:1.11}
+\end{equation}
+为此, 计算 $g_{a_0,b_0}^{-1}=\begin{pmatrix}a_0^{-1}&-a_0^{-1}b_0\\&1\end{pmatrix}$ 并考虑积分
+\begin{align*}
+\int_G f(gg_{a_0,b_0}^{-1})\,\dd m(g)
+&=\int_0^\infty\int_{-\infty}^\infty
+ f\left(\begin{pmatrix}a&b\\&1\end{pmatrix}
+ \begin{pmatrix}a_0^{-1}&-a_0^{-1}b_0\\&1\end{pmatrix}\right)
+ \dd b\frac{\dd a}{a^2}\\
+&=\int_0^\infty\int_{-\infty}^\infty
+ f\left(\begin{pmatrix}aa_0^{-1}&-aa_0^{-1}b_0+b\\&1\end{pmatrix}\right)
+ \underbrace{\dd b}_{=\dd\widetilde b}
+ \underbrace{\frac{\dd a}{a^2}}_{=\frac{a_0\dd\widetilde a}{(\widetilde a a_0)^2}}\\
+&=a_0^{-1}\int_G f\,\dd m
+\end{align*}
+其中作代换 $\widetilde b=-aa_0^{-1}b_0+b$ 与 $\widetilde a=aa_0^{-1}$. 结合\bookref{1.15}{引理 1.15}, 此计算证明了 \eqref{eq:1.11}.
+\end{statement}
+
+\begin{statement}{习题}{1.18}
+(a) 计算群
+\[
+G=\left\{\begin{pmatrix}a&b\\&1\end{pmatrix}\ \middle|\ a\in\C^\times,\ b\in\C\right\}
+\]
+的左、右 Haar 测度及其模特征标.
+
+(b) 对群
+\[
+G=\left\{\begin{pmatrix}a_1&x&z\\&a_2&y\\&&a_3\end{pmatrix}\ \middle|\ a_1,a_2,a_3>0\text{ 且 }x,y,z\in\R\right\}
+\]
+重复 (a).
+\end{statement}
+\begin{statement}{习题}{1.19}
+(a) 证明每个紧群都是幺模群.
+
+(b) 证明若 $G$ 的 (左或右) Haar 测度有限, 则 $G$ 为紧群.
+\end{statement}
+
+\srcpage{17}
+\subsection{右正则表示}\label{sec:1.2.4}
+现在我们可以讨论右正则表示 $\rho=\rho^G$ 了. $g_0\in G$ 通过右乘在 $G$ 上的作用定义为
+\[
+R_{g_0}\colon G\ni g\longmapsto gg_0^{-1}\in G,
+\]
+因而\emph{归一化右正则表示} $\rho_{g_0}\colon L^2(G)\to L^2(G)$ 定义为
+\begin{equation}
+\rho_{g_0}(f)(g)=\Delta(g_0)^{\frac12}f(gg_0).
+\tag{1.12}\label{eq:1.12}
+\end{equation}
+事实上, \bookref{1.15}{引理 1.15} 和 Radon--Nikodym 导数的唯一性共同说明, 对每个 $g_0\in G$, $\Delta(g_0)$ 是 (常值的) Radon--Nikodym 导数 $\frac{\dd(R_{g_0})_*m}{\dd m}$. 因而上闭链
+\[
+\begin{aligned}
+c(g_0,x)&=\left(\frac{\dd m}{\dd(R_{g_0^{-1}})_*m}\right)^{\frac12}
+=\left(\frac{\dd(R_{g_0^{-1}})_*m}{\dd m}\right)^{-\frac12}\\
+&=(\Delta(g_0^{-1}))^{-\frac12}=\Delta(g_0)^{\frac12}
+\end{aligned}
+\]
+满足\bookref{1.6}{命题 1.6} 的假设, 并导出 \eqref{eq:1.12}.\ednote{原书上式左端印作 $c(g,x)$, 右端所用变量为 $g_0$; 此处统一为 $c(g_0,x)$.}
+
+现在我们证明, 从抽象的观点来看, 即使 $\Delta\ne\One_G$, 右正则表示也并没有与左正则表示相差多少.
+
+\begin{statement}{定义}{1.20}
+\textbf{(同构与等变性).} 设 $\pi$ 与 $\rho$ 是 $G$ 的酉表示. 若对一切 $g\in G$ 有 $B\circ\pi_g=\rho_g\circ B$, 则称有界算子 $B\colon\Hh_\pi\to\Hh_\rho$ 为\emph{交织的} (或\emph{等变的}). 交织的酉同构 $U\colon\Hh_\pi\to\Hh_\rho$ 称为 $\pi$ 与 $\rho$ 之间的\emph{酉同构}. 若存在这样的同构, 则称 $\pi$ 与 $\rho$ \emph{同构}.
+\end{statement}
+作为酉表示之间同构的一个例子, 我们证明左正则表示和归一化右正则表示同构.
+
+利用\sref{1.2.4}{第 1.2.4 节}的准备, 对 $g\in G$ 和函数 $f\in L^2(G)$ 定义
+\[
+U(f)(g)=\Delta(g)^{-\frac12}f(g^{-1}),
+\]
+并由 \eqref{eq:1.9} 得到
+\[
+\|U(f)\|_2^2=\int |f(g^{-1})|^2\Delta(g)^{-1}\,\dd m(g)
+=\int|f|^2\,\dd m=\|f\|_2^2
+\]
+和
+\[
+\begin{aligned}
+U^2(f)(g)&=\Delta(g)^{-\frac12}U(f)(g^{-1})\\
+&=\Delta(g)^{-\frac12}\Delta(g^{-1})^{-\frac12}f(g)=f(g).
+\end{aligned}
+\]
+所以 $U\colon L^2(G)\to L^2(G)$ 为酉算子且 $U^2=I$. 此外, 注意到
+\[
+\begin{aligned}
+U(\lambda_{g_0}(f))(g)&=\Delta(g)^{-\frac12}\lambda_{g_0}(f)(g^{-1})\\
+&=\Delta(g)^{-\frac12}f(g_0^{-1}g^{-1})
+\end{aligned}
+\]
+\srcpage{18}
+且由 \eqref{eq:1.12} 还有
+\[
+\begin{aligned}
+\rho_{g_0}(U(f))(g)&=\Delta(g_0)^{\frac12}U(f)(gg_0)\\
+&=\Delta(g_0)^{\frac12}\Delta(gg_0)^{-\frac12}f(g_0^{-1}g^{-1})
+\end{aligned}
+\]
+对任意 $g,g_0\in G$ 与 $f\in L^2(G)$ 成立, 或等价地, $U\circ\lambda_{g_0}=\rho_{g_0}\circ U$. 综上, $U$ 是左正则表示与归一化右正则表示之间的同构 (两种情形下都用左 Haar 测度定义 $L^2(G)$).
+
+\subsection{包含、不变子空间与直和}\label{sec:1.2.5}
+由于下面的引理, \bookref{1.20}{定义 1.20} 中要求 $U$ 是酉的而非仅为有界同构, 并不是一个很强的限制.
+
+\begin{statement}{引理}{1.21}
+\textbf{(获得交织等距映射).} 设 $\pi$ 与 $\rho$ 是 $G$ 的两个酉表示, $B\colon\Hh_\pi\to\Hh_\rho$ 有界、交织且为单射. 则存在 $\pi$ 与 $\rho$ 在 $\rho$-不变闭子空间 $\operatorname{Im}U$ 上的限制之间的酉同构
+\[
+U\colon\Hh_\pi\longrightarrow\operatorname{Im}U=\overline{\operatorname{Im}B}.
+\]
+特别地, 若 $B$ 的像稠密, 则 $\pi$ 与 $\rho$ 同构.
+\end{statement}
+下面将看到, 这是有界算子的极分解的一个推论; 我们实际上将借助有界自伴算子的泛函演算, 在证明该引理的同时证明这一分解.
+
+\begin{proof}[\bookref{1.21}{引理 1.21} 的证明]
+对定义等变性的等式取伴随, 由于表示本身为酉表示, 得到
+\[
+\pi_{g^{-1}}\circ B^*=B^*\circ\rho_{g^{-1}}
+\]
+对所有 $g\in G$ 成立. 换言之, $B^*$ 交织 $\rho$ 与 $\pi$, 继而说明
+\[
+B^*B\colon\Hh_\pi\to\Hh_\pi
+\]
+也交织, 因为
+\begin{equation}
+B^*B\pi_g=B^*\rho_g B=\pi_g B^*B
+\tag{1.13}\label{eq:1.13}
+\end{equation}
+对所有 $g\in G$ 成立.
+
+接下来注意, 由于假定 $B$ 为单射, 对所有非零 $v\in\Hh_\pi$ 有 $\langle B^*Bv,v\rangle=\langle Bv,Bv\rangle>0$. 故 $B^*B$ 也为单射. 此外, $B^*B$ 是自伴的.
+
+最后断言 $B^*B$ 具有稠密像. 事实上, 若 $v\in(\operatorname{Im}B^*B)^\perp$, 则对所有 $w\in\Hh_\pi$ 有 $\langle B^*Bv,w\rangle=\langle v,B^*Bw\rangle=0$. 但是, 这意味着 $B^*Bv=0$, 因 $B^*B$ 为单射而有 $v=0$. 总之, 我们已经
+\srcpage{19}
+证明 $B^*B$ 是交织的、单射的、正的、自伴的算子, 且具有稠密像.
+
+利用泛函演算定义自伴算子 $A=\sqrt{B^*B}$ (见 \citeorig{25, Sec. 12.4}). 再回顾连续泛函演算的定义: $A$ 可由算子序列 $(p_n(B^*B))$ 的一致极限得到, 其中每个 $n\geqslant1$ 的 $p_n$ 都是单变量多项式. 容易看出 (采用与 \eqref{eq:1.13} 相同的论证), $p_n(B^*B)\colon\Hh_\pi\to\Hh_\pi$ 是交织算子, 由一致收敛可知 $A$ 亦如此. 注意 $A^2=B^*B$ 意味着 $A$ 为单射且具有稠密像, 因为 $B^*B$ 为单射且具有稠密像.
+
+现在定义 $U$, 先在稠密子空间 $\operatorname{Im}A$ 上定义 $U_0$ 为
+\[
+U_0(Av)=Bv\in\Hh_\rho,
+\]
+并注意到
+\[
+\|U_0(Av)\|^2=\langle Bv,Bv\rangle=\langle B^*Bv,v\rangle
+=\langle A^2v,v\rangle=\langle Av,Av\rangle=\|Av\|^2
+\]
+对所有 $v\in\Hh_\pi$ 成立. 因此 $U_0$ 是稠密子空间 $\operatorname{Im}A$ 上的等距映射, 从而唯一延拓为等距映射 $U\colon\Hh_\pi\to\Hh_\rho$. 注意 $\operatorname{Im}U_0=\operatorname{Im}B$, 且 $\operatorname{Im}U=\overline{\operatorname{Im}U_0}$ 为 $\Hh_\rho$ 的闭子空间, 因为 $U$ 为等距映射.
+
+最后, 对 $v\in\Hh_\pi$ 与 $g\in G$, 有
+\[
+U_0\pi_g Av=U_0 A\pi_gv=B\pi_gv=\rho_g Bv=\rho_g U_0 Av,
+\]
+或 $U_0\pi_g=\rho_gU_0$. 利用 $\operatorname{Im}A$ 的稠密性, 即得到 $U\pi_g=\rho_gU$ 对所有 $g\in G$ 成立, 如所断言.
+\end{proof}
+我们引入如下便利术语来描述\bookref{1.21}{引理 1.21} 的结论.
+
+\begin{statement}{定义}{1.22}
+\textbf{(包含).} 若存在 $\Hh_\rho$ 的 $\rho$-不变闭子空间 $\mathcal V$, 使得 $G$ 的酉表示 $\pi$ 与将 $\rho$ 限制到 $\mathcal V$ 所得的酉表示 $\rho|_{\mathcal V}$ 同构, 则称 $\pi$ \emph{包含于} 另一酉表示 $\rho$, 记为 $\pi<\rho$.
+\end{statement}
+本节最后给出几个基本构造, 我们常常会直接使用它们而不明确引用, 其证明留作习题.
+
+\begin{statement}{必做习题}{1.23}
+\textbf{(不变子空间).} 设 $\pi$ 是 $G$ 的酉表示, 且 $\mathcal V<\Hh_\pi$ 是 $\pi$-不变闭子空间. 则正交投影 $P_\mathcal V\colon\Hh_\pi\to\mathcal V\subseteq\Hh_\pi$ 是交织算子, 正交补 $\mathcal V^\perp$ 也为 $\pi$-不变的, 且 $\pi$ 同构于分别将 $\pi$ 限制到不变子空间 $\mathcal V$ 与 $\mathcal V^\perp$ 所得表示的直和 $\pi^{\mathcal V}\oplus\pi^{\mathcal V^\perp}$ (见下方\bookref{1.24}{习题 1.24}).
+\end{statement}
+\begin{statement}{必做习题}{1.24}
+\textbf{(酉表示的直和).} 令 $S$ 为有限或可数指标集, 对每个 $n\in S$, 令 $\pi_n$ 为 $G$ 在 $\Hh_n$ 上的酉表示.
+\srcpage{20}
+证明对 $g\in G$ 与 $(v_n)_{n\in S}\in\Hh_\oplus$, 其中
+\[
+\begin{aligned}
+\Hh_\oplus&=\bigoplus_{n\in S}\Hh_n\\
+&=\left\{(w_n)_{n\in S}\ \middle|\ w_n\in\Hh_n,\ 
+\|(w_n)_{n\in S}\|_\oplus^2=\sum_{n\in S}\|w_n\|^2<\infty\right\},
+\end{aligned}
+\]
+由 $\pi_\oplus(g)(v_n)_{n\in S}=(\pi_n(g)v_n)_{n\in S}$ 定义了酉表示 $\pi_\oplus=\bigoplus_{n\in S}\pi_n$, 称为\emph{直和表示}. 当 $S=\{1,2\}$ 时, 直和表示简记为 $\pi_1\oplus\pi_2$.
+\end{statement}
+\bookref{1.24}{习题 1.24} 中隐含着给定 Hilbert 空间的多重直和的构造, 我们还将采用如下记号. 若 $\Hh$ 为 Hilbert 空间且 $n\in\N$, 则 $\Hh^n$ 为 $n$ 个 $\Hh$ 的副本的\emph{直和} (或等价地, 直积), 而
+\[
+\Hh^\infty=\left\{v=(v_1,v_2,\ldots)\ \middle|\ 
+\text{对所有 }j\in\N,\ v_j\in\Hh\text{ 且 }\sum_{j\in\N}\|v_j\|^2<\infty\right\}
+\]
+为无限直和, 配备内积
+\[
+\langle (v_j),(w_j)\rangle_{\Hh^\infty}=\sum_{j\in\N}\langle v_j,w_j\rangle_\Hh.
+\]
+若 $\pi$ 为群 $G$ 的酉表示, 对任意 $n\in\N$, 我们称 $\pi^n=\bigoplus_{k=1}^n\pi$ 为 $\Hh_\pi^n$ 上的$n$ 重直和酉表示; 若 $n=\infty$, 则称其为 $\Hh_\pi^\infty$ 上的无限直和酉表示, 如\bookref{1.24}{习题 1.24} 所述.
+
+\section{不可约表示与 Schur 引理}\label{sec:1.3}
+\begin{statement}{定义}{1.25}
+\textbf{(不可约性).} 若 $G$ 在非平凡 Hilbert 空间 $\Hh_\pi$ 上的酉表示 $\pi$ 的闭 $\pi$-不变子空间只有 $\{0\}$ 和 $\Hh_\pi$, 则称 $\pi$ 为\emph{不可约的}.
+\end{statement}
+
+显然, 由酉特征标定义的酉表示总是不可约的, 因为此时 $\Hh_\pi=\C$ 没有非平凡真子空间. 不过, 本书中将遇到许多维数更高的不可约酉表示, 既有有限维的, 也有无限维的. 不可约表示类似于基本粒子或不可分割的粒子, 它不能再分解成组成部分. 略令人意外的是, 我们将遇到许多不可约表示的例子, 尽管不可约, 在将考察范围限制到 $G$ 的某些子群之后, 仍可利用特殊子空间分析它们.
+
+对给定群的研究目标之一, 可能是找出它的所有不可约酉表示; 为此, 下述术语颇为有用. 我们将
+\srcpage{21}
+对许多群实现这一分类目标, 同时也将看到, 对某些其他群而言, 这几乎是不可能的.
+
+\begin{statement}{定义}{1.26}
+\textbf{(酉对偶).} 群 $G$ 的\emph{酉对偶} $\widehat G$ 定义为 $G$ 的不可约酉表示 $\pi$ 的所有等价类 $[\pi]$ (关于同构) 的全体.
+\end{statement}
+
+由于我们不关心集合论问题 (严格地说, 所有不可约酉表示的全体一般并不是集合, 而是一个类), 只要能找出酉对偶的各等价类的一组完备代表元, 我们就心满意足了. 此外, 为简化记号, 常写作 $\pi\in\widehat G$.
+
+显然, 利用直和可以从不可约表示构造其他更一般的表示, 但任意酉表示是否都能分解为不可约表示, 则远不那么显然.
+
+\begin{statement}{必做习题}{1.27}
+设 $\pi$ 是有限维 Hilbert 空间 $\Hh_\pi$ 上的酉表示. 证明 $\pi$ 同构于有限个包含于 $\pi$ 的不可约酉表示的直和.
+\end{statement}
+
+对无限维 Hilbert 空间上的酉表示而言, 能否将其分解为不可约表示, 既取决于“分解”的确切表述, 也取决于所研究的群的类型. 我们将在第 \sref{2.2}{2.2}、\sref{2.7}{2.7} 和 \sref{3.3}{3.3} 节回到这个问题.
+
+目前暂且只研究不可约表示的性质.
+
+\subsection{扭曲 (不可约) 酉表示}\label{sec:1.3.1}
+下述结果有助于构造更多的不可约表示.
+
+\begin{statement}{引理}{1.28}
+\textbf{(与特征标的张量积).} 设 $\chi$ 是 $G$ 的酉特征标, $\pi$ 是 $G$ 的酉表示. 则对 $g\in G$,
+\[
+(\chi\otimes\pi)(g)=\chi_g\pi_g
+\]
+在 $\Hh_{\chi\otimes\pi}=\Hh_\pi$ 上定义了酉表示 $\chi\otimes\pi$. 表示 $\chi\otimes\pi$ 不可约当且仅当 $\pi$ 不可约.
+\end{statement}
+\begin{proof}
+注意, 对每个 $g\in G$, $(\chi\otimes\pi)(g)$ 是酉算子, 且
+\[
+\begin{aligned}
+(\chi\otimes\pi)(g_1g_2)&=\chi_{g_1g_2}\pi_{g_1g_2}
+=\chi_{g_1}\pi_{g_1}\chi_{g_2}\pi_{g_2}\\
+&=(\chi\otimes\pi)(g_1)(\chi\otimes\pi)(g_2)
+\end{aligned}
+\]
+\srcpage{22}
+对任意 $g_1,g_2\in G$ 成立, 因为 $\chi_{g_2}\in\mathbb S^1$ 为标量. 为证明表示的连续性, 令 $v\in\Hh_\pi$, 并设 $G$ 中的序列 $(g_n)$ 满足 $g_n\to e$ ($n\to\infty$). 于是还有
+\[
+\begin{aligned}
+\|(\chi\otimes\pi)(g_n)v-v\|
+&\leqslant\|\chi_{g_n}\pi_{g_n}v-\chi_{g_n}v\|
++|\chi_{g_n}-1|\|v\|\\
+&\longrightarrow0
+\end{aligned}
+\]
+当 $n\to\infty$ 时成立, 由\bookref{1.13}{引理 1.13} 可知表示连续. 最后注意, 闭子空间 $\mathcal V\subseteq\Hh_\pi$ 在所有 $\pi_g$ ($g\in G$) 下不变, 当且仅当它在所有 $(\chi\otimes\pi)(g)=\chi_g\pi_g$ ($g\in G$) 下不变, 这便推出引理的最后一个断言.
+\end{proof}
+
+\subsection{Schur 引理}\label{sec:1.3.2}
+不可约表示最基本的性质传统上称为 Schur 引理. 尽管名称朴素, 它及本节中的直接推论将在后续理论中得到广泛应用, 本书将引用它三十余次.
+
+\begin{statement}{定理}{1.29}
+\textbf{(Schur 引理\hyperlink{note:2}{\textsuperscript{(2)}}).} 设 $\pi$ 是群 $G$ 的不可约酉表示, $\rho$ 是 $G$ 的酉表示.
+\begin{enumerate}[label=(\alph*)]
+\item 若 $B\colon\Hh_\pi\to\Hh_\pi$ 有界且交织, 则存在 $\alpha\in\C$ 使 $B=\alpha I$.
+\item 若 $B\colon\Hh_\pi\to\Hh_\rho$ 有界且交织, 则存在常数 $\alpha\geqslant0$ 使 $B^*B=\alpha I$. 若另有 $B\ne0$ (等价地, $\alpha>0$), 则 $B$ 的某个标量倍数是交织的等距映射, 因而 $\pi$ 包含于 $\rho$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+先设 $B\colon\Hh_\pi\to\Hh_\pi$ 有界且交织, 满足 $B=B^*$, 但对每个 $\alpha\in\R$ 均有 $B\ne\alpha I$. 由自伴算子的谱定理 (见 \citeorig{25, Th. 12.55}), 这意味着算子 $B$ 的谱 $\sigma(B)$ 不止一个点. 继而可知存在函数 $f_j\in C(\sigma(B))$, 满足 $f_1f_2=0$, 且对 $j=1,2$ 有 $\|f_j\|_\infty=1$. 由连续泛函演算 (见 \citeorig{25, Sec. 12.4.1}), 存在算子 $f_j(B)\in\B(\Hh_\pi)$, 对 $j=1,2$ 满足 $\|f_j(B)\|=1$, 并且 $f_1(B)f_2(B)=0$. 此外, 每个 $f_j(B)$ 都能由 $B$ 的多项式的一致极限得到, 因而 $f_j(B)$ 对 $j=1,2$ 是交织算子. 由此可知 $\ker f_1(B)$ 是闭的、$\pi$-不变的, 由
+\[
+\{0\}\subsetneq\operatorname{Im} f_2(B)\subseteq\ker f_1(B)
+\]
+可知它非平凡; 由 $f_1(B)\ne0$ 可知它是真子空间. 因为这与 $\pi$ 的不可约性假设矛盾, 所以存在 $\alpha\in\R$ 使得 $B=\alpha I$.
+
+若 $B\colon\Hh_\pi\to\Hh_\pi$ 有界且交织, 则 $B^*$、$\frac{B+B^*}{2}$ 和 $\frac{B-B^*}{2i}$ 也都是有界且交织的. 将上述论证应用于两个自伴交织算子 $\frac{B+B^*}{2}$ 和 $\frac{B-B^*}{2i}$, 得
+\srcpage{23}
+\[
+B=\frac{B+B^*}{2}+i\frac{B-B^*}{2i}=\alpha I
+\]
+其中 $\alpha\in\C$, 如 (a) 所断言.
+
+为证明 (b), 再次注意 $B^*\colon\Hh_\rho\to\Hh_\pi$ 是交织算子, 因而
+\[
+B^*B\colon\Hh_\pi\to\Hh_\pi
+\]
+也是交织算子. 由 (a), 存在 $\alpha\geqslant0$ 使 $B^*B=\alpha I$, 因为 $B^*B$ 是正算子. 若 $\alpha>0$, 则可将 $B$ 换为由 $U=\alpha^{-\frac12}B$ 定义的交织等距映射, 它给出了 $\Hh_\pi$ 与 $\Hh_\rho$ 的某个闭子空间之间的同构.
+\end{proof}
+
+\begin{statement}{习题}{1.30}
+\textbf{(Schur 引理的逆命题).} 设 $\pi$ 是 $G$ 的酉表示. 假定任一交织算子 $B\in\B(\Hh_\pi)$ 均满足 $B=\alpha I$, 其中 $\alpha\in\C$. 证明 $\pi$ 不可约.
+\end{statement}
+\begin{statement}{习题}{1.31}
+\textbf{(酉表示的 Goursat 引理).} 设 $\pi$ 与 $\rho$ 是 $G$ 的不可约酉表示. 描述 $\Hh_\pi\oplus\Hh_\rho$ 的所有闭不变子空间. 特别地, 证明闭不变子空间或者恰有四个 (包括平凡子空间), 或者有无穷多个.
+\end{statement}
+
+\subsection{由不可约表示得到特征标}\label{sec:1.3.3}
+仅凭 Schur 引理, 就能得到不可约酉表示的第一个 (颇为抽象的) 分类结果.
+
+\begin{statement}{推论}{1.32}
+\textbf{(中心上的特征标).} 设 $\pi$ 为群 $G$ 的不可约酉表示. 对 $G$ 的中心
+\[
+C_G=\{g\in G\mid gh=hg\text{ 对所有 }h\in G\}
+\]
+的任意元素 $g$, $\pi_g$ 等于 $\chi_g I$, 其中 $\chi=\chi^\pi\colon C_G\to\mathbb S^1$ 为闭子群 $C_G$ 上的酉特征标. 特别地, 若 $G$ 是 Abel 群, 则任意不可约酉表示都是一维的, 并由 $G$ 上的酉特征标给出.
+\end{statement}
+\begin{proof}
+对 $g_0\in C_G$, 算子 $B=\pi_{g_0}$ 是交织的, 因为对所有 $g\in G$,
+\[
+B\circ\pi_g=\pi_{g_0g}=\pi_{gg_0}=\pi_g\circ B.
+\]
+Schur 引理 (\bookref{1.29}{定理 1.29}) 表明, 存在标量 $\chi_{g_0}\in\C$ 使得 $\pi_{g_0}=B=\chi_{g_0}I$. 由于 $B$ 是酉的, 有 $\chi_{g_0}\in\mathbb S^1$. 对 $g_0,g_1\in C_G$, 还有
+\[
+(\chi_{g_0}I)(\chi_{g_1}I)=\pi_{g_0}\pi_{g_1}=\pi_{g_0g_1}=\chi_{g_0g_1}I,
+\]
+这表明 $\chi\colon C_G\to\mathbb S^1$ 是同态. 最后, 若 $v\in\Hh_\pi$ 为单位向量, 则
+\[
+\chi_{g_0}=\chi_{g_0}\|v\|^2=\langle\pi_{g_0}v,v\rangle
+\]
+\srcpage{24}
+说明 $g_0\mapsto\chi_{g_0}$ 在 $C_G$ 上连续.
+
+再若 $G$ 是 Abel 群, 则上述构造的连续特征标 $\chi$ 定义在整个 $G$ 上, 且对所有 $g\in G$ 有 $\pi_g=\chi_gI$. 这意味着任意子空间都是 $\pi$-不变的. 由 $\pi$ 的不可约性可知 $\dim\Hh_\pi=1$.
+\end{proof}
+即使 $G$ 不是 Abel 群, 上述推论及下面的相关定义也有助于对酉表示进行分类.
+
+\begin{statement}{定义}{1.33}
+\textbf{(中心特征标).} 设 $\pi$ 是 $G$ 的酉表示, 使得 $\pi$ 在中心上的限制由 $\pi_g=\chi_g I$ 给出, 其中 $\chi$ 是 $C_G$ 上的酉特征标, $g\in C_G$ 任意. 则称 $\chi$ 为 $\pi$ 的\emph{中心特征标}.
+\end{statement}
+\begin{statement}{例}{1.34}
+若 $G$ 是 Abel 群, $H$ 满足我们的基本假设, 且 $\tau$ 是 $G\times H$ 的不可约表示, 则 $G$ 包含于 $G\times H$ 的中心, 从而可以应用\bookref{1.32}{推论 1.32}. 于是 $\tau|_G=\chi I$, 其中 $\chi$ 是 $G$ 上的特征标. 令 $\rho=\tau|_H$, 将 $\chi$ 与 $\rho$ 均平凡地延拓到积群 $G\times H$. 则如\bookref{1.28}{引理 1.28} 所述, 对 $H$ 的 (必然不可约的) 酉表示 $\rho=\tau|_H$, 有 $\tau=\chi\otimes\rho$.
+\end{statement}
+下面的习题突出了\bookref{1.28}{引理 1.28} 与\bookref{1.32}{推论 1.32} 中特征标用法的差异.
+
+\begin{statement}{习题}{1.35}
+(a) 证明 $\mathrm{SL}_2(\R)$ 没有非平凡特征标, 但具有非平凡的中心及非平凡的中心特征标.
+
+(b) 证明\bookref{1.7}{例 1.7} 中得到的 $\mathrm{SL}_2(\R)$ 在 $L^2(\mathbb S^1)$ 上的表示 $\pi^{\mathbb S^1,\xi}$ 对任意 $\xi\in\R$ 都不是不可约的.
+\end{statement}
+
+\subsection{无界交织算子}\label{sec:1.3.4}
+有时我们需要将 Schur 引理推广到稠密定义的闭交织算子 (关于这类算子的背景知识, 见 \citeorig{25, Ch. 13}).
+
+\begin{statement}{定义}{1.36}
+\textbf{(闭算子).} 设 $\Hh,\Hh'$ 为 Hilbert 空间, $D_T\subseteq\Hh$ 为子空间, $T\colon D_T\to\Hh'$ 是线性映射. 若 $\overline{D_T}=\Hh$, 则称 $T$ 为从 $\Hh$ 到 $\Hh'$ 的\emph{稠密定义的算子}; 若
+\[
+\operatorname{Graph}(T)=\{(v,Tv)\mid v\in D_T\}\subseteq\Hh\oplus\Hh'
+\]
+是闭子空间, 则称 $T$ 为\emph{闭的}.
+\end{statement}
+\begin{statement}{定义}{1.37}
+\textbf{(闭交织算子).} 设 $\pi$ 与 $\rho$ 为 $G$ 的酉表示. 若从 $\Hh_\pi$ 到 $\Hh_\rho$ 的稠密定义闭算子 $T$ 的定义域 $D_T$ 是 $\pi$-不变的, 且对所有 $g\in G$ 有 $T\circ\pi_g=\rho_g\circ T$ 在 $D_T$ 上成立, 则称 $T$ 为\emph{交织的}.
+\end{statement}
+\srcpage{25}
+\begin{statement}{推论}{1.38}
+\textbf{(闭算子的 Schur 引理).} 设 $\pi$ 为群 $G$ 的不可约酉表示, $\rho$ 为 $G$ 的另一酉表示. 若 $T$ 是从 $\Hh_\pi$ 到 $\Hh_\rho$ 的稠密定义闭交织算子, 则 $T$ 有界, 且 $T$ 或为零算子, 或为到 $\Hh_\rho$ 某个闭子空间的酉同构的一个标量倍数. 此外, 若 $\rho=\pi$, 则存在 $\alpha\in\C$ 使 $T=\alpha I$.
+\end{statement}
+\begin{proof}
+我们将证明 $T$ 实际上处处有定义且有界, 从而可应用有界算子的 Schur 引理 (\bookref{1.29}{定理 1.29}).
+
+由 $T$ 的等变性可知, $(u,Tu)\in\operatorname{Graph}(T)$ 蕴含
+\[
+(\pi_g u,\rho_g Tu)\in\operatorname{Graph}(T)
+\]
+对所有 $g\in G$ 成立. 因为还假定了 $\operatorname{Graph}(T)$ 是闭的, 可知它是 $\Hh_\pi\oplus\Hh_\rho$ 的闭 $\pi\oplus\rho$-不变子空间, 从而其正交投影算子
+\[
+P_{\operatorname{Graph}(T)}\colon\Hh_\pi\oplus\Hh_\rho
+\longrightarrow\operatorname{Graph}(T)\subseteq\Hh_\pi\oplus\Hh_\rho
+\]
+是交织算子. 此外, 嵌入算子 $\iota_1\colon\Hh_\pi\to\Hh_\pi\oplus\Hh_\rho$ 与到第一个坐标的投影 $P_1\colon\Hh_\pi\oplus\Hh_\rho\to\Hh_\pi$ 也分别是从 $\pi$ 到 $\pi\oplus\rho$, 以及从 $\pi\oplus\rho$ 到 $\pi$ 的交织算子.
+
+因而, 可将 Schur 引理应用于有界交织算子 $P_1P_{\operatorname{Graph}(T)}\iota_1\colon\Hh_\pi\to D_T\subseteq\Hh_\pi$, 它定义为
+\[
+P_1P_{\operatorname{Graph}(T)}\iota_1\colon v\longmapsto
+P_{\operatorname{Graph}(T)}(v,0)=(w,Tw)\longmapsto w
+\]
+(见\hyperref[fig:1.2]{图 1.2}). 因而对某个 $\alpha_0\in\C$ 及一切 $v\in\Hh_\pi$, 有 $P_1P_{\operatorname{Graph}(T)}(v,0)=\alpha_0v$.
+\begin{center}
+\phantomsection\label{fig:1.2}
+\input{figures/ch01-fig1.2.tex}
+\par\smallskip\small\textbf{图 1.2:} 算子 $P_1P_{\operatorname{Graph}(T)}$.
+\end{center}
+ 对非零 $v\in D_T$ (因 $T$ 稠密定义, 这样的向量必存在), 有 $(v,0)\not\perp(v,Tv)\in\operatorname{Graph}(T)$, 因而 $P_{\operatorname{Graph}(T)}(v,0)=(w,Tw)\ne0$, 从而 $w=\alpha_0 v\ne0$, 故 $\alpha_0\ne0$. 对一般的 $v\in\Hh_\pi$, 可知 $P_{\operatorname{Graph}(T)}(v,0)=(\alpha_0v,T(\alpha_0v))$, 因而 $\alpha_0v\in D_T$, 所以 $v$ 属于 $D_T$. 此外, 对 $v\in\Hh_\pi$,
+\[
+Tv=\alpha_0^{-1}T(\alpha_0v)=\alpha_0^{-1}P_2P_{\operatorname{Graph}(T)}(v,0)
+\]
+意味着
+\srcpage{26}
+$T$ 可以由到第二个坐标的正交投影
+\[
+P_2\colon\Hh_\pi\oplus\Hh_\rho\longrightarrow\Hh_\rho
+\]
+及正交投影 $P_{\operatorname{Graph}(T)}$ 得到. 因此 $T$ 有界. 应用 Schur 引理 (\bookref{1.29}{定理 1.29}) 即得此推论.
+\end{proof}
+下面的习题将\bookref{1.21}{引理 1.21} 推广到闭交织算子.
+
+\begin{statement}{习题}{1.39}
+设 $\pi$ 与 $\rho$ 为酉表示, $T$ 为从 $\Hh_\pi$ 到 $\Hh_\rho$ 的稠密定义闭交织算子. 证明 $\pi|_{(\ker T)^\perp}$ 酉同构于 $\rho|_{\overline{\operatorname{Im}T}}$, 因而包含于 $\rho$.
+\end{statement}
+
+\subsection{为什么 Hilbert 空间总是复的*}\label{sec:1.3.5}
+\footnote[2]{如原书第 vii 页所说明的, 若某些小节对于后续大部分章节并非关键, 则以 * 标记 (本小节即为一例).} 我们想通过一个简短的例子, 说明\bookref{1.29}{定理 1.29}(a) 所表述的 Schur 引理为何对实 Hilbert 空间上的不可约表示不成立. 为此, 定义 Hamilton 四元数
+\[
+\mathbb H=\R+\R\mathbf i+\R\mathbf j+\R\mathbf k
+\]
+的乘法子群 $G=\{\pm1,\pm\mathbf i,\pm\mathbf j,\pm\mathbf k\}$. 令 $1,\mathbf i,\mathbf j,\mathbf k$ 为标准正交基, 我们也将 $\mathbb H$ 视为实 Hilbert 空间. 通过在 $\mathbb H$ 上的左乘定义 $G$ 的表示 $\pi$, 则 $\pi$ 是酉的且不可约 (因为对任意非零向量 $v\in\mathbb H$, 向量 $v,\mathbf iv,\mathbf jv,\mathbf kv$ 构成 $\mathbb H$ 的实基). 此外, 对任意 $b\in\mathbb H$, 由 $B\colon v\mapsto vb$ 定义的映射 $B\colon\mathbb H\to\mathbb H$ 满足
+\[
+\pi_g\circ B=B\circ\pi_g
+\]
+对一切 $g\in G$ 成立, 因而对这一不可约实表示, \bookref{1.29}{定理 1.29}(a) 不成立.
+
+事实上, 在非代数闭域上, Schur 引理一般涉及该域上的除代数的研究. 对我们的目的和所考虑的应用而言, 这只会带来代数上的干扰, 所以我们始终使用复 Hilbert 空间.
+
+\begin{statement}{习题}{1.40}
+通过找出 $C_3=\Z/3\Z$ 的一个二维实不可约表示, 说明 Abel 群的表示理论在实数域上也具有不同的表现.
+\end{statement}
+
+\srcpage{27}
+\section{有限群}\label{sec:1.4}
+在进一步深入研究非离散局部紧群所需的泛函分析理论之前, 我们先来考察有限群. 对有限群而言, 接下来将用到的许多工具及一般理论都要简单得多.
+
+\subsection{群环上的模}\label{sec:1.4.1}
+首先, 将有限群 $G$ 的给定酉表示 $\pi$ 延拓, 使 $\Hh_\pi$ 具有 $G$ 所典范决定的某个环上的模结构, 这是有益的. 我们将在\sref{1.5}{第 1.5 节}对一般群进行这一构造.
+
+在有限群的情形, 这个环由\emph{群环}
+\[
+\C[G]=\left\{\sum_{g\in G}c_gg\ \middle|\ c=(c_g)\in\C^G\right\}
+\]
+给出, 它由群元素的形式复线性组合构成.\footnote[2]{将 $g\in G$ 等同于 $g$ 处的 Dirac 测度 $\delta_g$, 可将 $\C[G]$ 等同于 $G$ 上的复测度; 在此情形, 更具体地, 将 $c$ 视作向量, 可在加法意义下将 $\C[G]$ 等同于 $\C^G$.}
+借助分配律定义乘法, 它便成为一个环:
+\begin{align*}
+\left(\sum_{g\in G}c_gg\right)\left(\sum_{g\in G}d_gg\right)
+&=\sum_{g_1,g_2\in G}c_{g_1}d_{g_2}g_1g_2\\
+&=\sum_{g\in G}\left(\sum_{g_1g_2=g}c_{g_1}d_{g_2}\right)g\\
+&=\sum_{g\in G}\left(\sum_{h\in G}c_hd_{h^{-1}g}\right)g\\
+&=\sum_{g\in G}\left(\sum_{h\in G}c_{gh^{-1}}d_h\right)g.
+\end{align*}
+注意所得的乘法是\emph{卷积}的一种形式, 下一节将引入的一般卷积对于整个理论都是基础性的.
+
+给定有限群 $G$ 的酉表示 $\pi$, 现在可以通过线性延拓定义 $\Hh_\pi$ 上的\emph{卷积算子}为
+\begin{equation}
+\pi_*\left(\sum_{g\in G}c_gg\right)\colon\Hh_\pi\ni v
+\longmapsto\sum_{g\in G}c_g\pi_gv
+\tag{1.14}\label{eq:1.14}
+\end{equation}
+\srcpage{28}
+其中 $\sum_{g\in G}c_gg\in\C[G]$.
+
+\begin{statement}{习题}{1.41}
+设 $\pi$ 是有限群 $G$ 的酉表示.
+
+(a) 证明 $\C[G]$ 是一个环, 其单位群包含 $G$.
+
+(b) 证明卷积算子 \eqref{eq:1.14} 赋予 $\Hh_\pi$ 以 $\C[G]$-模的结构.
+\end{statement}
+
+\subsection{分解为循环子空间与不可约子空间}\label{sec:1.4.2}
+设 $G$ 为有限群, $\pi$ 是 $G$ 的酉表示, $v\in\Hh_\pi$. 包含 $v$ 的最小 $\pi$-不变子空间为
+\[
+\langle v\rangle_\pi=\pi_*(\C[G])v.
+\]
+它称为\emph{由 $v$ 生成的循环子空间}. 若 $\Hh_\pi=\langle v\rangle_\pi$, 则称 $\pi$ 为\emph{循环表示}, 称 $v$ 为\emph{生成元}. 在有限群的情形,
+\[
+\dim\langle v\rangle_\pi\leqslant\dim\C[G]=|G|<\infty,
+\]
+这还说明 $\langle v\rangle_\pi$ 是闭的. 特别地, $G$ 的每个不可约酉表示都是有限维的.
+
+不难证明, 一般酉表示 $\pi$ 是循环子空间的可数直和 (见\bookref{1.62}{引理 1.62}).\ednote{原书此处误引引理 1.61, 所指的分解结果实际为引理 1.62.} 对 $\pi$ 的分解中的每个有限维循环子空间应用\bookref{1.27}{习题 1.27} (也参见原书第 526 页上该题的提示), 还可知 $\pi$ 能写成不可约 (且有限维) 子空间的可数直和.
+
+作为上述构造的一个推论, 我们还可知 $\widehat G$ 在如下意义下\emph{分离 $G$ 中的点}: 若 $g_1,g_2\in G$ 且 $g_1\ne g_2$, 则存在 $\pi\in\widehat G$ 使 $\pi_{g_1}\ne\pi_{g_2}$. 事实上, 对 $G$ 在 $L^2(G)\cong\C[G]$ 上的正则表示 $\lambda$, 有 $\lambda_{g_1}\ne\lambda_{g_2}$, 因为例如对 $g\in G$ 有 $\lambda_g(\One_{\{e\}})=\One_{\{g\}}$. 然而, 由上述论证, $\lambda$ 是不可约表示的直和, 故必存在 $\pi\in\widehat G$ 使得 $\pi_{g_1}\ne\pi_{g_2}$. 本章临近结束时, 将在\sref{1.7.4}{第 1.7.4 节}证明一般情形下的这一分离结果.
+
+正如\sref{3.3}{第 3.3 节}将要看到的, 紧群的酉表示研究与有限群的情形有许多相似之处. 有限群的另一个基本结果是 Peter--Weyl 定理给出的、用 $\widehat G$ 中所有元素来描述左正则表示的结果. 如\sref{3.4}{第 3.4 节}所讨论的, 这一结果也可推广到紧群.
+
+\begin{statement}{习题}{1.42}
+设 $G$ 为有限群. 证明每个循环表示 (因而特别是每个不可约表示) 都包含于 $L^2(G)$ 中.
+\end{statement}
+
+\srcpage{29}
+\subsection{Abel 群}\label{sec:1.4.3}
+对有限 Abel 群 $G$, \bookref{1.32}{推论 1.32} 说明 $\widehat G$ 仅由特征标构成. 还应回顾, $G$ 同构于循环群的直积, 这使我们能够把一般情形化归为如下习题中的循环群情形. 注意, 第 2 章专门用于深入理解局部紧 Abel 群、它们的酉表示及其特征标.
+
+\begin{statement}{必做习题}{1.43}
+对 $n\geqslant2$, 记具有 $n$ 个元素的循环群为 $C_n=\Z/n\Z$, 令 $k_0$ 为 $C_n$ 的生成元. 证明 $C_n$ 的每个表示 $\pi$ (无论是否为酉表示) 都可分解为 $n$ 个不变子空间 $\mathcal V_t$ ($t=0,\ldots,n-1$) 的和, 使得 $\pi_{k_0}|_{\mathcal V_t}$ 为乘以 $e^{2\pi it/n}$ 的算子.
+\end{statement}
+
+\subsection{二面体群*}\label{sec:1.4.4}
+作为完整描述非 Abel 群的酉对偶的一个具体例子, 这里讨论二面体群.
+
+对 $n\geqslant2$, 二面体群 $D_n$ 定义为 $\R^2$ 中正 $n$ 边形的所有 Euclid 对称变换构成的群. 为方便起见, 将 $\R^2$ 等同于 $\C$, 令 $M=0$ 为中心, $P_1=1$ 为正 $n$ 边形的一个顶点. 其中一个对称变换是旋转角度 $\frac{2\pi}{n}$ 的变换 $k_0$, 定义为 $k_0\colon\C\ni z\mapsto e^{\frac{2\pi i}{n}}z$, 它生成一个同构于 $\Z/n\Z$ 的 Abel 子群 $C_n<D_n$. 不过也有反射变换, 例如 $r_0\colon\C\ni z\mapsto\overline z$ 属于 $D_n$.
+
+更形式化地, 令 $C_n$ 为由 $k_0\in C_n$ 生成的 $n$ 阶循环群, 定义二面体群 $D_n$ 为半直积 $\Z/2\Z\ltimes C_n$, 它由 $C_n$ 及对合 $r_0\in\Z/2\Z$ 生成, 且对 $h\in C_n$ 有 $r_0hr_0=h^{-1}$.
+
+我们将通过 $D_n$ 的不可约酉表示在 Abel 正规子群 $C_n$ 上的限制研究它们, 由此得到两类表示.
+
+\noindent\textbf{(旧)} 若不可约表示 $\pi$ 在 $C_n$ 上的限制 $\pi|_{C_n}$ 是平凡的, 则称 $\pi$ 是 $D_n$ 关于 $C_n\lhd D_n$ 的\emph{旧表示}. 由此可知, 这些表示也可视为 $D_n/C_n\cong\Z/2\Z$ 的酉表示. 因而有两个旧酉表示: 平凡表示 $\One$ 与由特征标 $\operatorname{sign}$ 定义的表示, 其中
+\[
+\operatorname{sign}(g)=
+\begin{cases}
+1 & \text{若 }g\in C_n,\\
+-1 & \text{若 }g\in r_0C_n.
+\end{cases}
+\]
+
+\noindent\textbf{(新)} 若不可约表示 $\pi$ 在 $C_n$ 上的限制 $\pi|_{C_n}$ 非平凡, 则称 $\pi$ 是 $D_n$ 关于 $C_n\lhd D_n$ 的\emph{新表示}. 如下将会看到, $\Hh_\pi$ 是 $\pi_{k_0}$ 的特征子空间的直和. 由于假定 $\pi$ 对 $D_n$ 不可约, 这些特征子空间不可能也在 $r_0$ 下不变, 除非只有一个这样的子空间.
+
+\srcpage{30}
+\subsubsection*{新表示的构造}
+令 $\chi$ 为 $C_n$ 的满足 $\chi(C_n)\not\subseteq\R$ 的特征标, 因而 $\chi\ne\overline\chi$. 由此 (自动成为酉特征标的) 特征标, 借助诱导表示构造的一个非常特殊的情形, 定义一个新的二维表示, 在此情形下记为 $\pi=\operatorname{Ind}_{C_n}^{D_n}(\chi)$. 令 $\Hh_\pi=\C^2$, 使 $C_n$ 通过特征标 $\chi$ 作用在第一个坐标, 通过 $\overline\chi$ 作用在第二个坐标, 因而
+\[
+\pi_g(\alpha_1,\alpha_2)=(\chi(g)\alpha_1,\overline{\chi(g)}\alpha_2)
+\]
+对所有 $g\in C_n$ 与 $(\alpha_1,\alpha_2)\in\C^2$ 成立. 对元素 $r_0$, 定义
+\[
+\pi_{r_0}(\alpha_1,\alpha_2)=(\alpha_2,\alpha_1)
+\]
+对所有 $(\alpha_1,\alpha_2)\in\C^2$ 成立. 注意到 $\pi|_{C_n}$ 与 $\pi|_{\langle r_0\rangle}$ 分别是 $C_n$ 与 $\langle r_0\rangle\cong\Z/2\Z$ 的酉表示. 为证明它们延拓为 $D_n$ 的表示, 验证
+\begin{align*}
+\pi_{r_0}\pi_h\pi_{r_0^{-1}}(\alpha_1,\alpha_2)
+&=\pi_{r_0}\pi_h(\alpha_2,\alpha_1)\\
+&=\pi_{r_0}(\chi(h)\alpha_2,\overline{\chi(h)}\alpha_1)\\
+&=(\overline{\chi(h)}\alpha_1,\chi(h)\alpha_2)
+=\pi_{h^{-1}}(\alpha_1,\alpha_2)
+\end{align*}
+对 $h\in C_n$ 与 $(\alpha_1,\alpha_2)\in\C^2$ 成立, 并注意这与 $C_n$ 中 $h$ 的计算 $r_0hr_0^{-1}=h^{-1}$ 相吻合. 现对 $h\in C_n$ 与 $j\in\{0,1\}$ 定义 $\pi(hr_0^j)=\pi(h)\pi(r_0^j)$, 这意味着
+\begin{align*}
+\pi(h_1r_0^{j_1})\pi(h_2r_0^{j_2})
+&=\pi(h_1)\pi(r_0)^{j_1}\pi(h_2)\pi(r_0^{j_2})\\
+&=\pi(h_1)
+\underbrace{\pi(r_0)^{j_1}\pi(h_2)\pi(r_0)^{-j_1}}_{=\pi(r_0^{j_1}h_2r_0^{-j_1})}
+\pi(r_0)^{j_1+j_2}\\
+&=\pi(h_1r_0^{j_1}h_2r_0^{-j_1})\pi(r_0^{j_1+j_2})\\
+&=\pi(h_1r_0^{j_1}h_2r_0^{j_2}),
+\end{align*}
+对所有 $h_1,h_2\in C_n$ 与 $j_1,j_2\in\{0,1\}$ 成立, 如所需.
+
+为证明这是不可约表示, 假定 $\mathcal V\subseteq\Hh_\pi$ 非平凡且 $\pi$-不变. 则它在 $\pi_{k_0}$ 下也不变, 而 $\pi_{k_0}$ 为对角矩阵, 其两个特征值 $\chi(k_0)$ 与 $\overline{\chi(k_0)}$ 互不相同. 由于 $\mathcal V$ 非平凡且在 $\pi_{k_0}$ 下不变, 可知 $\mathcal V$ 必包含特征子空间 $\C\times\{0\}$ 或 $\{0\}\times\C$. 因为 $\pi_{r_0}$ 交换这两个子空间, 而 $\mathcal V$ 在 $\pi_{r_0}$ 下不变, 所以必有 $\mathcal V=\C^2$, 从而 $\pi$ 不可约. 还应注意, 由 $\chi$ 定义的新酉表示同构于由 $\overline\chi$ 定义的酉表示.
+
+现设 $\chi$ 是 $C_n$ 的满足 $\chi(k_0)=-1$ 的特征标, 这仅当 $n$ 为偶数时才可能成立 (因为 $\chi(k_0)$ 的乘法阶必须是 $n$ 的因子). 此时上述构造不能得到不可约表示 (因为对角子空间 $\{(\alpha,\alpha)\mid\alpha\in\C\}$ 及其正交补均为 $\pi$-不变的).
+\srcpage{31}
+此情形下, 子群 $C_n^2=\langle k_0^2\rangle$ 是 $D_n$ 的正规子群, 且
+\[
+D_n/C_n^2\cong\Z/2\Z\times\Z/2\Z,
+\]
+于是可以用两种方式将 $\chi$ 延拓为 $D_n$ 的酉特征标. 它们定义了另外两个不可约酉表示 (分别对应于对角子空间及其正交补).
+
+\begin{center}
+\phantomsection\label{fig:1.3}
+\input{figures/ch01-fig1.3.tex}
+\par\smallskip
+\begin{minipage}{0.94\linewidth}\small
+\textbf{图 1.3:} 当 $n=3$ 和 $n=4$ 时, $C_n$ 的特征标分别自然地在 $\C$ 中形成正三角形和正方形. 每个实特征标产生两个不可约酉表示, 如各点周围的圆圈所示. 非实特征标成对出现, 每一对共同产生一个二维酉表示, 如虚箭头所示.
+\end{minipage}
+\end{center}
+
+\subsubsection*{完备性}
+现在证明上述构造给出了 $D_n$ 的不可约酉表示的完整列表. 设 $\pi$ 为 $D_n$ 的不可约酉表示. 若 $\pi|_{C_n}$ 平凡, 则 $\pi$ 是由 $D_n/C_n\cong\Z/2\Z$ 的表示定义的旧表示, 而由\bookref{1.32}{推论 1.32}, 后者由酉特征标 (或者 $\One$, 或者 $\operatorname{sign}$) 定义.
+
+所以设 $\pi|_{C_n}$ 非平凡. 则 (由\bookref{1.43}{习题 1.43}) $\Hh_\pi$ 必具有对应于 $C_n$ 的某个非平凡特征标 $\chi$ 的非平凡特征子空间 $\mathcal V_\chi$. 对 $v\in\mathcal V_\chi$, 有 $\pi_hv=\chi(h)v$, 因而
+\[
+\pi_h\pi_{r_0}v=\pi_{r_0}\pi_{r_0}\pi_h\pi_{r_0}v
+=\pi_{r_0}\pi_{h^{-1}}v=\overline{\chi(h)}\pi_{r_0}v
+\]
+对所有 $h\in C_n$ 成立. 这说明 $\pi_{r_0}(\mathcal V_\chi)\subseteq\mathcal V_{\overline\chi}$. 对 $\overline\chi$ 作同样论证可知, $\pi_{r_0}\mathcal V_\chi=\mathcal V_{\overline\chi}$ 是对应特征值 $\overline\chi$ 的特征子空间.
+
+若此时 $\chi=\overline\chi$, 则 $n$ 是偶数, $\mathcal V_\chi$ 在 $\langle C_n,r_0\rangle=D_n$ 下不变, 所以 $\mathcal V_\chi=\Hh_\pi$. 因而 $\pi$ 通过商群 $D_n/C_n^2\cong\Z/2\Z\times\Z/2\Z$ 分解, 即为该商群上某表示的拉回, 从而由\bookref{1.32}{推论 1.32}, 它由该群上的特征标定义.
+
+最后, 设 $\chi\ne\overline\chi$. 可以选取某个单位向量 $v\in\mathcal V_\chi$, 并看到 $\mathcal V=\C v+\C\pi_{r_0}v$ 在 $\pi(C_n)$ 和 $\pi_{r_0}$ 下不变, 因而
+\srcpage{32}
+它必为整个 $\Hh_\pi$. 这说明 $\pi$ 同构于上面构造的新的二维酉表示.
+
+\subsection{推广*}\label{sec:1.4.5}
+在第 5 章中, 我们将以第 2 章的结果为基础, 将\sref{1.4.4}{第 1.4.4 节}所用的方法推广到无限的情形. 目前再给出几个可类似处理的有限群.
+
+\begin{statement}{习题}{1.44}
+\textbf{($\mathbb F_p$ 上的仿射群).} 令 $p\in\N$ 为素数, 定义仿射群在特征 $p$ 下的类似物
+\[
+G=\mathbb F_p^\times\ltimes\mathbb F_p=
+\left\{\begin{pmatrix}a&b\\0&1\end{pmatrix}\ \middle|\ a\in\mathbb F_p^\times,\ b\in\mathbb F_p\right\}.
+\]
+证明 $\widehat G$ 由 $\mathbb F_p^\times\cong\Z/(p-1)\Z$ 上的特征标所定义的 $(p-1)$ 个旧表示及 $\C^{p-1}$ 上的一个新不可约表示组成.
+\end{statement}
+\begin{statement}{习题}{1.45}
+\textbf{(对称群 $S_3$).} (a) 利用上述结果明确描述对称群 $S_3\cong D_3$ 的酉对偶. 注意交错子群 $A_3\lhd S_3$ 对应于上面考虑的正规子群 $C_3\lhd D_3$.
+
+(b) 令 $V$ 为带有 $S_3$ 的线性表示 $\rho$ 的复向量空间. 定义由不变向量构成的\emph{对称子空间} $V_s=V^{S_3}$, \emph{反对称子空间}
+\[
+V_{ss}=\{v\in V\mid \rho(\tau)v=\operatorname{sign}(\tau)v\text{ 对所有 }\tau\in S_3\},
+\]
+及\emph{循环对称子空间}
+\[
+V_{cs}=\{v\in V\mid v+\rho(\sigma)v+\rho(\sigma^2)v=0\},
+\]
+其中 $\sigma=(231)$ 是循环置换, 也是 $A_3$ 的生成元. 证明这些子空间为 $\rho$-不变的, 且
+\[
+V=V_s\oplus V_{ss}\oplus V_{cs}.
+\]
+找出从 $V$ 到 $V_s$、$V_{ss}$ 和 $V_{cs}$ 的交织投影映射. 此外, 证明对任意非零 $v\in V_s\cup V_{ss}$, $\rho$ 在 $\langle\rho(S_3)v\rangle$ 上的限制同构于 (a) 中描述的 $S_3$ 的某个旧不可约酉表示. 对 $v\in V_{cs}$ 又会怎样?
+
+(c) 将 (b) 应用于配备由 $\R^3$ 中坐标置换所诱导的表示的向量空间 $V=\{f\colon\R^3\to\C\}$. 证明在此情形, (b) 中的各个子空间均为非平凡的.
+\end{statement}
+
+对群 $S_4$, 上述过程在很大程度上可以重复进行. 然而, 当 $n\geqslant5$ 时, 正规子群 $A_n\lhd S_n$ 为单群, 因而这里讨论的过程不再适用. 我们不详细讨论 $S_n$ 的表示, 详情可参见 Fulton 与 Harris \citeorig{32, Ch. 4} 或 Kowalski \citeorig{57}. 如前所述, 有限群表示理论的许多一般结果将作为第 3 章关于紧群的讨论的特例而得出.
+
+\srcpage{33}
+\section{卷积算子}\label{sec:1.5}
+本节引入与群 $G$ 有关的两个 Banach 代数, 借助它们可以构造与酉表示相伴的其他线性结构.
+
+\subsection{Banach 代数 \texorpdfstring{$L^1(G)$}{L¹(G)}}\label{sec:1.5.1}
+Banach 代数 $L^1(G)$ 中 $f_1,f_2\in L^1(G)$ 的乘法由卷积定义:
+\begin{align}
+f_1*f_2(g)&=\int f_1(h)f_2(h^{-1}g)\,\dd m(h)\notag\\
+&=\int f_1(gk)f_2(k^{-1})\,\dd m(k)\tag{1.15}\label{eq:1.15}\\
+&=\int f_1(g\ell^{-1})f_2(\ell)\Delta(\ell)^{-1}\,\dd m(\ell)\tag{1.16}\label{eq:1.16}
+\end{align}
+对 $m$-几乎所有 $g\in G$ 成立,\ednote{原书此处称“任意 $g$”, 但任取两个 $L^1$ 函数时卷积积分只保证在几乎处处绝对收敛, 见下文.} 其中利用了保测度代换 $h=gk$, 而在 \eqref{eq:1.16} 中利用了\bookref{1.16}{引理 1.16} 中可能不保持测度的代换 $\ell=\iota(k)=k^{-1}$. 定义 Banach 代数的不等式可由 Fubini 定理得出, 因为
+\begin{align*}
+\|f_1*f_2\|_1
+&=\int|f_1*f_2(g)|\,\dd m(g)\\
+&\leqslant\iint|f_1(h)||f_2(h^{-1}g)|\,\dd m(h)\,\dd m(g)\\
+&=\int|f_1(h)|\int|f_2(g)|\,\dd m(g)\,\dd m(h)\\
+&=\|f_1\|_1\|f_2\|_1
+\end{align*}
+(这还证明了定义 $f_1*f_2(g)$ 的积分对 $m$-几乎处处的 $g\in G$ 存在). 由于假定 $G$ 为局部紧、$\sigma$-紧的度量群, Banach 代数 $L^1(G)$ 是可分的 (见 \citeorig{25, Prop. 3.91}).
+
+有时我们会考虑\emph{卷积幂}, 即函数 $f\in L^1(G)$ 关于卷积的幂. 我们将使用记号 $f^{*n}$, 对 $n\in\N$ 递归定义为 $f^{*1}=f$ 与 $f^{*(n+1)}=f*f^{*n}$.
+
+在不存在卷积单位元时, 下面的命题给出了通常足够使用的替代物.
+\begin{statement}{命题}{1.46}
+\textbf{(近似卷积单位元).} 令 $(B_n)$ 为 $e\in G$ 的递减的紧邻域序列, 构成 $e$ 的邻域基; 令 $(\psi_n)$ 为 $L^1(G)$ 中的序列, 使得对所有 $n\geqslant1$, 有 $\operatorname{supp}\psi_n\subseteq B_n$, $\psi_n\geqslant0$, 且 $\int\psi_n\,\dd m=1$. 则有
+\[
+\lim_{n\to\infty}\psi_n*f=\lim_{n\to\infty}f*\psi_n=f
+\]
+\srcpage{34}
+对所有 $f\in L^1(G)$ 成立, 其中收敛在 $L^1(G)$ 中进行.
+\end{statement}
+\begin{proof}
+由 $C_c(G)\subseteq L^1(G)$ 的稠密性 (见 \citeorig{25, Prop. 2.51}) 及 Banach 代数不等式, 只需考虑 $f\in C_c(G)$. 此时由 $f$ 的连续性, 有
+\[
+|\psi_n*f(g)-f(g)|\leqslant\int_{B_n}\psi_n(h)|f(h^{-1}g)-f(g)|\,\dd m(h)\longrightarrow0
+\]
+当 $n\to\infty$ 时对每个 $g\in G$ 成立. 显然,
+\[
+|\psi_n*f(g)|\leqslant\|f\|_\infty
+\]
+对所有 $n\geqslant1$ 成立, 且对 $g\notin B_1\operatorname{supp}f$ 有 $\psi_n*f(g)=0$, 故由控制收敛定理, 当 $n\to\infty$ 时 $\psi_n*f\to f$ 在 $L^1(G)$ 中成立.
+
+对于右卷积, 利用卷积定义中的第三个公式 \eqref{eq:1.16}, 将其写作
+\[
+f*\psi_n(g)=\int f(g\ell^{-1})\Delta(\ell)^{-1}\psi_n(\ell)\,\dd m(\ell),
+\]
+然后利用 $f\in C_c(G)$ 和 $\Delta$ 的连续性作如前的论证. 事实上, 再次得到
+\[
+\begin{aligned}
+|f*\psi_n(g)-f(g)|&\leqslant\int_{B_n}|f(g\ell^{-1})\Delta(\ell)^{-1}-f(g)|\psi_n(\ell)\,\dd m(\ell)\\
+&\longrightarrow0
+\end{aligned}
+\]
+当 $n\to\infty$ 时对每个 $g\in G$ 成立, 且对所有 $n\geqslant1$,
+\[
+\begin{aligned}
+\|f*\psi_n\|_\infty&\leqslant\|f\|_\infty\|\Delta^{-1}|_{B_1}\|_\infty,\\
+\operatorname{supp}(f*\psi_n)&\subseteq(\operatorname{supp}f)B_1.
+\end{aligned}
+\]
+再结合控制收敛定理即得命题.\ednote{原书此处称“引理”, 所证为命题 1.46.}
+\end{proof}
+
+Banach 代数 $L^1(G)$ 也是 Banach $*$-代数, 其中对合或星号算子 $f\mapsto f^*$ 定义为
+\[
+f^*(g)=\overline{f(g^{-1})}\Delta(g)^{-1}.
+\]
+事实上, 显然 $f^*$ 是 $f$ 的共轭线性函数, 由\bookref{1.16}{引理 1.16} 有
+\[
+\|f^*\|_1=\int|f(g^{-1})|\Delta(g)^{-1}\,\dd m(g)=\|f\|_1,
+\]
+且
+\[
+(f^*)^*(g)=\overline{f^*(g^{-1})}\Delta(g)^{-1}
+=f(g)\Delta(g^{-1})^{-1}\Delta(g)^{-1}=f(g)
+\]
+对所有 $g\in G$ 成立. 最后, 对 $f_1,f_2\in L^1(G)$, 有
+\srcpage{35}
+\begin{align*}
+f_1^**f_2^*(g)
+&=\int f_1^*(h)f_2^*(h^{-1}g)\,\dd m(h)\\
+&=\int \overline{f_1(h^{-1})}\Delta(h)^{-1}
+ \overline{f_2(g^{-1}h)}\Delta(h^{-1}g)^{-1}\,\dd m(h)\\
+&=\overline{\int f_2(g^{-1}h)f_1(h^{-1})\,\dd m(h)}\,\Delta(g)^{-1}\\
+&=\overline{f_2*f_1(g^{-1})}\Delta(g)^{-1}=(f_2*f_1)^*(g)
+\end{align*}
+这是由定义和卷积定义中的第二个公式 \eqref{eq:1.15} 得到的.
+
+最后指出若 $G$ 是 Abel 群, 则 $L^1(G)$ 也是交换的, 以此结束对 $L^1(G)$ 的讨论. 事实上, 对 $f_1,f_2\in L^1(G)$ 与 $g\in G$, 有
+\[
+\begin{aligned}
+f_1*f_2(g)&=\int f_1(h)f_2(g-h)\,\dd m(h)\\
+&=\int f_2(k)f_1(g-k)\,\dd m(k)=f_2*f_1(g)
+\end{aligned}
+\]
+这里使用保测度代换 $k=g-h$ (形式上由 $\Delta\equiv1$ 和\bookref{1.16}{引理 1.16} 得到).
+
+\begin{statement}{习题}{1.47}
+证明 $L^1(G)$ 有单位元当且仅当 $G$ 是离散的.
+\end{statement}
+\begin{statement}{习题}{1.48}
+放宽对 $\psi_n$ 的条件, 推广\bookref{1.46}{命题 1.46}: 假定 $\psi_n\geqslant0$, $\int\psi_n\,\dd m=1$, 并用当 $n\to\infty$ 时 $\int_{B_n}\psi_n\,\dd m\to1$ 代替对一切 $n\in\N$ 有 $\operatorname{supp}\psi_n\subseteq B_n$ 的条件.
+\end{statement}
+\begin{statement}{必做习题}{1.49}
+对 $f_1\in L^1(G)$ 及 $f_2\in L^\infty(G)$ (以及对 $f_1\in C_c(G)$ 及 $f_2\in C(G)$), 证明卷积积 $f_1*f_2$ 处处存在, 并定义 $G$ 上的连续函数. 证明
+\[
+\operatorname{supp}(f_1*f_2)\subseteq\overline{(\operatorname{supp}f_1)(\operatorname{supp}f_2)}
+\]
+并推出 $C_c(G)*C_c(G)\subseteq C_c(G)$.\ednote{原书上式右端未加闭包. 一般两个闭集的乘积未必闭; 若其中一个为紧集, 则乘积仍闭.}
+\end{statement}
+
+\subsection{Banach 代数 \texorpdfstring{$M(G)$}{M(G)}}\label{sec:1.5.2}
+Banach $*$-代数 $L^1(G)$ 实际上是大得多的 Banach $*$-代数 $M(G)$ 的闭子代数. 后者称为\emph{测度代数}, 现在予以介绍.
+
+为此, 回顾 $G$ 上的复值 (Borel) 测度 $\nu$ 可定义为\footnote[2]{实际上, 这是用测度对函数的积分来描述测度. 为方便起见, 我们将 $\nu$ 和 $\dd\nu$ 均称为测度.} $\dd\nu=f_\nu\,\dd\mu$, 其中 $\mu$ 为 $G$ 上的 $\sigma$-有限测度, $f_\nu\in L_\mu^1(G)$ (见 \citeorig{25, App. B.5}). 定义 $M(G)$ 为 $G$ 上所有复值测度 $\dd\nu=f_\nu\,\dd\mu$ 所组成的空间, 配备范数 $\|\nu\|=\int|f_\nu|\,\dd\mu$. 由 Riesz 表示定理 (见 \citeorig{25, Thm. 7.54}), 作为 Banach 空间, $M(G)$ 可以同 $C_0(G)$ 的对偶\footnote[3]{Banach 空间 $V$ 的对偶常记为 $V^*$, 但为避免与 $L^1(G)$ 中的 $*$-算子、伴随以及几个卷积算子相混淆, 我们选择记为 $V'$.} $C_0(G)'$ 等同起来, 使得 $\|\nu\|$ 等于
+\srcpage{36}
+线性泛函 $C_0(G)\ni F\mapsto\int F\,\dd\nu$ 的算子范数. 对 $\nu\in M(G)$ 及如上的 $\dd\nu=f_\nu\,\dd\mu$, 通过 $\dd\overline\nu=\overline{f_\nu}\,\dd\mu$ 定义 $\overline\nu$, 或等价地, 将其定义为泛函 $C_0(G)\ni F\mapsto\int F\overline{f_\nu}\,\dd\mu$.
+
+利用 $G$ 是群这一事实, 现在可以给 $M(G)$ 配备乘法与对合. $\nu_1,\nu_2\in M(G)$ 的卷积积由将 $F\in C_0(G)$ 映为下式的泛函定义:
+\begin{equation}
+\begin{aligned}
+\int F\,\dd(\nu_1*\nu_2)
+&=\iint F(g_1g_2)\,\dd\nu_1(g_1)\,\dd\nu_2(g_2)\\
+&=\iint F(g_1g_2)f_{\nu_1}(g_1)f_{\nu_2}(g_2)\,\dd\mu_1(g_1)\,\dd\mu_2(g_2),
+\end{aligned}
+\tag{1.17}\label{eq:1.17}
+\end{equation}
+其中如前有 $\dd\nu_1=f_{\nu_1}\dd\mu_1$, $\dd\nu_2=f_{\nu_2}\dd\mu_2$, 由 Fubini 定理知积分的次序无关紧要. 注意, 定义立即表明, 若 $G$ 是 Abel 群, 则测度的卷积是交换的. 卷积也满足结合律, 因为对 $F\in C_0(G)$ 与 $\nu_1,\nu_2,\nu_3\in M(G)$, 有
+\begin{align*}
+\int F\,\dd(\nu_1*(\nu_2*\nu_3))
+&=\iint F(g_1h)\,\dd(\nu_2*\nu_3)(h)\,\dd\nu_1(g_1)\\
+&=\iiint F(g_1g_2g_3)\,\dd\nu_1(g_1)\,\dd\nu_2(g_2)\,\dd\nu_3(g_3)\\
+&=\int F\,\dd((\nu_1*\nu_2)*\nu_3).
+\end{align*}
+这里从第一行到第二行利用了 $\nu_2*\nu_3$ 的定义及对任意固定 $g_1\in G$ 有 $F(g_1\cdot)\in C_0(G)$ 这一事实.
+
+对 $\nu_1,\nu_2\in M(G)$ 的 Banach 代数不等式 $\|\nu_1*\nu_2\|\leqslant\|\nu_1\|\|\nu_2\|$ 由下式得出:
+\begin{align*}
+\left|\int F\,\dd(\nu_1*\nu_2)\right|
+&\leqslant\iint |F(g_1g_2)||f_{\nu_1}(g_1)||f_{\nu_2}(g_2)|\,\dd\mu_1(g_1)\,\dd\mu_2(g_2)\\
+&\leqslant\|F\|_\infty\int |f_{\nu_1}(g_1)|\,\dd\mu_1(g_1)
+\int |f_{\nu_2}(g_2)|\,\dd\mu_2(g_2)\\
+&=\|F\|_\infty\|\nu_1\|\|\nu_2\|,
+\end{align*}
+其中如前有 $\dd\nu_1=f_{\nu_1}\dd\mu_1$, $\dd\nu_2=f_{\nu_2}\dd\mu_2$, 且 $F\in C_0(G)$. 注意 $M(G)$ 总是含幺代数, 因为 Dirac 测度 $\delta_e$ 是 $M(G)$ 中的乘法单位元 (回顾给定 $g\in G$ 的 Dirac 测度 $\delta_g$ 定义为: 若 $g\in B$, 则 $\delta_g(B)=1$; 否则 $\delta_g(B)=0$).
+
+对 $F\in C_0(G)$, 由下式定义 $M(G)$ 上的对合 $\nu\mapsto\nu^*$:
+\begin{equation}
+\begin{aligned}
+\int F\,\dd\nu^*
+&=\overline{\int\overline F(g^{-1})\,\dd\nu(g)}
+=\int F(g^{-1})\,\dd\overline\nu(g)\\
+&=\int F(g^{-1})\overline{f_\nu(g)}\,\dd\mu(g).
+\end{aligned}
+\tag{1.18}\label{eq:1.18}
+\end{equation}
+我们还有 $(\nu^*)^*=\nu$, 因为
+\srcpage{37}
+\[
+\begin{aligned}
+\int F\,\dd(\nu^*)^*
+&=\overline{\int\overline F(g^{-1})\,\dd\nu^*(g)}
+=\int F((g^{-1})^{-1})\,\dd\nu(g)=\int F\,\dd\nu
+\end{aligned}
+\]
+对 $F\in C_0(G)$ 成立. 此对合也是共轭线性的, 且满足 $\|\nu^*\|=\|\nu\|$, 因为
+\[
+\left|\int F\,\dd\nu^*\right|
+\leqslant\int|F(g^{-1})||f_\nu(g)|\,\dd\mu(g)
+\leqslant\|F\|_\infty\|\nu\|,
+\]
+还满足 $(\nu_1*\nu_2)^*=\nu_2^**\nu_1^*$, 因为
+\begin{align*}
+\int F\,\dd(\nu_1*\nu_2)^*
+&=\overline{\int\overline F(g^{-1})\,\dd(\nu_1*\nu_2)(g)}\\
+&=\overline{\iint\overline F((g_1g_2)^{-1})\,\dd\nu_1(g_1)\,\dd\nu_2(g_2)}\\
+&=\iint F(g_2^{-1}g_1^{-1})\,\dd\overline{\nu_1}(g_1)\,\dd\overline{\nu_2}(g_2)\\
+&=\int F\,\dd(\nu_2^**\nu_1^*)
+\end{align*}
+对 $F\in C_0(G)$ 成立.\ednote{原书上式第二行的 $\nu_2(g_2)$ 前漏印 $\dd$, 此处补正.}
+
+可以将 $f\in L^1(G)$ 等同于由 $\dd\nu_f=f\,\dd m$ 定义的有限复值测度 $\nu_f$, 从而表明 $L^1(G)$ 是 Banach 空间 $M(G)$ 的闭子空间. 它也是子代数, 亦即 $L^1(G)$ 中函数的卷积与 $M(G)$ 中测度的卷积相容. 事实上, 对任意 $F\in C_0(G)$ 有
+\begin{align*}
+\int F\,\dd\nu_{f_1*f_2}
+&=\int F(g)f_1*f_2(g)\,\dd m\\
+&=\iint F(g)f_1(h)f_2(h^{-1}g)\,\dd m(h)\,\dd m(g)\\
+&=\iint F(hk)f_1(h)f_2(k)\,\dd m(h)\,\dd m(k)\\
+&=\int F\,\dd(\nu_{f_1}*\nu_{f_2})
+\end{align*}
+其中对固定 $h$ 作了代换 $k=h^{-1}g$. 特别地, 由此可知 $L^1(G)$ 中的卷积满足结合律, 而这是我们上面尚未验证的一点.
+
+此外, 我们断言, $M(G)$ 上的对合限制到 $L^1(G)$ 时, 也给出先前定义的 $L^1(G)$ 上的对合. 为证明这一点, 假定对某个 $f\in L^1(G)$ 有 $\dd\nu_f=f\,\dd m$. 则由\bookref{1.16}{引理 1.16}, 对任意 $F\in C_0(G)$,
+\[
+\begin{aligned}
+\int F\,\dd\nu_f^*&=\int F(g^{-1})\overline{f(g)}\,\dd m\\
+&=\int F(g)\overline{f(g^{-1})}\Delta(g)^{-1}\,\dd m=\int F\,\dd\nu_{f^*}.
+\end{aligned}
+\]
+注意, 虽然卷积积的定义 \eqref{eq:1.17} 与对合的定义 \eqref{eq:1.18} 中只使用了 $F\in C_0(G)$, 但这些公式在更一般的情形下成立, 特别是对 $F\in C_b(G)$ 成立. 为证明这一点, (利用 Urysohn 引理和对 $G$ 的基本假设) 选取 $C_c(G)$ 中的序列 $(\chi_n)$, 使 $0\leqslant\chi_n\leqslant1$ 对一切 $n\geqslant1$ 成立, 且对所有 $g\in G$ 有 $\lim_{n\to\infty}\chi_n(g)=1$. 则 \eqref{eq:1.17}
+\srcpage{38}
+及 \eqref{eq:1.18} 对 $F_n=F\chi_n$ 成立, 应用控制收敛定理便得对 $F\in C_b(G)$ 的相同公式.
+
+最后, 注意对 $g\in G$ 的 Dirac 测度 $\delta_g$ 与对应于某个 $f\in L^1(G)$ 的测度 $\nu_f$ 的卷积由下式给出:
+\begin{equation}
+\delta_g*\nu_f=\nu_{\lambda_g f}
+\tag{1.19}\label{eq:1.19}
+\end{equation}
+因为对任意 $F\in C_0(G)$,
+\begin{align*}
+\int F\,\dd(\delta_g*\nu_f)
+&=\iint F(hk)\,\dd\delta_g(h)\,\dd\nu_f(k)
+=\int F(gk)f(k)\,\dd m(k)\\
+&=\int F(h)f(g^{-1}h)\,\dd m(h)=\int F\,\dd\nu_{\lambda_g f}.
+\end{align*}
+
+在许多方面, $M(G)$ 都过于庞大, 反而不利于研究. 例如, 它不是可分的 (除非 $G$ 离散, 此时 $M(G)=L^1(G)$), 且 $M(G)$ 的对偶空间 (视数学趣味而定) 庞杂得惊人. 由于这个以及其他原因, 我们大多将研究限制在 $L^1(G)$ 上, 它的对偶空间就是 $L^\infty(G)$.
+
+\begin{statement}{习题}{1.50}
+证明 $L^1(G)\subseteq M(G)$ 是双边理想.
+\end{statement}
+\begin{statement}{习题}{1.51}
+对所有 $f\in L^1(G)$ 和 $g\in G$, 证明 \eqref{eq:1.19} 的类似式 $\nu_f*\delta_g=\nu_{\rho_{g^{-1}}f}$, 其中对 $g,h\in G$ 及 $f\in L^1(G)$, 定义 $\rho_gf(h)=\Delta(g)f(hg)$.
+\end{statement}
+
+\subsection{卷积与酉表示}\label{sec:1.5.3}
+现在令 $\pi$ 为 $G$ 在 Hilbert 空间 $\Hh_\pi$ 上的酉表示. 如下面将要证明的, $\Hh_\pi$ 自动成为 Banach 代数 $L^1(G)$ 和 $M(G)$ 上的模. 事实上, 对任意 $\nu\in M(G)$ 和 $u\in\Hh_\pi$, 可以借助弱积分定义算子 $\pi_*(\nu)$:
+\[
+\pi_*(\nu)u=\int\pi_gu\,\dd\nu(g),
+\]
+也就是说, 借助 Fréchet--Riesz 表示定理 (例如见 \citeorig{25, Cor. 3.19}) 和公式
+\begin{equation}
+\langle\pi_*(\nu)u,w\rangle=\int\langle\pi_gu,w\rangle\,\dd\nu(g)
+\tag{1.20}\label{eq:1.20}
+\end{equation}
+对所有 $w\in\Hh_\pi$ 来定义 $\pi_*(\nu)u$. 事实上, \eqref{eq:1.20} 的右侧关于二元组 $(u,w)$ 是半双线性的 (即关于 $u$ 线性, 关于 $w$ 共轭线性), 并满足
+\srcpage{39}
+\begin{equation}
+\begin{aligned}
+\left|\int\langle\pi_gu,w\rangle\,\dd\nu\right|
+&=\left|\int\langle\pi_gu,w\rangle f(g)\,\dd\mu(g)\right|\\
+&\leqslant\int|\langle\pi_gu,w\rangle||f(g)|\,\dd\mu(g)
+\leqslant\|u\|\|w\|\|\nu\|,
+\end{aligned}
+\tag{1.21}\label{eq:1.21}
+\end{equation}
+其中 $\dd\nu=f\,\dd\mu$, $f\in L_\mu^1(G)$, $\mu$ 为 $\sigma$-有限测度. 这样便可应用 Fréchet--Riesz 表示定理将向量 $\pi_*(\nu)u$ 定义为满足 \eqref{eq:1.20} 的唯一向量. 由 \eqref{eq:1.21} 和 Cauchy--Schwarz 不等式有 $\|\pi_*(\nu)u\|\leqslant\|\nu\|\|u\|$. 因而如此定义的算子 $\pi_*(\nu)$ 也满足
+\[
+\|\pi_*(\nu)\|\leqslant\|\nu\|,
+\]
+我们将常常直接使用这个不等式, 而不再明确引用. 关于更多细节, 参见\footnote[2]{在 \citeorig{25} 中, 我们将 $\pi_*(\nu)u$ 记为 $\nu*_\pi u$, 以强调算子 $\pi_*(\nu)$ 与卷积的相似性. 这里选用记号 $\pi_*(\nu)$, 因为它更接近标准记号 $\pi(\nu)$, 但仍提示了与卷积的相似性.} \citeorig{25, Sec. 3.5.4}; 关于使用强积分 (或 Riemann 积分) 的定义, 见\bookref{1.57}{习题 1.57}; 对作用相伴表示而言的另一等价定义, 见\bookref{1.58}{习题 1.58}. 我们称 $\pi_*(\nu)$ 为与 $\nu\in M(G)$ 相伴的\emph{卷积算子}.
+
+接下来验证对任意 $\nu_1,\nu_2\in M(G)$, 有 $\pi_*(\nu_1^*)=\pi_*(\nu_1)^*$ 和 $\pi_*(\nu_1*\nu_2)=\pi_*(\nu_1)\pi_*(\nu_2)$. 为此, 令 $u,w\in\Hh_\pi$. 则
+\begin{align*}
+\langle\pi_*(\nu_1^*)u,w\rangle
+&=\int\langle\pi_gu,w\rangle\,\dd\nu_1^*(g)
+=\int\langle\pi_{g^{-1}}u,w\rangle\,\dd\overline{\nu_1}(g)\\
+&=\int\langle u,\pi_gw\rangle\,\dd\overline{\nu_1}(g)
+=\int\overline{\langle\pi_gw,u\rangle}\,\dd\overline{\nu_1}(g)\\
+&=\overline{\langle\pi_*(\nu_1)w,u\rangle}=\langle u,\pi_*(\nu_1)w\rangle
+\end{align*}
+证明了第一个断言. 对第二个断言, 有
+\begin{align*}
+\langle\pi_*(\nu_1*\nu_2)u,w\rangle
+&=\int\langle\pi_gu,w\rangle\,\dd(\nu_1*\nu_2)(g)\\
+&=\iint\langle\pi_{g_1}\pi_{g_2}u,w\rangle\,\dd\nu_1(g_1)\,\dd\nu_2(g_2)\\
+&=\int\underbrace{\int\langle\pi_{g_2}u,\pi_{g_1}^*w\rangle\,\dd\nu_2(g_2)}_{=\langle\pi_*(\nu_2)u,\pi_{g_1}^*w\rangle}\,\dd\nu_1(g_1)\\
+&=\int\langle\pi_{g_1}\pi_*(\nu_2)u,w\rangle\,\dd\nu_1(g_1)\\
+&=\langle\pi_*(\nu_1)\pi_*(\nu_2)u,w\rangle,
+\end{align*}
+正如所需.
+
+如上所述, 我们常将 $f\in L^1(G)$ 等同于相应的有限复值测度 $\dd\nu_f=f\,\dd m$, 由前面的讨论, 这定义了 $\Hh_\pi$ 上的有界算子 $\pi_*(f)=\pi_*(\nu_f)$, 且 $\|\pi_*(f)\|\leqslant\|f\|_1$.
+
+\srcpage{40}
+注意, 关于 $M(G)$ 的 $\Hh_\pi$ 的模结构自动包含酉表示 $\pi$, 因为对任意 Dirac 测度 $\delta_g$, 有\footnote[2]{严格地说, 应当按照 $\pi_*(\nu)$ 的定义, 将算子作用于 $\Hh_\pi$ 中的 $u$ 并与 $\Hh_\pi$ 中的 $w$ 作内积来验证此等式. 但当这些向量只是分散注意力的修饰时, 我们有时就不再写出它们.}
+\[
+\pi_*(\delta_g)=\int\pi_h\,\dd\delta_g(h)=\pi_g.
+\]
+当将模结构限制到 $L^1(G)$ 时 (我们常常这样做), 这一事实不再成立, 但也近乎成立.
+
+\begin{statement}{命题}{1.52}
+\textbf{(近似单位元的算子).} 令 $\pi$ 为群 $G$ 的酉表示, $(\psi_n)$ 为\bookref{1.46}{命题 1.46} 所述的近似单位元, $g\in G$. 则
+\[
+\pi_*(\lambda_g\psi_n)=\pi_g\pi_*(\psi_n)\longrightarrow\pi_g
+\]
+当 $n\to\infty$ 时在强算子拓扑下成立.
+\end{statement}
+\begin{proof}
+若将任意 $f\in L^1(G)$ 等同于其相伴的复值测度 $\dd\nu_f=f\,\dd m$, 则由 \eqref{eq:1.19} 有 $\lambda_g\psi_n=\delta_g*\psi_n$. 因此
+\[
+\pi_*(\lambda_g\psi_n)=\pi_*(\delta_g*\psi_n)=\pi_*(\delta_g)\pi_*(\psi_n)
+=\pi_g\pi_*(\psi_n)
+\]
+这是由前面的讨论得到的. 由于 $\pi_g$ 连续, 只需考虑 $g=e$ 的情形.
+
+令 $u\in\Hh_\pi$. 由表示的连续性, 对每个 $\varepsilon>0$, 存在某个 $n_0$ 使得 $g\in B_{n_0}$ 蕴含 $\|\pi_gu-u\|<\varepsilon$. 因此, 对 $n\geqslant n_0$ 与 $w\in\Hh_\pi$, 有
+\begin{align*}
+|\langle\pi_*(\psi_n)u,w\rangle-\langle u,w\rangle|
+&=\left|\int_{B_n}(\langle\pi_gu,w\rangle-\langle u,w\rangle)\psi_n(g)\,\dd m(g)\right|\\
+&\leqslant\int_{B_n}|\langle\pi_gu-u,w\rangle|\psi_n(g)\,\dd m(g)
+\leqslant\varepsilon\|w\|,
+\end{align*}
+这里使用了对所有 $n\geqslant1$, $\psi_n\geqslant0$, $\int\psi_n\,\dd m=\|\psi_n\|_1=1$ 的事实及 Cauchy--Schwarz 不等式. 由于 $w\in\Hh_\pi$ 任意, 这便给出
+\[
+\|\pi_*(\psi_n)u-u\|\leqslant\varepsilon
+\]
+对 $n\geqslant n_0$ 成立, 如所需.
+\end{proof}
+
+\begin{statement}{推论}{1.53}
+\textbf{(不变性).} 对闭子空间 $\mathcal V\subseteq\Hh_\pi$, 下列条件等价:
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal V$ 在 $\pi$ 下不变;
+\item $\mathcal V$ 在 $\pi_*(L^1(G))$ 下不变;
+\srcpage{41}
+\item $\mathcal V$ 在 $\pi_*(M(G))$ 下不变.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+设 $\mathcal V$ 如 (a) 所述在 $\pi(G)$ 下不变. 则对 $\mu\in M(G)$ 与 $v\in\mathcal V$ 有
+\[
+\langle\pi_*(\mu)v,w\rangle=\int\langle\pi_gv,w\rangle\,\dd\mu(g)=0
+\]
+对任意 $w\in\mathcal V^\perp$ 成立, 因而 $\pi_*(\mu)v\in\mathcal V$, 即 (c) 成立. 显然 (c) 蕴含 (b), 最后由\bookref{1.52}{命题 1.52} 知 (b) 蕴含 (a).
+\end{proof}
+
+\begin{statement}{必做习题}{1.54}
+设 $\pi$ 与 $\rho$ 为 $G$ 的酉表示, $B\colon\Hh_\pi\to\Hh_\rho$ 为有界交织算子. 证明
+\[
+B\circ\pi_*(f)=\rho_*(f)\circ B
+\]
+对所有 $f\in L^1(G)$ 成立, 且 $B\circ\pi_*(\nu)=\rho_*(\nu)\circ B$ 对所有 $\nu\in M(G)$ 成立.
+\end{statement}
+\begin{statement}{习题}{1.55}
+通过允许使用\bookref{1.48}{习题 1.48} 中更一般的近似单位元, 推广\bookref{1.52}{命题 1.52}.
+\end{statement}
+\begin{statement}{习题}{1.56}
+设 $G$ 是幺模群, 令 $f\in L^1(G)$ 满足: 对每个 $g_0\in G$, 有 $f(g_0g)=f(gg_0)$ 对几乎所有 $g\in G$ 成立. 证明对 $G$ 的任意酉表示 $\pi$, $\pi_*(f)\colon\Hh_\pi\to\Hh_\pi$ 是交织算子.
+\end{statement}
+
+以下两个习题或许有助于读者熟悉卷积算子的概念.
+\begin{statement}{习题}{1.57}
+令 $\pi$ 为 $G$ 在 $\Hh_\pi$ 上的酉表示.
+
+(a) 令 $\nu$ 为 $G$ 上紧支撑的复值 Borel 测度, 且 $K=\operatorname{supp}\nu$. 对 $v\in\Hh_\pi$、$K$ 的有限分割 $\mathcal P=\{B_1,\ldots,B_n\}$ 及样本点 $g_j\in B_j$ ($j=1,\ldots,n$), 定义 Riemann 和
+\[
+R_\nu(\mathcal P,(g_1,\ldots,g_n))=\sum_{j=1}^n\nu(B_j)\pi_{g_j}v.
+\]
+利用映射 $K\ni g\mapsto\pi_gv\in\Hh_\pi$ 的一致连续性, 证明当分割的直径
+\[
+\operatorname{diam}(\mathcal P)=\max_{j=1,\ldots,n}\ \sup_{g_1,g_2\in B_j}\mathsf d(g_1,g_2)
+\]
+趋于零时, Riemann 和在 $\Hh_\pi$ 中收敛. 证明上述 Riemann 和的极限 $R$-$\int_K\pi_gv\,\dd\nu$ 满足
+\[
+\left\|R\text{-}\int_K\pi_gv\,\dd\nu\right\|\leqslant\|\nu\|\|v\|.
+\]
+
+(b) 令 $\nu\in M(G)$, 对 $m\in\N$ 定义 $\nu_m=\nu|_{K_m}$, 其中 $K_1\subseteq K_2\subseteq\cdots$ 为 $G$ 的紧子集的递增序列, 且 $G=\bigcup_{m=1}^\infty K_m$. 通过证明极限
+\[
+R\text{-}\int_G\pi_gv\,\dd\nu=\lim_{m\to\infty}R\text{-}\int_{K_m}\pi_gv\,\dd\nu_m
+\]
+存在且不依赖于序列 $(K_m)$ 的选取, 将上面的 Riemann 积分概念推广为反常 Riemann 积分.
+
+(c) 证明对任意 $v\in\Hh_\pi$ 与任意 $\nu\in M(G)$, 有 $R$-$\int_G\pi_gv\,\dd\nu=\pi_*(\nu)(v)$.
+\end{statement}
+
+\srcpage{42}
+\begin{statement}{习题}{1.58}
+设 $G$ 连续地作用于 $X$, 保持 $X$ 上的局部有限测度 $\mu$, 从而如\bookref{1.3}{命题 1.3} 所述给出与作用相伴的表示 $\pi$. 证明对任意 $f\in L_\mu^2(X)$ 与 $\nu\in M(G)$, 积分
+\[
+\int_G f(g^{-1}\cdot x)\,\dd\nu(g)
+\]
+对 $\mu$-几乎处处的 $x\in X$ 存在, 且几乎处处等于 $\pi_*(\nu)f\in L_\mu^2(X)$.
+\end{statement}
+\begin{statement}{习题}{1.59}
+令 $\pi$ 为 $G$ 在 $\Hh_\pi$ 上的酉表示, $\nu$ 为 $G$ 上的复值测度, $\varepsilon>0$, $v,w\in\Hh_\pi$, 且对所有 $g\in\operatorname{supp}\nu$ 有 $\|\pi_gv-w\|<\varepsilon$. 若 $\nu\ne0$,\ednote{原书没有排除零测度; 若 $\nu=0$, 严格不等式应改为非严格不等式.} 证明
+\[
+\|\pi_*(\nu)v-\nu(G)w\|<\varepsilon\|\nu\|.
+\]
+\end{statement}
+\begin{statement}{习题}{1.60}
+令 $f\in L^1(G)$ 满足 $f>0$ 及 $\int_G f\,\dd m=1$, 并令 $\pi$ 为 $G$ 的酉表示.
+
+(a) 证明 $v\in\Hh_\pi$ 为不变向量, 当且仅当 $\pi_*(f)v=v$.
+
+(b) 再假定 $f^*=f$. 证明对任意向量 $v\in\Hh_\pi$, 当 $n\to\infty$ 时 $\pi_*(f)^n v\to P_{\Hh_\pi^G}v$.
+\end{statement}
+
+\section{循环表示与矩阵系数}\label{sec:1.6}
+本节引入研究酉表示的几个基本概念, 它们都与如何将给定的酉表示分解为更简单的组成部分这一问题相关.
+
+\subsection{分解为循环子空间}\label{sec:1.6.1}
+如\sref{1.4.2}{第 1.4.2 节}所述, 研究包含某一特定元素的最小不变子空间是自然的.
+
+\begin{statement}{定义}{1.61}
+\textbf{(循环子空间).} 令 $\pi$ 为 $G$ 的酉表示, $v\in\Hh_\pi$. 包含 $v$ 的最小闭 $\pi$-不变子空间称为\emph{由 $v$ 生成的循环子空间}, 记为 $\langle v\rangle_\pi$. 若存在向量 $v\in\Hh_\pi$ (称为\emph{生成元}) 使 $\langle v\rangle_\pi=\Hh_\pi$, 则称 $\pi$ 为\emph{循环的}.
+\end{statement}
+注意, 由\bookref{1.53}{推论 1.53}, 为定义向量所生成的循环子空间, 可以等价地使用关于酉表示的不变性或关于相伴模结构的不变性. 更形式化地, 对 $G$ 的酉表示 $\pi$ 和向量 $v\in\Hh_\pi$, 有等式
+\[
+\langle v\rangle_\pi=\overline{\langle\pi(G)v\rangle_\C}
+=\overline{\pi_*(L^1(G))v}=\overline{\pi_*(M(G))v},
+\]
+其中 $\langle\cdot\rangle_\C$ 仍表示在 $\C$ 上的线性张成.
+
+\srcpage{43}
+\begin{statement}{引理}{1.62}
+\textbf{(分解为循环子空间).} 令 $\pi$ 为 $G$ 的酉表示. 则存在有限或可数\footnote[2]{回顾基本假设: $\Hh_\pi$ 可分.} 个两两正交的循环子空间 $\langle v_n\rangle_\pi\subseteq\Hh_\pi$, 使得 $\Hh_\pi=\bigoplus_{n\geqslant1}\langle v_n\rangle_\pi$.
+\end{statement}
+\begin{proof}
+设 $w_1,w_2,\ldots\in\Hh$ 为标准正交基. 令 $v_1=w_1$, 定义 $\mathcal V_1$ 为子空间 $\langle v_1\rangle_\pi$. 令 $v_2$ 为 $w_2$ 在 $\mathcal V_1^\perp$ 上的正交投影. 由 $\mathcal V_1$ 的不变性, 对所有 $g\in G$ 有 $\pi_g(v_2)\perp\mathcal V_1$, 从而 $\langle v_2\rangle_\pi\perp\mathcal V_1$. 特别地, 可知 $\mathcal V_2=\mathcal V_1\oplus\langle v_2\rangle_\pi$ 是两个循环子空间的正交直和, 同时包含 $w_1$ 和 $w_2$.
+
+再将 $v_3$ 定义为 $w_3$ 在 $\mathcal V_2^\perp$ 上的正交投影, 如前得到
+\[
+w_3\in\mathcal V_3=\mathcal V_2\oplus\langle v_3\rangle_\pi.
+\]
+归纳地重复这一论证就定义了这些循环子空间. 由于所有基向量均属于这些循环子空间的直和, 直和等于 $\Hh_\pi$, 引理得证.
+\end{proof}
+\begin{statement}{习题}{1.63}
+证明对 $G$ 的任何循环表示 $\pi$, 有 $\dim\Hh_\pi^G\leqslant1$.
+\end{statement}
+
+\subsection{矩阵系数}\label{sec:1.6.2}
+下述定义对于后续理论是基础性的, 在应用中也极为重要.
+\begin{statement}{定义}{1.64}
+\textbf{(矩阵系数).} 令 $\pi$ 为 $G$ 的酉表示, $v,w\in\Hh_\pi$. 对 $g\in G$ 由下式定义的函数 $\varphi_v^\pi\in C_b(G)=C(G)\cap L^\infty(G)$,
+\[
+\varphi_v^\pi(g)=\langle\pi_gv,v\rangle,
+\]
+称为 $v$ 的\emph{对角} (或\emph{主}) \emph{矩阵系数}. 更一般地, 由
+\[
+\varphi_{v,w}^\pi(g)=\langle\pi_gv,w\rangle
+\]
+定义的函数 $\varphi_{v,w}^\pi\in C_b(G)$ 称为 $v,w$ 的\emph{(非对角) 矩阵系数}.\footnote[3]{若 $v,w$ 属于一个标准正交基, 则该函数确实给出了描述算子 $\pi_g$ 的 (可能无限的) 矩阵的一个元素.}
+若上下文中酉表示是明确的, 则 $v,w\in\Hh_\pi$ 的矩阵系数也简记为 $\varphi_v=\varphi_v^\pi$ 和 $\varphi_{v,w}=\varphi_{v,w}^\pi$.
+\end{statement}
+注意, 对向量 $v\in\Hh_\pi$ 的对角矩阵系数, 有 $\|\varphi_v\|_\infty=\varphi_v(e)=\|v\|^2$; 更一般地, 对 $v,w\in\Hh_\pi$ 有 $\|\varphi_{v,w}\|_\infty\leqslant\|v\|\|w\|$. 下述观察, 结合\bookref{1.62}{引理 1.62}, 说明研究矩阵系数在某种意义下等价于研究酉表示.
+
+\srcpage{44}
+\begin{statement}{命题}{1.65}
+\textbf{(相等的矩阵系数).} 令 $\pi$ 与 $\rho$ 为 $G$ 的两个酉表示. 假定由向量 $v\in\Hh_\pi$ 与 $w\in\Hh_\rho$ 定义的主矩阵系数相同, 即对所有 $g\in G$ 有 $\langle\pi_gv,v\rangle=\langle\rho_gw,w\rangle$. 则 $\pi$ 与 $\rho$ 在相应循环子空间 $\langle v\rangle_\pi$ 和 $\langle w\rangle_\rho$ 上的限制酉同构, 其中该酉同构将 $v$ 映为 $w$.
+\end{statement}
+\begin{proof}
+固定 $g_1,\ldots,g_n\in G$ 与 $\alpha_1,\ldots,\alpha_n\in\C$. 则元素 $\sum_k\alpha_k\pi_{g_k}(v)$ 的范数可用矩阵系数表示, 因为
+\begin{equation}
+\begin{aligned}
+\left\|\sum_k\alpha_k\pi_{g_k}(v)\right\|^2
+&=\left\langle\sum_k\alpha_k\pi_{g_k}(v),\sum_\ell\alpha_\ell\pi_{g_\ell}(v)\right\rangle\\
+&=\sum_{k,\ell}\alpha_k\overline{\alpha_\ell}\langle\pi_{g_\ell^{-1}g_k}v,v\rangle\\
+&=\sum_{k,\ell}\alpha_k\overline{\alpha_\ell}\varphi_v^\pi(g_\ell^{-1}g_k).
+\end{aligned}
+\tag{1.22}\label{eq:1.22}
+\end{equation}
+特别地, 矩阵系数的相等 $\varphi_v^\pi=\varphi_w^\rho$ 意味着
+\begin{equation}
+\left\|\sum_k\alpha_k\pi_{g_k}(v)\right\|
+=\left\|\sum_k\alpha_k\rho_{g_k}(w)\right\|,
+\tag{1.23}\label{eq:1.23}
+\end{equation}
+因此 $\sum_k\alpha_k\pi_{g_k}(v)=0$ 当且仅当 $\sum_k\alpha_k\rho_{g_k}(w)=0$. 故由
+\begin{equation}
+U\colon\sum_k\alpha_k\pi_{g_k}(v)\longmapsto\sum_k\alpha_k\rho_{g_k}(w)
+\tag{1.24}\label{eq:1.24}
+\end{equation}
+定义的映射 $U$ 是良定义的、单射的, 且由 \eqref{eq:1.23} 为等距映射. 从而 $U$ 延拓为 $\langle v\rangle_\pi$ 与 $\langle w\rangle_\rho$ 之间的等距映射. 由定义显然可知, 对一切 $g\in G$, 当 $u$ 为 \eqref{eq:1.24} 中形式的有限和时有 $U(\pi_g(u))=\rho_g(U(u))$. 由 $\pi_g$ 与 $\rho_g$ 的连续性, 可知 $U$ 是交织的, 命题得证.
+\end{proof}
+
+注意矩阵系数已经隐含地出现在\sref{1.5.3}{第 1.5.3 节}的卷积算子 $\pi_*(\nu)$ 和 $\pi_*(f)$ 的定义中, 其中 $\nu\in M(G)$ 与 $f\in L^1(G)$, 因为对所有 $u,w\in\Hh_\pi$,
+\begin{align*}
+\int\varphi_{u,w}\,\dd\nu&=\int\langle\pi_gu,w\rangle\,\dd\nu(g)
+=\langle\pi_*(\nu)u,w\rangle\\
+\int\varphi_{u,w}f\,\dd m&=\int\langle\pi_gu,w\rangle f(g)\,\dd m(g)
+=\langle\pi_*(f)u,w\rangle.
+\end{align*}
+我们将常常使用这些公式, 而不明确引用.
+
+最后, 对 $G$ 的任意酉表示 $\pi$, 将 $u,w\in\Hh_\pi$ 映为它们的矩阵系数 $\varphi_{u,w}$ 的映射具有有趣的等变性质, 这在以后将很重要. 事实上, 对 $u,w\in\Hh_\pi$ 及 $g,h\in G$, 有
+\[
+\varphi_{\pi_gu,w}(h)=\langle\pi_h\pi_gu,w\rangle=\varphi_{u,w}(hg)
+\]
+\srcpage{45}
+和
+\[
+\varphi_{u,\pi_gw}(h)=\langle\pi_hu,\pi_gw\rangle
+=\langle\pi_g^{-1}\pi_hu,w\rangle=\varphi_{u,w}(g^{-1}h).
+\]
+
+\begin{statement}{习题}{1.66}
+令
+\[
+\pi_\oplus=\bigoplus_{n=1}^\infty\pi_n
+\]
+如\bookref{1.24}{习题 1.24} 所述, 并令 $v=\sum_{n=1}^\infty v_n$ 与 $w=\sum_{n=1}^\infty w_n$ 为 $\Hh_{\pi_\oplus}$ 的元素, 其中对 $n\geqslant1$ 有 $v_n,w_n\in\Hh_n=\Hh_{\pi_n}$. 证明
+\[
+\varphi_{v,w}^{\pi_\oplus}=\sum_{n=1}^\infty\varphi_{v_n,w_n}^{\pi_n},
+\]
+且级数在 $G$ 上一致收敛.
+\end{statement}
+\begin{statement}{习题}{1.67}
+设 $\pi$ 是 $G$ 的循环酉表示, 生成元为 $w\in\Hh_\pi$. 证明映射 $\Hh_\pi\ni v\mapsto\varphi_{v,w}\in C(G)$ 为线性单射.
+\end{statement}
+\begin{statement}{习题}{1.68}
+令 $\pi$ 与 $\rho$ 为 $G$ 的不可约酉表示. 设 $v,w\in\Hh_\pi$ 与 $a,b\in\Hh_\rho$ 均非零, 满足 $\|v\|=\|a\|$, $\|w\|=\|b\|$, 且 $\varphi_{v,w}^\pi=\varphi_{a,b}^\rho$. 证明 $\pi$ 与 $\rho$ 同构, 且存在 $\pi$ 与 $\rho$ 之间的酉同构 $U\colon\Hh_\pi\to\Hh_\rho$, 满足 $U(v)=a$ 与 $U(w)=b$.
+\end{statement}
+\begin{statement}{习题}{1.69}
+令 $G$ 为紧群, $\pi$ 为 $G$ 的不可约酉表示. 证明 $\pi<\lambda$.
+\end{statement}
+
+\subsection{正定函数与连续 GNS 构造}\label{sec:1.6.3}
+下面的概念刻画了矩阵系数的一个关键性质.
+\begin{statement}{定义}{1.70}
+\textbf{(连续正定函数).} 设 $\phi$ 为 $G$ 上的连续函数. 若对任意有限列 $g_1,\ldots,g_n\in G$ 及标量 $\alpha_1,\ldots,\alpha_n\in\C$ 均有
+\[
+\sum_{k,\ell}\alpha_k\overline{\alpha_\ell}\phi(g_\ell^{-1}g_k)\geqslant0,
+\]
+则称 $\phi$ 为\emph{正定的}.
+\end{statement}
+\begin{statement}{引理}{1.71}
+\textbf{(对角矩阵系数).} 酉表示的对角矩阵系数是正定函数.
+\end{statement}
+\begin{proof}
+由 \eqref{eq:1.22} 立即得到.
+\end{proof}
+
+在便于区分时, 我们用 $\phi$ 记抽象的正定函数, 用 $\varphi_v$ 记具体的矩阵系数.
+
+\bookref{1.71}{引理 1.71} 的逆命题由初步版本的 Gelfand--Naimark--Segal (GNS) 构造给出.\hyperlink{note:3}{\textsuperscript{(3)}}
+
+\srcpage{46}
+\begin{statement}{命题}{1.72}
+\textbf{(Gelfand--Naimark--Segal: 连续版本).} 设 $G$ 上的函数 $\phi$ 连续且正定.\ednote{按\sref{1.1.3}{第 1.1.3 节}的非零表示空间约定, 此处需假定 $\phi\ne0$; 若允许零空间, 则亦涵盖 $\phi=0$. 定理 1.76 同理.} 则存在循环表示 $\pi^\phi$ 和生成元 $v_\phi\in\Hh_\phi=\Hh_{\pi^\phi}$, 使得 $\phi$ 是 $v_\phi$ 关于 $\pi^\phi$ 的对角矩阵系数. 特别地, $\|\phi\|_\infty=\phi(e)=\|v_\phi\|^2$.
+\end{statement}
+
+下面的抽象原理将有助于证明. 设 $\mathcal V$ 是复向量空间, $\langle\cdot,\cdot\rangle\colon\mathcal V\times\mathcal V\to\C$ 是半双线性且半正定的. 则由半双线性 (展开右侧), $\langle\cdot,\cdot\rangle$ 满足\emph{极化恒等式}
+\[
+\langle v,w\rangle=\frac14\sum_{n=0}^3 \mathrm{i}^n\langle v+\mathrm{i}^nw,v+\mathrm{i}^nw\rangle
+\]
+对所有 $v,w\in\mathcal V$ 成立. 再次利用半正定性与半双线性, 还得到共轭对称性
+\begin{equation}
+\begin{aligned}
+\overline{\langle v,w\rangle}
+&=\frac14\sum_{n=0}^3 \underbrace{\mathrm{i}^{-n}\mathrm{i}^{-n}\mathrm{i}^n}_{=\mathrm{i}^{-n}}
+\underbrace{\langle v+\mathrm{i}^nw,v+\mathrm{i}^nw\rangle}_{\in\R}\\
+&=\frac14\sum_{n=0}^3 \mathrm{i}^{-n}\langle \mathrm{i}^{-n}v+w,\mathrm{i}^{-n}v+w\rangle
+=\langle w,v\rangle
+\end{aligned}
+\tag{1.25}\label{eq:1.25}
+\end{equation}
+对所有 $v,w\in\mathcal V$ 成立. 特别地, $\langle\cdot,\cdot\rangle$ 的半双线性和半正定性共同说明, $\langle\cdot,\cdot\rangle$ 是 $\mathcal V$ 上的半内积.
+
+\begin{proof}
+为开始定义 $\Hh_\phi$ 与 $\pi^\phi$ 的这一巧妙构造, 我们先利用群环
+\[
+\C[G]=\left\{r=\sum_{k=1}^n\alpha_kg_k\ \middle|\
+n\in\N,\ g_1,\ldots,g_n\in G,\ \alpha_1,\ldots,\alpha_n\in\C\right\}
+\]
+(也见\sref{1.4.1}{第 1.4.1 节}). 对 $\C[G]$ 中的元素 $\sum_k\alpha_kg_k$ 和 $\sum_\ell\beta_\ell h_\ell$, 定义 $\phi$-积
+\[
+\left\langle\sum_k\alpha_kg_k,\sum_\ell\beta_\ell h_\ell\right\rangle_\phi
+=\sum_{k,\ell}\alpha_k\overline{\beta_\ell}\phi(h_\ell^{-1}g_k).
+\]
+显然 $\langle\cdot,\cdot\rangle_\phi$ 关于第一个变元线性而关于第二个变元共轭线性. 此外, 正定性的定义表明
+\[
+\left\langle\sum_k\alpha_kg_k,\sum_k\alpha_kg_k\right\rangle_\phi\geqslant0
+\]
+对任意 $\sum_k\alpha_kg_k\in\C[G]$ 成立.
+
+由证明前的论证可知 $\langle\cdot,\cdot\rangle_\phi$ 也具有共轭对称性, 因而定义了 $\C[G]$ 上的半内积. 定义相应的半范数 $\|r\|_\phi=\sqrt{\langle r,r\rangle_\phi}$ ($r\in\C[G]$), 其核
+\srcpage{47}
+\[
+W_0=\{r\in\C[G]\mid\|r\|_\phi=0\},
+\]
+并将 $\Hh_\phi$ 定义为 $\C[G]/W_0$ 关于其上诱导范数 $\|\cdot\|_\phi$ 的完备化. 注意, $\Hh_\phi$ 关于由 $\phi$-积诱导的内积 (仍记为 $\langle\cdot,\cdot\rangle_\phi$) 为 Hilbert 空间.
+
+对 $g\in G$, 定义线性映射 $\pi_g\colon\C[G]\to\C[G]$ 为
+\[
+\pi_g\colon\sum_k\alpha_kg_k\longmapsto\sum_k\alpha_kgg_k,
+\]
+由 $\phi$-积的定义, 对 $r=\sum_k\alpha_kg_k\in\C[G]$, 有
+\[
+\begin{aligned}
+\|\pi_g(r)\|_\phi^2
+&=\left\langle\sum_k\alpha_kgg_k,\sum_k\alpha_kgg_k\right\rangle_\phi\\
+&=\sum_{k,\ell}\alpha_k\overline{\alpha_\ell}\phi(g_\ell^{-1}g_k)
+=\|r\|_\phi^2.
+\end{aligned}
+\]
+所以 $\pi_g(W_0)=W_0$, 且 $\pi_g$ 定义了从 $\Hh_\phi$ 到 $\Hh_\phi$ 的等距映射, 仍记为 $\pi_g$. 因为 $\pi_e=I$, 且对 $r=\sum_k\alpha_kg_k\in\C[G]$ 与所有 $g,h\in G$ 有
+\[
+\pi_g(\pi_h(r))=\pi_g\left(\sum_k\alpha_khg_k\right)
+=\sum_k\alpha_kghg_k=\pi_{gh}(r),
+\]
+\ednote{原书此式最后一个变元误印为 $\nu$, 依前文改为 $r$.}
+所以 $g\mapsto\pi_g$ 是从 $G$ 到 $\Hh_\phi$ 上酉算子群的同态.
+
+剩下要证明连续性要求, 即证明对每个 $v\in\Hh_\phi$, 映射
+\[
+G\ni g\longmapsto\pi_gv\in\Hh_\phi
+\]
+连续. 为此, 考虑 $v_\phi=e+W_0$, 假定 $g_n\to g$ ($n\to\infty$). 则
+\begin{align*}
+\|\pi_{g_n}(v_\phi)-\pi_g(v_\phi)\|_\phi^2
+&=\langle g_n-g,g_n-g\rangle_\phi\\
+&=\|g_n\|_\phi^2-2\Re\langle g_n,g\rangle_\phi+\|g\|_\phi^2\\
+&=\phi(e)-2\Re\phi(g^{-1}g_n)+\phi(e)\longrightarrow0
+\end{align*}
+当 $n\to\infty$ 时由 $\phi$ 的连续性成立. 借助线性组合与稠密性可将其推广到表示 $\pi$ 的连续性; 更形式化地, 令 $D=\{v_\phi\}$, 注意到 $\langle\pi_G(D)\rangle_\C=\langle\pi_g(e+W_0)\mid g\in G\rangle_\C=\C[G]+W_0$ 在 $\Hh_\pi$ 中稠密, 再应用\bookref{1.13}{引理 1.13}(1).
+
+由基本假设知 $G$ 可分, 因而 $\pi_G(v_\phi)$ 也可分, 于是以 $v_\phi=e+W_0$ 为生成元的循环表示 $\langle v_\phi\rangle_\pi=\Hh_\phi$ 也是可分的.
+最后, $v_\phi$ 的主矩阵系数为
+\[
+\varphi_{v_\phi}(g)=\langle\pi_g(e+W_0),e+W_0\rangle_\phi
+=\langle g,e\rangle_\phi=\phi(g)
+\]
+对所有 $g\in G$ 成立.
+\end{proof}
+
+\srcpage{48}
+\bookref{1.65}{命题 1.65}、\bookref{1.71}{引理 1.71} 和\bookref{1.72}{命题 1.72} 共同给出了正定函数 $\phi$ 与其\emph{相伴的循环表示} $\pi^\phi$ 之间的一一对应 (循环表示带指定生成元, 并在保持生成元的酉同构意义下取类). 由\bookref{1.62}{引理 1.62} 可知每个酉表示均可分解为循环表示, 因此这表明我们应当更仔细地研究正定函数的集合. 由于后者包含在线性空间 $C_b(G)$ 中, 便得到了一个共同的框架, 用以讨论不同循环酉表示 (它们所在的 Hilbert 空间可能原本互不相关) 之间的关系.
+
+\subsection{不可约性与极端性}\label{sec:1.6.4}
+首先注意, 不可约表示总是循环的, 因为任意非零向量都可以作为生成元. 循环表示的不可约性可以通过相伴矩阵系数得到一个非常令人满意的刻画.
+\begin{statement}{命题}{1.73}
+\textbf{(极端性).} 令
+\[
+\mathcal P(G)=\{\phi\in C_b(G)\mid\phi\text{ 正定}\}
+\]
+和
+\[
+\mathcal P^1(G)=\{\phi\in\mathcal P(G)\mid\phi(e)=1\}.
+\]
+则 $\mathcal P(G)=[0,\infty)\mathcal P^1(G)$ 是凸锥, 而 $\mathcal P^1(G)$ 是 $C_b(G)$ 的凸子集. $\mathcal P^1(G)$ 中的元素 $\phi$ 是 $\mathcal P^1(G)$ 的极端点, 当且仅当其相伴循环表示 $\pi^\phi$ 不可约.
+\end{statement}
+
+回顾, 若凸集 $P$ 中的点 $p$ 满足关系 $\alpha_1p_1+\alpha_2p_2=p$ ($\alpha_1,\alpha_2\in(0,1)$, $\alpha_1+\alpha_2=1$, $p_1,p_2\in P$) 必然使得 $p_1=p_2=p$, 则称 $p$ 为\emph{极端点}.
+
+\begin{proof}[\bookref{1.73}{命题 1.73} 的证明]
+显然, 若 $\alpha_1,\alpha_2\geqslant0$, $\phi_1,\phi_2\in\mathcal P(G)$, 则线性组合 $\alpha_1\phi_1+\alpha_2\phi_2$ 也属于 $\mathcal P(G)$, 故 $\mathcal P(G)$ 为凸锥. 若再有 $\alpha_1+\alpha_2=1$, $\phi_1,\phi_2\in\mathcal P^1(G)$, 则
+\[
+\alpha_1\phi_1+\alpha_2\phi_2\in\mathcal P^1(G),
+\]
+因而 $\mathcal P^1(G)$ 为凸集. 最后, 若 $\phi\in\mathcal P(G)\setminus\{0\}$, 则由正定函数与矩阵系数之间的对应 (\bookref{1.72}{命题 1.72}), $\phi(e)=\|\phi\|_\infty>0$. 因此 $\phi_1=\phi(e)^{-1}\phi\in\mathcal P^1(G)$, 由 $\phi\in\mathcal P(G)\setminus\{0\}$ 的任意性可知 $\mathcal P(G)=[0,\infty)\mathcal P^1(G)$.
+
+剩下要证明命题最后一部分中的等价性.
+
+\noindent\textbf{极端性蕴含不可约性.} 首先设 $\phi\in\mathcal P^1(G)$ 是极端点. 为导出矛盾, 假设 $\Hh_\phi$ 是两个非平凡闭 $\pi^\phi$-不变子空间 $\mathcal V_1,\mathcal V_2\subseteq\Hh_\phi$ 的和 $\mathcal V_1\oplus\mathcal V_2$ (也见\hyperref[fig:1.4]{图 1.4} 的左图). 为简便起见, 记 $\pi=\pi^\phi$, 令 $v_\phi$ 为 $\Hh_\phi$ 的生成元, 并将 $v_\phi$ 分解为其分量, 写成
+\srcpage{49}
+\[
+v_\phi=v_1+v_2
+\]
+其中 $v_1\in\mathcal V_1$ 且 $v_2\in\mathcal V_2$. 由于 $\langle\pi_Gv_\phi\rangle_\C$ 在 $\Hh_\phi$ 中稠密, 可知 $\langle\pi_Gv_j\rangle_\C$ 在 $\mathcal V_j$ 中稠密, 所以对 $j=1,2$, $\mathcal V_j$ 是以 $v_j$ 为生成元的循环表示. 由于假定 $\mathcal V_j$ 非平凡, 可知对 $j=1,2$ 有 $\|v_j\|^2>0$. 因而
+\begin{align*}
+\phi(g)&=\langle\pi_g(v_\phi),v_\phi\rangle
+=\langle\pi_gv_1,v_1\rangle+\langle\pi_gv_2,v_2\rangle\\
+&=\|v_1\|^2\langle\pi_g\widetilde v_1,\widetilde v_1\rangle
++\|v_2\|^2\langle\pi_g\widetilde v_2,\widetilde v_2\rangle
+\end{align*}
+对 $g\in G$ 成立, 其中对 $j=1,2$ 令 $\widetilde v_j=\|v_j\|^{-1}v_j$. 注意
+\[
+\phi_j(g)=\langle\pi_g\widetilde v_j,\widetilde v_j\rangle
+\]
+对 $j=1,2$ 属于 $\mathcal P^1(G)$. 这样就证明了
+\[
+\phi=\|v_1\|^2\phi_1+\|v_2\|^2\phi_2
+\]
+(其中 $\|v_1\|^2+\|v_2\|^2=\|v_\phi\|^2=1$, 且 $\|v_1\|^2,\|v_2\|^2>0$), 这是将 $\phi$ 表为 $\phi_1,\phi_2\in\mathcal P^1(G)$ 的凸组合. 所以假定的极端性蕴含 $\phi=\phi_1=\phi_2$. 然而, 由\bookref{1.65}{命题 1.65}, 这意味着循环表示 $\mathcal V_1$ 酉同构于 $\mathcal V_2$, 其中酉同构 $U\colon\mathcal V_1\to\mathcal V_2$ 将生成元 $\widetilde v_1\in\mathcal V_1$ 映为生成元 $\widetilde v_2\in\mathcal V_2$. 因而子空间
+\[
+\mathcal W=\left\{w+\frac{\|v_2\|}{\|v_1\|}Uw\ \middle|\ w\in\mathcal V_1\right\}
+\subseteq\mathcal V_1\oplus\mathcal V_2=\Hh_\phi
+\]
+(即 $\frac{\|v_2\|}{\|v_1\|}U$ 的图像) 是闭的且 $\pi$-不变的. 然而,
+\[
+v_\phi=v_1+v_2=v_1+\frac{\|v_2\|}{\|v_1\|}Uv_1\in\mathcal W
+\]
+由此可见, $\Hh_\phi$ 的生成元 $v_\phi$ 属于 $\pi$-不变闭子空间 $\mathcal W$. 因为 $\mathcal W$ 是真子空间, 这是一个矛盾. 所以 $\pi^\phi$ 必不可约.
+
+\noindent\textbf{不可约性蕴含极端性.} 现设 $\pi$ 为不可约酉表示, 且 $\phi=\varphi_{v_\pi}\in\mathcal P^1(G)$, 其中 $v_\pi\in\Hh_\pi$. 需要证明 $\phi$ 为 $\mathcal P^1(G)$ 的极端点.
+
+因此假设 $\phi=\alpha_1\phi_1+\alpha_2\phi_2$, 其中 $\alpha_1,\alpha_2\in(0,1)$, $\alpha_1+\alpha_2=1$, 且 $\phi_1,\phi_2\in\mathcal P^1(G)$. 我们希望证明 $\phi_1=\phi_2$. 对 $j=1,2$, 将\bookref{1.72}{命题 1.72} 应用于 $\phi_j$, 得到循环表示 $\pi_j$, 其生成元 $v_j\in\Hh_{\pi_j}$ 具有范数 $\|v_j\|=\phi_j(e)=1$, 而其主矩阵系数为
+\[
+\phi_j(g)=\varphi_{v_j}(g)=\langle\pi_j(g)(v_j),v_j\rangle
+\]
+对 $g\in G$ 成立. 这说明
+\srcpage{50}
+\begin{center}
+\phantomsection\label{fig:1.4}
+\input{figures/ch01-fig1.4.tex}
+\par\smallskip
+\begin{minipage}{0.94\linewidth}\small
+\textbf{图 1.4:} 在证明的两个方向中, 我们均如图所示将给定表示与直和表示联系起来. 然而, 这两个部分的论证逻辑迥然不同.
+\end{minipage}
+\end{center}
+\[
+\alpha_1^{\frac12}v_1\oplus\alpha_2^{\frac12}v_2\in\Hh_{\pi_1}\oplus\Hh_{\pi_2}
+\]
+具有主矩阵系数
+\begin{align*}
+&\left\langle(\pi_1\oplus\pi_2)(g)(\alpha_1^{\frac12}v_1\oplus\alpha_2^{\frac12}v_2),
+ \alpha_1^{\frac12}v_1\oplus\alpha_2^{\frac12}v_2\right\rangle\\
+&\qquad=\alpha_1\langle\pi_1(g)v_1,v_1\rangle
++\alpha_2\langle\pi_2(g)v_2,v_2\rangle\\
+&\qquad=(\alpha_1\phi_1+\alpha_2\phi_2)(g)=\phi(g)
+\end{align*}
+对 $g\in G$ 成立. 利用\bookref{1.65}{命题 1.65}, 可知 $\Hh_\pi$、其表示 $\pi$ 及其生成元 $v_\pi$ 可分别等同于闭子空间
+\[
+\Hh_\pi=\left\langle\alpha_1^{\frac12}v_1\oplus\alpha_2^{\frac12}v_2\right\rangle_{\pi_1\oplus\pi_2}
+\subseteq\Hh_{\pi_1}\oplus\Hh_{\pi_2},
+\]
+表示 $\pi_1\oplus\pi_2$ 在该子空间上的限制, 以及生成元 $v_\pi=\alpha_1^{\frac12}v_1\oplus\alpha_2^{\frac12}v_2$.
+
+为得出所需结论, 考虑交织投影算子 $P_j\colon\Hh_{\pi_1}\oplus\Hh_{\pi_2}\to\Hh_{\pi_j}$ 及其在子空间 $\Hh_\pi=\langle v_\pi\rangle_{\pi_1\oplus\pi_2}$ 上的限制 $Q_j=P_j|_{\Hh_\pi}$ (也见\hyperref[fig:1.4]{图 1.4} 的右图). 注意, 对 $j=1,2$, $Q_j(v_\pi)=\alpha_j^{\frac12}v_j\ne0$.\ednote{原书此处左侧误写作 $Q_i$.}
+由 Schur 引理 (\bookref{1.29}{定理 1.29}), 可知 $\alpha_j^{-\frac12}Q_j\colon\Hh_\pi\to\Hh_{\pi_j}$ 是从 $\Hh_\pi$ 到 $\Hh_{\pi_j}$ 的交织等距映射, 将 $v_\pi=\alpha_1^{\frac12}v_1\oplus\alpha_2^{\frac12}v_2$ 映为生成元 $v_j\in\Hh_{\pi_j}$. 这说明对 $j=1,2$, $\Hh_\pi$ 中 $v_\pi$ 的矩阵系数 $\phi$ 与 $v_j\in\Hh_{\pi_j}$ 的矩阵系数 $\phi_j$ 一致. 总之, 我们已经证明, 若 $\phi=\alpha_1\phi_1+\alpha_2\phi_2$ 且 $\phi_1,\phi_2\in\mathcal P^1(G)$, $\alpha_1,\alpha_2\in(0,1)$, $\alpha_1+\alpha_2=1$, 则 $\phi=\phi_1=\phi_2$, 因而 $\phi=\varphi_{v_\pi}$ 是 $\mathcal P^1(G)$ 的极端点.
+\end{proof}
+
+\srcpage{51}
+\section{GNS 构造及其推论}\label{sec:1.7}
+Krein--Milman 定理与 Choquet 定理 (见 \citeorig{25, Th. 8.80 \& 8.90}) 均说明了如何由凸集的极端点来确定 (甚至表示) 凸集的元素. 然而, 这两个定理均要求所考虑的凸集关于某种局部凸拓扑为紧的. 由于紧性常由关于对偶 Banach 空间闭单位球的 Banach--Alaoglu 定理 (见 \citeorig{25, Th. 8.10}) 得到, 我们希望将 $\mathcal P^1(G)$ 视为某个对偶空间的子集. 为实现这一目标, 必须 (看似) 放宽正定函数的定义.
+
+如下面将要看到的, 本节的结果构成后续许多章节的泛函分析基础.
+
+\subsection{可测正定函数}\label{sec:1.7.1}
+回顾 $L^\infty(G)=L^1(G)'$, 其中 $L^\infty(G)$ 配备\emph{本性上确界范数}
+\[
+\|f\|_\infty=\inf\{\lambda>0\mid m(\{g\in G\mid |f(g)|>\lambda\})=0\}.
+\]
+
+\begin{statement}{定义}{1.74}
+\textbf{(可测正定函数).} 若函数 $\phi\in L^\infty(G)$ 对任意 $f\in L^1(G)$ 满足
+\[
+\iint f(g_1)\overline{f(g_2)}\phi(g_2^{-1}g_1)\,\dd m(g_1)\,\dd m(g_2)\geqslant0,
+\]
+则称其为\emph{可测正定的}.
+\end{statement}
+\begin{statement}{必做习题}{1.75}
+证明每个连续正定函数也都是可测正定函数.
+\end{statement}
+
+上述习题的逆命题更令人惊讶, 它由完整版的 GNS 构造给出.
+
+\begin{statement}{定理}{1.76}
+\textbf{(可测 Gelfand--Naimark--Segal 构造).} 每个可测正定函数 $\phi\in L^\infty(G)$ 都有连续代表元, 而该代表元又是某个循环酉表示\ednote{零函数的情形参见命题 1.72 的译注.} $\pi=\pi^\phi$ 的生成元 $v_\phi\in\Hh_\pi$ 的矩阵系数.
+\end{statement}
+注意, 在\bookref{1.76}{定理 1.76} 得证之后, 我们将不再区分正定 (\bookref{1.70}{定义 1.70}) 与可测正定 (\bookref{1.74}{定义 1.74}) 这两个概念. 下述引理将有助于证明.
+
+\begin{statement}{引理}{1.77}
+\textbf{($\phi$-积).} 对 $\phi\in L^\infty(G)$, 定义 $f_1,f_2\in L^1(G)$ 的 $\phi$-积为
+\srcpage{52}
+\[
+\langle f_1,f_2\rangle_\phi=\iint f_1(g_1)\overline{f_2(g_2)}\phi(g_2^{-1}g_1)\,\dd m(g_1)\,\dd m(g_2).
+\]
+则 $\phi$-积对所有 $f_1,f_2\in L^1(G)$ 存在, 并满足连续性估计
+\begin{equation}
+|\langle f_1,f_2\rangle_\phi|\leqslant\|\phi\|_\infty\|f_1\|_1\|f_2\|_1.
+\tag{1.26}\label{eq:1.26}
+\end{equation}
+此外, 对任意 $f_1,f_2\in L^1(G)$, 它也可由卷积公式
+\begin{equation}
+\langle f_1,f_2\rangle_\phi=\int f_2^**f_1\,\phi\,\dd m
+\tag{1.27}\label{eq:1.27}
+\end{equation}
+表示. 特别地, $\phi$ 为可测正定函数当且仅当
+\begin{equation}
+\langle f,f\rangle_\phi=\int f^**f\,\phi\,\dd m\geqslant0
+\tag{1.28}\label{eq:1.28}
+\end{equation}
+对所有 $f\in L^1(G)$ 成立.
+\end{statement}
+\begin{proof}
+先假定 $\phi\in\mathcal L^\infty(G)$ (即在整个 $G$ 上定义的可测有界函数). 令 $f_1,f_2\in L^1(G)$. 利用保测度代换, 将 $g_1$ 替换为 $h=g_2^{-1}g_1$, 再利用\bookref{1.16}{引理 1.16} 中可能不保持测度的代换 $k=g_2^{-1}$, 得到
+\begin{align*}
+\langle f_1,f_2\rangle_\phi
+&=\iint f_1(g_1)\overline{f_2(g_2)}\phi(g_2^{-1}g_1)\,\dd m(g_1)\,\dd m(g_2)\\
+&=\iint f_1(g_2h)\overline{f_2(g_2)}\phi(h)\,\dd m(h)\,\dd m(g_2)\\
+&=\iint\overline{f_2(k^{-1})}\Delta(k)^{-1}f_1(k^{-1}h)\phi(h)\,\dd m(k)\,\dd m(h)\\
+&=\int f_2^**f_1(h)\phi(h)\,\dd m(h),
+\end{align*}
+其中如前, 对 $k\in G$ 有 $f_2^*(k)=\overline{f_2(k^{-1})}\Delta(k)^{-1}$. 这给出卷积公式 \eqref{eq:1.27}; 另一方面, 用 $\|\phi\|_\infty$ 控制 $|\phi(h)|$, 并利用 $L^1(G)$ 中对合与卷积的性质, 也给出连续性估计 \eqref{eq:1.26}. 特别地, 可知 $\phi$-内积仅依赖于等价类 $\phi\in L^\infty(G)$.
+
+注意\bookref{1.74}{定义 1.74} 中出现的表达式就是 $\langle f,f\rangle_\phi$, 将此与 \eqref{eq:1.27} 结合, 即得引理的最后一个断言.
+\end{proof}
+
+\begin{proof}[\bookref{1.76}{定理 1.76} 的证明]
+这又是一个巧妙的构造, 特别是它与\bookref{1.72}{命题 1.72} 中连续版本的证明类似. 然而, 由于 $\phi$ 并非逐点定义的, 必须从 $L^1(G)$ 开始构造而不是 $\C[G]$, 这需要额外的论证. 事实上, 将下面的各个步骤与\bookref{1.72}{命题 1.72} 的证明中较容易但大体类似的步骤比较, 或许会对读者有所帮助. 不失一般性, 假设 $\phi\ne0$.
+
+\srcpage{53}
+\noindent\textbf{定义 Hilbert 空间 $\Hh_\phi$.}
+先研究\bookref{1.77}{引理 1.77} 中的 $\phi$-积. 显然, $\langle\cdot,\cdot\rangle_\phi$ 关于第一个变元线性, 关于第二个变元共轭线性. 由假设, $\phi$ 为可测正定的, 所以对所有 $f\in L^1(G)$ 还有 $\langle f,f\rangle_\phi\geqslant0$. 由\bookref{1.72}{命题 1.72} 之后的论证, 特别是 \eqref{eq:1.25}, 知 $\phi$-积为 $L^1(G)$ 上的半内积. 还对 $f\in L^1(G)$ 定义相伴半范数
+\[
+\|f\|_\phi=\sqrt{\langle f,f\rangle_\phi}
+\]
+及其核 $W_0=\{f\in L^1(G)\mid\|f\|_\phi=0\}$. 将 Hilbert 空间 $\Hh_\phi$ 定义为 $L^1(G)/W_0$ 关于在该空间上诱导的范数 (仍记为 $\|\cdot\|_\phi$) 的完备化. 由 \eqref{eq:1.26} 还得到另一形式的连续性估计
+\begin{equation}
+\|f+W_0\|_\phi\leqslant\|\phi\|_\infty^{\frac12}\|f\|_1
+\tag{1.29}\label{eq:1.29}
+\end{equation}
+对一切 $f\in L^1(G)$ 成立. 特别地, 从 $L^1(G)$ 到 $\Hh_\phi$ 的映射连续. 此外, $\Hh_\phi$ 可分, 因为 $L^1(G)$ 可分且其像 $L^1(G)/W_0$ 在 $\Hh_\phi$ 中稠密.
+
+\noindent\textbf{定义表示 $\pi^\phi$.}
+为定义酉表示, 注意
+\begin{align*}
+\|\lambda_gf\|_\phi^2
+&=\iint f(g^{-1}g_1)\overline{f(g^{-1}g_2)}\phi(g_2^{-1}g_1)\,\dd m(g_1)\,\dd m(g_2)\\
+&=\iint f(h_1)\overline{f(h_2)}\phi(h_2^{-1}h_1)\,\dd m(h_1)\,\dd m(h_2)
+=\|f\|_\phi^2
+\end{align*}
+对 $f\in L^1(G)$ 与 $g\in G$ 成立, 这里利用 $\phi$-积的定义和保测度代换 $h_j=g^{-1}g_j$ ($j=1,2$). 将酉算子 $\pi_g$ 定义为 $\lambda_g$ (模去 $W_0$ 后仍然良定义) 到完备化 $\Hh_\phi$ 上的唯一延拓.
+
+应用\bookref{1.13}{引理 1.13}, 取 $D=\{f+W_0\mid f\in C_c(G)\}$\ednote{原书简记 $C_c(G)/W_0$, 实为 $C_c(G)$ 在 $L^1(G)/W_0$ 中的像.}, 可得此酉表示的连续性. 事实上, 对 $f\in C_c(G)$, 映射
+\[
+G\ni g\longmapsto\lambda_gf\in L^1(G)
+\]
+的连续性可用与 $L^2(G)$ 上的左正则表示相同的论证得出 (也见 \citeorig{25, Lem. 3.74}). 最后, 由 \eqref{eq:1.29} 知从 $L^1(G)$ 到 $L^1(G)/W_0\subseteq\Hh_\phi$ 的映射连续, 利用这一事实可知 $\pi$ 确为酉表示.
+
+\noindent\textbf{与近似单位元的内积.}
+在下面的论证中, $(\psi_n)$ 将是\bookref{1.46}{命题 1.46} 所述的近似单位元 (它将用来替代\bookref{1.72}{命题 1.72} 的证明中的生成元 $v_\phi=e+W_0$). 因为
+\[
+L^1(G)\ni f\longmapsto f^*\in L^1(G)
+\]
+\srcpage{54}
+是等距的对合, 可知 $(\psi_n^*)$ 也是近似单位元 (其支撑包含在逆邻域基 $B_n^{-1}$ 中). 所以 $\phi$-积的卷积公式 \eqref{eq:1.27} 及\bookref{1.46}{命题 1.46} 蕴含极限公式
+\begin{equation}
+\lim_{n\to\infty}\langle f,\psi_n\rangle_\phi
+=\lim_{n\to\infty}\int(\psi_n^**f)\phi\,\dd m=\int f\phi\,\dd m
+\tag{1.30}\label{eq:1.30}
+\end{equation}
+对任意 $f\in L^1(G)$ 成立.
+
+\noindent\textbf{定义生成元 $v_\phi$.}
+在\bookref{1.72}{命题 1.72} 的证明中, 我们引入向量 $v_\phi=e+W_0$, 通过将连续函数实现为 $v_\phi$ 的主矩阵系数, 很快完成了证明. 这一做法的类似物是如下的关键步骤. 我们断言, 对近似单位元 $(\psi_n)$, 极限
+\begin{equation}
+v_\phi=\lim_{n\to\infty}(\psi_n+W_0)\in\Hh_\phi
+\tag{1.31}\label{eq:1.31}
+\end{equation}
+在弱拓扑下存在.
+
+为此, 首先注意到由连续性估计 \eqref{eq:1.29} 有
+\[
+\|\psi_n+W_0\|_\phi\leqslant\|\phi\|_\infty^{\frac12}\|\psi_n\|_1
+=\|\phi\|_\infty^{\frac12}
+\]
+对所有 $n\in\N$ 成立. 结合 \eqref{eq:1.30}, 可知极限
+\[
+L(w)=\lim_{n\to\infty}\langle w,\psi_n\rangle_\phi
+\]
+对所有 $w\in\Hh_\phi$ 存在. 事实上, 固定 $w\in\Hh_\phi$, 令 $\varepsilon>0$, 并选取某个函数 $f\in L^1(G)$ 使得 $\|w-(f+W_0)\|_\phi<\varepsilon$. 应用 \eqref{eq:1.30}, 找到某个 $N$, 使得对 $k,\ell\geqslant N$, 有 $|\langle f,\psi_k\rangle-\langle f,\psi_\ell\rangle|<\varepsilon$. 利用 Cauchy--Schwarz, 得到
+\begin{align*}
+|\langle w,\psi_k\rangle_\phi-\langle w,\psi_\ell\rangle_\phi|
+&\leqslant|\langle w-f,\psi_k\rangle_\phi|
++|\langle f,\psi_k\rangle_\phi-\langle f,\psi_\ell\rangle_\phi|\\
+&\quad+|\langle f-w,\psi_\ell\rangle_\phi|\\
+&\leqslant\varepsilon\|\phi\|_\infty^{\frac12}+\varepsilon+
+\varepsilon\|\phi\|_\infty^{\frac12}
+\end{align*}
+对 $k,\ell\geqslant N$ 成立. 所以 $(\langle w,\psi_n\rangle_\phi)_n$ 是 $\C$ 中的 Cauchy 序列, 从而对任意 $w\in\Hh_\phi$, 极限 $L(w)$ 存在. 此外,
+\[
+|L(w)|=|\lim_{n\to\infty}\langle w,\psi_n\rangle_\phi|
+\leqslant\lim_{n\to\infty}\|w\|_\phi\|\psi_n\|_\phi
+\leqslant\|w\|_\phi\|\phi\|_\infty^{\frac12}.
+\]
+可知 $\Hh_\phi\ni w\mapsto L(w)\in\C$ 定义了 $\Hh_\phi$ 上的有界线性泛函. 由 Fréchet--Riesz 表示定理, 存在某个 $v_\phi\in\Hh_\phi$, 使得 $L(w)=\langle w,v_\phi\rangle$ 对所有 $w\in\Hh_\phi$ 成立.\ednote{原书此处末尾的任意向量误印为 $v$, 依前文改为 $w$.} 结合 $L$ 的定义, 即得断言 \eqref{eq:1.31}.
+
+\noindent\textbf{将卷积作用于 $v_\phi$.}
+接下来断言, 上述弱极限 $v_\phi$ 满足
+\begin{equation}
+\pi_*(f)v_\phi=f+W_0
+\tag{1.32}\label{eq:1.32}
+\end{equation}
+对所有 $f\in L^1(G)$ 成立. 注意, 这特别意味着
+\srcpage{55}
+\[
+\pi_*(L^1(G))v_\phi=L^1(G)+W_0\subseteq\Hh_\phi
+\]
+是稠密的, 所以 $v_\phi$ 是 $\Hh_\phi$ 的生成元.
+
+为证明 \eqref{eq:1.32}, 先令 $f_1,f_2\in L^1(G)$. 利用 $\pi_*(f)$ 的定义及 Fubini 定理, 计算
+\begin{align*}
+&\langle\pi_*(f)(f_1+W_0),f_2+W_0\rangle_\phi\\
+&\quad=\int\langle\pi_g(f_1+W_0),f_2+W_0\rangle_\phi f(g)\,\dd m(g)\\
+&\quad=\iiint f(g)f_1(g^{-1}g_1)\,\dd m(g)\overline{f_2(g_2)}
+     \phi(g_2^{-1}g_1)\,\dd m(g_1)\,\dd m(g_2)\\
+&\quad=\langle f*f_1+W_0,f_2+W_0\rangle_\phi.
+\end{align*}
+令 $f_1=\psi_n$, 可得
+\begin{align*}
+\langle\pi_*(f)v_\phi,f_2+W_0\rangle
+&=\langle v_\phi,\pi_*(f)^*(f_2+W_0)\rangle_\phi\\
+&=\lim_{n\to\infty}\langle\psi_n+W_0,\pi_*(f)^*(f_2+W_0)\rangle_\phi\\
+&=\lim_{n\to\infty}\langle\pi_*(f)(\psi_n+W_0),f_2+W_0\rangle_\phi\\
+&=\lim_{n\to\infty}\langle f*\psi_n+W_0,f_2+W_0\rangle_\phi\\
+&=\lim_{n\to\infty}\langle f+W_0,f_2+W_0\rangle_\phi
+\end{align*}
+因为 $(\psi_n)$ 是近似单位元且从 $L^1(G)$ 到 $\Hh_\phi$ 的映射连续. 再结合 $L^1(G)+W_0$ 在 $\Hh_\phi$ 中稠密, 即得 \eqref{eq:1.32}.
+
+\noindent\textbf{$v_\phi$ 的矩阵系数.}
+已经得到 \eqref{eq:1.31} 中极限的存在性, 记 $\varphi_{v_\phi}(g)$ 为 $v_\phi$ 的矩阵系数. 为完成定理的证明, 现在通过两种不同的方式计算 $\langle\pi_*(f)v_\phi,v_\phi\rangle_\phi$, 以证明 $\varphi_{v_\phi}=\phi$ 几乎处处成立.
+
+先利用 $\pi_*(f)$ 的定义, 可知
+\[
+\langle\pi_*(f)v_\phi,v_\phi\rangle_\phi=\int\langle\pi_gv_\phi,v_\phi\rangle_\phi f(g)\,\dd m(g)
+=\int f\varphi_{v_\phi}\,\dd m.
+\]
+将 \eqref{eq:1.32} 同 $v_\phi$ 的定义及极限公式 \eqref{eq:1.30} 结合, 还得到
+\[
+\begin{aligned}
+\langle\pi_*(f)v_\phi,v_\phi\rangle_\phi
+&=\langle f+W_0,v_\phi\rangle_\phi\\
+&=\lim_{n\to\infty}\langle f,\psi_n\rangle_\phi=\int f\phi\,\dd m
+\end{aligned}
+\]
+对每个 $f\in L^1(G)$ 成立. 由于 $\phi\in L^\infty(G)$ 由其在 $L^1(G)$ 上的相伴泛函唯一确定, 可知 $\varphi_{v_\phi}\in C_b(G)$ 是等价类 $\phi\in L^\infty(G)$ 的连续代表元.
+\end{proof}
+
+\srcpage{56}
+\subsection{由不可约表示逼近}\label{sec:1.7.2}
+将 GNS 构造与 Krein--Milman 定理结合, 现在就能证明所有循环表示均可由不可约表示的凸组合逼近. 下面将 $C(G)$ 上对应于 $G$ 的紧子集上一致收敛的拓扑称为\emph{紧开拓扑}.
+
+\begin{statement}{推论}{1.78}
+\textbf{(由凸组合逼近).} 集合
+\[
+\mathcal P^{\leqslant1}(G)=\{\phi\in\mathcal P(G)\mid\phi(e)\in[0,1]\}
+\]
+作为 $L^\infty(G)$ 的子集是凸的且弱$^*$紧的. 每个元素 $\phi\in\mathcal P^1(G)$ 均可由极端点 $\phi_1,\ldots,\phi_n\in\mathcal P^1(G)$ (对应于不可约表示中的单位向量) 的有限凸组合
+\[
+\sum_{j=1}^n\alpha_j\phi_j
+\]
+逼近, 其中 $\alpha_1,\ldots,\alpha_n\in[0,1]$ 且 $\alpha_1+\cdots+\alpha_n=1$.
+
+事实上, 甚至可在紧开拓扑下逼近 $\phi$. 亦即, 对每个紧子集 $K\subseteq G$ 与每个 $\varepsilon>0$, 均可找到上述形式的有限凸组合, 满足
+\[
+\left\|\phi-\sum_{j=1}^n\alpha_j\phi_j\right\|_{K,\infty}
+=\sup_{g\in K}\left|\phi(g)-\sum_{j=1}^n\alpha_j\phi_j(g)\right|<\varepsilon.
+\]
+\end{statement}
+\begin{proof}
+由 GNS 构造 (\bookref{1.76}{定理 1.76}) 及\bookref{1.75}{习题 1.75}, 若将可测正定函数同其连续代表元等同起来, 则无需区分连续正定函数与可测正定函数. 利用 \eqref{eq:1.28} 对可测正定性定义 (\bookref{1.74}{定义 1.74}) 的重新表述, 显然子集 $\mathcal P(G)\subseteq L^\infty(G)$ 为弱$^*$闭集. 由于 $\|\phi\|_\infty=\phi(e)$ (见\bookref{1.72}{命题 1.72}), 由 Banach--Alaoglu 定理 (见 \citeorig{25, Th. 8.10}) 得到
+\[
+\mathcal P^{\leqslant1}(G)=\mathcal P(G)\cap\overline{B_1^{L^\infty(G)}(0)}
+\]
+是弱$^*$紧的.
+
+现在确定 $\mathcal P^{\leqslant1}(G)$ 的极端点. 由于对每个 $\phi\in\mathcal P(G)$ 有 $\phi(e)\geqslant0$ 且 $\phi(e)=\|\phi\|_\infty$, 显然 $0\in\mathcal P^{\leqslant1}(G)$ 是 $\mathcal P^{\leqslant1}(G)$ 的极端点. 此外, 任意满足 $\phi(e)\in(0,1)$ 的 $\phi\in\mathcal P^{\leqslant1}(G)$ 不可能是极端点, 因为 $\phi=(1-\phi(e))0+\phi(e)(\phi(e)^{-1}\phi)$, 其中 $0\ne\phi(e)^{-1}\phi\in\mathcal P^{\leqslant1}(G)$. 考察范数可见, 若 $\phi\in\mathcal P^1(G)$ 等于 $\alpha_1\phi_1+\alpha_2\phi_2$, 其中 $\alpha_1,\alpha_2>0$, $\alpha_1+\alpha_2=1$ 且 $\phi_1,\phi_2\in\mathcal P^{\leqslant1}(G)$, 则实际上 $\phi_1,\phi_2\in\mathcal P^1(G)$. 由极端性的定义可知, $\phi\in\mathcal P^1(G)$ 作为 $\mathcal P^{\leqslant1}(G)$ 的元素是极端点当且仅当它作为 $\mathcal P^1(G)$ 的元素是极端点. 综
+\srcpage{57}
+上, $\mathcal P^{\leqslant1}(G)$ 的极端点即为 $0$ 与 $\mathcal P^1(G)$ 的极端点. 由\bookref{1.73}{命题 1.73}, 后者中的每一点均对应于不可约酉表示中的单位向量.
+
+由 Krein--Milman 定理 (例如见 \citeorig{25, Th. 8.80}), 集合 $\mathcal P^{\leqslant1}(G)$ 等于其极端点的凸包的弱$^*$闭包. 设 $\phi\in\mathcal P^1(G)$, 令 $\mathcal N_0$ 为 $0$ 的一个弱$^*$开邻域, $\varepsilon\in(0,1)$. 因为 $\overline{B_{1-\varepsilon}^{L^\infty(G)}(0)}$ 是弱$^*$闭的,
+\[
+\mathcal N=(\phi+\tfrac12\mathcal N_0)\setminus\overline{B_{1-\varepsilon}^{L^\infty(G)}(0)}
+\]
+是 $\phi$ 的弱$^*$开邻域. 因而由 Krein--Milman 定理, 存在两两不同的极端点的有限凸组合 $\sum_{j=1}^n\alpha_j\phi_j$, 属于 $\mathcal N$. 若极端点 $0\in\mathcal P^{\leqslant1}(G)$ 未出现在和式中, 则已得到所需的 $\mathcal P^1(G)$ 的极端点的凸组合对 $\phi$ 的逼近.
+
+现假设 $0$ (例如作为 $\phi_n=0$) 出现在凸组合中. 则对应的系数满足 $\alpha_n<\varepsilon$, 否则有 $\sum_{j=1}^n\alpha_j\phi_j\in\overline{B_{1-\varepsilon}^{L^\infty(G)}(0)}$. 这意味着 $\mathcal P^1(G)$ 的极端点的凸组合
+\[
+\phi'=\frac{1}{1-\alpha_n}\sum_{j=1}^{n-1}\alpha_j\phi_j\in\mathcal P^1(G)
+\]
+也逼近 $\phi$. 为形式化地证明这一点, 注意 $\|\sum_{j=1}^{n-1}\alpha_j\phi_j\|=\sum_{j=1}^{n-1}\alpha_j=1-\alpha_n$, 并得到
+\begin{align*}
+\phi-\phi'
+&=\phi-\sum_{j=1}^n\alpha_j\phi_j+
+\left(1-\frac{1}{1-\alpha_n}\right)\sum_{j=1}^{n-1}\alpha_j\phi_j\\
+&\in\tfrac12\mathcal N_0+\left(\frac{\alpha_n}{1-\alpha_n}\right)
+  \overline{B_{1-\alpha_n}^{L^\infty(G)}(0)}\\
+&\subseteq\tfrac12\mathcal N_0+\varepsilon\overline{B_1^{L^\infty(G)}(0)}
+\subseteq\mathcal N_0
+\end{align*}
+只要我们选取充分小的 $\varepsilon$. 这证明了推论的前一半.
+
+紧开拓扑下的逼近也成立, 这由上述结果与下一小节的结果一并得出.
+\end{proof}
+
+\subsection{加强为紧子集上的一致收敛}\label{sec:1.7.3}
+\begin{statement}{命题}{1.79}
+\textbf{(弱$^*$拓扑与紧开拓扑).} $\overline{B_1^{L^\infty(G)}(0)}$ 上的紧开拓扑\ednote{此处在 $L^\infty$ 等价类上, 以各紧集上的本性上确界定义半范数; 对连续代表元, 使用通常的紧集上一致收敛.} 强于弱$^*$拓扑, 而在子集 $\mathcal P^1(G)$ (视为 $C_b(G)\subseteq L^\infty(G)$ 的子集) 上, 两种拓扑一致.
+\end{statement}
+\srcpage{58}
+注意, 在此结果之后, 本章余下的证明都较短, 而且可以说较为容易.
+
+\begin{proof}[\bookref{1.79}{命题 1.79} 的证明]
+将证明分为两部分.
+
+\noindent\textbf{紧开拓扑更强.}
+对于命题较容易的一半, 令 $\phi_0\in\overline{B_1^{L^\infty(G)}(0)}$ (例如 $\phi_0\in\mathcal P^1(G)$), $f_0\in L^1(G)$, 且 $\varepsilon>0$. 它们共同定义了 $\phi_0$ 在 $\overline{B_1^{L^\infty(G)}(0)}$ 中的弱$^*$邻域
+\[
+\mathcal N_{f_0;\varepsilon}=
+\left\{\phi\in\overline{B_1^{L^\infty(G)}(0)}\ \middle|\
+\left|\int(\phi-\phi_0)f_0\,\dd m\right|<\varepsilon\right\}.
+\]
+由 $C_c(G)$ 在 $L^1(G)$ 中稠密, 存在 $f\in C_c(G)$ 满足
+\[
+\|f-f_0\|_1\leqslant\tfrac14\varepsilon,
+\]
+这意味着
+\[
+\begin{aligned}
+\left\{\phi\in\overline{B_1^{L^\infty(G)}(0)}\ \middle|\ 
+\|\phi-\phi_0\|_{\operatorname{supp}f,\infty}<\frac{\varepsilon}{2(1+\|f\|_1)}\right\}
+&\subseteq\mathcal N_{f;\frac\varepsilon2}\\
+&\subseteq\mathcal N_{f_0;\varepsilon}.
+\end{aligned}
+\]
+对后一个包含关系, 注意
+\[
+\begin{aligned}
+\left|\int(\phi-\phi_0)f_0\,\dd m\right|
+&\leqslant\underbrace{\left|\int\phi(f_0-f)\,\dd m\right|}_{\leqslant\frac14\varepsilon}
++\left|\int(\phi-\phi_0)f\,\dd m\right|\\
+&\quad+\underbrace{\left|\int\phi_0(f-f_0)\,\dd m\right|}_{\leqslant\frac14\varepsilon}
+<\varepsilon
+\end{aligned}
+\]
+对任意 $\phi\in\mathcal N_{f;\frac\varepsilon2}\subseteq\overline{B_1^{L^\infty(G)}(0)}$ 成立. 由于形如 $\mathcal N_{f_0;\varepsilon}$ 的邻域的有限交构成弱$^*$拓扑的邻域基, 这便证明了在 $\overline{B_1^{L^\infty(G)}(0)}$ 上紧开拓扑强于弱$^*$拓扑.
+
+\noindent\textbf{弱$^*$拓扑更强.}
+对于 (更令人惊讶的) 逆向结论, 令 $\phi_0\in\mathcal P^1(G)$, 应用 GNS 构造 (\bookref{1.76}{定理 1.76}), 找到循环酉表示 $\pi$ 及生成元 $v\in\Hh_\pi$, 使得 $\|v\|=1$ 且 $\phi_0=\varphi_v^\pi$. 接着令 $K\subseteq G$ 为紧子集, 且 $\varepsilon\in(0,1]$. 我们需要几个预备定义. 由表示 $\pi$ 的连续性, 可以找到单位元 $e\in G$ 的紧邻域 $U=U^{-1}$, 使得
+\begin{equation}
+\|\pi_hv-v\|<\varepsilon
+\tag{1.33}\label{eq:1.33}
+\end{equation}
+对所有 $h\in U$ 成立. 定义 $f_0=\frac{1}{m(U)}\One_U$. 由 $L^1(G)$ 上左正则表示的连续性, 存在 $e\in G$ 的开邻域 $V=V^{-1}\subseteq U$, 使得
+\begin{equation}
+\|\lambda_hf_0-f_0\|_1<\varepsilon
+\tag{1.34}\label{eq:1.34}
+\end{equation}
+对所有 $h\in V$ 成立. 利用 $K$ 的紧性, 可选取有限覆盖
+\srcpage{59}
+\begin{equation}
+\bigcup_{\ell=1}^n g_\ell V\supseteq K.
+\tag{1.35}\label{eq:1.35}
+\end{equation}
+最后, 对 $\ell=1,\ldots,n$, 定义 $f_\ell=\frac1{m(U)}\One_{g_\ell U}$, 并用它们定义 $\phi_0$ 的弱$^*$邻域 $\mathcal N_{f_0,f_1,\ldots,f_n;\varepsilon}=\mathcal N_{f_0;\varepsilon}\cap\cdots\cap\mathcal N_{f_n;\varepsilon}$. 我们将证明, 任意 $\phi\in\mathcal N_{f_0,f_1,\ldots,f_n;\varepsilon}\cap\mathcal P^1(G)$ 与 $\phi_0=\varphi_v^\pi$ 在 $K$ 上之差一致为 $O(\varepsilon^{\frac12})$.
+
+设 $\phi\in\mathcal N_{f_0,\ldots,f_n;\varepsilon}\cap\mathcal P^1(G)$, 并利用 GNS 构造 (\bookref{1.76}{定理 1.76}) 找到酉表示 $\rho$ 及某个 $a\in\Hh_\rho$, 使得 $\|a\|=1$ 且 $\phi=\varphi_a^\rho$, 从而
+\begin{equation}
+\left|\int_G(\varphi_a^\rho-\varphi_v^\pi)f_\ell\,\dd m\right|<\varepsilon
+\tag{1.36}\label{eq:1.36}
+\end{equation}
+对 $\ell=0,\ldots,n$ 成立. 定义 $a'=\rho_*(f_0)a\in\Hh_\rho$, 故 $\|a'\|\leqslant\|f_0\|_1\|a\|=1$, 并注意
+\begin{align*}
+\langle a',a\rangle&=\int f_0(h)\langle\rho_ha,a\rangle\,\dd m(h)=\int f_0\varphi_a^\rho\,\dd m\\
+&=\int f_0\varphi_v^\pi\,\dd m+O(\varepsilon)
+\qquad\text{(由 \eqref{eq:1.36})}\\
+&=\frac1{m(U)}\int_U\langle\pi_hv,v\rangle\,\dd m(h)+O(\varepsilon)
+=1+O(\varepsilon)
+\end{align*}
+这里利用了 \eqref{eq:1.33} 以及对 $h\in U$ 的 $\langle\pi_hv-v,v\rangle$ 应用 Cauchy--Schwarz 不等式. 所以 $\Re\langle a',a\rangle>1-O(\varepsilon)$, 并且
+\[
+\|a'-a\|^2=\|a'\|^2-2\Re\langle a',a\rangle+\|a\|^2\ll\varepsilon,
+\]
+从而得到
+\begin{equation}
+\|a'-a\|\ll\varepsilon^{\frac12}.
+\tag{1.37}\label{eq:1.37}
+\end{equation}
+对 $h\in V$, 由 \eqref{eq:1.34} 还有
+\begin{equation}
+\begin{aligned}
+\|\rho_ha'-a'\|
+&=\|(\rho_h\rho_*(f_0)-\rho_*(f_0))a\|\\
+&=\|\rho_*(\lambda_hf_0-f_0)a\|=O(\varepsilon).
+\end{aligned}
+\tag{1.38}\label{eq:1.38}
+\end{equation}
+
+现在将这些一致估计与 \eqref{eq:1.35} 中的覆盖一并使用. 事实上, 对每个 $g\in K$, 存在 $\ell\in\{1,\ldots,n\}$ 使得 $g=g_\ell h$, 其中某个 $h\in V$, 故由 Cauchy--Schwarz 有
+\begin{align*}
+\varphi_a^\rho(g)&=\langle\rho_ga,a\rangle
+=\langle\rho_{g_\ell}\rho_ha',a\rangle+O(\varepsilon^{\frac12})
+\qquad\text{(由 \eqref{eq:1.37})}\\
+&=\langle\rho_{g_\ell}a',a\rangle+O(\varepsilon^{\frac12}).
+\qquad\text{(由 \eqref{eq:1.38})}
+\end{align*}
+接着回顾
+\[
+\rho_{g_\ell}a'=\rho_{g_\ell}\rho_*(f_0)a
+=\rho_*(\lambda_{g_\ell}f_0)a=\rho_*(f_\ell)a,
+\]
+从而得到
+\srcpage{60}
+\[
+\varphi_a^\rho(g)=\langle\rho_*(f_\ell)a,a\rangle+O(\varepsilon^{\frac12})
+=\int f_\ell\varphi_a^\rho\,\dd m+O(\varepsilon^{\frac12}).
+\]
+由假设, 有
+\[
+\int f_\ell\varphi_a^\rho\,\dd m=\int f_\ell\varphi_v^\pi\,\dd m+O(\varepsilon).
+\]
+将此与上述结果结合, 并利用上述论证适用于 $\phi_0=\varphi_v^\pi$ 的邻域 $\mathcal N_{f_0,\ldots,f_n;\varepsilon}\cap\mathcal P^1(G)$ 中任意正定函数 $\phi=\varphi_a^\rho$, 因而特别也适用于 $\phi=\phi_0$, 于是得到
+\[
+\phi(g)=\varphi_a^\rho(g)=\phi_0(g)+O(\varepsilon^{\frac12})
+\]
+对所有 $g\in K$ 成立. 由于 $K\subseteq G$ 为任意紧子集且 $\varepsilon>0$ 任意, 这便完成了弱$^*$拓扑更强的证明.
+\end{proof}
+\begin{statement}{习题}{1.80}
+现在只指出, 弱$^*$拓扑与紧开拓扑在 $\mathcal P^{\leqslant1}(G)$ 上一般不相同. 分析若试图用上面的证明说明两种拓扑在 $\mathcal P^{\leqslant1}(G)$ 上一致, 哪一步会失效.
+\end{statement}
+
+\subsection{由不可约表示分离点}\label{sec:1.7.4}
+\begin{statement}{推论}{1.81}
+\textbf{(Gelfand--Raikov).} 设 $g_1,g_2$ 是群 $G$ 的不同元素. 则存在 $G$ 的不可约酉表示 $\pi$, 使得 $\pi_{g_1}\ne\pi_{g_2}$.
+\end{statement}
+\begin{proof}
+由于 $g_0=g_1^{-1}g_2\in G\setminus\{e\}$, 存在 $e$ 的邻域 $U$, 使得 $g_0\notin U$. 由映射 $G\ni g\mapsto g^{-1}$ 的连续性以及乘法的连续性, 存在 $e\in G$ 的紧邻域 $V$, 满足 $VV^{-1}\subseteq U$. 定义
+\[
+f=m(V)^{-\frac12}\One_V,
+\]
+它满足 $\varphi_f^\lambda(e)=\|f\|_2^2=1$, 且
+\[
+\varphi_f^\lambda(g_0)=\frac1{m(V)}\int\One_V(g_0^{-1}g)\One_V(g)\,\dd m(g)=0,
+\]
+因为 $g_0^{-1}g\in V$ 与 $g\in V$ 将蕴含 $g_0=g(g_0^{-1}g)^{-1}\in VV^{-1}\subseteq U$.
+
+换言之, 上述做法定义了主矩阵系数 $\varphi_f^\lambda\in\mathcal P^1(G)$, 它将 $g_0$ 与单位元 $e\in G$ 分离. 由\bookref{1.78}{推论 1.78}, 存在不可约表示 $\pi_j$, 单位向量 $v_j\in\Hh_{\pi_j}$, 以及标量 $\alpha_j\in[0,1]$ ($j=1,\ldots,n$), 满足 $\sum_{j=1}^n\alpha_j=1$, 且
+\[
+\left\|\varphi_f^\lambda-\sum_{j=1}^n\alpha_j\varphi_{v_j}^{\pi_j}\right\|_{\{g_0\},\infty}<\tfrac12.
+\]
+\srcpage{61}
+于是
+\[
+\left|\sum_{j=1}^n\alpha_j\varphi_{v_j}^{\pi_j}(g_0)\right|<\tfrac12.
+\]
+因此存在某个 $j$, 使得
+\[
+\varphi_{v_j}^{\pi_j}(g_0)=\langle(\pi_j)_{g_0}v_j,v_j\rangle\ne1=\|v_j\|^2.
+\]
+对 $\pi=\pi_j$, 这意味着 $\pi_{g_1}^{-1}\pi_{g_2}=\pi_{g_0}\ne I$, 推论得证.
+\end{proof}
+\begin{statement}{习题}{1.82}
+假定群 $G$ 的每个不可约酉表示均为一维 (即由 $G$ 的酉特征标定义). 证明这意味着 $G$ 是 Abel 群.
+\end{statement}
+
+\subsection{应用 Choquet 定理*}\label{sec:1.7.5}
+对我们的多数讨论而言, 上述 GNS 构造的推论已经足够. 不过, 偶尔还需要对\bookref{1.78}{推论 1.78} 作进一步加强, 这将依赖于 Choquet 定理而非 Krein--Milman 定理. 为了进行此论证, 令 $\mathcal E^1(G)$ 为 $\mathcal P^1(G)$ 的极端点集合.
+
+\begin{statement}{推论}{1.83}
+\textbf{(积分形式的凸组合).} 集合 $\mathcal E^1(G)$ 是紧度量空间 $\mathcal P^{\leqslant1}(G)$ 的可测子集. 对任意 $\phi_0\in\mathcal P^1(G)$, 存在 $\mathcal E^1(G)$ 上的概率测度 $\mu$, 使得 $\phi_0$ 可由积分形式的凸组合
+\begin{equation}
+\phi_0(g)=\int_{\mathcal E^1(G)}\phi(g)\,\dd\mu(\phi)
+\tag{1.39}\label{eq:1.39}
+\end{equation}
+对一切 $g\in G$ 表示.
+\end{statement}
+
+注意, 由\bookref{1.73}{命题 1.73}, $\mathcal E^1(G)$ 的元素恰好为不可约酉表示中的单位向量的主矩阵系数. 因而上述论证给出了由不可约酉表示恢复一般正定函数的另一种方法.
+
+\begin{proof}[\bookref{1.83}{推论 1.83} 的证明]
+由\bookref{1.78}{推论 1.78} 回顾, 由满足 $\phi(e)\in[0,1]$ 的所有正定函数 $\phi$ 构成的集合
+\[
+\mathcal P^{\leqslant1}(G)\subseteq L^\infty(G)
+\]
+关于弱$^*$拓扑是紧的; 由于 $L^1(G)$ 可分, 它也是可度量的. 最后, 由\bookref{1.78}{推论 1.78} 的证明回顾, $\mathcal P^1(G)$ 的极端点 $\mathcal E^1(G)$ 与 $0\in\mathcal P^{\leqslant1}(G)$ 一起恰构成 $\mathcal P^{\leqslant1}(G)=[0,1]\mathcal P^1(G)$ 的极端点集合
+\begin{equation}
+\mathcal E(G)=\mathcal E^1(G)\cup\{0\}.
+\tag{1.40}\label{eq:1.40}
+\end{equation}
+由 Choquet 定理 \citeorig{25, Sec. 8.6.2}, 集合 $\mathcal E(G)$ 可测, 且存在 $\mathcal P^{\leqslant1}(G)$ 上的 Borel 概率测度 $\mu$,
+\srcpage{62}
+满足 $\mu(\mathcal E(G))=1$, 使得 $\phi_0$ 表示为 $\mu$ 的重心\footnote[2]{关于这一概念的更多细节, 见 \citeorig{25, Sec. 8.6.2}.}, 这意味着它是利用 $L^\infty(G)$ 上的弱$^*$连续线性泛函定义的弱积分
+\begin{equation}
+\phi_0=\int_{\mathcal E(G)}\phi\,\dd\mu(\phi).
+\tag{1.41}\label{eq:1.41}
+\end{equation}
+事实上, $L^\infty(G)$ 上的弱$^*$连续线性泛函恰为对 $f\in L^1(G)$ 的求值泛函
+\[
+\operatorname{ev}_f\colon L^\infty(G)\ni\phi\longmapsto\int_G f\phi\,\dd m
+\]
+(见 \citeorig{25, Lem. 8.13}). 因此 \eqref{eq:1.41} 实际上断言
+\[
+\int_G f\phi_0\,\dd m=\int_{\mathcal E(G)}\int_G f\phi\,\dd m\,\dd\mu(\phi)
+\]
+对所有 $f\in L^1(G)$ 成立. 现在对右端应用 Fubini 定理, 得到
+\begin{equation}
+\int_G f\phi_0\,\dd m
+=\int_G f(g)\int_{\mathcal E(G)}\phi(g)\,\dd\mu(\phi)\,\dd m(g)
+\tag{1.42}\label{eq:1.42}
+\end{equation}
+对所有 $f\in L^1(G)$ 成立. 此外, 控制收敛定理表明
+\[
+G\ni g\longmapsto\int_{\mathcal E(G)}\phi(g)\,\dd\mu(\phi)
+\]
+连续. 因而 $\phi_0$ 的连续性以及 \eqref{eq:1.42} 对所有 $f\in L^1(G)$ 成立蕴含
+\[
+\phi_0(g)=\int_{\mathcal E(G)}\phi(g)\,\dd\mu(\phi).
+\]
+取 $g=e$, 可知 $\mu(\{0\})=0$, 于是得到 \eqref{eq:1.39}.\ednote{原书此处误印为 $\mu(\{0\})=1$; 由 $\phi_0(e)=1$, 且非零极端点在 $e$ 处的值为 $1$, 有 $\mu(\mathcal E^1(G))=1$, 故此处订正.}
+\end{proof}
+
+\begin{statement}{必做习题}{1.84}
+说明映射 $G\times\mathcal E(G)\ni(g,\phi)\mapsto\phi(g)$ 为何可测 (这是为应用 Fubini 定理得到 \eqref{eq:1.42} 所需的), 其中在 $\mathcal E(G)$ 上使用弱$^*$拓扑的 Borel $\sigma$-代数.
+\end{statement}
+\begin{statement}{习题}{1.85}
+利用\bookref{1.79}{命题 1.79} 和\bookref{1.83}{推论 1.83}, 给出\bookref{1.78}{推论 1.78} 的另一个证明.
+\end{statement}
+\begin{statement}{习题}{1.86}
+令 $\phi_0=\varphi_v^\pi$, 其中 $\pi$ 为酉表示, $v\in\Hh_\pi$ 为单位向量. 令 $\mu$ 为\bookref{1.83}{推论 1.83} 中 $\mathcal E^1(G)$ 上的概率测度. 证明 $\langle v\rangle_\pi$ 包含非零不变向量当且仅当 $\mu(\{\One\})>0$, 其中 $\One\colon G\ni g\mapsto1\in\C$ 是 $G$ 上的常值函数.
+\end{statement}
+
+\srcpage{63}
+\section{初步的半单现象*}\label{sec:1.8}
+为初步看到 Abel 群与半单群之间鲜明的对照 (紧群与可解群在许多方面处于二者之间), 我们将对 $\mathrm{SL}_2(\R)$ 证明两个基本结果. 仅为简洁起见, 我们限制于这个特定的群, 因为这些结果更一般地对任意非紧单 Lie 群也成立 (论证略复杂一些时, 对非紧半单 Lie 群也成立).
+
+\begin{statement}{定理}{1.87}
+\textbf{($\mathrm{SL}_2(\R)$ 的 Mautner 现象).} 若 $\pi$ 是 $\mathrm{SL}_2(\R)$ 的酉表示, $v\in\Hh_\pi$ 在 $g$ 下不变 (即 $\pi_gv=v$), 其中或有
+\[
+g=a_t=\begin{pmatrix}\mathrm{e}^t&\\&\mathrm{e}^{-t}\end{pmatrix}
+\]
+对某个 $t\ne0$, 或有
+\[
+g=u_s=\begin{pmatrix}1&s\\&1\end{pmatrix}
+\]
+对某个 $s\ne0$, 则 $v$ 在整个 $\mathrm{SL}_2(\R)$ 下不变.
+\end{statement}
+\begin{proof}
+设 $v\in\Hh_\pi$ 在 $a_t$ ($t\ne0$) 下不变. 必要时用 $a_t^{-1}$ 替代 $a_t$, 可假定 $t>0$. 则
+\[
+a_t^{-n}u_sa_t^n
+=\begin{pmatrix}\mathrm{e}^{-nt}&\\&\mathrm{e}^{nt}\end{pmatrix}
+ \begin{pmatrix}1&s\\&1\end{pmatrix}
+ \begin{pmatrix}\mathrm{e}^{nt}&\\&\mathrm{e}^{-nt}\end{pmatrix}
+=\begin{pmatrix}1&\mathrm{e}^{-2nt}s\\&1\end{pmatrix},
+\]
+因而由表示的连续性, 当 $n\to\infty$ 时有
+\[
+\begin{aligned}
+\|\pi_{u_s}v-v\|
+&=\|\pi_{a_t^{-n}}(\pi_{u_s}\pi_{a_t^n}v-\pi_{a_t^n}v)\|\\
+&=\|\pi_{a_t^{-n}u_sa_t^n}v-v\|\longrightarrow0.
+\end{aligned}
+\]
+对 $\begin{pmatrix}1&\\s&1\end{pmatrix}$ 可以采用同样的论证, 但令 $n\to-\infty$. 综上, 推知 $v$ 在
+\[
+H=\left\langle\left\{\begin{pmatrix}1&s\\&1\end{pmatrix},
+\begin{pmatrix}1&\\s&1\end{pmatrix}\ \middle|\ s\in\R\right\}\right\rangle
+\]
+下不变. 然而, 容易看出 (参见\sref{A.1}{第 A.1 节}) $H=\mathrm{SL}_2(\R)$, 这证明了定理的第一种情形.
+
+现设 $v\in\Hh_\pi$ 在 $u_s=\begin{pmatrix}1&s\\&1\end{pmatrix}$ ($s\ne0$) 下不变. 为方便起见, 对 $\varepsilon\in\R$ 定义简记 $g_\varepsilon=\begin{pmatrix}1&\\\varepsilon&1\end{pmatrix}$. 则
+\[
+\begin{aligned}
+u_s^m g_\varepsilon u_s^n
+&=\begin{pmatrix}1&ms\\&1\end{pmatrix}
+\begin{pmatrix}1&\\\varepsilon&1\end{pmatrix}
+\begin{pmatrix}1&ns\\&1\end{pmatrix}\\
+&=\begin{pmatrix}1+\varepsilon ms&ms(1+\varepsilon ns)+ns\\
+\varepsilon&1+\varepsilon ns\end{pmatrix}.
+\end{aligned}
+\]
+选取 $\varepsilon=\varepsilon(n)=-\frac1{2ns}$ 与 $m=-2n$, 此式简化为
+\srcpage{64}
+\[
+u_s^{-2n}g_{\varepsilon(n)}u_s^n=
+\begin{pmatrix}2&0\\\varepsilon(n)&\frac12\end{pmatrix}.
+\]
+再次利用表示的连续性, 得到
+\[
+\begin{aligned}
+\|\pi_{a_{\log2}}v-v\|
+&=\lim_{n\to\infty}\|\pi_{u_s^{-2n}g_{\varepsilon(n)}u_s^n}v-v\|\\
+&=\lim_{n\to\infty}\|\pi_{g_{\varepsilon(n)}}v-v\|=0.
+\end{aligned}
+\]
+所以 $v$ 在 $a_{\log2}$ 下不变, 再应用第一个论证可知 $v$ 在 $\mathrm{SL}_2(\R)$ 下不变.
+\end{proof}
+
+\begin{statement}{必做习题}{1.88}
+通过证明下列结论来推广\bookref{1.87}{定理 1.87}: 若 $\pi$ 为 $\mathrm{SL}_3(\R)$ 的酉表示, $v\in\Hh_\pi$ 在
+\[
+\left\{\begin{pmatrix}1&0&x_1\\&1&x_2\\&&1\end{pmatrix}
+\ \middle|\ x_1,x_2\in\R\right\}\cong\R^2
+\]
+下不变, 则 $v$ 在 $\mathrm{SL}_3(\R)$ 下不变.
+\end{statement}
+\begin{statement}{习题}{1.89}
+\textbf{(无非平凡有限维表示).} 用证明\bookref{1.87}{定理 1.87} 的方法证明, 若 $\pi$ 为 $\mathrm{SL}_2(\R)$ 的有限维酉表示, 则 $\pi_g=I$ 对一切 $g\in\mathrm{SL}_2(\R)$ 成立.
+\end{statement}
+
+关于 $\mathrm{SL}_2(\R)$ 的第二个初步结果, 给出了对 Mautner 现象的显著加强. 若存在非零向量 $v\in\Hh_\pi$ 为不变向量, 则称 $\pi$ \emph{具有不变向量}.
+
+\begin{statement}{定理}{1.90}
+\textbf{($\mathrm{SL}_2(\R)$ 的 Howe--Moore 定理).} 令 $\pi$ 为不具有不变向量的 $\mathrm{SL}_2(\R)$ 的酉表示. 则每个矩阵系数 $\varphi_{v,w}(g)=\langle\pi_gv,w\rangle$ 都在 $g$ 于 $\mathrm{SL}_2(\R)$ 中趋于无穷远时收敛于零.
+\end{statement}
+\begin{proof}
+设 $(g_n)$ 为 $\mathrm{SL}_2(\R)$ 中的序列, 且 $g_n\to\infty$ ($n\to\infty$).
+
+\noindent\textbf{对角情形.}
+先假定 $g_n=\begin{pmatrix}\mathrm{e}^{t_n}&\\&\mathrm{e}^{-t_n}\end{pmatrix}$, 其中某个序列 $(t_n)$ 满足 $t_n\to\infty$ ($n\to\infty$). 注意 $\pi_{g_n}v\in \overline{B_{\|v\|}^{\Hh_\pi}(0)}$ 属于 $\Hh_\pi$ 的一个固定弱$^*$紧子集, 故存在弱$^*$收敛的子序列 (见 \citeorig{25, Prop. 8.11}), 为简便起见仍记为 $(\pi_{g_n}v)$.
+于是
+\[
+\widetilde v=\lim_{n\to\infty}\pi_{g_n}v
+\]
+在弱$^*$拓扑下存在. 我们断言 $\widetilde v=0$. 只要证明 $\widetilde v$ 在所有 $u=\begin{pmatrix}1&s\\&1\end{pmatrix}$ ($s\in\R$) 的作用下不变, 即可由\bookref{1.87}{定理 1.87} 及关于 $\pi$ 的假设得到这一结论. 为证明后者, 令 $w\in\Hh_\pi$, 计算
+\[
+\begin{aligned}
+\langle\pi_u\widetilde v,w\rangle
+&=\langle\widetilde v,\pi_u^*w\rangle
+=\lim_{n\to\infty}\langle\pi_{g_n}v,\pi_u^*w\rangle\\
+&=\lim_{n\to\infty}\langle\pi_{g_n}\pi_{g_n^{-1}ug_n}v,w\rangle.
+\end{aligned}
+\]
+\srcpage{65}
+现在注意, 因为 $g_n^{-1}ug_n=\begin{pmatrix}1&\mathrm{e}^{-2t_n}s\\&1\end{pmatrix}\to I$ ($n\to\infty$), 由表示的连续性有 $\lim_{n\to\infty}\|\pi_{g_n^{-1}ug_n}v-v\|=0$. 故
+\begin{align*}
+|\langle\pi_u\widetilde v,w\rangle-\langle\widetilde v,w\rangle|
+&=\lim_{n\to\infty}|\langle\pi_{g_n}\pi_{g_n^{-1}ug_n}v,w\rangle
+-\langle\pi_{g_n}v,w\rangle|\\
+&\leqslant\lim_{n\to\infty}\|\pi_{g_n^{-1}ug_n}v-v\|\|w\|=0,
+\end{align*}
+因为 $w$ 任意, 这说明 $\pi_u\widetilde v=\widetilde v$. 如上所述, 这意味着 $\widetilde v=0$. 由 $\overline{B_{\|v\|}^{\Hh_\pi}(0)}$ 的弱$^*$紧性可知 $\lim_{n\to\infty}\pi_{g_n}v=0$, 而无需取子序列. 事实上, 若非如此, 则能找到 $0$ 的一个弱$^*$邻域 $U$ 及完全位于 $U$ 外的子序列. 选取一个弱$^*$收敛的子序列, 应用前面的论证, 便得到矛盾.
+
+\noindent\textbf{推广到一般情形.}
+若对所有 $n\geqslant1$, $g_n\in\mathrm{SL}_2(\R)$, 且 $g_n\to\infty$ ($n\to\infty$), 则可应用 Cartan 分解 (见\sref{A.2}{第 A.2 节}), 写成 $g_n=k_na_nk_n'$ 的形式, 其中 $k_n,k_n'\in K=\mathrm{SO}_2(\R)$ 且
+\[
+a_n=\begin{pmatrix}\mathrm{e}^{t_n}&\\&\mathrm{e}^{-t_n}\end{pmatrix},
+\]
+其中 $t_n\to\infty$ ($n\to\infty$). 与上面类似, 利用 $K$ 的紧性, 对任意候选反例子列再取一个公共子列, 可假设 $k_n\to k$ 和 $k_n'\to k'$ ($n\to\infty$). 由表示的连续性与上述就 $(a_n)$ 证明的情形, 可对 $\varepsilon>0$ 找到某个 $n_0$, 使 $n\geqslant n_0$ 蕴含下式下方三个括号中标示的估计
+\[
+\begin{aligned}
+&\langle\pi_{a_n}\underbrace{(\pi_{k_n'}v-\pi_{k'}v)}_{\|\cdot\|<\varepsilon},\pi_{k_n^{-1}}w\rangle\\
+&\qquad+\langle\pi_{a_n}\pi_{k'}v,\underbrace{\pi_{k_n^{-1}}w-\pi_{k^{-1}}w}_{\|\cdot\|<\varepsilon}\rangle\\
+&\qquad+\underbrace{\langle\pi_{a_n}\pi_{k'}v,\pi_{k^{-1}}w\rangle}_{|\cdot|<\varepsilon}.
+\end{aligned}
+\]
+然而, 回顾 $g_n=k_na_nk_n'$, 上述和式实际上等于 $\langle\pi_{g_n}v,w\rangle$. 由 Cauchy--Schwarz 不等式可知
+\[
+|\langle\pi_{g_n}v,w\rangle|\leqslant(\|w\|+\|v\|+1)\varepsilon
+\]
+对所有 $n\geqslant n_0$ 成立, 定理得证.
+\end{proof}
+
+\begin{statement}{习题}{1.91}
+\textbf{(无非平凡有限维表示).} 证明与\bookref{1.89}{习题 1.89} 同样的结论, 但这次将其作为\bookref{1.90}{定理 1.90} 的推论来证明.
+\end{statement}
+
+人们常常关心\bookref{1.90}{定理 1.90} 的有效版本, 即是否能给出矩阵系数的衰减速率的具体估计. 如\hyperref[ch:7]{第 7 章}将要看到的, 对某些群而言较容易得到这类估计 (其中 $\mathrm{SL}_3(\R)$ 是首要例子), 但对 $\mathrm{SL}_2(\R)$ 则更为微妙.
+
+\begin{statement}{习题}{1.92}
+\textbf{(Frobenius).} 令 $p>2$ 为素数, $\mathbb F_p=\Z/p\Z$ 为具有 $p$ 个元素的域. 证明有限群 $\mathrm{SL}_2(\mathbb F_p)$ 的任一非平凡酉表示的维数至少为 $\frac{p-1}{2}$.
+\end{statement}
+
+\srcpage{66}
+\section{总结与展望}\label{sec:1.9}
+本章的结果构成后续所有讨论的基础. 特别是, 我们需要:
+\begin{itemize}
+\item Schur 引理及其推论,
+\item 熟悉 $L^1(G)$ 中的卷积与酉表示的卷积算子,
+\item 矩阵系数与正定函数的概念及二者之间的等价关系, 以及
+\item Gelfand--Naimark--Segal 构造的推论.
+\end{itemize}
+我们尚未见到许多酉对偶的例子, 应当尽早弥补这一点. 有两大类群是适合接下来讨论的对象. 事实上, \hyperlink{srcp:67}{第 2 章}的 Abel 群的酉表示理论与\hyperref[ch:3]{第 3 章}的紧群的酉表示理论是最易理解的, 我们可以任选其中之一继续讨论.

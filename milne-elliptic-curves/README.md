@@ -1,4 +1,20 @@
-# Elliptic Curves
+# 椭圆曲线 / Elliptic Curves
+
+[PDF](milne-elliptic-curves-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 椭圆曲线 / Elliptic Curves |
+| 作者或编者 | J. S. Milne |
+| 出版社或来源 | World Scientific |
+| 版次与年份 | 2021 年第 2 版 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 9789811221859、9789811221835 |
+| 印次 | 未注明 |
+
+从平面三次曲线的群律进入椭圆曲线算术，研究有限域上的点数、有理点群与下降法，并将这些问题联系到 L 函数及模形式。
 
 **原作者：J. S. Milne**
 
@@ -144,4 +160,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **J. S. Milne** for writing *Elliptic Curves*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

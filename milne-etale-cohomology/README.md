@@ -1,4 +1,20 @@
-# Étale 上同调讲义
+# Étale 上同调讲义 / Lectures on Étale Cohomology
+
+[PDF](milne-etale-cohomology-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Étale 上同调讲义 / Lectures on Étale Cohomology |
+| 作者或编者 | J. S. Milne |
+| 出版社或来源 | 作者发布的课程讲义 |
+| 版次与年份 | v2.21，2013 年 3 月 22 日 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+从 étale 态射和覆盖解释为什么需要新的拓扑，再构造层上同调。比较定理、基变换和迹公式把几何不变量与有限域上的点数联系起来。
 
 J. S. Milne · 中文译本 · 226 页
 

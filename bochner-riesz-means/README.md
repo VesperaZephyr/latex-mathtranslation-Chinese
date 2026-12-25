@@ -1,4 +1,21 @@
-# Lectures on Bochner-Riesz Means
+# Bochner–Riesz 平均讲义 / Lectures on Bochner-Riesz Means
+
+源码 · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Bochner–Riesz 平均讲义 / Lectures on Bochner-Riesz Means |
+| 作者或编者 | Katherine Michelle Davis、Yang-Chun Chang |
+| 出版社或来源 | Cambridge University Press |
+| 版次与年份 | 1987 年版 |
+| 丛书或卷次 | London Mathematical Society Lecture Note Series 114 |
+| ISBN | 9781107325654（电子版） |
+| 印次 | 未注明 |
+| 书目来源 | [查看版本信息](https://www.cambridge.org/core/books/lectures-on-bochner-riesz-means/FEABEFD6757657812EB1E37A5C7958D7) |
+
+从 Fourier 反演中的截断问题出发，考察球面附近的光滑化对算子有界性的影响，讨论临界指标、核估计与求和收敛性。
 
 **原作者：K. M. Davis, Y.-C. Chang**
 
@@ -121,4 +138,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **K. M. Davis, Y.-C. Chang** for writing *Lectures on Bochner-Riesz Means*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

@@ -1,4 +1,21 @@
-# A Course in Minimal Surfaces（极小曲面教程）
+# 极小曲面教程 / A Course in Minimal Surfaces
+
+源码 · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 极小曲面教程 / A Course in Minimal Surfaces |
+| 作者或编者 | Tobias Holck Colding、William P. Minicozzi II |
+| 出版社或来源 | American Mathematical Society |
+| 版次与年份 | 2011 年初版 |
+| 丛书或卷次 | Graduate Studies in Mathematics (GSM) 121 |
+| ISBN | 9780821853238 |
+| 印次 | 未注明 |
+| 书目来源 | [查看版本信息](https://old.maa.org/press/maa-reviews/a-course-in-minimal-surfaces) |
+
+从面积泛函的一阶与二阶变分导出极小曲面方程和稳定性条件，再利用单调性、曲率估计与紧性分析嵌入极小曲面的局部形状。
 
 **原作者：Tobias Holck Colding & William P. Minicozzi II**
 
@@ -124,4 +141,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Tobias Holck Colding & William P. Minicozzi II** for writing *A Course in Minimal Surfaces*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

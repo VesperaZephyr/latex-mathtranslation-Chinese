@@ -1,4 +1,20 @@
-# Lecture Notes in Analysis (2011)
+# 分析讲义 / Lecture Notes in Analysis
+
+[klainerman-ipam](klainerman-ipam-cn.pdf) · [klainerman-lecture-notes-analysis](klainerman-lecture-notes-analysis-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 分析讲义 / Lecture Notes in Analysis |
+| 作者或编者 | Sergiu Klainerman |
+| 出版社或来源 | Princeton University（课程机构） |
+| 版次与年份 | 2011 年讲义 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+以分析中的函数空间、估计和偏微分方程为主线。另附《非线性波动方程的几何与傅里叶方法》，讨论怎样结合时空几何和频率分解控制非线性项。
 
 **原作者：Sergiu Klainerman**
 
@@ -133,4 +149,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Sergiu Klainerman** for writing *Lecture Notes in Analysis (2011)*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

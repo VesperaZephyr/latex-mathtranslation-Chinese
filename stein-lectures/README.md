@@ -1,4 +1,20 @@
-# Oscillatory Integrals in Fourier Analysis（傅里叶分析中的振动积分）
+# 傅里叶分析中的振动积分 / Oscillatory Integrals in Fourier Analysis
+
+[PDF](stein-lectures-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 傅里叶分析中的振动积分 / Oscillatory Integrals in Fourier Analysis |
+| 作者或编者 | Elias M. Stein |
+| 出版社或来源 | American Mathematical Society |
+| 版次与年份 | 1979 年论文，第 307–355 页 |
+| 丛书或卷次 | Proceedings of Symposia in Pure Mathematics 35，第 1 部 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+讨论快速振动产生的抵消如何转化为积分衰减。相位函数的驻点与曲面曲率决定估计的强弱，并影响相关 Fourier 算子的有界性。
 
 **原作者：E. M. Stein**
 
@@ -121,4 +137,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **E. M. Stein** for writing *Oscillatory Integrals in Fourier Analysis*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

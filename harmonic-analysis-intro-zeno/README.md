@@ -1,4 +1,20 @@
-# 调和分析入门——为深入理解函数的性质
+# 调和分析入门——为深入理解函数的性质 / 調和解析への招待：関数の性質を深く理解するために
+
+[PDF](harmonic-analysis-intro-zeno-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 调和分析入门——为深入理解函数的性质 / 調和解析への招待：関数の性質を深く理解するために |
+| 作者或编者 | 澤野嘉宏 |
+| 出版社或来源 | サイエンス社 |
+| 版次与年份 | 2022 年版 |
+| 丛书或卷次 | SGC ライブラリ 174 |
+| ISBN | 978-4-7819-1538-8 |
+| 印次 | 未注明 |
+
+用局部平均和极大函数刻画函数的大小与振荡。通过范数不等式和练习，逐步引入 Fourier 分析与函数空间中的常用估计。
 
 **原作者：澤野嘉宏**
 
@@ -185,4 +201,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **澤野嘉宏** for writing *调和分析入门——为深入理解函数的性质*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

@@ -1,4 +1,20 @@
-# Représentations p-adiques ordinaires de GL2(Qp) et compatibilité local-global（Breuil–Emerton 讲义）
+# GL₂(ℚₚ) 的 p 进序表示与局部–整体相容性 / Représentations p-adiques ordinaires de GL₂(ℚₚ) et compatibilité local-global
+
+[PDF](breuil-emerton-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | GL₂(ℚₚ) 的 p 进序表示与局部–整体相容性 / Représentations p-adiques ordinaires de GL₂(ℚₚ) et compatibilité local-global |
+| 作者或编者 | Christophe Breuil、Matthew Emerton |
+| 出版社或来源 | Société Mathématique de France |
+| 版次与年份 | 2010 年论文，第 255–315 页 |
+| 丛书或卷次 | Astérisque 331 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+研究普通情形下的 p 进 Langlands 对应，考察局部 Galois 表示所决定的表示如何出现在模曲线的完备上同调中。
 
 **原作者：Christophe Breuil & Matthew Emerton**
 
@@ -130,4 +146,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Christophe Breuil & Matthew Emerton** for writing *Représentations p-adiques ordinaires de GL2(Qp) et compatibilité local-global*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

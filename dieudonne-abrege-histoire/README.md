@@ -1,4 +1,20 @@
-# 数学史概略 1700–1900
+# 数学史概略（1700–1900） / Abrégé d’histoire des mathématiques 1700–1900
+
+[PDF](dieudonne-abrege-histoire-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 数学史概略（1700–1900） / Abrégé d’histoire des mathématiques 1700–1900 |
+| 作者或编者 | Jean Dieudonné 主编，多人合著 |
+| 出版社或来源 | Hermann |
+| 版次与年份 | 1978 年版 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 2-7056-6024-0 |
+| 印次 | 未注明 |
+
+按数学分支追踪十八、十九世纪的概念演变。从分析的严格化到代数结构的形成，各篇说明具体问题怎样改变数学家使用的语言和证明方法。
 
 **原作者：Jean Dieudonné 等**
 
@@ -123,4 +139,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Jean Dieudonné 等** for writing **Abrégé d'histoire des mathématiques 1700–1900**.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

@@ -1,4 +1,20 @@
-# Algebra: Chapter 0 — 中文译本
+# 代数：第零章 / Algebra: Chapter 0
+
+[PDF](aluffi-algebra-chapter-0-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 代数：第零章 / Algebra: Chapter 0 |
+| 作者或编者 | Paolo Aluffi |
+| 出版社或来源 | American Mathematical Society |
+| 版次与年份 | 2009 年版 |
+| 丛书或卷次 | Graduate Studies in Mathematics (GSM) 104 |
+| ISBN | 978-0-8218-4781-7 |
+| 印次 | 未注明 |
+
+以泛性质串联群、环、模和域的构造。直积、商、张量积等例子反复出现，读者由此逐步熟悉范畴与函子的语言，进入同调代数。
 
 **原作者：Paolo Aluffi**
 

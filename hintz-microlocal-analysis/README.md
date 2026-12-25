@@ -1,4 +1,20 @@
-# An Introduction to Microlocal Analysis (GTM 304) — 中文译本
+# 微局部分析导论 / An Introduction to Microlocal Analysis
+
+[PDF](hintz-microlocal-analysis-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 微局部分析导论 / An Introduction to Microlocal Analysis |
+| 作者或编者 | Peter Hintz |
+| 出版社或来源 | Springer |
+| 版次与年份 | 2025 年版 |
+| 丛书或卷次 | Graduate Texts in Mathematics (GTM) 304 |
+| ISBN | 978-3-031-90705-0 |
+| 印次 | 未注明 |
+
+波前集同时记录分布在哪一点、沿哪个频率方向失去光滑性。书中利用伪微分算子将正则性问题局部化，进而研究奇性沿特征流的传播。
 
 **原作者：Peter Hintz**
 

@@ -1,0 +1,81 @@
+% 《收获与播种》：纸本书封，墨绿与麦穗版画线描。
+% 封面不使用图片文件，全部是矢量图形。
+\definecolor{MemoirPaper}{HTML}{F3EFE3}
+\definecolor{MemoirGreen}{HTML}{3B4C38}
+\definecolor{MemoirHarvest}{HTML}{A48C58}
+\definecolor{MemoirWine}{HTML}{7A493C}
+\definecolor{MemoirBlue}{HTML}{44566B}
+\definecolor{MemoirOlive}{HTML}{626544}
+\newcommand{\MemoirAccent}{MemoirGreen}
+\newcommand{\MemoirCoverAccent}{%
+ \ifdefstring{\VolNum}{卷二}{\renewcommand{\MemoirAccent}{MemoirHarvest}}{}%
+ \ifdefstring{\VolNum}{卷三}{\renewcommand{\MemoirAccent}{MemoirWine}}{}%
+ \ifdefstring{\VolNum}{卷四}{\renewcommand{\MemoirAccent}{MemoirBlue}}{}%
+ \ifdefstring{\VolNum}{卷五}{\renewcommand{\MemoirAccent}{MemoirOlive}}{}% 
+}
+% 矢量麦穗：单色线版，多条穗芒，非剪影或照片。
+\newcommand{\MemoirWheat}[4]{%
+ \begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4]
+ \draw[MemoirGreen,line width=.36pt,line cap=round] (0,0)
+    .. controls (-1,14) and (1,29) .. (4,47);
+ \foreach \h in {21,25,29,33,37,41}{%
+   \pgfmathsetmacro{\wx}{.0021*\h*\h}
+   \draw[MemoirGreen,line width=.33pt] (\wx,\h)
+        .. controls ++(-4.5,1.0) and ++(-2.4,-2.2) .. ++(-5.3,5.8)
+        .. controls ++(4.2,-.6) and ++(-1.7,3.4) .. (\wx,\h);
+   \draw[MemoirGreen,line width=.33pt] (\wx,\h)
+        .. controls ++(4.2,1.4) and ++(2.2,-2.6) .. ++(4.5,6)
+        .. controls ++(-3.6,-.4) and ++(1.4,3) .. (\wx,\h);
+   \draw[MemoirGreen,line width=.22pt] (\wx-5.3,\h+5.8)--(\wx-7.1,\h+10.6);
+   \draw[MemoirGreen,line width=.22pt] (\wx+4.5,\h+6)--(\wx+5.6,\h+11.3);
+ }
+ \draw[MemoirGreen,line width=.35pt] (4,46) .. controls (1,51) and (3,54) .. (5,56)
+    .. controls (7,52) and (7,48) .. (4,46);
+ \draw[MemoirGreen,line width=.22pt] (5,56)--(5.6,62);
+ \end{scope}}
+\newcommand{\MemoirMakeCover}{%
+ \begin{titlepage}\thispagestyle{empty}\MemoirCoverAccent
+ \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm,shift={(current page.south west)}]
+   \fill[MemoirPaper] (0,0) rectangle (170,240);
+   \fill[\MemoirAccent] (0,0) rectangle (7.5,240);
+   \draw[MemoirGreen,line width=.42pt,opacity=.65] (13,12) rectangle (157,228);
+   \node[anchor=north west,inner sep=0,text=MemoirQuiet] at (23,216)
+      {\fontsize{11}{15}\selectfont\MemoirTitleKai\VolNum\quad\VolName};
+   \draw[MemoirGreen,line width=.42pt] (23,207) -- (147,207);
+   \node[anchor=north west,inner sep=0,text=MemoirInk] at (22,193)
+      {\MemoirTitleSong\fontsize{38}{48}\selectfont 收\,获\,与\,播\,种};
+   \node[anchor=north west,inner sep=0,text=MemoirGreen] at (24,171)
+      {\fontsize{19}{23}\selectfont\itshape Récoltes et Semailles};
+   \node[anchor=north west,inner sep=0,text=MemoirQuiet] at (24,156)
+      {\MemoirTitleKai\fontsize{12}{16}\selectfont 一位数学家对往昔的反思与见证};
+   \node[anchor=north west,inner sep=0,text=MemoirInk] at (24,139)
+      {\MemoirTitleSong\fontsize{13}{16}\selectfont 亚历山大\,·\,格罗滕迪克\quad 著};
+   \node[anchor=north west,inner sep=0,text=MemoirQuiet] at (24,129)
+      {\fontsize{10.5}{13}\selectfont Alexandre Grothendieck};
+   % 小型铜版线描插图：麦穗、地平线、种子，无通栏渐变。
+   \begin{scope}
+    \clip (23,48) rectangle (147,115);
+    \foreach \i in {0,...,9}{
+      \draw[MemoirHarvest,opacity=.62,line width=.25pt]
+        (23,{60+1.5*\i}) .. controls (67,{82+.2*\i}) and (111,{66+3.1*\i}) .. (147,{80+1.0*\i});
+    }
+    \MemoirWheat{93}{49}{-14}{.96}
+    \MemoirWheat{109}{49}{5}{.91}
+    \MemoirWheat{123}{49}{17}{.80}
+    \foreach \x/\y/\a in {73/94/33,65/87/10,54/98/-25,46/88/38,137/108/24,143/99/-18}{
+       \begin{scope}[shift={(\x,\y)},rotate=\a]
+        \draw[MemoirHarvest,line width=.3pt] (0,-1.1)..controls(-.8,-.4)and(-.8,.7)..(0,1.2)
+        ..controls(.8,.7)and(.8,-.4)..(0,-1.1);
+       \end{scope}
+    }
+   \end{scope}
+   \draw[\MemoirAccent,line width=.65pt] (23,44) -- (147,44);
+   \node[anchor=north west,inner sep=0,text=MemoirInk,text width=124mm,align=left] at (23,36)
+      {\MemoirTitleSong\fontsize{12}{16}\selectfont\VolSub};
+   \node[anchor=south west,inner sep=0,text=MemoirQuiet] at (23,18)
+      {\fontsize{10}{12}\selectfont\Translator\ 译};
+   \node[anchor=south east,inner sep=0,text=MemoirQuiet] at (147,18)
+      {\fontsize{8.5}{11}\selectfont \VolPages};
+ \end{tikzpicture}\end{titlepage}}
+% 原 CoverSetup 仍由旧封面模块负责填充全六册的元数据。
+\AtBeginDocument{\let\makecover\MemoirMakeCover}

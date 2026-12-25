@@ -1,4 +1,20 @@
-# Jean-François Dat 数学讲义（七册）中文译本
+# Jean-François Dat 数学讲义七册 / Cours de mathématiques
+
+[01-galois](01-galois/01-galois-cn.pdf) · [02-modular](02-modular/02-modular-cn.pdf) · [03-semisimple-lie](03-semisimple-lie/03-semisimple-lie-cn.pdf) · [04-lie](04-lie/04-lie-cn.pdf) · [05-number-theory](05-number-theory/05-number-theory-cn.pdf) · [06-algebraic-geometry](06-algebraic-geometry/06-algebraic-geometry-cn.pdf) · [07-finite-groups](07-finite-groups/07-finite-groups-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Jean-François Dat 数学讲义七册 / Cours de mathématiques |
+| 作者或编者 | Jean-François Dat |
+| 出版社或来源 | UPMC / Sorbonne Université（授课机构） |
+| 版次与年份 | 2009–2016 年各课程版本，分册原名及学年见下表 |
+| 丛书或卷次 | 大学课程讲义 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+七册分别讨论有限群表示、Galois 理论、数论、Lie 群、半单 Lie 代数、代数几何和模形式。可沿群作用与表示这条线索，比较代数、几何与算术中的对称性。
 
 *中文翻译稿* — Chinese translation / LaTeX typeset
 

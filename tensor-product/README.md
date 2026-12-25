@@ -1,4 +1,20 @@
-# Tensor Products (Part I)
+# 张量积（第一部分） / Tensor Products (Part I)
+
+[PDF](tensor-product-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 张量积（第一部分） / Tensor Products (Part I) |
+| 作者或编者 | Keith Conrad |
+| 出版社或来源 | 作者发布的讲义 |
+| 版次与年份 | 译稿标注 2024 年 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+从双线性映射的线性化需求引出张量积的泛性质。具体计算说明纯张量的表示为何不唯一，以及更换底环怎样改变张量积。
 
 **原作者：Keith Conrad**
 
@@ -124,4 +140,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Keith Conrad** for writing *Tensor Products (Part I)*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

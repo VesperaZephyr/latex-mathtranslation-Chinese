@@ -1,4 +1,20 @@
-# Elliptic Functions according to Eisenstein and Kronecker
+# 按 Eisenstein 与 Kronecker 观点的椭圆函数 / Elliptic Functions according to Eisenstein and Kronecker
+
+[PDF](weil-elliptic-functions-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 按 Eisenstein 与 Kronecker 观点的椭圆函数 / Elliptic Functions according to Eisenstein and Kronecker |
+| 作者或编者 | André Weil |
+| 出版社或来源 | Springer-Verlag |
+| 版次与年份 | 1976 年版 |
+| 丛书或卷次 | Ergebnisse der Mathematik und ihrer Grenzgebiete 88 |
+| ISBN | 3-540-07422-8 |
+| 印次 | 未注明 |
+
+从格点求和重新构造椭圆函数，细究条件收敛时求和顺序的作用。借 Eisenstein 级数和 Kronecker 的公式联系复分析与数论。
 
 **原作者：André Weil**
 
@@ -124,4 +140,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **André Weil** for writing **Elliptic Functions according to Eisenstein and Kronecker**.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

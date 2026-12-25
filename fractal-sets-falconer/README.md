@@ -1,4 +1,20 @@
-# The Geometry of Fractal Sets
+# 分形集的几何 / The Geometry of Fractal Sets
+
+[PDF](fractal-sets-falconer-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 分形集的几何 / The Geometry of Fractal Sets |
+| 作者或编者 | K. J. Falconer |
+| 出版社或来源 | Cambridge University Press |
+| 版次与年份 | 1985 年版 |
+| 丛书或卷次 | Cambridge Tracts in Mathematics 85 |
+| ISBN | 0-521-25694-1 |
+| 印次 | 未注明 |
+
+从覆盖定义 Hausdorff 测度与维数，考察分形集在投影、截面与相交运算下的变化，并用能量积分估计集合的维数。
 
 **原作者：K. J. Falconer**
 
@@ -120,4 +136,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **K. J. Falconer** for writing *The Geometry of Fractal Sets*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

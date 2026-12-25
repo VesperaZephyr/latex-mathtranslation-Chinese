@@ -1,4 +1,20 @@
-# Suprematism in Harmonic Analysis
+# 调和分析中的至上主义 / Suprematism in Harmonic Analysis
+
+[PDF](cordoba-suprematism-harmonic-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 调和分析中的至上主义 / Suprematism in Harmonic Analysis |
+| 作者或编者 | Antonio Córdoba |
+| 出版社或来源 | Birkhäuser |
+| 版次与年份 | 2024 年版 |
+| 丛书或卷次 | Progress in Mathematics 356 |
+| ISBN | 978-3-031-73736-7 |
+| 印次 | 未注明 |
+
+围绕不同方向和尺度上的极大算子，研究几何覆盖、Kakeya 型问题与 Fourier 乘子。细长矩形的重叠方式直接影响可得的积分估计。
 
 **原作者：Antonio Córdoba**
 
@@ -127,4 +143,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Antonio Córdoba** for writing *Suprematism in Harmonic Analysis*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

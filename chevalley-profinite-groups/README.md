@@ -1,4 +1,20 @@
-# Profinite Groups and Galois Cohomology (thesis)
+# 投射有限群与 Galois 上同调 / Profinite Groups and Galois Cohomology
+
+[PDF](chevalley-profinite-groups-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 投射有限群与 Galois 上同调 / Profinite Groups and Galois Cohomology |
+| 作者或编者 | Rosalie Chevalley |
+| 出版社或来源 | Universität Wien（课程机构） |
+| 版次与年份 | 2009–2010 冬季学期项目 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+从有限群的逆极限构造投射有限群，说明拓扑为何进入无限 Galois 理论，再用连续上链研究群作用及其上同调。
 
 **原作者：Rosalie Chevalley**
 
@@ -120,4 +136,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Rosalie Chevalley** for writing *Profinite Groups and Galois Cohomology (thesis)*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

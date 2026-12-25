@@ -1,4 +1,20 @@
-# Class Field Theory
+# 类域论 / Class Field Theory
+
+[PDF](milne-class-field-theory-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 类域论 / Class Field Theory |
+| 作者或编者 | J. S. Milne |
+| 出版社或来源 | 作者发布的课程讲义 |
+| 版次与年份 | v4.03，2020 年 8 月 6 日 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+从局部域的范数群和互反映射讲起，经群上同调过渡到整体类域论，用伊代尔类群统一描述数域的有限阿贝尔扩张。
 
 **原作者：J. S. Milne**
 
@@ -140,4 +156,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **J. S. Milne** for writing *Class Field Theory*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

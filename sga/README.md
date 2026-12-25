@@ -1,4 +1,21 @@
-# Séminaire de Géométrie Algébrique (SGA)
+# 平展覆盖与基本群 / Revêtements étales et groupe fondamental
+
+[PDF](SGA1/sga1-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 平展覆盖与基本群 / Revêtements étales et groupe fondamental |
+| 作者或编者 | A. Grothendieck 主持，含 M. Raynaud 的两讲 |
+| 出版社或来源 | Springer-Verlag |
+| 版次与年份 | 1971 年版，译稿据 arXiv:math/0206203 重排本 |
+| 丛书或卷次 | Séminaire de Géométrie Algébrique (SGA 1)，Lecture Notes in Mathematics 224 |
+| ISBN | 978-3-540-05614-0 |
+| 印次 | 未注明 |
+| 书目来源 | [查看版本信息](https://arxiv.org/abs/math/0206203) |
+
+从平展态射与下降理论出发，用纤维函子的自同构群定义概形的基本群。有限平展覆盖由此对应于带连续基本群作用的有限集。
 
 **原作者：Alexander Grothendieck et al.**
 
@@ -122,4 +139,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Alexander Grothendieck et al.** for writing *Séminaire de Géométrie Algébrique (SGA)*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

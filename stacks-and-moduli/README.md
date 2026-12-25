@@ -1,4 +1,20 @@
-# Stacks and Moduli
+# 叠与模空间 / Stacks and Moduli
+
+[PDF](stacks-and-moduli-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 叠与模空间 / Stacks and Moduli |
+| 作者或编者 | Jarod Alper |
+| 出版社或来源 | 作者发布的讲义 |
+| 版次与年份 | 2026 年 1 月 5 日草稿 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 不适用（非单行本） |
+| 印次 | 不适用 |
+
+从带自同构的几何对象为何难以用普通空间参数化讲起，引入下降、代数空间和代数叠，进而研究模问题的可表性与模空间的构造。
 
 **原作者：Jarod Alper**
 
@@ -135,4 +151,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Jarod Alper** for writing *Stacks and Moduli*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

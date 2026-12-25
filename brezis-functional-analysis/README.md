@@ -1,4 +1,20 @@
-# Functional Analysis, Sobolev Spaces and Partial Differential Equations — 中文译本
+# 泛函分析、Sobolev 空间与偏微分方程 / Functional Analysis, Sobolev Spaces and Partial Differential Equations
+
+[PDF](brezis-functional-analysis-cn.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 泛函分析、Sobolev 空间与偏微分方程 / Functional Analysis, Sobolev Spaces and Partial Differential Equations |
+| 作者或编者 | Haim Brezis |
+| 出版社或来源 | Springer |
+| 版次与年份 | 2011 年版 |
+| 丛书或卷次 | Universitext |
+| ISBN | 978-0-387-70913-0 |
+| 印次 | 未注明 |
+
+从凸集分离、弱收敛和对偶理论走向 Sobolev 空间。通过边值问题的弱形式，说明泛函分析中的存在性和紧性定理怎样用于偏微分方程。
 
 **原作者：Haim Brezis**
 
