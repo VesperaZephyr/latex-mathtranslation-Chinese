@@ -1,6 +1,6 @@
 # 数学著作中文译本
 
-本仓库收录 35 个项目。点击书名查看书目信息、内容简介和编译方法，点击 PDF 阅读成品。多册讲义按册列出。
+本仓库收录 36 个项目。点击书名查看书目信息、内容简介和编译方法，点击 PDF 阅读成品。多册讲义按册列出。
 
 [查看原文重排](https://github.com/VesperaZephyr/latex-remake)
 
@@ -30,6 +30,7 @@
 | [调和分析入门——为深入理解函数的性质 / 調和解析への招待：関数の性質を深く理解するために](harmonic-analysis-intro-zeno/README.md) | 澤野嘉宏 | [PDF](harmonic-analysis-intro-zeno/harmonic-analysis-intro-zeno-cn.pdf) |
 | [微局部分析导论 / An Introduction to Microlocal Analysis](hintz-microlocal-analysis/README.md) | Peter Hintz | [PDF](hintz-microlocal-analysis/hintz-microlocal-analysis-cn.pdf) |
 | [分析讲义 / Lecture Notes in Analysis](klainerman-lecture-notes-analysis/README.md) | Sergiu Klainerman | [klainerman-ipam](klainerman-lecture-notes-analysis/klainerman-ipam-cn.pdf) · [klainerman-lecture-notes-analysis](klainerman-lecture-notes-analysis/klainerman-lecture-notes-analysis-cn.pdf) |
+| [代数簇的双有理几何 / Birational Geometry of Algebraic Varieties](kollar-mori-birational-geometry/README.md) | János Kollár、Shigefumi Mori（合作者：C. H. Clemens、A. Corti） | 源码 |
 | [类域论 / Class Field Theory](milne-class-field-theory/README.md) | J. S. Milne | [PDF](milne-class-field-theory/milne-class-field-theory-cn.pdf) |
 | [椭圆曲线 / Elliptic Curves](milne-elliptic-curves/README.md) | J. S. Milne | [PDF](milne-elliptic-curves/milne-elliptic-curves-cn.pdf) |
 | [Étale 上同调讲义 / Lectures on Étale Cohomology](milne-etale-cohomology/README.md) | J. S. Milne | [PDF](milne-etale-cohomology/milne-etale-cohomology-cn.pdf) |
@@ -429,6 +430,26 @@
 以分析中的函数空间、估计和偏微分方程为主线。另附《非线性波动方程的几何与傅里叶方法》，讨论怎样结合时空几何和频率分解控制非线性项。
 
 [项目说明](klainerman-lecture-notes-analysis/README.md)
+
+</details>
+
+<details>
+<summary>代数簇的双有理几何 / Birational Geometry of Algebraic Varieties</summary>
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 代数簇的双有理几何 / Birational Geometry of Algebraic Varieties |
+| 作者或编者 | János Kollár、Shigefumi Mori（合作者：C. H. Clemens、A. Corti） |
+| 出版社或来源 | Cambridge University Press |
+| 版次与年份 | 1998 年初版，2008 年数字重印版 |
+| 丛书或卷次 | Cambridge Tracts in Mathematics 134 |
+| ISBN | 978-0-521-63277-5（精装）、978-0-521-06022-6（平装） |
+| 印次 | 2008 年数字重印版 |
+| 书目来源 | [查看版本信息](https://www.cambridge.org/9780521632775) |
+
+系统阐述高维代数簇极小模型纲领（MMP），从有理曲线、对数奇点与 Kawamata–Viehweg 消失定理出发，证明锥定理与收缩定理，并完整构建三维翻转的存在性与终止性理论。
+
+[项目说明](kollar-mori-birational-geometry/README.md)
 
 </details>
 
