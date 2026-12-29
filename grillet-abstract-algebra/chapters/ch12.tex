@@ -1,0 +1,2006 @@
+\chapter{* Ext 与 Tor}
+\sourcepage{475}
+同调代数研究同调群及相关构造. 它曾是代数拓扑的一个分支, 直至 Eilenberg 与 MacLane \cite{eilenberg1942} 创立群的纯代数上同调, 它与拓扑空间的上同调有许多共同特征. Cartan 与 Eilenberg 的著作《Homological Algebra》\cite{cartan1956} 使同调代数得到承认, 成为代数的一个独立分支. 本章包含同调群、分解、$\operatorname{Ext}$ 与 $\operatorname{Tor}$ 的基本性质, 以及在群与环中的应用. 如前面一样, 所有环均具有单位元, 所有模均含幺.
+
+\section{复形}
+本节论述模的复形及其同调和上同调的基本性质. 这些结果同样适用于左模、右模与双模 (在任意给定的环上).
+\paragraph{起源.} 复形及本节的其他概念起源于代数拓扑. 标准单形是 Euclid 空间中一般的点、线段、三角形、四面体等; 维数 $n\geqq0$ 的标准单形可定义为
+\[
+ \Delta^n=\{(x_0,x_1,\dots,x_n)\in\mathbb R^{n+1}\mid
+ x_0,x_1,\dots,x_n\geqq0,\ x_0+x_1+\cdots+x_n=1\}.
+\]
+在拓扑空间 $X$ 中, 维数 $n$ 的奇异单形为连续映射 $\Delta^n\longrightarrow X$; 维数 $n$ 的奇异链为具有整数系数的单形的形式线性组合, 构成自由 Abel 群 $C_n(X)$. 维数 $n\geqq1$ 的单形的边界有一个作为维数 $n-1$ 的链的自然定义. 这给出边界同态 $\partial_n:C_n(X)\longrightarrow C_{n-1}(X)$, 使得 $\partial_n\circ\partial_{n+1}=0$. $X$ 的第 $n$ 个奇异同调群为 $H_n(X)=\Ker\partial_n/\Img\partial_{n+1}$. 这些群由 $X$ 的奇异链复形决定, 后者为群与同态的零复合序列 $\mathcal C(X)$:
+\[
+ C_0(X)\longleftarrow C_1(X)\longleftarrow C_2(X)\longleftarrow\cdots.
+\]
+$X$ 上以 Abel 群 $G$ 为系数的维数 $n$ 的上链为 $C_n(X)$ 到 $G$ 的同态, 例如可通过将 $G$ 的一个元素赋给每个维数 $n$ 的奇异单形来得到.\ednote{原书此处小写 $g$ 应为大写 $G$.} 这些同态构成 Abel 群 $C^n(X,G)=\Hom_{\mathbb Z}(C_n(X),G)$. 每个上链 $c:C_n(X)\longrightarrow G$ 有上边界 $\delta^n(c)=c\circ\partial_{n+1}:C_{n+1}\longrightarrow G$. 此时
+\sourcepage{476}
+$\delta^{n+1}\circ\delta^n=0$. $X$ 的以 $G$ 为系数的奇异上同调群是群 $H^n(X,G)=\Ker\delta^n/\Img\delta^{n-1}$,\ednote{原书误印为 $\Ker\delta^{n+1}/\Img\delta^n$.} 由奇异上链复形
+\[
+ C^0(X,G)\longrightarrow C^1(X,G)\longrightarrow C^2(X,G)\longrightarrow\cdots
+\]
+决定. 类似地, 以 $G$ 为系数的同调群定义为 $H_n(X,G)=\Ker\overline\partial_n/\Img\overline\partial_{n+1}$, 其中 $\overline\partial_n:C_n(X)\otimes_{\mathbb Z}G\longrightarrow C_{n-1}(X)\otimes_{\mathbb Z}G$ 由 $\partial_n$ 诱导.
+
+\paragraph{同调.} 同调代数始于复形及其同调群或同调模的一般概念.
+\begin{definition}
+模的\bilingualterm[lian fu xing f147dd4b]{链复形}{chain complex}是模与\bilingualterm[bian jie tong tai 236e2d70]{边界同态}{boundary homomorphism}的无穷序列
+\[
+ \mathcal C:\quad\cdots\longleftarrow C_{n-1}
+ \xleftarrow{\partial_n}C_n\xleftarrow{\partial_{n+1}}C_{n+1}
+ \longleftarrow\cdots
+\]
+使得对所有 $n$, $\partial_n\partial_{n+1}=0$.
+\end{definition}
+\bilingualterm[zheng fu xing ada1b378]{正复形}{positive complex} $\mathcal C$ 满足对所有 $n<0$, $C_n=0$, 通常写为 $C_0\longleftarrow C_1\longleftarrow\cdots$. 拓扑空间的奇异链复形即为一例. \bilingualterm[fu fu xing cd5b82b5]{负复形}{negative complex} $\mathcal C$ 满足对所有 $n>0$, $C_n=0$, 且为方便起见通常改写为非负次数的上链复形 $C^0\longrightarrow C^1\longrightarrow\cdots$, 其中 $C^n=C_{-n}$, 同态 $\delta^n=\partial_{-n}:C^n\longrightarrow C^{n+1}$, 从而 $\delta^{n+1}\delta^n=0$. 拓扑空间的奇异上链复形即为例子.
+\begin{definition}
+设 $\mathcal C$ 为模的链复形. $\mathcal C$ 的第 $n$ 个\bilingualterm[tong diao mo 3ef929b4]{同调模}{homology module}为
+\[
+ H_n(\mathcal C)=\Ker\partial_n/\Img\partial_{n+1}.
+\]
+\end{definition}
+如拓扑学中奇异链的情形, $C_n$ 的元素为 $n$-\bilingualterm[lian 348fceda]{链}{chain}; $\Ker\partial_n$ 的元素为 $n$-\bilingualterm[bi lian 370de152]{闭链}{cycle}; $\Img\partial_{n+1}$ 的元素为 $n$-\bilingualterm[bian jie dd06b8b5]{边界}{boundary}. $\Ker\partial_n$ 与 $\Img\partial_{n+1}$ 常记为 $Z_n$ 与 $B_n$. 我们将 $z\in\Ker\partial_n$ 的\bilingualterm[tong diao lei 194c0193]{同调类}{homology class}记为 $\operatorname{cls}z=z+\Img\partial_{n+1}$.
+\begin{definition}
+设 $\mathcal A$ 与 $\mathcal B$ 为模的链复形. \bilingualterm[lian ying she 09ba40ca]{链映射}{chain transformation} $\varphi:\mathcal A\longrightarrow\mathcal B$ 为模同态 $\varphi_n:A_n\longrightarrow B_n$ 的族, 使得对所有 $n$, $\partial_n^B\varphi_n=\varphi_{n-1}\partial_n^A$:
+\[
+\begin{tikzcd}[column sep=2em,row sep=large]
+ \mathcal A:\ \cdots\arrow[d,swap,"\varphi"]&
+ A_{n-1}\arrow[l]\arrow[d,"\varphi_{n-1}"]&
+ A_n\arrow[l,swap,"\partial_n^A"]\arrow[d,"\varphi_n"]&
+ A_{n+1}\arrow[l,swap,"\partial_{n+1}^A"]\arrow[d,"\varphi_{n+1}"]&\cdots\arrow[l]\\
+ \mathcal B:\ \cdots&B_{n-1}\arrow[l]&B_n\arrow[l,swap,"\partial_n^B"]&B_{n+1}\arrow[l,swap,"\partial_{n+1}^B"]&\cdots\arrow[l]
+\end{tikzcd}
+\]
+\end{definition}
+例如, 拓扑空间的每个连续映射 $f:X\longrightarrow Y$ 诱导其奇异链复形的链映射 $\mathcal C(f):\mathcal C(X)\longrightarrow\mathcal C(Y)$. 一般而言, 链映射逐分量相加和复合, 结果仍为链映射.
+\proposition{XII:1.1}{每个链映射 $\varphi:\mathcal A\longrightarrow\mathcal B$ 诱导同态 $H_n(\varphi):H_n(\mathcal A)\longrightarrow H_n(\mathcal B)$, 它将 $\operatorname{cls}z$ 送至 $\operatorname{cls}\varphi_n(z)$, 对所有 $z\in\Ker\partial_n^A$ 成立. 此时 $H_n(-)$ 是从模的链复形到模的加性函子.}
+\sourcepage{477}
+\begin{proof}
+因为对所有 $n$, $\partial_n^B\varphi_n=\varphi_{n-1}\partial_n^A$, 有 $\varphi_n(\Img\partial_{n+1}^A)\subseteq\Img\partial_{n+1}^B$ 与 $\varphi_n(\Ker\partial_n^A)\subseteq\Ker\partial_n^B$. 由分解定理, 存在唯一的同态 $H_n(\varphi):H_n(\mathcal A)\longrightarrow H_n(\mathcal B)$ 使得下图交换
+\[
+\begin{tikzcd}[column sep=1.8em,row sep=large]
+ \Img\partial_{n+1}^A\arrow[r,"\subseteq"]\arrow[d]&\Ker\partial_n^A\arrow[r]\arrow[d]&H_n(\mathcal A)\arrow[r]\arrow[d,"H_n(\varphi)"]&0\\
+ \Img\partial_{n+1}^B\arrow[r,swap,"\subseteq"]&\Ker\partial_n^B\arrow[r]&H_n(\mathcal B)\arrow[r]&0
+\end{tikzcd}
+\]
+其中另外两个竖直映射为 $\varphi_n$ 的限制. 由上述唯一性, $H_n(1_{\mathcal A})$ 为 $H_n(\mathcal A)$ 上的恒等同态; 当 $\varphi:\mathcal A\longrightarrow\mathcal B$, $\psi:\mathcal B\longrightarrow\mathcal C$ 时, $H_n(\psi\varphi)=H_n(\psi)H_n(\varphi)$; 当 $\varphi,\psi:\mathcal A\longrightarrow\mathcal B$ 时, $H_n(\psi+\varphi)=H_n(\psi)+H_n(\varphi)$.
+\end{proof}
+给出使 $H_n(\varphi)=H_n(\psi)$ 对所有 $n$ 成立的充分条件.
+\begin{definition}
+设 $\varphi,\psi:\mathcal A\longrightarrow\mathcal B$ 为链映射. \bilingualterm[lian tong lun 392bc455]{链同伦}{chain homotopy} $\sigma:\varphi\longrightarrow\psi$ 为同态 $\sigma_n:A_n\longrightarrow B_{n+1}$ 的族, 使得对所有 $n$, $\varphi_n-\psi_n=\partial_{n+1}^B\circ\sigma_n+\sigma_{n-1}\circ\partial_n^A$:
+\[
+\begin{tikzcd}[column sep=3em,row sep=large]
+ A_{n-1}\arrow[d,shift right=.5ex]\arrow[d,shift left=.5ex]\arrow[dr,"\sigma_{n-1}"]&
+ A_n\arrow[l,swap,"\partial_n^A"]\arrow[d,shift right=.5ex]\arrow[d,shift left=.5ex]\arrow[dr,"\sigma_n"]&
+ A_{n+1}\arrow[l,swap,"\partial_{n+1}^A"]\arrow[d,shift right=.5ex]\arrow[d,shift left=.5ex]\\
+ B_{n-1}&B_n\arrow[l,swap,"\partial_n^B"]&B_{n+1}\arrow[l,swap,"\partial_{n+1}^B"]
+\end{tikzcd}
+\]
+当存在链同伦 $\sigma:\varphi\longrightarrow\psi$ 时, 称 $\varphi$ 与 $\psi$ 同伦.
+\end{definition}
+例如, 若 $\mathcal C(f),\mathcal C(g):\mathcal C(X)\longrightarrow\mathcal C(Y)$ 由连续变换 $f,g:X\longrightarrow Y$ 诱导, 则 $f$ 到 $g$ 的同伦 (连续变形) 诱导这样的 $\mathcal C(f)$ 到 $\mathcal C(g)$ 的链同伦.
+\proposition{XII:1.2}{若 $\varphi$ 与 $\psi$ 同伦, 则对所有 $n$, $H_n(\varphi)=H_n(\psi)$.}
+\begin{proof}
+若对所有 $n$, $\varphi_n-\psi_n=\partial_{n+1}\sigma_n+\sigma_{n-1}\partial_n$, 且 $z\in\Ker\partial_n$, 则
+\[
+ \varphi_n(z)-\psi_n(z)=(\partial_{n+1}\sigma_n+\sigma_{n-1}\partial_n)(z)
+ =\partial_{n+1}(\sigma_n(z))
+\]
+且 $H_n(\varphi)(\operatorname{cls}z)-H_n(\psi)(\operatorname{cls}z)
+=\operatorname{cls}\varphi_n(z)-\operatorname{cls}\psi_n(z)=0$.
+\end{proof}
+\paragraph{正合同调列.} 复形的短正合列诱导连接其全体同调模的长正合列.
+\begin{definition}
+链复形与链映射的序列 $\mathcal A\xrightarrow{\varphi}\mathcal B\xrightarrow{\psi}\mathcal C$ 称为正合的, 若对每个 $n$, 序列 $A_n\xrightarrow{\varphi_n}B_n\xrightarrow{\psi_n}C_n$ 正合.
+\end{definition}
+\statement{定理}{XII:1.3}{(\bilingualterm[zheng he tong diao lie 8a3560fe]{正合同调列}{Exact Homology Sequence}) 链复形的每个短正合列 $\mathcal E:0\longrightarrow\mathcal A\longrightarrow\mathcal B\longrightarrow\mathcal C\longrightarrow0$ 诱导正合列
+\[
+\begin{aligned}
+ \cdots H_{n+1}(\mathcal C)\longrightarrow H_n(\mathcal A)
+ &\longrightarrow H_n(\mathcal B)\longrightarrow H_n(\mathcal C)\\
+ &\longrightarrow H_{n-1}(\mathcal A)\cdots,
+\end{aligned}
+\]
+它对 $\mathcal E$ 自然.}
+\sourcepage{478}
+\begin{proof}
+利用追图证明在 $H_n(\mathcal B)$ 处的正合性:
+\[
+\begin{tikzcd}[column sep=3em,row sep=large]
+ A_{n+1}\arrow[r,"\varphi_{n+1}"]\arrow[d,swap,"\partial_{n+1}"]&
+ B_{n+1}\arrow[r,"\psi_{n+1}"]\arrow[d,swap,"\partial_{n+1}"]&
+ C_{n+1}\arrow[d,"\partial_{n+1}"]\\
+ A_n\arrow[r,"\varphi_n"]\arrow[d,swap,"\partial_n"]&
+ B_n\arrow[r,"\psi_n"]\arrow[d,swap,"\partial_n"]&
+ C_n\arrow[d,"\partial_n"]\\
+ A_{n-1}\arrow[r,swap,"\varphi_{n-1}"]&
+ B_{n-1}\arrow[r,swap,"\psi_{n-1}"]&C_{n-1}
+\end{tikzcd}
+\]
+首先, $H_n(\psi)(H_n(\varphi)(\operatorname{cls}a))
+=H_n(\psi)(\operatorname{cls}\varphi_n a)=\operatorname{cls}\psi_n\varphi_n a=0$.\ednote{原书中间项误印为 $H_n(a)(\operatorname{cls}\varphi_n a)$.}
+
+反之, 若 $b\in\Ker\partial_n^B$ 且 $H_n(\psi)(\operatorname{cls}b)=\operatorname{cls}\psi_n b=0$ 在 $H_n(\mathcal C)$ 中成立, 则对某个 $c'\in C_{n+1}$, $\psi_n b=\partial_{n+1}c'$, 对某个 $b'\in B_{n+1}$, $c'=\psi_{n+1}b'$, $\psi_n\partial_{n+1}b'=\partial_{n+1}\psi_{n+1}b'=\psi_n b$, $b-\partial_{n+1}b'\in\Ker\psi_n$, 对某个 $a\in A_n$, $b-\partial_{n+1}b'=\varphi_n a$, 且 $a\in\Ker\partial_n$, 因为 $\varphi_{n-1}$ 为单射, 且 $\varphi_{n-1}\partial_na=\partial_n\varphi_na=\partial_n(b-\partial_{n+1}b')=0$; 此时 $b=\varphi_na+\partial_{n+1}b'$ 给出 $\operatorname{cls}b=\operatorname{cls}\varphi_na=H_n(\varphi)(\operatorname{cls}a)$.
+
+其次, 构造连接同态 $\chi_{n+1}:H_{n+1}(\mathcal C)\longrightarrow H_n(\mathcal A)$:
+\statement{引理}{XII:1.4}{在定理 \ref{XII:1.3} 中, 当 $c\in\Ker\partial_{n+1}$, $c=\psi_{n+1}b$ 且 $\partial_{n+1}b=\varphi_na$ 对某个 $b\in B_{n+1}$ 成立时, 连接同态 $H_{n+1}(\mathcal C)\xrightarrow{\chi_{n+1}}H_n(\mathcal A)$ 由 $\chi_{n+1}\operatorname{cls}c=\operatorname{cls}a$ 良定义. 这为每个序列 $\mathcal E$ 与整数 $n+1$ 指定一个连接同态.}
+\begin{proof}
+先说明这样的 $b,a$ 存在: 由 $\psi_{n+1}$ 满射可提升 $c$ 至 $b$, 且 $\psi_n\partial_{n+1}b=\partial_{n+1}c=0$, 由行正合性得 $\partial_{n+1}b=\varphi_na$. 于是 $\partial_{n+1}b=\varphi_na$ 蕴含 $\varphi_{n-1}\partial_na=\partial_n\varphi_na=\partial_n\partial_{n+1}b=0$, $\partial_na=0$, 因为 $\varphi_{n-1}$ 为单射, 且 $a\in\Ker\partial_n$. 假设 $c_1,c_2\in\Ker\partial_{n+1}^C$ 且 $\operatorname{cls}c_1=\operatorname{cls}c_2$, $c_1=\psi_{n+1}b_1$, $\partial_{n+1}b_1=\varphi_na_1$, $c_2=\psi_{n+1}b_2$, $\partial_{n+1}b_2=\varphi_na_2$. 则对某个 $c'\in C_{n+2}$, $c_2-c_1=\partial_{n+2}c'$, 对某个 $b'\in B_{n+2}$, $c'=\psi_{n+2}b'$,
+\[
+ \psi_{n+1}(b_2-b_1)=c_2-c_1=\partial_{n+2}\psi_{n+2}b'
+ =\psi_{n+1}\partial_{n+2}b',
+\]
+$b_2-b_1-\partial_{n+2}b'\in\Ker\psi_{n+1}=\Img\varphi_{n+1}$, 对某个 $a\in A_{n+1}$, $b_2-b_1-\partial_{n+2}b'=\varphi_{n+1}a$,
+\[
+ \varphi_n(a_2-a_1)=\partial_{n+1}(b_2-b_1)
+ =\partial_{n+1}\varphi_{n+1}a=\varphi_n\partial_{n+1}a,
+\]
+$a_2-a_1=\partial_{n+1}a$, 因为 $\varphi_n$ 为单射, 且 $\operatorname{cls}a_1=\operatorname{cls}a_2$. 所以 $\chi_{n+1}$ 良定义. $\chi_{n+1}$ 为同态显然.
+\end{proof}
+在 $H_n(\mathcal A)$ 处的正合性如下证明. 若 $c\in\Ker\partial_{n+1}$ 且 $\chi_{n+1}\operatorname{cls}c=\operatorname{cls}a$, 则对某个 $b\in B_{n+1}$, $c=\psi_{n+1}b$ 且 $\partial_{n+1}b=\varphi_na$, $H_n(\varphi)(\operatorname{cls}a)=\operatorname{cls}\varphi_na=0$, 因为 $\varphi_na\in\Img\partial_{n+1}$. 反之, 若 $H_n(\varphi)(\operatorname{cls}a)=0$, 其中 $a\in\Ker\partial_n$, 则对某个 $b\in B_{n+1}$, $\varphi_na=\partial_{n+1}b$ 且 $\partial_{n+1}\psi_{n+1}b=\psi_n\partial_{n+1}b=\psi_n\varphi_na=0$; 故 $\psi_{n+1}b\in\Ker\partial_{n+1}$ 且 $\operatorname{cls}a=\chi_{n+1}\operatorname{cls}\psi_{n+1}b$.
+
+在 $H_{n+1}(\mathcal C)$ 处的正合性类似. 若 $\operatorname{cls}c=H_{n+1}(\psi)(\operatorname{cls}b)$, 则计算 $\chi_{n+1}\operatorname{cls}c$ 时可令 $c=\psi_{n+1}b$, 此时 $\chi_{n+1}\operatorname{cls}c=\operatorname{cls}a$, 其中 $\varphi_na=\partial_{n+1}b=0$, 且 $\chi_{n+1}\operatorname{cls}c=0$. 反之, 若 $\chi_{n+1}\operatorname{cls}c=0$, 则 $c=\psi_{n+1}b$ 且 $\partial_{n+1}b=\varphi_na$ 对某个 $b\in B_{n+1}$ 与 $a\in\Img\partial_{n+1}$ 成立, 对某个 $a'\in A_{n+1}$, $a=\partial_{n+1}a'$, $\partial_{n+1}\varphi_{n+1}a'=\varphi_n\partial_{n+1}a'=\varphi_na=\partial_{n+1}b$,
+\sourcepage{479}
+$b'=b-\varphi_{n+1}a'\in\Ker\partial_{n+1}$, $\psi_{n+1}b'=\psi_{n+1}b$, 且 $\operatorname{cls}c=H_{n+1}(\psi)(\operatorname{cls}b')$.
+
+证明对 $\mathcal E$ 的自然性: 若 $\alpha,\beta,\gamma$ 为链映射, 且图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ 0\arrow[r]&\mathcal A\arrow[r,"\varphi"]\arrow[d,swap,"\alpha"]&
+ \mathcal B\arrow[r,"\psi"]\arrow[d,swap,"\beta"]&
+ \mathcal C\arrow[r]\arrow[d,"\gamma"]&0\\
+ 0\arrow[r]&\mathcal A'\arrow[r,swap,"\varphi'"]&
+ \mathcal B'\arrow[r,swap,"\psi'"]&\mathcal C'\arrow[r]&0
+\end{tikzcd}
+\]
+具有正合的行且交换, 则图
+\[
+\begin{tikzcd}[column sep=1.1em,row sep=large,font=\small]
+ \cdots\arrow[r]&H_{n+1}(\mathcal C)\arrow[r,"\chi"]\arrow[d]&H_n(\mathcal A)\arrow[r]\arrow[d]&
+ H_n(\mathcal B)\arrow[r]\arrow[d]&H_n(\mathcal C)\arrow[r,"\chi"]\arrow[d]&H_{n-1}(\mathcal A)\arrow[r]\arrow[d]&\cdots\\
+ \cdots\arrow[r]&H_{n+1}(\mathcal C')\arrow[r,swap,"\chi'"]&H_n(\mathcal A')\arrow[r]&
+ H_n(\mathcal B')\arrow[r]&H_n(\mathcal C')\arrow[r,swap,"\chi'"]&H_{n-1}(\mathcal A')\arrow[r]&\cdots
+\end{tikzcd}
+\]
+其中竖直映射由 $\alpha,\beta,\gamma$ 诱导, 也交换. 中间的方形图交换, 因为 $\beta\varphi=\varphi'\alpha$, $\gamma\psi=\psi'\beta$ 蕴含 $H_n(\beta)H_n(\varphi)=H_n(\varphi')H_n(\alpha)$, $H_n(\gamma)H_n(\psi)=H_n(\psi')H_n(\beta)$.
+
+对左边的方形图 (因而也对右边的方形图), 令 $\chi_{n+1}\operatorname{cls}c=\operatorname{cls}a$, 取代表元 $a$ 及提升 $b\in B_{n+1}$ 使得 $c=\psi_{n+1}b$ 且 $\partial_{n+1}b=\varphi_na$. 此时 $H_n(\alpha)(\chi_{n+1}\operatorname{cls}c)=\operatorname{cls}\alpha_na$; 现在
+\[
+\begin{aligned}
+ \gamma_{n+1}c&=\gamma_{n+1}\psi_{n+1}b=\psi'_{n+1}\beta_{n+1}b,\\
+ \partial'_{n+1}\beta_{n+1}b&=\beta_n\partial_{n+1}b
+ =\beta_n\varphi_na=\varphi'_n\alpha_na;
+\end{aligned}
+\]
+故 $\chi'_{n+1}\operatorname{cls}\gamma_{n+1}c=\operatorname{cls}\alpha_na$, 且
+\[
+\begin{aligned}
+ \chi'_{n+1}H_{n+1}(\gamma)(\operatorname{cls}c)
+ &=\chi'_{n+1}\operatorname{cls}\gamma_{n+1}c\\
+ &=\operatorname{cls}\alpha_na=H_n(\alpha)(\chi_{n+1}\operatorname{cls}c).
+\end{aligned}
+\]
+\ednote{原书最后一式将 $H_{n+1}(\gamma)$ 误印为 $H_n(\gamma)$.}
+\end{proof}
+定理 \ref{XII:1.3} 也可由下面的图引理推出 (见习题):
+\statement{引理}{XII:1.5}{(\bilingualterm[he yu he lie 6899196e]{核-余核列}{Ker-Coker Sequence}) 具有正合行的每个交换图 $\mathcal D$
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+  \&A\arrow[r,"\mu"]\arrow[d,swap,"\alpha"]\&B\arrow[r,"\sigma"]\arrow[d,swap,"\beta"]\&C\arrow[r]\arrow[d,"\gamma"]\&0\\
+ 0\arrow[r]\&A'\arrow[r,swap,"\mu'"]\&B'\arrow[r,swap,"\sigma'"]\&C'\&
+\end{tikzcd}
+\]
+诱导对 $\mathcal D$ 自然的正合列
+\[
+\begin{aligned}
+ \Ker\alpha\longrightarrow\Ker\beta\longrightarrow\Ker\gamma
+ &\longrightarrow\operatorname{Coker}\alpha\\
+ &\longrightarrow\operatorname{Coker}\beta\longrightarrow\operatorname{Coker}\gamma.
+\end{aligned}
+\]}
+\paragraph{上同调.} 模的复形具有以模为系数的上同调群:
+\begin{definition}
+设 $\mathcal A$ 为左 $R$-模的链复形,
+\[
+ \mathcal A:\quad\cdots\longleftarrow A_{n-1}
+ \xleftarrow{\partial_n}A_n\xleftarrow{\partial_{n+1}}A_{n+1}\longleftarrow\cdots.
+\]
+$\mathcal A$ 的以左 $R$-模 $G$ 为系数的 $n$-\bilingualterm[shang lian c7dcbd2b]{上链}{cochain}为 $A_n$ 到 $G$ 的模同态 $u$; 它的\bilingualterm[shang bian jie d5df0f1b]{上边界}{coboundary}为 $(n+1)$-上链 $\delta^n(u)=u\circ\partial_{n+1}$.
+\end{definition}
+\sourcepage{480}
+关于逐点加法, $\mathcal A$ 的以 $G$ 为系数的 $n$-上链构成 Abel 群 $C_R^n(\mathcal A,G)=\Hom_R(A_n,G)$. 若 $G$ 为双模, 或 $\mathcal A$ 为双模的复形, 或两者皆然, 则 $C_R^n(\mathcal A,G)$ 为模或双模.
+\begin{definition}
+设 $\mathcal A$ 为左 $R$-模的链复形, $G$ 为左 $R$-模. $\mathcal A$ 的以 $G$ 为系数的\bilingualterm[shang tong diao qun 26c8b9d1]{上同调群}{cohomology group}为上链复形
+\[
+\begin{aligned}
+ \Hom_R(\mathcal A,G):\quad
+ \cdots C_R^{n-1}(\mathcal A,G)
+ \xrightarrow{\delta^{n-1}}C_R^n(\mathcal A,G)
+ \xrightarrow{\delta^n}C_R^{n+1}(\mathcal A,G)\cdots
+\end{aligned}
+\]
+的同调群 $H_R^n(\mathcal A,G)=\Ker\delta^n/\Img\delta^{n-1}$.\ednote{原书最后一项的自变量误印为 $A_n$.}
+\end{definition}
+如拓扑学中上链的情形, $\Ker\delta^n$ 的元素为 $n$-\bilingualterm[shang bi lian e719f0d2]{上闭链}{cocycle}; $\Img\delta^{n-1}$ 的元素为 $n$-上边界. $\Ker\delta^n$ 与 $\Img\delta^{n-1}$ 通常记为 $Z^n$ 与 $B^n$.\ednote{原书两处 $\Img\delta^{n+1}$ 均应为 $\Img\delta^{n-1}$.} 我们将 $z\in\Ker\delta^n$ 的\bilingualterm[shang tong diao lei 2681c9f5]{上同调类}{cohomology class}记为 $\operatorname{cls}z=z+\Img\delta^{n-1}$.
+
+我们的目标之一是由复形的同调群或同调模计算其上同调群. 第 6 节给出关于这一目标的若干结果. 目前, 定理 \ref{XII:1.3} 给出上同调群的正合列. 这需要某些限制, 因为模或链复形的短正合列不总是诱导上链复形的短正合列.
+\statement{定理}{XII:1.6}{(\bilingualterm[zheng he shang tong diao lie 8a7025fa]{正合上同调列}{Exact Cohomology Sequence}) 设 $G$ 为左 $R$-模, $\mathcal E:0\longrightarrow\mathcal A\longrightarrow\mathcal B\longrightarrow\mathcal C\longrightarrow0$ 为左 $R$-模的链复形的短正合列. 若每个 $A_n$ 内射, 或每个 $C_n$ 投射, 则 $\mathcal E$ 诱导对 $\mathcal E$ 与 $G$ 自然的正合列
+\[
+\begin{aligned}
+ \cdots\longrightarrow H_R^n(\mathcal C,G)\longrightarrow H_R^n(\mathcal B,G)
+ &\longrightarrow H_R^n(\mathcal A,G)\\
+ &\longrightarrow H_R^{n+1}(\mathcal C,G)\longrightarrow\cdots.
+\end{aligned}
+\]}
+\begin{proof}
+若每个 $A_n$ 内射, 或每个 $C_n$ 投射, 则序列 $0\longrightarrow A_n\longrightarrow B_n\longrightarrow C_n\longrightarrow0$ 分裂; 故序列
+\[
+ 0\longrightarrow\Hom_R(C_n,G)\longrightarrow\Hom_R(B_n,G)
+ \longrightarrow\Hom_R(A_n,G)\longrightarrow0
+\]
+分裂, 特别地是短正合的; 此时
+\[
+ 0\longrightarrow\Hom_R(\mathcal C,G)\longrightarrow\Hom_R(\mathcal B,G)
+ \longrightarrow\Hom_R(\mathcal A,G)\longrightarrow0
+\]
+为复形 (Abel 群的复形) 的对 $\mathcal E,G$ 自然的短正合列, 结果由定理 \ref{XII:1.3} 得出.
+\end{proof}
+\statement{定理}{XII:1.7}{(正合上同调列) 设 $\mathcal A$ 为左 $R$-模的链复形, $\mathcal E:0\longrightarrow G\longrightarrow G'\longrightarrow G''\longrightarrow0$ 为左 $R$-模的短正合列. 若每个 $A_n$ 投射, 则 $\mathcal E$ 诱导对 $\mathcal E$ 与 $\mathcal A$ 自然的正合列
+\[
+\begin{aligned}
+ \cdots\longrightarrow H_R^n(\mathcal A,G)\longrightarrow H_R^n(\mathcal A,G')
+ &\longrightarrow H_R^n(\mathcal A,G'')\\
+ &\longrightarrow H_R^{n+1}(\mathcal A,G)\longrightarrow\cdots.
+\end{aligned}
+\]}
+\begin{proof}
+若每个 $A_n$ 投射, 则序列
+\[
+ 0\longrightarrow\Hom_R(A_n,G)\longrightarrow\Hom_R(A_n,G')
+ \longrightarrow\Hom_R(A_n,G'')\longrightarrow0
+\]
+\sourcepage{481}
+由 XI.2.2 正合; 故
+\[
+ 0\longrightarrow\Hom_R(\mathcal A,G)\longrightarrow\Hom_R(\mathcal A,G')
+ \longrightarrow\Hom_R(\mathcal A,G'')\longrightarrow0
+\]
+为复形 (Abel 群的复形) 的对 $\mathcal E,\mathcal A$ 自然的短正合列, 结果由定理 \ref{XII:1.3} 得出.
+\end{proof}
+在定理 \ref{XII:1.6} 与 \ref{XII:1.7} 中, 可对每个短正合列 $\mathcal E$ 和整数 $n$ 指定连接同态. 这由引理 \ref{XII:1.4} (或引理 \ref{XII:1.5}) 推出. 引理 \ref{XII:1.4} 给出这些同态的构造.
+\statement{引理}{XII:1.8}{若在定理 \ref{XII:1.6} 中 $\mathcal A\xrightarrow{\varphi}\mathcal B\xrightarrow{\psi}\mathcal C$, 则当对某个 $\beta:B_n\longrightarrow G$, $\alpha\partial_{n+1}=0$, $\alpha=\beta\varphi_n$ 且 $\beta\partial_{n+1}=\gamma\psi_{n+1}$ 时, 连接同态 $H^n_R(\mathcal A,G)\xrightarrow{\chi^n}H_R^{n+1}(\mathcal C,G)$ 由 $\chi^n\operatorname{cls}\alpha=\operatorname{cls}\gamma$ 良定义:
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ A_{n+1}\arrow[r,"\partial_{n+1}"]\&A_n\arrow[r,"\alpha"]\arrow[d,swap,"\varphi_n"]\&G\&\\
+ \&B_n\arrow[ur,"\beta"]\&B_{n+1}\arrow[l,swap,"\partial_{n+1}"]\arrow[r,swap,"\psi_{n+1}"]\&C_{n+1}\arrow[ul,swap,"\gamma"]
+\end{tikzcd}
+\]}
+\begin{proof}
+映射 $\chi^n$ 由 $\Hom_R(\mathcal C,G)\xrightarrow{\psi^*}\Hom_R(\mathcal B,G)\xrightarrow{\varphi^*}\Hom_R(\mathcal A,G)$ 诱导, 其中 $\Hom_R(\mathcal C,G)$ 具有上边界 $\delta^n=\partial_{n+1}^*=\Hom_R(\partial_{n+1},G)$, $\Hom_R(\mathcal B,G)$ 与 $\Hom_R(\mathcal A,G)$ 类似. 由 \ref{XII:1.4}, 当 $\alpha\in\Ker\delta^n$, $\alpha=\varphi_n^*(\beta)$ 且对某个 $\beta\in\Hom_R(B_n,G)$, $\delta^n(\beta)=\psi_{n+1}^*(\gamma)$ 时, $\chi^n\operatorname{cls}\alpha=\operatorname{cls}\gamma$; 等价地, 对某个 $\beta:B_n\longrightarrow G$, $\alpha\partial_{n+1}^A=0$, $\alpha=\beta\varphi_n$, $\beta\partial_{n+1}^B=\gamma\psi_{n+1}$.
+\end{proof}
+\statement{引理}{XII:1.9}{若在定理 \ref{XII:1.7} 中 $G\xrightarrow{\varphi}G'\xrightarrow{\psi}G''$, 则当对某个 $\alpha':A_n\longrightarrow G'$, $\alpha''\partial_{n+1}=0$, $\alpha''=\psi\alpha'$ 且 $\alpha'\partial_{n+1}=\varphi\alpha$ 时, 连接同态 $H_R^n(\mathcal A,G'')\xrightarrow{\chi^n}H_R^{n+1}(\mathcal A,G)$ 由 $\chi^n\operatorname{cls}\alpha''=\operatorname{cls}\alpha$ 良定义:
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ A_{n+1}\arrow[r,"\partial_{n+1}"]\arrow[d,swap,"\alpha"]\&A_n\arrow[d,swap,"\alpha'"]\arrow[dr,"\alpha''"]\&\\
+ G\arrow[r,swap,"\varphi"]\&G'\arrow[r,swap,"\psi"]\&G''
+\end{tikzcd}
+\]}
+\begin{proof}
+映射 $\chi^n$ 由 $\Hom_R(\mathcal A,G)\xrightarrow{\varphi_*}\Hom_R(\mathcal A,G')\xrightarrow{\psi_*}\Hom_R(\mathcal A,G'')$ 诱导,\ednote{原书此处将协变映射写成 $\varphi^*,\psi^*$, 最后还将 $\varphi_*(\alpha)$ 误印为 $\psi^*(\alpha)$.} 其中 $\Hom_R(\mathcal A,G)$ 具有上边界 $\delta^n=\partial_{n+1}^*=\Hom_R(\partial_{n+1},G)$, 对 $\Hom_R(\mathcal A,G')$ 与 $\Hom_R(\mathcal A,G'')$ 类似. 由 \ref{XII:1.4}, 当 $\alpha''\in\Ker\delta^n$, $\alpha''=\psi_*(\alpha')$ 且对某个 $\alpha'\in\Hom_R(A_n,G')$, $\delta^n(\alpha')=\varphi_*(\alpha)$ 时, $\chi^n\operatorname{cls}\alpha''=\operatorname{cls}\alpha$; 等价地, 对某个 $\alpha':A_n\longrightarrow G'$, $\alpha''\partial_{n+1}=0$, $\alpha''=\psi\alpha'$ 且 $\alpha'\partial_{n+1}=\varphi\alpha$.
+\end{proof}
+\sourcepage{482}
+\exercises
+以下习题中的所有复形皆为左 $R$-模的链复形.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 定义复形的直积, 并证明 $H_n$ 保持直积.
+\item 定义复形的直和, 并证明 $H_n$ 保持直和.
+\item 定义复形的直极限, 并证明 $H_n$ 保持直极限.
+\item 陈述并证明复形的同态定理.
+\item 设 $\varphi,\psi:\mathcal A\longrightarrow\mathcal B$ 与 $\chi,\omega:\mathcal B\longrightarrow\mathcal C$ 为链映射. 证明: 若有链同伦 $\varphi\longrightarrow\psi$ 与 $\chi\longrightarrow\omega$, 则有链同伦 $\chi\circ\varphi\longrightarrow\omega\circ\psi$.
+\item 证明: 若 $0\longrightarrow\mathcal A\longrightarrow\mathcal B\longrightarrow\mathcal C\longrightarrow0$ 为复形的短正合列, 且对所有 $n$, $H_n(\mathcal A)=H_n(\mathcal C)=0$, 则对所有 $n$, $H_n(\mathcal B)=0$.
+\item 给出九引理的简短证明.
+\item 链映射 $\varphi:\mathcal A\longrightarrow\mathcal B$ 的映射锥 (原书又称映射柱) 为复形 $\mathcal M$, 其中 $M_n=A_{n-1}\oplus B_n$, 且 $\partial(a,b)=(-\partial a,\partial b+\varphi a)$.\ednote{映射柱与映射锥按通常术语并非同一构造.} 验证 $\mathcal M$ 为复形并证明 $\varphi$ 诱导对 $\varphi$ 自然的正合列
+\[
+\begin{aligned}
+ \cdots\longrightarrow H_n(\mathcal B)\longrightarrow H_n(\mathcal M)
+ &\longrightarrow H_{n-1}(\mathcal A)\\
+ &\longrightarrow H_{n-1}(\mathcal B)\longrightarrow\cdots.
+\end{aligned}
+\]
+\item 给定具有正合行的交换图
+\[
+\begin{tikzcd}[column sep=1.25em,row sep=large,font=\small]
+ \cdots&A_n\arrow[r,"\varphi_n"]\arrow[d,swap,"\alpha_n"]&B_n\arrow[r,"\psi_n"]\arrow[d,swap,"\beta_n"]&
+ C_n\arrow[r,"\xi_n"]\arrow[d,swap,"\gamma_n"]&A_{n-1}\arrow[r,"\varphi_{n-1}"]\arrow[d,swap,"\alpha_{n-1}"]&
+ B_{n-1}\arrow[d,"\beta_{n-1}"]&\cdots\\
+ \cdots&A'_n\arrow[r,swap,"\varphi'_n"]&B'_n\arrow[r,swap,"\psi'_n"]&C'_n\arrow[r,swap,"\xi'_n"]&
+ A'_{n-1}\arrow[r,swap,"\varphi'_{n-1}"]&B'_{n-1}&\cdots
+\end{tikzcd}
+\]
+其中每个 $\gamma_n$ 为同构, 证明有正合列
+\[
+\begin{aligned}
+ \cdots A_n\xrightarrow{\zeta_n}A'_n\oplus B_n
+ &\xrightarrow{\eta_n}B'_n\xrightarrow{\lambda_n}A_{n-1}\\
+ &\xrightarrow{\zeta_{n-1}}A'_{n-1}\oplus B_{n-1}\cdots,
+\end{aligned}
+\]
+其中 $\zeta_na=(\alpha_na,\varphi_na)$, $\eta_n(a',b)=\varphi'_na'-\beta_nb$, $\lambda_n=\xi_n\gamma_n^{-1}\psi'_n$. (这是拓扑学中 Mayer--Vietoris 序列的纯代数版本.)\ednote{原书将 $\varphi_n a$ 的下标误印为 $b$.}
+\item 证明 $\partial_n:A_n\longrightarrow A_{n-1}$ 诱导对 $\mathcal A$ 自然的同态 $\overline\partial_n:A_n/\Img\partial_{n+1}\longrightarrow\Ker\partial_{n-1}$, 使得 $\Ker\overline\partial_n=H_n(\mathcal A)$ 且 $\operatorname{Coker}\overline\partial_n=H_{n-1}(\mathcal A)$.
+\item 证明具有正合行的交换图 $\mathcal D$
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ &A\arrow[r,"\mu"]\arrow[d,swap,"\alpha"]&B\arrow[r,"\sigma"]\arrow[d,swap,"\beta"]&C\arrow[r]\arrow[d,"\gamma"]&0\\
+ 0\arrow[r]&A'\arrow[r,swap,"\mu'"]&B'\arrow[r,swap,"\sigma'"]&C'&
+\end{tikzcd}
+\]
+诱导对 $\mathcal D$ 自然的正合列, 即核-余核列,
+\[
+\begin{aligned}
+ \Ker\alpha\longrightarrow\Ker\beta\longrightarrow\Ker\gamma
+ &\longrightarrow\operatorname{Coker}\alpha\\
+ &\longrightarrow\operatorname{Coker}\beta\longrightarrow\operatorname{Coker}\gamma.
+\end{aligned}
+\]
+\item 从前两道习题导出正合同调列.
+\end{enumerate}
+\sourcepage{483}
+\section{分解}
+投射分解与内射分解是投射模或内射模的正合列, 用于分析模.
+\begin{definition}
+模 $A$ 可以用我们所称的\bilingualterm[tou she biao xian 56a64522]{投射表现}{projective presentation}来分析, 即短正合列 $0\longrightarrow K\longrightarrow P\longrightarrow A\longrightarrow0$, 其中 $P$ 投射. 可以为每个模 $A$ 指定投射表现: 例如, 令 $P$ 为集合 $A$ 生成的自由模 $\bigoplus_A\vphantom{R}{}_RR$, $P\longrightarrow A$ 为 $A$ 上的恒等映射诱导的模同态, $K$ 为其核.
+\end{definition}
+模同态可提升至投射表现:
+\[
+\begin{tikzcd}[column sep=2.2em,row sep=large]
+ 0\arrow[r]&K\arrow[r,"\mu"]\arrow[d,dotted,swap,"\alpha"]&P\arrow[r,"\sigma"]\arrow[d,dotted,swap,"\beta"]&C\arrow[r]\arrow[d,"\gamma"]&0\\
+ 0\arrow[r]&A'\arrow[r,swap,"\mu'"]&B'\arrow[r,swap,"\sigma'"]&C'\arrow[r]&0
+\end{tikzcd}
+\]
+\statement{引理}{XII:2.1}{给定具有正合行的图 (实线箭头), 其中 $P$ 投射, 则存在同态 $\alpha$ 与 $\beta$ (点线箭头), 使得图交换.}
+\begin{proof}
+因为 $P$ 投射, $\gamma\sigma$ 通过满态射 $\sigma'$ 分解: 对某个同态 $\beta:P\longrightarrow B'$, $\gamma\sigma=\sigma'\beta$. 此时 $\sigma'\beta\mu=\gamma\sigma\mu=0$; 故 $\beta\mu$ 唯一地通过 $\mu'$ 分解.
+\end{proof}
+投射分解通过将投射表现复合成一个长正合列而给出更加广泛的分析.
+\begin{definition}
+模 $A$ 的\bilingualterm[tou she fen jie f16ecd1f]{投射分解}{projective resolution}为模及同态的正合列
+\[
+ \cdots\longrightarrow P_n\xrightarrow{\partial_n}P_{n-1}
+ \longrightarrow\cdots\xrightarrow{\partial_1}P_0
+ \xrightarrow{\varepsilon}A\longrightarrow0,
+\]
+其中 $P_0,P_1,\dots,P_n,\dots$ 投射. \bilingualterm[zi you fen jie 0cc67b1b]{自由分解}{free resolution}为 $P_0,\dots,P_n,\dots$ 自由的投射分解.
+\end{definition}
+所以, $A$ 的投射分解 $\mathcal P\xrightarrow{\varepsilon}A$ 由投射模的正复形
+\[
+ \mathcal P:\quad\cdots\longrightarrow P_n\xrightarrow{\partial_n}P_{n-1}
+ \longrightarrow\cdots\xrightarrow{\partial_1}P_0\longrightarrow0
+\]
+以及满态射 $\varepsilon:P_0\longrightarrow A$ 组成, 使得对所有 $n>0$, $H_n(\mathcal P)=0$, 且 $\Img\partial_1=\Ker\varepsilon$. 此时 $H_0(\mathcal P)=P_0/\Img\partial_1\cong A$; 特别地, $\mathcal P$ 在同构意义下决定 $A$. 此外, $\mathcal P\xrightarrow{\varepsilon}A$ 是投射表现
+\[
+ 0\longrightarrow K_0\longrightarrow P_0\longrightarrow A\longrightarrow0,\quad
+ \dots,\quad0\longrightarrow K_n\longrightarrow P_n\longrightarrow K_{n-1},\dots
+\]
+的复合, 其中 $K_0=\Ker\varepsilon=\Img\partial_1$,\ednote{原书误印为 $\Img\partial_0$.} 对所有 $n>0$, $K_n=\Ker\partial_n=\Img\partial_{n+1}$; $K_n$ 为给定投射分解中 $A$ 的第 $n$ 个合冲 (syzygy, 原书的指标约定).
+
+每个模均具有投射分解. 事实上, 可为每个模 $A$ 指定自由分解: 我们看到, 可以为 $A$ 指定表现 $0\longrightarrow K_0\longrightarrow F_0\longrightarrow
+\sourcepage{484}
+A\longrightarrow0$ (其中 $F_0$ 自由); 继续采用指定给 $K_0$ 的表现 $0\longrightarrow K_1\longrightarrow F_1\longrightarrow K_0\longrightarrow0$、指定给 $K_1$ 的表现, 等等, 便为 $A$ 指定了一个自由分解 $\cdots\longrightarrow F_1\longrightarrow F_0\longrightarrow A\longrightarrow0$. 我们在第 VIII.9 节看到, 若 $R=K[X_1,\dots,X_n]$, 则所有有限生成 $R$-模的自由分解均可有效地计算.\ednote{原书有限生成 free 模的 free 为赘字, 第 VIII.9 节算法实际适用于有限生成模.}
+\paragraph{性质.} 模同态可提升为投射分解的链映射, 而且这一提升颇为丰富, 还有一定的唯一性.
+\statement{定理}{XII:2.2}{(\bilingualterm[bi jiao ding li 89b03397]{比较定理}{Comparison Theorem}) 设 $\mathcal P\xrightarrow{\varepsilon}A$ 与 $\mathcal Q\xrightarrow{\zeta}B$ 为投射分解, 设 $\varphi:A\longrightarrow B$ 为同态. 存在链映射 $\overline\varphi=(\varphi_n)_{n\geqq0}:\mathcal P\longrightarrow\mathcal Q$ 使得 $\zeta\varphi_0=\varphi\varepsilon$:
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ \mathcal P\arrow[r,dashed]\arrow[d]\&\mathcal Q\arrow[d]\\
+ A\arrow[r]\&B
+\end{tikzcd}
+\]
+此外, 任意两个这样的链映射同伦.}
+\begin{proof}
+因为 $P_0$ 投射, 且 $\zeta:Q_0\longrightarrow B$ 为满射, $\varphi\varepsilon$ 通过 $\zeta$ 分解, 对某个 $\varphi_0:P_0\longrightarrow Q_0$, $\varphi\varepsilon=\zeta\varphi_0$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ P_0\arrow[r,"\varepsilon"]\arrow[d,dashed,swap,"\varphi_0"]&A\arrow[d,"\varphi"]\\
+ Q_0\arrow[r,swap,"\zeta"]&B
+\end{tikzcd}
+\]
+由这一良好的起点递归构造 $\varphi_n$. 假设已构造 $\varphi_0,\dots,\varphi_n$, 使得 $\partial_n\varphi_n=\varphi_{n-1}\partial_n$. 此时 $\partial_n\varphi_n\partial_{n+1}=\varphi_{n-1}\partial_n\partial_{n+1}=0$ (若 $n=0$, 则 $\zeta\varphi_0\partial_1=\varphi\varepsilon\partial_1=0$). 因为增广的投射分解 $\mathcal Q\longrightarrow B$ 正合, 这蕴含 $\Img\varphi_n\partial_{n+1}\subseteq\Img\partial_{n+1}$ (若 $n=0$, 则 $\Img\varphi_0\partial_1\subseteq\Img\partial_1$). 所以 $\varphi_n\partial_{n+1}$ 与 $\partial_{n+1}$ 诱导同态 $P_{n+1}\longrightarrow\Img\partial_{n+1}$ 与满态射 $Q_{n+1}\longrightarrow\Img\partial_{n+1}$. 因为 $P_{n+1}$ 投射, $\varphi_n\partial_{n+1}$ 通过 $\partial_{n+1}$ 分解, 对某个 $\varphi_{n+1}:P_{n+1}\longrightarrow Q_{n+1}$,
+$\varphi_n\partial_{n+1}=\partial_{n+1}\varphi_{n+1}$:\ednote{原书此等式右端复合顺序倒置.}
+\[
+\begin{tikzcd}[column sep=2em,row sep=large]
+ &P_{n+1}\arrow[r,"\partial_{n+1}"]\arrow[dl,dashed,swap,"\varphi_{n+1}"]\arrow[d]&P_n\arrow[r,"\partial_n"]\arrow[d,"\varphi_n"]&P_{n-1}\arrow[d,"\varphi_{n-1}"]\\
+ Q_{n+1}\arrow[r,swap,"\partial_{n+1}"]&\Img\partial_{n+1}\arrow[r,swap,"\subseteq"]&Q_n\arrow[r,swap,"\partial_n"]&Q_{n-1}
+\end{tikzcd}
+\]
+设 $(\psi_n)_{n\geqq0}:\mathcal P\longrightarrow\mathcal Q$ 为另一提升 $\varphi$ 的链映射 ($\zeta\psi_0=\varphi\varepsilon$). 则 $(\psi_n-\varphi_n)_{n\geqq0}$ 为提升 $0$ 的链映射. 为完成证明, 只需证明若上述 $\varphi=0$ (即 $\zeta\varphi_0=0$), 则 $(\varphi_n)_{n\geqq0}$ 同伦于 $0$: 对某些 $\sigma_n:P_n\longrightarrow Q_{n+1}$, $\varphi_n=\partial_{n+1}\sigma_n+\sigma_{n-1}\partial_n$.
+
+因为 $\mathcal P,\mathcal Q$ 为正复形, 首先对所有 $n<0$ 令 $\sigma_n=0$. 因为 $\zeta\varphi_0=0$, $\varphi_0$ 诱导同态 $P_0\longrightarrow\Ker\zeta=\Img\partial_1$, 它
+\sourcepage{485}
+通过满态射 $Q_1\longrightarrow\Img\partial_1$ 分解, 因为 $P_0$ 投射; 此时 $\varphi_0=\partial_1\sigma_0=\partial_1\sigma_0+\sigma_{-1}\partial_0$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ &P_0\arrow[dl,dashed,swap,"\sigma_0"]\arrow[d,dashed]\arrow[dr,"\varphi_0"]&&\\
+ Q_1\arrow[r,swap,"\partial_1"]&\Img\partial_1\arrow[r,swap,"\subseteq"]&Q_0\arrow[r,swap,"\zeta"]&B
+\end{tikzcd}
+\]
+其余 $\sigma_n$ 递归构造. 假设已构造 $\sigma_0,\dots,\sigma_n$, 使得 $\varphi_n=\partial_{n+1}\sigma_n+\sigma_{n-1}\partial_n$. 则 $\partial_{n+1}\varphi_{n+1}=\varphi_n\partial_{n+1}=\partial_{n+1}\sigma_n\partial_{n+1}$. 故 $\Img(\varphi_{n+1}-\sigma_n\partial_{n+1})\subseteq\Ker\partial_{n+1}=\Img\partial_{n+2}$, 且 $\varphi_{n+1}-\sigma_n\partial_{n+1}$ 诱导同态 $P_{n+1}\longrightarrow\Img\partial_{n+2}$, 它通过 $\partial_{n+2}$ 诱导的满态射 $Q_{n+2}\longrightarrow\Img\partial_{n+2}$ 分解, 因为 $P_{n+1}$ 投射;\ednote{原书误印为因为 $Q_{n+2}$ 投射.} 因此对某个 $\sigma_{n+1}:P_{n+1}\longrightarrow Q_{n+2}$, $\varphi_{n+1}-\sigma_n\partial_{n+1}=\partial_{n+2}\sigma_{n+1}$.
+\end{proof}
+\[
+\begin{tikzcd}[column sep=2em,row sep=large]
+ &P_{n+1}\arrow[rr,"\partial_{n+1}"]\arrow[dl,dashed,swap,"\sigma_{n+1}"]\arrow[d,dashed]\arrow[dr,"\varphi_{n+1}"]&&P_n\arrow[dl,swap,"\sigma_n"]\arrow[d,"\varphi_n"]&\cdots\\
+ Q_{n+2}\arrow[r,swap,"\partial_{n+2}"]&\Img\partial_{n+2}\arrow[r,swap,"\subseteq"]&Q_{n+1}\arrow[r,swap,"\partial_{n+1}"]&Q_n&\cdots
+\end{tikzcd}
+\]
+\paragraph{提升.} 将短正合列和某些交换图提升至投射分解, 从而补充定理 \ref{XII:2.2}. 这来自投射表现的相应性质.
+\statement{引理}{XII:2.3}{下图 (实线箭头) 具有正合的行与列, 其中 $P,R$ 投射; 可将它补全为具有正合行与列的交换 $3\times3$ 图 (所有箭头), 其中 $Q$ 投射.
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=1.5em]
+ \&0\arrow[d]\&0\arrow[d,dashed]\&0\arrow[d]\&\\
+ 0\arrow[r,dashed]\&K\arrow[r,dashed,"\nu"]\arrow[d,swap,"i"]\&L\arrow[r,dashed,"\tau"]\arrow[d,dashed,"j"]\&M\arrow[r,dashed]\arrow[d,"k"]\&0\\
+ 0\arrow[r,dashed]\&P\arrow[r,dashed,"\kappa"]\arrow[d,swap,"\varepsilon"]\&Q\arrow[r,dashed,"\pi"]\arrow[d,dashed,"\zeta"]\&R\arrow[r,dashed]\arrow[d,"\eta"]\&0\\
+ 0\arrow[r]\&A\arrow[r,swap,"\mu"]\arrow[d]\&B\arrow[r,swap,"\sigma"]\arrow[d]\&C\arrow[r]\arrow[d]\&0\\
+ \&0\&0\&0\&
+\end{tikzcd}
+\]}
+\begin{proof}
+因为中间一行必须分裂, 不妨令 $Q=P\oplus R$, 其中 $\kappa:p\longmapsto(p,0)$, $\pi:(p,r)\longmapsto r$. 则 $Q$ 投射且中间一行正合. 映射 $Q\longrightarrow B$ 由 $P$ 与 $R$ 到 $B$ 的同态诱导. 已有 $\mu\varepsilon:P\longrightarrow B$. 因为 $R$ 投射, 对某个 $\lambda:R\longrightarrow B$, $\eta=\sigma\lambda$. 所得到的 $\zeta:Q\longrightarrow B$ 将 $(p,r)$ 送至 $\mu\varepsilon p+\lambda r$. 此时 $\zeta\kappa=\mu\varepsilon$, $\eta\pi=\sigma\zeta$, 且 $\zeta$ 为满射: 若 $b\in B$, 则对某个 $r\in R$, $\sigma b=\eta r$, $\sigma(b-\lambda r)=0$, 对某个 $a\in A$, $p\in P$, $b-\lambda r=\mu a=\mu\varepsilon p$, 且 $b=\zeta(p,r)$.
+\sourcepage{486}
+令 $L=\Ker\zeta$, 设 $j:L\longrightarrow Q$ 为包含同态. 因为 $\zeta\kappa i=\mu\varepsilon i=0$, 存在同态 $\nu:K\longrightarrow L$ 使得 $\kappa i=j\nu$. 类似地, 存在同态 $\tau:L\longrightarrow M$ 使得 $\pi j=k\tau$. 现在整个 $3\times3$ 图交换, 其列及最后两行正合. 由九引理, 首行也正合.
+\end{proof}
+\proposition{XII:2.4}{对模的每个短正合列 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 以及投射分解 $\mathcal P\longrightarrow A$, $\mathcal R\longrightarrow C$, 存在投射分解 $\mathcal Q\longrightarrow B$ 和短正合列 $0\longrightarrow\mathcal P\longrightarrow\mathcal Q\longrightarrow\mathcal R\longrightarrow0$, 使得下图交换:
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ \mathcal P\arrow[r,dashed]\arrow[d]\&\mathcal Q\arrow[r,dashed]\arrow[d,dashed]\&\mathcal R\arrow[d]\\
+ A\arrow[r]\&B\arrow[r]\&C
+\end{tikzcd}
+\]}
+\begin{proof}
+将 \ref{XII:2.3} 应用于给定序列以及 $0\longrightarrow K_0=\Ker\varepsilon\longrightarrow P_0\xrightarrow{\varepsilon}A\longrightarrow0$, $0\longrightarrow M_0=\Ker\eta\longrightarrow R_0\xrightarrow{\eta}C\longrightarrow0$, 得到具有短正合行与列的交换 $3\times3$ 图:
+\[
+\begin{tikzcd}[column sep=large,row sep=1.5em]
+ &0\arrow[d]&0\arrow[d]&0\arrow[d]&\\
+ 0\arrow[r]&K_0\arrow[r]\arrow[d]&L_0\arrow[r]\arrow[d]&M_0\arrow[r]\arrow[d]&0\\
+ 0\arrow[r]&P_0\arrow[r]\arrow[d,swap,"\varepsilon"]&Q_0\arrow[r]\arrow[d,"\zeta"]&R_0\arrow[r]\arrow[d,"\eta"]&0\\
+ 0\arrow[r]&A\arrow[r]\arrow[d]&B\arrow[r]\arrow[d]&C\arrow[r]\arrow[d]&0\\
+ &0&0&0&
+\end{tikzcd}
+\]
+其中 $Q_0$ 投射. 再对首行与正合列 $0\longrightarrow K_1=\Ker\partial_1^P\longrightarrow P_1\longrightarrow K_0\longrightarrow0$, $0\longrightarrow M_1=\Ker\partial_1^R\longrightarrow R_1\longrightarrow M_0\longrightarrow0$ 应用 \ref{XII:2.3},\ednote{原书将 $\partial_1^R$ 误印为 $\partial_1^Q$.} 得到另外两个正合列 $0\longrightarrow P_1\longrightarrow Q_1\longrightarrow R_1\longrightarrow0$ 和 $0\longrightarrow K_1\longrightarrow L_1\longrightarrow M_1\longrightarrow0$. 重复此过程得到所需的序列 $\mathcal P\longrightarrow\mathcal Q\longrightarrow\mathcal R$.
+\end{proof}
+下面同时提升两个短正合列. (但我们还没有试过三个.)
+\statement{引理}{XII:2.5}{下一页的交换图 (实线箭头) 具有短正合行与列, 其中 $P,P',R,R'$ 投射; 可将它补全为具有短正合行与列的交换图 (所有箭头), 其中 $Q,Q'$ 投射.}
+\begin{proof}
+由 \ref{XII:2.3}, 可将前后两面补全, 使之交换, 其行和列短正合, 且 $Q,Q'$ 投射. 如在 \ref{XII:2.3} 的证明中, 可令 $Q=P\oplus R$, $\kappa:p\longmapsto(p,0)$, $\pi:(p,r)\longmapsto r$ 及 $Q'=P'\oplus R'$, $\kappa':p'\longmapsto(p',0)$, $\pi':(p',r')\longmapsto r'$; 令 $\zeta(p,r)=\mu\varepsilon p+\lambda r$, 其中 $\lambda:R\longrightarrow B$ 且 $\sigma\lambda=\eta$, 并令 $\zeta'(p',r')=\mu'\varepsilon'p'+\lambda'r'$,
+\sourcepage{487}
+\[
+ \includegraphics[width=.89\linewidth]{figures/ch12-source-487-diagram.pdf}
+\]
+其中 $\lambda':R'\longrightarrow B'$ 且 $\sigma'\lambda'=\eta'$; 令 $L=\Ker\zeta$, $L'=\Ker\zeta'$, 并令 $j:L\longrightarrow Q$, $j':L'\longrightarrow Q'$ 为包含同态.
+
+映射 $Q\longrightarrow Q'$ 由 $P$ 与 $R$ 到 $P'$ 与 $R'$ 的同态诱导. 我们使用 $\alpha',\gamma'$ 与 $0:P\longrightarrow R'$, 并选取 $\xi:R\longrightarrow P'$, 使得所得到的同态 $\beta':Q\longrightarrow Q'$, $\beta'(p,r)=(\alpha'p+\xi r,\gamma'r)$ 使下方两个立方体交换. 对任意 $\xi$, 它们的上面均交换: $\beta'\kappa p=\beta'(p,0)=(\alpha'p,0)=\kappa'\alpha'p$, 且 $\pi'\beta'(p,r)=\pi'(\alpha'p+\xi r,\gamma'r)=\gamma'r=\gamma'\pi(p,r)$.\ednote{原书此处有多处记号错误, $\beta'\mu'p$ 应为 $\beta'\kappa p$, $\alpha_0p$ 应为 $\alpha'p$, $\gamma'\pi'$ 应为 $\gamma'\pi$, 后文 $\mu'\varepsilon\xi$ 还漏写了 $\varepsilon$ 上的撇号.} 因此仅剩面 $\zeta',\beta',\beta,\zeta$. 因为 $\beta\mu\varepsilon=\mu'\alpha\varepsilon=\mu'\varepsilon'\alpha'$:
+\[
+\begin{aligned}
+ \beta\zeta(p,r)&=\beta\mu\varepsilon p+\beta\lambda r
+ =\mu'\varepsilon'\alpha'p+\beta\lambda r,\\
+ \zeta'\beta'(p,r)&=\zeta'(\alpha'p+\xi r,\gamma'r)\\
+ &=\mu'\varepsilon'\alpha'p+\mu'\varepsilon'\xi r+\lambda'\gamma'r.
+\end{aligned}
+\]
+故 $\zeta'\beta'=\beta\zeta$ 当且仅当 $\mu'\varepsilon'\xi=\beta\lambda-\lambda'\gamma'$. 现在,
+\[
+ \sigma'(\beta\lambda-\lambda'\gamma')=\gamma\sigma\lambda-\sigma'\lambda'\gamma'
+ =\gamma\eta-\eta'\gamma'=0
+\]
+由假设成立; 故 $\beta\lambda-\lambda'\gamma'$ 诱导 $R$ 到 $\Ker\sigma'=\Img\mu'=\Img\mu'\varepsilon'$ 的同态, 因为 $R$ 投射, 它通过 $\mu'\varepsilon'$ 诱导的满态射 $P'\longrightarrow\Img\mu'\varepsilon'$ 分解: 从而对某个同态 $\xi:R\longrightarrow P'$, $\beta\lambda-\lambda'\gamma'=\mu'\varepsilon'\xi$. 此时下方两个立方体交换.
+
+因为下方两个立方体交换, $\beta'$ 诱导同态 $\beta'':L\longrightarrow L'$: 因为 $\zeta'\beta'j=\beta\zeta j=0$, 对某个 $\beta'':L\longrightarrow L'$, 有 $\beta'j=j'\beta''$. 因此上方两个立方体的所有面交换, 可能例外的仅有两个上面. 因为 $j',k'$ 为单态射, 它们也交换: 事实上,
+\[
+\begin{aligned}
+ k'\tau'\beta''&=\pi'j'\beta''=\pi'\beta'j
+ =\gamma'\pi j\\
+ &=\gamma'k\tau=k'\gamma''\tau,
+\end{aligned}
+\]
+从而 $\tau'\beta''=\gamma''\tau$; 类似地, $\nu'\alpha''=\beta''\nu$, 因而整个图交换.
+\end{proof}
+\proposition{XII:2.6}{对每个交换图
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ 0\arrow[r]\&A\arrow[r]\arrow[d,swap,"\alpha"]\&B\arrow[r]\arrow[d,swap,"\beta"]\&C\arrow[r]\arrow[d,"\gamma"]\&0\\
+ 0\arrow[r]\&A'\arrow[r]\&B'\arrow[r]\&C'\arrow[r]\&0
+\end{tikzcd}
+\]
+\sourcepage{488}
+它具有短正合行, 并给定投射分解 $\mathcal P\longrightarrow A$, $\mathcal R\longrightarrow C$, $\mathcal P'\longrightarrow A'$, $\mathcal R'\longrightarrow C'$ 以及提升 $\alpha,\gamma$ 的链映射 $\mathcal P\longrightarrow\mathcal P'$, $\mathcal R\longrightarrow\mathcal R'$, 存在投射分解 $\mathcal Q\longrightarrow B$, $\mathcal Q'\longrightarrow B'$ 及具有短正合行的交换图:
+\[
+ \includegraphics[width=.95\linewidth]{figures/ch12-source-488-diagram.pdf}
+\]}
+\begin{proof}
+这由反复应用引理 \ref{XII:2.5} 推出, 正如命题 \ref{XII:2.4} 由反复应用引理 \ref{XII:2.3} 得出一样.
+\end{proof}
+\paragraph{内射分解.} 模 $A$ 也可以用短正合列 $0\longrightarrow A\longrightarrow J\longrightarrow L\longrightarrow0$ 分析, 其中 $J$ 内射. 事实上, 第 XI.2 节中定理 X.4.11 的证明所给出的构造为每个模 $A$ 指定到内射模 $J$ 中的嵌入 $\mu:A\longrightarrow J$; 此时可以为 $A$ 指定短正合列 $0\longrightarrow A\longrightarrow J\longrightarrow\operatorname{Coker}\mu\longrightarrow0$.
+
+内射分解为这些内射“余表现”的复合:
+\begin{definition}
+模 $A$ 的\bilingualterm[nei she fen jie f2c19c41]{内射分解}{injective resolution}为模与同态的正合列
+\[
+ 0\longrightarrow A\longrightarrow J^0\longrightarrow J^1
+ \longrightarrow\cdots\longrightarrow J^n\longrightarrow J^{n+1}\longrightarrow\cdots,
+\]
+其中 $J^0,J^1,\dots,J^n,\dots$ 内射.
+\end{definition}
+所以, $A$ 的内射分解 $A\xrightarrow{\eta}\mathcal J$ 由内射模的负复形
+\[
+ \mathcal J:\quad0\longrightarrow J^0\xrightarrow{\delta^0}J^1
+ \longrightarrow\cdots\longrightarrow J^n\xrightarrow{\delta^n}J^{n+1}\longrightarrow\cdots
+\]
+及单态射 $\eta:A\longrightarrow J^0$ 组成, 使得对所有 $n>0$, $H^n(\mathcal J)=0$, 且 $\Ker\delta^0=\Img\eta$. 此时 $H^0(\mathcal J)=\Ker\delta^0\cong A$. 此外, $A\xrightarrow{\eta}\mathcal J$ 为内射“余表现”
+\[
+ 0\longrightarrow A\longrightarrow J^0\longrightarrow L_0\longrightarrow0,\quad
+ \dots,\quad0\longrightarrow L_{n-1}\longrightarrow J^n\longrightarrow L_n,\dots
+\]
+的复合, 其中 $L_0=\Img\delta^0\cong\operatorname{Coker}\eta$, 对所有 $n>0$, $L_n=\Img\delta^n\cong\operatorname{Coker}\delta^{n-1}$; $L_n$ 为 $A$ 的第 $n$ 个余合冲 (cosyzygy) (在给定的内射分解中).\ednote{原书最后一式余核写为 $\operatorname{Coker}\partial_{n-1}$, 应使用上链微分.}
+
+每个模均具有内射分解. 事实上, 可以为每个模 $A$ 指定内射分解: 我们看到, 可以为 $A$ 指定内射模 $J^0$ 与单态射 $\eta:A\longrightarrow J^0$; 然后又可为 $\operatorname{Coker}\eta$ 指定内射模 $J^1$ 和单态射 $\operatorname{Coker}\eta\longrightarrow J^1$, 从而 $0\longrightarrow A\longrightarrow J^0\longrightarrow J^1$ 正合; 依此类推.
+\sourcepage{489}
+模同态可提升至内射分解的链映射, 且在同伦意义下唯一.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ 0\arrow[r]&A'\arrow[r]\arrow[d,swap,"\alpha"]&B'\arrow[r]\arrow[d,dotted,swap,"\beta"]&C'\arrow[r]\arrow[d,dotted,"\gamma"]&0\\
+ 0\arrow[r]&A\arrow[r]&J\arrow[r]&L\arrow[r]&0
+\end{tikzcd}
+\]
+\statement{引理}{XII:2.7}{在一个具有正合行的图 (实线箭头) 中, 若 $J$ 内射, 则存在同态 $\beta,\gamma$ (点线箭头), 使得图交换.}
+\statement{定理}{XII:2.8}{(比较定理) 设 $A\xrightarrow{\eta}\mathcal J$ 与 $B\xrightarrow{\zeta}\mathcal K$ 为内射分解, 设 $\varphi:A\longrightarrow B$ 为同态. 存在链映射 $(\varphi^n)_{n\geqq0}:\mathcal J\longrightarrow\mathcal K$ 使得 $\varphi^0\eta=\zeta\varphi$:
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ \mathcal J\arrow[r,dashed]\&\mathcal K\\
+ A\arrow[r]\arrow[u]\&B\arrow[u]
+\end{tikzcd}
+\]
+此外, 任意两个这样的链映射同伦.}
+\proposition{XII:2.9}{对模的每个短正合列 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$, 以及内射分解 $A\longrightarrow\mathcal J$, $C\longrightarrow\mathcal L$, 存在内射分解 $B\longrightarrow\mathcal K$ 与短正合列 $0\longrightarrow\mathcal J\longrightarrow\mathcal K\longrightarrow\mathcal L\longrightarrow0$,\ednote{原书最后一项误印为 $\mathcal K$.} 使得下图交换:
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ \mathcal J\arrow[r,dashed]\&\mathcal K\arrow[r,dashed]\&\mathcal L\\
+ A\arrow[r]\arrow[u]\&B\arrow[r]\arrow[u,dashed]\&C\arrow[u]
+\end{tikzcd}
+\]}
+\proposition{XII:2.10}{对每个交换图
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ 0\arrow[r]\&A\arrow[r]\arrow[d]\&B\arrow[r]\arrow[d]\&C\arrow[r]\arrow[d]\&0\\
+ 0\arrow[r]\&A'\arrow[r]\&B'\arrow[r]\&C'\arrow[r]\&0
+\end{tikzcd}
+\]
+它具有短正合行, 并给定内射分解 $A\longrightarrow\mathcal J$, $C\longrightarrow\mathcal L$, $A'\longrightarrow\mathcal J'$, $C'\longrightarrow\mathcal L'$ 以及提升 $A\longrightarrow A'$ 与 $C\longrightarrow C'$ 的链映射 $\mathcal J\longrightarrow\mathcal J'$, $\mathcal L\longrightarrow\mathcal L'$, 存在内射分解 $B\longrightarrow\mathcal K$, $B'\longrightarrow\mathcal K'$ 和具有短正合行的交换图:
+\[
+ \includegraphics[width=.95\linewidth]{figures/ch12-source-489-diagram.pdf}
+\]}
+\sourcepage{490}
+这些结果由 \ref{XII:2.1}, \ref{XII:2.2}, \ref{XII:2.4}, \ref{XII:2.6} 将全体箭头反向而得到. 它们的证明大致类似, 可以放心地作为习题留给读者.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 给定具有正合行的图 (实线箭头)
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ 0\arrow[r]&A'\arrow[r]\arrow[d,swap,"\alpha"]&B'\arrow[r]\arrow[d,dotted,swap,"\beta"]&C'\arrow[r]\arrow[d,dotted,"\gamma"]&0\\
+ 0\arrow[r]&A\arrow[r]&J\arrow[r]&L\arrow[r]&0
+\end{tikzcd}
+\]
+其中 $J$ 内射, 证明存在同态 $\beta,\gamma$ (点线箭头) 使得图交换.
+\item 证明内射分解的比较定理.
+\item 如命题 \ref{XII:2.9}, 证明模的短正合列可提升至其内射分解的短正合列.
+\item 证明命题 \ref{XII:2.10}, 即模的短正合列的图可提升至其内射分解的短正合列的图.
+\end{enumerate}
+
+\section{导出函子}
+函子 $F$ 的导出函子通过将 $F$ 应用于投射分解或内射分解来构造. 当 $F$ 仅右正合或左正合时, 这些函子弥补 $F$ 的正合性的缺失. $\operatorname{Ext}$ 与 $\operatorname{Tor}$ 将是我们的主要例子.
+\paragraph{左导出函子.} 设 $F$ 为从模到模的共变函子, 例如 $M\otimes_R-$ 或 $-\otimes_R M$, 它右正合但 (一般) 不左正合: 当 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 短正合时, $FA\longrightarrow FB\longrightarrow FC\longrightarrow0$ 仅右正合. 最后这一序列的左正合性的缺失可以用正合列 $F_1A\longrightarrow F_1B\longrightarrow F_1C\longrightarrow FA\longrightarrow FB$ 来度量, 其中 $F_1$ 为另一个函子. 进而, $F_1A\longrightarrow F_1B\longrightarrow F_1C$ 的左正合性的缺失可以用正合列 $F_2A\longrightarrow F_2B\longrightarrow F_2C\longrightarrow F_1A\longrightarrow F_1B$ 度量, 其中 $F_2$ 为另一个函子. 此时 $F,F_1,F_2,\dots$ 构成连通序列:
+\begin{definition}
+共变函子的\bilingualterm[zheng lian tong xu lie f2dbcc49]{正连通序列}{positive connected sequence}由共变函子 $G_0,G_1,\dots,G_n,\dots$ 以及连接同态 $G_nC\longrightarrow G_{n-1}A$ 组成, 对每个整数 $n>0$ 与短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 均有这样的连接同态, 使得序列
+\[
+\begin{aligned}
+ &\cdots\longrightarrow G_{n+1}C\longrightarrow G_nA\longrightarrow G_nB
+ \longrightarrow G_nC\longrightarrow\cdots\\
+ &\qquad\cdots G_1C\longrightarrow G_0A\longrightarrow G_0B
+ \longrightarrow G_0C\longrightarrow0
+\end{aligned}
+\]
+正合且对 $\mathcal E$ 自然.
+\end{definition}
+我们的目标是构造以给定右正合函子 $F$ 结束的函子连通序列. 若 $F$ 可加, 则存在一个这种序列中“最好”的序列,
+\sourcepage{491}
+如下构造. 我们在第 2 节看到, 对每个模 $A$ 可以指定投射分解 $\mathcal P^A\longrightarrow A$. 则 $F\mathcal P^A$ 为模的正复形
+\[
+ \cdots\longrightarrow FP_2^A\longrightarrow FP_1^A\longrightarrow FP_0^A\longrightarrow0.
+\]
+\proposition{XII:3.1}{设 $F$ 为共变加性函子. 对每个模 $A$ 指定投射分解 $\mathcal P^A\longrightarrow A$. 对每个 $n\geqq0$, 令 $L_nA=H_n(F\mathcal P^A)$; 对每个模同态 $\varphi:A\longrightarrow B$, 令 $L_n\varphi=H_n(F\overline\varphi)$, 其中 $\overline\varphi:\mathcal P^A\longrightarrow\mathcal P^B$ 为提升 $\varphi$ 的链映射. 则 $L_nF=L_n$ 为良定义的加性函子, 在自然同构意义下不依赖于最初将 $\mathcal P^A$ 指定给 $A$ 的方式.}
+\begin{proof}
+若 $\overline\varphi$ 与 $\overline\psi$ 均提升 $\varphi$, 则由 \ref{XII:2.2}, $\overline\varphi$ 与 $\overline\psi$ 同伦; 因为 $F$ 可加, $F\overline\varphi$ 与 $F\overline\psi$ 同伦, 由 \ref{XII:1.2}, $H_n(F\overline\varphi)=H_n(F\overline\psi)$. 所以 $L_n\varphi$ 不依赖于 $\overline\varphi$ 的选取, 且良定义.
+
+若 $\varphi$ 为 $A$ 上的恒等同态, 则 $1_{\mathcal P^A}$ 将 $\varphi$ 提升至 $\mathcal P^A$; 故 $L_n1_A=H_n(F1_{\mathcal P^A})$ 为 $L_nA$ 上的恒等同态. 若 $\varphi:A\longrightarrow B$ 与 $\psi:B\longrightarrow C$ 为模同态, 且 $\overline\varphi,\overline\psi$ 提升 $\varphi,\psi$, 则 $\overline\psi\,\overline\varphi$ 提升 $\psi\varphi$; 故 $L_n(\psi\varphi)=(L_n\psi)(L_n\varphi)$. 类似地, 若 $\varphi,\psi:A\longrightarrow B$ 且 $\overline\varphi,\overline\psi$ 提升 $\varphi,\psi$, 则 $\overline\varphi+\overline\psi$ 提升 $\varphi+\psi$; 故 $L_n(\psi+\varphi)=L_n\psi+L_n\varphi$. 所以 $L_nF$ 为加性函子.
+
+最后, 设 $L_n,L'_n$ 由投射分解的两个选择 $\mathcal P\longrightarrow A$, $\mathcal P'\longrightarrow A$ 构造. 由 \ref{XII:2.2}, $1_A:A\longrightarrow A$ 可提升至 $\theta:\mathcal P\longrightarrow\mathcal P'$ 与 $\zeta:\mathcal P'\longrightarrow\mathcal P$. 此时 $1_A$ 也提升至 $\zeta\theta:\mathcal P\longrightarrow\mathcal P$ 与 $\theta\zeta:\mathcal P'\longrightarrow\mathcal P'$. 因为 $1_{\mathcal P}$ 与 $1_{\mathcal P'}$ 也提升 $1_A$, $\zeta\theta$ 同伦于 $1_{\mathcal P}$, $\theta\zeta$ 同伦于 $1_{\mathcal P'}$. 故 $(F\zeta)(F\theta)$ 同伦于 $1_{F(\mathcal P)}$, $(F\theta)(F\zeta)$ 同伦于 $1_{F(\mathcal P')}$, 且 $H_n(F\theta):L_nA\longrightarrow L'_nA$ 与 $H_n(F\zeta):L'_nA\longrightarrow L_nA$ 为互逆的同构. $H_n(F\theta)$ 对 $A$ 自然的证明类似.
+\end{proof}
+\begin{definition}
+在命题 \ref{XII:3.1} 中, $L_nF$ 为 $F$ 的第 $n$ 个\bilingualterm[zuo dao chu han zi 08cdeab2]{左导出函子}{left derived functor}.
+\end{definition}
+\statement{定理}{XII:3.2}{设 $F$ 为共变加性函子.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item 若 $P$ 投射, 则 $(L_0F)P\cong FP$ 且对所有 $n>0$, $(L_nF)P=0$.
+\item 若 $F$ 右正合, 则对每个模 $A$, 存在对 $A$ 自然的同构 $(L_0F)A\cong FA$.
+\item $L_0F,L_1F,\dots,L_nF,\dots$ 为函子的正连通序列.
+\item 若 $F$ 右正合, 则 $F,L_1F,\dots,L_nF,\dots$ 为函子的正连通序列.
+\end{enumerate}}
+\begin{proof}
+(1). 若 $P$ 投射, 则 $P$ 有投射分解
+\[
+ \mathcal P\xrightarrow{\varepsilon}P:\quad
+ \cdots\longrightarrow0\longrightarrow0\longrightarrow P
+ \xrightarrow{\varepsilon}P\longrightarrow0,
+\]
+其中 $\varepsilon=1_P$. 此时 $F\mathcal P:\cdots\longrightarrow0\longrightarrow0\longrightarrow FP\longrightarrow0\longrightarrow\cdots$, $H_0(F\mathcal P)\cong FP$, 且对所有 $n\ne0$, $H_n(F\mathcal P)=0$.
+\sourcepage{492}
+
+(2). 若 $F$ 右正合, 则 $FP_1\xrightarrow{F\partial_1}FP_0\xrightarrow{F\varepsilon}FA\longrightarrow0$ 右正合, 如 $P_1\xrightarrow{\partial_1}P_0\xrightarrow{\varepsilon}A\longrightarrow0$ 一样. 所以
+\[
+\begin{aligned}
+ L_0A&=H_0(F\mathcal P)=FP_0/\Img F\partial_1\\
+ &=FP_0/\Ker F\varepsilon\cong FA.
+\end{aligned}
+\]
+同构 $\theta^A:L_0A\longrightarrow FA$ 将 $\operatorname{cls}t=t+\Img F\partial_1=t+\Ker F\varepsilon$ 送至 $(F\varepsilon)(t)$. 若 $\varphi:A\longrightarrow B$ 为同态, 且 $\overline\varphi=(\varphi_n)_{n\geqq0}:\mathcal P^A\longrightarrow\mathcal P^B$ 提升 $\varphi$, 则 $\varepsilon^B\varphi_0=\varphi\varepsilon^A$, $L_0\varphi=H_0(F\overline\varphi)$ 将 $\operatorname{cls}t=t+\Img F\partial_1$ 送至 $\operatorname{cls}(F\varphi_0)t=(F\varphi_0)t+\Img F\partial_1$, 且
+\[
+\begin{aligned}
+ \theta^B((L_0\varphi)\operatorname{cls}t)
+ &=\theta^B\operatorname{cls}(F\varphi_0)t=F(\varepsilon^B\varphi_0)t\\
+ &=F(\varphi\varepsilon^A)t=(F\varphi)\theta^A\operatorname{cls}t.
+\end{aligned}
+\]
+所以 $\theta^A$ 对 $A$ 自然.
+
+(3). 设 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 为短正合列. 由 \ref{XII:2.4},\ednote{原书此处误引 2.3.} $\mathcal E$ 提升至短正合列 $0\longrightarrow\mathcal P^A\longrightarrow\mathcal Q\longrightarrow\mathcal P^C\longrightarrow0$, 其中 $\mathcal Q$ 为 $B$ 的投射分解; 在本证明中可用 $\mathcal Q$ 作为 $\mathcal P^B$, 并通过命题3.1 的自然同构将所得同调列转回预先选取的分解. 因为 $P_n^C$ 投射, 对每个 $n$, $0\longrightarrow P_n^A\longrightarrow P_n^B\longrightarrow P_n^C\longrightarrow0$ 分裂; 故对每个 $n$, $0\longrightarrow FP_n^A\longrightarrow FP_n^B\longrightarrow FP_n^C\longrightarrow0$ 分裂, 且 $0\longrightarrow F\mathcal P^A\longrightarrow F\mathcal P^B\longrightarrow F\mathcal P^C\longrightarrow0$ 短正合. 此时 \ref{XII:1.3} 给出正合同调列及其连接同态
+\[
+\begin{aligned}
+ &\cdots\longrightarrow H_{n+1}(F\mathcal P^C)\longrightarrow H_n(F\mathcal P^A)
+ \longrightarrow H_n(F\mathcal P^B)\\
+ &\quad\longrightarrow H_n(F\mathcal P^C)\longrightarrow\cdots\\
+ &\qquad\cdots H_1(F\mathcal P^C)\longrightarrow H_0(F\mathcal P^A)
+ \longrightarrow H_0(F\mathcal P^B)\longrightarrow H_0(F\mathcal P^C)\longrightarrow0,
+\end{aligned}
+\]
+终止于 $H_0(F\mathcal P^C)$, 因为后续所有模均为零; 等价地,
+\[
+\begin{aligned}
+ &\cdots\longrightarrow L_{n+1}C\longrightarrow L_nA\longrightarrow L_nB
+ \longrightarrow L_nC\longrightarrow\cdots\\
+ &\qquad\cdots L_1C\longrightarrow L_0A\longrightarrow L_0B\longrightarrow L_0C\longrightarrow0.
+\end{aligned}
+\]
+证明自然性. 给定具有短正合行的交换图:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ 0\arrow[r]&A\arrow[r]\arrow[d]&B\arrow[r]\arrow[d]&C\arrow[r]\arrow[d]&0\\
+ 0\arrow[r]&A'\arrow[r]&B'\arrow[r]&C'\arrow[r]&0
+\end{tikzcd}
+\]
+由 \ref{XII:2.6}, 有具有正合行的交换图:
+\[
+ \includegraphics[width=.95\linewidth]{figures/ch12-source-492-diagram.pdf}
+\]
+其中 $\mathcal P=\mathcal P^A$, 等等 (中间两条分解按上述方式选取). 取同一短正合列的恒等态射时, 同一论证还说明连接同态不依赖于提升的选择. 因为 \ref{XII:1.3} 中的正合同调列是自然的, 上方两个方形图诱导交换图:
+\sourcepage{493}
+\[
+\begin{tikzcd}[column sep=.6em,row sep=large,font=\scriptsize]
+ \cdots&H_{n+1}(F\mathcal R)\arrow[r]\arrow[d]&H_n(F\mathcal P)\arrow[r]\arrow[d]&
+ H_n(F\mathcal Q)\arrow[r]\arrow[d]&H_n(F\mathcal R)\arrow[r]\arrow[d]&H_{n-1}(F\mathcal P)\arrow[d]&\cdots\\
+ \cdots&H_{n+1}(F\mathcal R')\arrow[r]&H_n(F\mathcal P')\arrow[r]&
+ H_n(F\mathcal Q')\arrow[r]&H_n(F\mathcal R')\arrow[r]&H_{n-1}(F\mathcal P')&\cdots
+\end{tikzcd}
+\]
+\ednote{原书此图每个 $H_n$ 的自变量均应施加 $F$, 如 $H_n(F\mathcal P)$.}
+后者在自然同构意义下恰为
+\[
+\begin{tikzcd}[column sep=1.1em,row sep=large,font=\small]
+ \cdots&L_{n+1}C\arrow[r]\arrow[d]&L_nA\arrow[r]\arrow[d]&L_nB\arrow[r]\arrow[d]&L_nC\arrow[r]\arrow[d]&L_{n-1}A\arrow[d]&\cdots\\
+ \cdots&L_{n+1}C'\arrow[r]&L_nA'\arrow[r]&L_nB'\arrow[r]&L_nC'\arrow[r]&L_{n-1}A'&\cdots
+\end{tikzcd}
+\]
+(4) 由 (2) 与 (3) 得出.
+\end{proof}
+若在定理 \ref{XII:3.2} 中 $F$ 右正合, 则 $F$ 的左导出函子构成以 $F$ 结束的“最好”的连通序列:
+\statement{定理}{XII:3.3}{设 $F$ 为右正合共变加性函子, $G_0,G_1,\dots,G_n,\dots$ 为共变函子的正连通序列. 对每个自然变换 $\varphi_0:G_0\longrightarrow F$, 存在唯一的自然变换 $\varphi_n:G_n\longrightarrow L_nF$, 使得对每个短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 与每个 $n\geqq0$, 方形图
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ G_{n+1}C\arrow[r,"\xi_{n+1}^{\mathcal E}"]\arrow[d,swap,"\varphi_{n+1}^C"]\&G_nA\arrow[d,"\varphi_n^A"]\\
+ (L_{n+1}F)C\arrow[r,swap,"\chi_{n+1}^{\mathcal E}"]\&(L_nF)A
+\end{tikzcd}
+\]
+交换, 其中 $\chi$ 与 $\xi$ 为连接同态.}
+\begin{proof}
+我们递归构造 $\varphi_n$. 对每个模 $A$, 选取投射表现 $\mathcal E^A:0\longrightarrow K\xrightarrow{\mu}P\longrightarrow A\longrightarrow0$ ($P$ 投射). 因为 $\varphi_0$ 自然, 且 $F,L_1,\dots,L_n,\dots$ 与 $G_0,G_1,\dots,G_n,\dots$ 为连通序列, 存在具有正合行的交换图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ &G_1A\arrow[r,"\xi^A"]\arrow[d,dashed,swap,"\varphi_1^A"]&G_0K\arrow[r,"G_0\mu"]\arrow[d,"\varphi_0^K"]&G_0P\arrow[d,"\varphi_0^P"]\\
+ L_1P=0\arrow[r]&L_1A\arrow[r,swap,"\chi^A"]&FK\arrow[r,swap,"F\mu"]&FP
+\end{tikzcd}
+\]
+其中 $\xi^A=\xi_1^{\mathcal E^A}$, $\chi^A=\chi_1^{\mathcal E^A}$ 且由 \ref{XII:3.2}, $L_1P=0$. 我们希望 $\varphi_1^A$ 使得左方形图交换. 由自然性, $F\mu\,\varphi_0^K\xi^A=\varphi_0^P G_0\mu\,\xi^A=0$, 所以 $\varphi_0^K\xi^A$ 通过 $\chi^A$ 分解:
+\[
+ \varphi_0^K\xi^A=\chi^A\varphi_1^A
+ \tag{1, 情形 $n=0$}
+\]
+对某个唯一的 $\varphi_1^A:G_1A\longrightarrow L_1A$ 成立. 特别地, 若 $\varphi_1$ 存在, 则它唯一.
+\sourcepage{494}
+当 $n>0$ 时从 $\varphi_n$ 构造 $\varphi_{n+1}$ 类似但更简单: 现在 $\mathcal E^A:0\longrightarrow K\xrightarrow{\mu}P\longrightarrow A\longrightarrow0$ 诱导具有正合行的交换图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ &G_{n+1}A\arrow[r,"\xi^A"]\arrow[d,dashed,swap,"\varphi_{n+1}^A"]&G_nK\arrow[d,"\varphi_n^K"]&\\
+ L_{n+1}P=0\arrow[r]&L_{n+1}A\arrow[r,swap,"\chi^A"]&L_nK\arrow[r]&L_nP=0
+\end{tikzcd}
+\]
+其中 $\xi^A=\xi_{n+1}^{\mathcal E^A}$, $\chi^A=\chi_{n+1}^{\mathcal E^A}$ 且由 \ref{XII:3.2}, $L_{n+1}P=0$, $L_nP=0$. 我们希望 $\varphi_{n+1}^A$ 使得方形图交换. 因为 $\chi^A$ 为同构,
+\[
+ \varphi_n^K\xi^A=\chi^A\varphi_{n+1}^A
+ \tag{1, 情形 $n>0$}
+\]
+对某个唯一的同态 $\varphi_{n+1}^A:G_{n+1}A\longrightarrow L_{n+1}A$ 成立. 特别地, 若 $\varphi_{n+1}$ 存在, 则它唯一.
+
+为证明 $\varphi_{n+1}$ 具有全部所需性质, 考虑具有正合行的图 (实线箭头)
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ \mathcal E^C:\quad0\arrow[r]&L\arrow[r]\arrow[d,dotted,swap,"\alpha"]&Q\arrow[r]\arrow[d,dotted]&C\arrow[r]\arrow[d,"\gamma"]&0\\
+ \mathcal E':\quad0\arrow[r]&A'\arrow[r]&B'\arrow[r]&C'\arrow[r]&0
+\end{tikzcd}
+\]
+由 \ref{XII:2.1}, 存在点线箭头使得图交换. 此时下列方形图
+\[
+\begin{gathered}
+\begin{tikzcd}[column sep=large,row sep=large]
+ G_0L\arrow[r,"G_0\alpha"]\arrow[d,swap,"\varphi_0^L"]&G_0A'\arrow[d,"\varphi_0^{A'}"]\\
+ FL\arrow[r,swap,"F\alpha"]&FA'
+\end{tikzcd}
+\quad
+\begin{tikzcd}[column sep=large,row sep=large]
+ L_1C\arrow[r,"\chi^C"]\arrow[d,swap,"L_1\gamma"]&FL\arrow[d,"F\alpha"]\\
+ L_1C'\arrow[r,swap,"\chi^{\mathcal E'}"]&FA'
+\end{tikzcd}\\[.4em]
+\begin{tikzcd}[column sep=large,row sep=large]
+ G_1C\arrow[r,"\xi^C"]\arrow[d,swap,"G_1\gamma"]&G_0L\arrow[d,"G_0\alpha"]\\
+ G_1C'\arrow[r,swap,"\xi^{\mathcal E'}"]&G_0A'
+\end{tikzcd}
+\end{gathered}
+\]
+交换, 因为 $\varphi_0$ 与 $\chi_1,\xi_1$ 自然, 且由 (1), $\varphi_0^L\xi^C=\chi^C\varphi_1^C$. 故
+\[
+\begin{aligned}
+ \varphi_0^{A'}\xi^{\mathcal E'}G_1\gamma
+ &=\varphi_0^{A'}G_0\alpha\,\xi^C=F\alpha\,\varphi_0^L\xi^C\\
+ &=F\alpha\,\chi^C\varphi_1^C=\chi^{\mathcal E'} L_1\gamma\,\varphi_1^C,
+\end{aligned}
+\]
+且
+\[
+ \varphi_0^{A'}\xi^{\mathcal E'}G_1\gamma
+ =\chi^{\mathcal E'} L_1\gamma\,\varphi_1^C.
+ \tag{2, 情形 $n=0$}
+\]
+若 $n>0$, 则类似地
+\[
+ \varphi_n^{A'}\xi^{\mathcal E'}G_{n+1}\gamma
+ =\chi^{\mathcal E'}L_{n+1}\gamma\,\varphi_{n+1}^C.
+ \tag{2, 情形 $n>0$}
+\]
+$\varphi_{n+1}$ 的所需性质由 (2) 得出:
+
+令 $\gamma=1_C$, $\mathcal E':0\longrightarrow M\longrightarrow R\longrightarrow C\longrightarrow0$ 为 $C$ 的另一投射表现. 由 (2), $\varphi_n^M\xi^{\mathcal E'}=\chi^{\mathcal E'}\varphi_{n+1}^C$. 故 $\varphi_{n+1}^C$ 不依赖于 $\mathcal E^C$ 的选取, $\varphi_{n+1}$ 由 (1) 良定义 (给定 $\varphi_n$).
+
+其次, 设 $\gamma:C\longrightarrow C'$ 为任意同态, $\mathcal E'=\mathcal E^{C'}:0\longrightarrow L'\longrightarrow Q'\longrightarrow C'\longrightarrow0$. 由 (1) 与 (2),
+\[
+ \chi^{\mathcal E'}\varphi_{n+1}^{C'}G_{n+1}\gamma
+ =\varphi_n^{L'}\xi^{\mathcal E'}G_{n+1}\gamma
+\]
+\sourcepage{495}
+\[
+ =\chi^{\mathcal E'}L_{n+1}\gamma\,\varphi_{n+1}^C.
+\]
+\ednote{原书中间项 $\varphi_n^{C'}$ 应为 $\varphi_n^{L'}$.} 但 $\chi^{\mathcal E'}$ (至少) 为单态射, 因为由 \ref{XII:3.2}, $L_{n+1}Q'=0$. 故 $\varphi_{n+1}^{C'}G_{n+1}\gamma=L_{n+1}\gamma\,\varphi_{n+1}^C$; 所以 $\varphi_{n+1}$ 对 $C$ 自然.
+
+最后, 若 $\mathcal E'=\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 为任意短正合列, 且 $\gamma=1$, 则 (2) 为 $\varphi_n^A\xi^{\mathcal E}=\chi^{\mathcal E}\varphi_{n+1}^C$.
+\end{proof}
+读者可以验证定理 \ref{XII:3.3} 中的泛性质在自然同构意义下决定 $F$ 的左导出函子.
+\statement{定理}{XII:3.4}{设 $G_0,G_1,\dots,G_n,\dots$ 为共变函子的正连通序列. 若只要 $P$ 投射且 $n>0$ 就有 $G_nP=0$, 则在自然同构意义下, $G_1,\dots,G_n,\dots$ 为 $G_0$ 的左导出函子.}
+\begin{proof}
+首先, 按定义 $G_0$ 右正合. 由 \ref{XII:3.3}, 恒等变换 $G_0\longrightarrow G_0$ 诱导到 $G_0$ 的导出函子 $L_0=G_0,L_1,\dots,L_n,\dots$ 的自然变换 $\varphi_n:G_n\longrightarrow L_n$, 它与连接同态构成交换方形图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ G_{n+1}C\arrow[r,"\xi_{n+1}^{\mathcal E}"]\arrow[d,swap,"\varphi_{n+1}^C"]&G_nA\arrow[d,"\varphi_n^A"]\\
+ L_{n+1}C\arrow[r,swap,"\chi_{n+1}^{\mathcal E}"]&L_nA
+\end{tikzcd}
+\]
+对每个 $n\geqq0$ 和短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 成立. 我们对 $n$ 归纳证明对每个模 $A$, $\varphi_n^A$ 为同构. 设 $\mathcal E^A:0\longrightarrow K\longrightarrow P\longrightarrow A\longrightarrow0$ 为投射表现. 首先,
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ G_1P=0\arrow[r]&G_1A\arrow[r,"\xi"]\arrow[d,swap,"\varphi_1^A"]&G_0K\arrow[r]\arrow[d,equal]&G_0P\arrow[d,equal]\\
+ L_1P=0\arrow[r]&L_1A\arrow[r,swap,"\chi"]&G_0K\arrow[r]&G_0P
+\end{tikzcd}
+\]
+是具有正合行的交换图, 其中 $\xi=\xi_1^{\mathcal E^A}$, $\chi=\chi_1^{\mathcal E^A}$ 为连接同态, 且由 \ref{XII:3.2} 与假设, $L_1P=0$, $G_1P=0$. 这容易推出 $\varphi_1^A$ 为同构. 若 $n>0$, 则
+\[
+\begin{tikzcd}[column sep=1.8em,row sep=large]
+ G_{n+1}P=0\arrow[r]&G_{n+1}A\arrow[r,"\xi"]\arrow[d,swap,"\varphi_{n+1}^A"]&G_nK\arrow[r]\arrow[d,"\varphi_n^K"]&G_nP=0\\
+ L_{n+1}P=0\arrow[r]&L_{n+1}A\arrow[r,swap,"\chi"]&L_nK\arrow[r]&L_nP=0
+\end{tikzcd}
+\]
+是具有正合行的交换图, 其中 $\xi=\xi_{n+1}^{\mathcal E^A}$, $\chi=\chi_{n+1}^{\mathcal E^A}$ 为连接同态, 且由 \ref{XII:3.2} 与假设, $L_{n+1}P=0$, $L_nP=0$, $G_{n+1}P=0$, $G_nP=0$. 所以 $\xi$ 与 $\chi$ 为同构; 若 $\varphi_n^K$ 为同构, 则 $\varphi_{n+1}^A$ 也是.
+\end{proof}
+\paragraph{左正合函子.} 从模到模的共变左正合函子, 例如 $\Hom_R(M,-)$, 给出另一类连通序列:
+\sourcepage{496}
+\begin{definition}
+共变函子的\bilingualterm[fu lian tong xu lie a14bf163]{负连通序列}{negative connected sequence}由共变函子 $G^0,G^1,\dots,G^n,\dots$ 及连接同态 $G^nC\longrightarrow G^{n+1}A$ 组成, 对每个整数 $n\geqq0$ 和短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 均有这样的连接同态, 使得序列
+\[
+\begin{aligned}
+ &0\longrightarrow G^0A\longrightarrow G^0B\longrightarrow G^0C
+ \longrightarrow G^1A\longrightarrow G^1B\longrightarrow\cdots\\
+ &\qquad\cdots\longrightarrow G^nA\longrightarrow G^nB\longrightarrow G^nC
+ \longrightarrow G^{n+1}A\longrightarrow\cdots
+\end{aligned}
+\]
+正合且对 $\mathcal E$ 自然.
+\end{definition}
+我们寻求以给定左正合函子 $F$ 开始的函子连通序列. 若 $F$ 可加, 则又有一个这样的“最好”的序列. 我们在第 2 节看到, 对每个模 $A$ 可以指定内射分解 $A\longrightarrow\mathcal J_A$. 则 $F\mathcal J_A$ 为模的负复形. 下述结果的证明与命题 \ref{XII:3.1} 类似:
+\proposition{XII:3.5}{设 $F$ 为共变加性函子. 对每个模 $A$ 指定内射分解 $A\longrightarrow\mathcal J_A$. 对每个 $n\geqq0$, 令 $R^n A=H^n(F\mathcal J_A)$; 对每个模同态 $\varphi:A\longrightarrow B$, 令 $R^n\varphi=H^n(F\overline\varphi)$, 其中 $\overline\varphi:\mathcal J_A\longrightarrow\mathcal J_B$ 为提升 $\varphi$ 的链映射. 则 $R^nF=R^n$ 为良定义的加性函子, 在自然同构意义下不依赖于最初将 $\mathcal J_A$ 指定给 $A$ 的方式.}
+\begin{definition}
+在命题 \ref{XII:3.5} 中, $R^nF$ 为 $F$ 的第 $n$ 个\bilingualterm[you dao chu han zi 5a25a667]{右导出函子}{right derived functor}.
+\end{definition}
+下列性质的证明与定理 \ref{XII:3.2}, \ref{XII:3.3}, \ref{XII:3.4} 的证明大致类似:
+\statement{定理}{XII:3.6}{设 $F$ 为共变加性函子.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item 若 $J$ 内射, 则 $(R^0F)J\cong FJ$, 且对所有 $n>0$, $(R^nF)J=0$.
+\item 若 $F$ 左正合, 则对每个模 $A$, 存在对 $A$ 自然的同构 $(R^0F)A\cong FA$.
+\item $R^0F,R^1F,\dots,R^nF,\dots$ 为函子的负连通序列.
+\item 若 $F$ 左正合, 则 $F,R^1F,\dots,R^nF,\dots$ 为函子的负连通序列.
+\end{enumerate}}
+\statement{定理}{XII:3.7}{设 $F$ 为左正合共变加性函子, 设 $G^0,G^1,\dots,G^n,\dots$ 为共变函子的负连通序列.\ednote{原书误印为正连通序列.} 对每个自然变换 $\varphi_0:F\longrightarrow G^0$, 存在唯一的自然变换 $\varphi^n:R^nF\longrightarrow G^n$, 使得对每个短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 与每个 $n\geqq0$, 方形图
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ G^nC\arrow[r,"\xi_{\mathcal E}^n"]\&G^{n+1}A\\
+ (R^nF)C\arrow[r,swap,"\chi_{\mathcal E}^n"]\arrow[u,swap,"\varphi_C^n"]\&(R^{n+1}F)A\arrow[u,"\varphi_A^{n+1}"]
+\end{tikzcd}
+\]
+交换, 其中 $\chi$ 与 $\xi$ 为连接同态.}
+\sourcepage{497}
+\statement{定理}{XII:3.8}{设 $G^0,G^1,\dots,G^n,\dots$ 为共变函子的负连通序列. 若只要 $J$ 内射且 $n>0$ 就有 $G^nJ=0$, 则在自然同构意义下, $G^1,\dots,G^n,\dots$ 为 $G^0$ 的右导出函子.}
+\paragraph{反变函子.} 从模到模的反变左正合函子, 如 $\Hom_R(-,M)$, 给出第三类连通序列:
+\begin{definition}
+反变函子的负连通序列由反变函子 $G^0,G^1,\dots,G^n,\dots$ 及连接同态 $G^nA\longrightarrow G^{n+1}C$ 组成, 对每个整数 $n\geqq0$ 与短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 均有这样的连接同态, 使得序列
+\[
+\begin{aligned}
+ &0\longrightarrow G^0C\longrightarrow G^0B\longrightarrow G^0A
+ \longrightarrow G^1C\longrightarrow G^1B\longrightarrow\cdots\\
+ &\qquad\cdots\longrightarrow G^nC\longrightarrow G^nB\longrightarrow G^nA
+ \longrightarrow G^{n+1}C\longrightarrow\cdots
+\end{aligned}
+\]
+正合且对 $\mathcal E$ 自然.
+\end{definition}
+若 $F$ 为加性反变左正合函子, 则如下构造以 $F$ 开始的“最好”的连通序列. 对每个模 $A$ 指定投射分解 $\mathcal P^A\longrightarrow A$. 将 $F$ 作用于 $\mathcal P^A$ 得到负复形. 读者容易证明下列性质.
+\proposition{XII:3.9}{设 $F$ 为反变加性函子. 对每个模 $A$ 指定投射分解 $\mathcal P^A\longrightarrow A$. 对每个 $n\geqq0$, 令 $R^nA=H^n(F\mathcal P^A)$; 对每个模同态 $\varphi:A\longrightarrow B$, 令 $R^n\varphi=H^n(F\overline\varphi)$, 其中 $\overline\varphi:\mathcal P^A\longrightarrow\mathcal P^B$ 是提升 $\varphi$ 的链映射. 则 $R^nF=R^n$ 为良定义的加性反变函子, 在自然同构意义下不依赖于最初将 $\mathcal P^A$ 指定给 $A$ 的方式.}
+\begin{definition}
+在命题 \ref{XII:3.9} 中, $R^nF$ 为 $F$ 的第 $n$ 个右导出函子.
+\end{definition}
+\statement{定理}{XII:3.10}{设 $F$ 为反变加性函子.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item 若 $P$ 投射, 则 $(R^0F)P\cong FP$, 且对所有 $n>0$, $(R^nF)P=0$.
+\item 若 $F$ 左正合, 则对每个模 $A$, 存在对 $A$ 自然的同构 $(R^0F)A\cong FA$.
+\item $R^0F,R^1F,\dots,R^nF,\dots$ 为反变函子的负连通序列.
+\item 若 $F$ 左正合, 则 $F,R^1F,\dots,R^nF,\dots$ 为反变函子的负连通序列.
+\end{enumerate}}
+\statement{定理}{XII:3.11}{设 $F$ 为左正合反变加性函子, 设 $G^0,G^1,\dots,G^n,\dots$ 为反变函子的负连通序列. 对每个自然变换 $\varphi_0:F\longrightarrow G^0$, 存在唯一的自然变换 $\varphi^n:R^nF\longrightarrow G^n$, 使得对每个短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 与每个 $n\geqq0$, 下页方形图交换, 其中 $\chi$ 与 $\xi$ 为连接同态.}
+\sourcepage{498}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ G^nA\arrow[r,"\xi_{\mathcal E}^n"]&G^{n+1}C\\
+ (R^nF)A\arrow[r,swap,"\chi_{\mathcal E}^n"]\arrow[u,swap,"\varphi_A^n"]&(R^{n+1}F)C\arrow[u,"\varphi_C^{n+1}"]
+\end{tikzcd}
+\]
+\statement{定理}{XII:3.12}{设 $G^0,G^1,\dots,G^n,\dots$ 为反变函子的负连通序列. 若只要 $P$ 投射且 $n>0$ 就有 $G^nP=0$, 则在自然同构意义下, $G^1,\dots,G^n,\dots$ 为 $G^0$ 的右导出函子.}
+\paragraph{反变右正合函子.} 第四种导出函子的构造适用于反变右正合函子, 其中反变左导出函子的连通序列由内射分解构造. 但这里没有这种构造的应用, 因为好的反变右正合函子严重不足. 细节留给感兴趣的读者.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 设 $F$ 为共变加性函子. 对每个模 $A$ 指定内射分解 $A\longrightarrow\mathcal J_A$. 令 $R^nA=H^n(F\mathcal J_A)$; 当 $\varphi:A\longrightarrow B$ 时, 令 $R^n\varphi=H^n(F\overline\varphi)$, 其中 $\overline\varphi:\mathcal J_A\longrightarrow\mathcal J_B$ 为提升 $\varphi$ 的链映射. 证明 $R^n$ 为良定义的加性函子, 且在自然同构意义下不依赖于最初将 $\mathcal J_A$ 指定给 $A$ 的方式.
+\item 设 $F$ 为共变加性函子. 证明只要 $J$ 内射, 就有 $(R^0F)J\cong FJ$, 且对所有 $n>0$, $(R^nF)J=0$.
+\item 设 $F$ 为共变加性函子. 若 $F$ 左正合, 则证明对每个模 $A$, 存在对 $A$ 自然的同构 $(R^0F)A\cong FA$.
+\item 设 $F$ 为共变加性函子. 证明 $R^0F,R^1F,\dots,R^nF,\dots$ 为函子的负连通序列; 若 $F$ 左正合, 则 $F,R^1F,\dots,R^nF,\dots$ 为函子的负连通序列.
+\item 设 $F$ 为左正合共变加性函子, $G^0,G^1,\dots,G^n,\dots$ 为共变函子的负连通序列 (见定理 \ref{XII:3.7} 的校注), 且 $\varphi_0:F\longrightarrow G^0$ 为自然变换. 证明存在唯一的自然变换 $\varphi^n:R^nF\longrightarrow G^n$ 使得对每个 $n\geqq0$ 和短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$, 方形图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ G^nC\arrow[r,"\xi_{\mathcal E}^n"]&G^{n+1}A\\
+ (R^nF)C\arrow[r,swap,"\chi_{\mathcal E}^n"]\arrow[u,swap,"\varphi_C^n"]&(R^{n+1}F)A\arrow[u,"\varphi_A^{n+1}"]
+\end{tikzcd}
+\]
+交换, 其中 $\chi$ 与 $\xi$ 为连接同态.
+\item 设 $G^0,G^1,\dots,G^n,\dots$ 为共变函子的负连通序列. 证明: 若当 $J$ 内射且 $n>0$ 时 $G^nJ=0$, 则在自然同构意义下, $G^1,\dots,G^n,\dots$ 为 $G^0$ 的右导出函子.
+\item 设 $F$ 为反变加性函子. 对每个模 $A$ 指定投射分解 $\mathcal P^A\longrightarrow A$. 令 $R^nA=H^n(F\mathcal P^A)$; 当 $\varphi:A\longrightarrow B$ 时, 令 $R^n\varphi=H^n(F\overline\varphi)$,
+\sourcepage{499}
+其中 $\overline\varphi:\mathcal P^A\longrightarrow\mathcal P^B$ 为提升 $\varphi$ 的链映射. 证明 $R^n$ 良定义, 且在自然同构意义下不依赖于最初将 $\mathcal P^A$ 指定给 $A$ 的方式.
+\item 设 $F$ 为反变加性函子. 证明只要 $P$ 投射, $(R^0F)P\cong FP$ 且对所有 $n>0$, $(R^nF)P=0$.
+\item 设 $F$ 为反变加性函子. 若 $F$ 左正合, 则证明对每个模 $A$ 存在对 $A$ 自然的同构 $(R^0F)A\cong FA$.
+\item 设 $F$ 为反变加性函子. 证明 $R^0F,R^1F,\dots,R^nF,\dots$ 为反变函子的负连通序列; 若 $F$ 左正合, 则 $F,R^1F,\dots,R^nF,\dots$ 为反变函子的负连通序列.
+\item 设 $F$ 为左正合反变加性函子, $G^0,G^1,\dots,G^n,\dots$ 为反变函子的负连通序列, $\varphi_0:F\longrightarrow G^0$ 为自然变换. 证明存在唯一的自然变换 $\varphi^n:R^nF\longrightarrow G^n$ 使得对每个 $n\geqq0$ 与短正合列 $\mathcal E:0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$, 方形图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ G^nA\arrow[r,"\xi_{\mathcal E}^n"]&G^{n+1}C\\
+ (R^nF)A\arrow[r,swap,"\chi_{\mathcal E}^n"]\arrow[u,swap,"\varphi_A^n"]&(R^{n+1}F)C\arrow[u,"\varphi_C^{n+1}"]
+\end{tikzcd}
+\]
+交换, 其中 $\chi$ 与 $\xi$ 为连接同态.
+\item 设 $G^0,G^1,\dots,G^n,\dots$ 为反变函子的负连通序列. 证明: 若当 $P$ 投射且 $n>0$ 时有 $G^nP=0$, 则在自然同构意义下, $G^1,\dots,G^n,\dots$ 为 $G^0$ 的右导出函子.
+\item[*13.] 定义反变加性函子的左导出函子; 然后陈述并证明它们的基本性质.
+\end{enumerate}
+
+\section{Ext}
+本节构造函子 $\operatorname{Ext}^n$ 并给出其基本性质. 所有结果均对左 $R$-模陈述, 但同样适用于右 $R$-模.
+\begin{definition}
+对每个左 $R$-模 $A$, $\Hom_R(A,-)$ 为从左 $R$-模到 Abel 群的共变左正合加性函子, 并有右导出函子, 暂时记为 $\operatorname{RExt}_R^n(A,-)$. 如第 3 节, $\Hom_R(A,-)=\operatorname{RExt}_R^0(A,-),\operatorname{RExt}_R^1(A,-),\operatorname{RExt}_R^2(A,-),\dots$ 为从左 $R$-模到 Abel 群的共变函子的负连通序列, 且当 $J$ 内射且 $n>0$ 时, $\operatorname{RExt}_R^n(A,J)=0$.
+\end{definition}
+我们研究 $\operatorname{RExt}_R^n(A,-)$ 如何依赖于 $A$. 每个模同态 $\varphi:A\longrightarrow A'$ 诱导自然变换 $\Hom_R(\varphi,-):\Hom_R(A',-)\longrightarrow\Hom_R(A,-)$, 由定理 \ref{XII:3.7}, 它诱导唯一的自然变换 $\operatorname{RExt}_R^n(\varphi,-):\operatorname{RExt}_R^n(A',-)\longrightarrow\operatorname{RExt}_R^n(A,-)$, 使得方形图
+\sourcepage{500}
+\[
+\begin{tikzcd}[column sep=3em,row sep=large]
+ \operatorname{RExt}_R^n(A,B'')\arrow[r,"\chi"]&\operatorname{RExt}_R^{n+1}(A,B)\\
+ \operatorname{RExt}_R^n(A',B'')\arrow[r,swap,"\chi'"]\arrow[u,swap,"{\operatorname{RExt}_R^n(\varphi,B'')}"]&
+ \operatorname{RExt}_R^{n+1}(A',B)\arrow[u,"{\operatorname{RExt}_R^{n+1}(\varphi,B)}"]
+\end{tikzcd}
+\]
+对每个 $n\geqq0$ 和短正合列 $0\longrightarrow B\longrightarrow B'\longrightarrow B''\longrightarrow0$ 交换, 其中 $\chi$ 与 $\chi'$ 为连接同态. 定理 \ref{XII:3.7} 中的唯一性蕴含 $\operatorname{RExt}_R^n(1_A,B)$ 为 $\operatorname{RExt}_R^n(A,B)$ 上的恒等同态, 且
+\[
+\begin{aligned}
+ \operatorname{RExt}_R^n(\varphi\circ\psi,-)
+ &=\operatorname{RExt}_R^n(\psi,-)\circ\operatorname{RExt}_R^n(\varphi,-),\\
+ \operatorname{RExt}_R^n(\varphi+\psi,-)
+ &=\operatorname{RExt}_R^n(\varphi,-)+\operatorname{RExt}_R^n(\psi,-)
+\end{aligned}
+\]
+只要这些运算有定义; 此外
+\[
+\begin{tikzcd}[column sep=4em,row sep=large]
+ \operatorname{RExt}_R^n(A,B)\arrow[r,"{\operatorname{RExt}_R^n(A,\psi)}"]&
+ \operatorname{RExt}_R^n(A,B')\\
+ \operatorname{RExt}_R^n(A',B)\arrow[r,swap,"{\operatorname{RExt}_R^n(A',\psi)}"]\arrow[u,swap,"{\operatorname{RExt}_R^n(\varphi,B)}"]&
+ \operatorname{RExt}_R^n(A',B')\arrow[u,"{\operatorname{RExt}_R^n(\varphi,B')}"]
+\end{tikzcd}
+\]
+对每个同态 $\psi:B\longrightarrow B'$ 交换, 因为 $\operatorname{RExt}_R^n(\varphi,B)$ 对 $B$ 自然. 所以 $\operatorname{RExt}_R^n(-,-)$ 如 $\Hom_R(-,-)$ 一样, 是从两份左 $R$-模范畴到 Abel 群范畴的加性双函子, 对第一个变量反变, 对第二个变量共变.
+
+对每个左 $R$-模 $B$, 反变函子 $\Hom_R(-,B)$ 也具有右导出函子, 暂时记为 $\operatorname{LExt}_R^n(-,B)$. 由定理 \ref{XII:3.10}, \[
+\begin{gathered}
+ \Hom_R(-,B)=\operatorname{LExt}_R^0(-,B),
+ \quad\operatorname{LExt}_R^1(-,B),\quad\operatorname{LExt}_R^2(-,B),\dots
+\end{gathered}
+\] 为从左 $R$-模到 Abel 群的反变函子的负连通序列, 且当 $P$ 投射且 $n>0$ 时, $\operatorname{LExt}_R^n(P,B)=0$.
+
+如 $\operatorname{RExt}_R^n$, $\operatorname{LExt}_R^n$ 为双函子. 每个模同态 $\psi:B\longrightarrow B'$ 诱导自然变换 $\Hom_R(-,\psi):\Hom_R(-,B)\longrightarrow\Hom_R(-,B')$, 由定理 \ref{XII:3.11}, 它诱导自然变换 $\operatorname{LExt}_R^n(-,\psi):\operatorname{LExt}_R^n(-,B)\longrightarrow\operatorname{LExt}_R^n(-,B')$,\ednote{原书此处误将 $\psi$ 印为 $\varphi$.} 使得方形图
+\[
+\begin{tikzcd}[column sep=3em,row sep=large]
+ \operatorname{LExt}_R^n(A,B)\arrow[r,"\chi"]\arrow[d,swap,"{\operatorname{LExt}_R^n(A,\psi)}"]&
+ \operatorname{LExt}_R^{n+1}(A'',B)\arrow[d,"{\operatorname{LExt}_R^{n+1}(A'',\psi)}"]\\
+ \operatorname{LExt}_R^n(A,B')\arrow[r,swap,"\chi'"]&\operatorname{LExt}_R^{n+1}(A'',B')
+\end{tikzcd}
+\]
+对每个 $n\geqq0$ 与短正合列 $0\longrightarrow A\longrightarrow A'\longrightarrow A''\longrightarrow0$ 交换, 其中 $\chi$ 与 $\chi'$ 为连接同态. 如上所述, 这使 $\operatorname{LExt}_R^n(-,-)$ 成为从左 $R$-模到 Abel 群的加性双函子, 对第一个变量反变, 对第二个变量共变.
+
+我们证明 $\operatorname{LExt}_R^n(A,B)$ 与 $\operatorname{RExt}_R^n(A,B)$ 自然同构; 故在此自然同构意义下只有一个双函子 $\operatorname{Ext}_R^n$.
+\sourcepage{501}
+\statement{定理}{XII:4.1}{对每个 $n>0$ 及左 $R$-模 $A,B$, 存在对 $A,B$ 自然的同构 $\operatorname{LExt}_R^n(A,B)\allowbreak\cong\operatorname{RExt}_R^n(A,B)$.}
+\begin{proof}
+设 $\mathcal A:0\longrightarrow K\longrightarrow P\longrightarrow A\longrightarrow0$ 与 $\mathcal B:0\longrightarrow B\longrightarrow J\longrightarrow L\longrightarrow0$ 为短正合列, 其中 $P$ 投射, $J$ 内射. 有交换图, 其中 $RA=\operatorname{RExt}_R^1(A,B)$ 且 $RK=\operatorname{RExt}_R^1(K,B)$,
+\[
+ \includegraphics[width=\linewidth]{figures/ch12-source-501-diagram.pdf}
+\]
+它对 $\mathcal A,\mathcal B$ 自然. 由定理 \ref{XII:3.6}, 第一行和第三行正合且以零结尾, 因为当 $J$ 内射时, 对所有 $M$, $\operatorname{RExt}_R^1(M,J)=0$. 由定理 \ref{XII:3.10}, 第一列与第三列正合且以零结尾, 因为当 $P$ 投射时, 对所有 $M$, $\operatorname{LExt}_R^1(P,M)=0$. 第二行正合, 因为 $P$ 投射; 第二列正合, 因为 $J$ 内射.
+
+引理 \ref{XII:1.5} 应用于 $\alpha,\beta,\gamma$, 给出正合列
+\[
+ \Hom_R(A,J)\longrightarrow\Hom_R(A,L)\longrightarrow
+ \operatorname{LExt}_R^1(A,B)\longrightarrow0.
+\]
+图的第一行也给出正合列:
+\[
+ \Hom_R(A,J)\longrightarrow\Hom_R(A,L)\longrightarrow
+ \operatorname{RExt}_R^1(A,B)\longrightarrow0.
+\]
+由引理 X.1.2, 两个映射
+\[
+\begin{aligned}
+ \Hom_R(A,L)&\longrightarrow\operatorname{LExt}_R^1(A,B),\\
+ \Hom_R(A,L)&\longrightarrow\operatorname{RExt}_R^1(A,B)
+\end{aligned}
+\]
+唯一地通过对方分解, 从而给出互逆的同构 $\operatorname{LExt}_R^1(A,B)\cong\operatorname{RExt}_R^1(A,B)$. 这些同构对 $\mathcal A,\mathcal B$ 自然; 故对 $A,B$ 自然, 因为由 \ref{XII:2.1} 与 \ref{XII:2.7}, $A,B$ 的同态可提升至 $\mathcal A,\mathcal B$ 的同态. 这就证明了 $n=1$ 时的 \ref{XII:4.1}. 因为 $\sigma$ 与 $\beta$ 为满态射, 还有同构
+\[
+\begin{aligned}
+ \operatorname{LExt}_R^1(A,L)&\cong\operatorname{Coker}\gamma
+ =\operatorname{Coker}\gamma\sigma\\
+ &=\operatorname{Coker}\tau\beta
+ =\operatorname{Coker}\tau\cong\operatorname{RExt}_R^1(K,B)
+\end{aligned}
+\]
+它们对 $\mathcal A,\mathcal B$ 自然.
+
+对 $n\geqq1$, 我们对 $n$ 归纳证明存在同构
+\[
+\begin{aligned}
+ \operatorname{LExt}_R^n(A,B)&\cong\operatorname{RExt}_R^n(A,B),\\
+ \operatorname{LExt}_R^n(A,L)&\cong\operatorname{RExt}_R^n(K,B)
+\end{aligned}
+\]
+\sourcepage{502}
+它们对 $\mathcal A,\mathcal B$ 自然. 我们刚证明了 $n=1$ 时的结果. 一般地, 将定理 \ref{XII:3.6} 应用于 $\mathcal B$, 对每个模 $M$ 得到正合列
+\[
+\begin{aligned}
+ \operatorname{RExt}_R^n(M,J)\longrightarrow\operatorname{RExt}_R^n(M,L)
+ &\longrightarrow\operatorname{RExt}_R^{n+1}(M,B)\\
+ &\longrightarrow\operatorname{RExt}_R^{n+1}(M,J),
+\end{aligned}
+\]
+它以 $0$ 开始并以 $0$ 结束, 因为 $J$ 内射, 并得到同构
+\[
+ \operatorname{RExt}_R^n(M,L)\cong\operatorname{RExt}_R^{n+1}(M,B)
+ \tag{1}
+\]
+它对 $M,\mathcal B$ 自然. 类似地, 将定理 \ref{XII:3.10} 应用于 $\mathcal A$, 对每个模 $M$ 得到正合列
+\[
+\begin{aligned}
+ \operatorname{LExt}_R^n(P,M)\longrightarrow\operatorname{LExt}_R^n(K,M)
+ &\longrightarrow\operatorname{LExt}_R^{n+1}(A,M)\\
+ &\longrightarrow\operatorname{LExt}_R^{n+1}(P,M),
+\end{aligned}
+\]
+它以 $0$ 开始并以 $0$ 结束, 因为 $P$ 投射, 并得到同构
+\[
+ \operatorname{LExt}_R^n(K,M)\cong\operatorname{LExt}_R^{n+1}(A,M)
+ \tag{2}
+\]
+它对 $\mathcal A,M$ 自然. 此时 (2) 中取 $M=B$, (1) 中取 $M=A$, 结合归纳假设, 得到同构
+\[
+\begin{aligned}
+ \operatorname{LExt}_R^{n+1}(A,B)
+ &\cong\operatorname{LExt}_R^n(K,B)\cong\operatorname{RExt}_R^n(K,B)\\
+ &\cong\operatorname{LExt}_R^n(A,L)\cong\operatorname{RExt}_R^n(A,L)\\
+ &\cong\operatorname{RExt}_R^{n+1}(A,B),
+\end{aligned}
+\]
+它们对 $\mathcal A,\mathcal B$ 自然; 且 (2) 中取 $M=L$, (1) 中取 $M=K$, 结合归纳假设, 得到同构
+\[
+\begin{aligned}
+ \operatorname{LExt}_R^{n+1}(A,L)
+ &\cong\operatorname{LExt}_R^n(K,L)\cong\operatorname{RExt}_R^n(K,L)\\
+ &\cong\operatorname{RExt}_R^{n+1}(K,B),
+\end{aligned}
+\]
+它们对 $\mathcal A,\mathcal B$ 自然.\hspace{-.75pt} 这完成归纳.\hspace{-.8pt} 如前所述, 同构 $\operatorname{LExt}_R^n(A,B)\allowbreak\cong\operatorname{RExt}_R^n(A,B)$ 此时对 $A,B$ 自然.
+\end{proof}
+毫不奇怪, $\operatorname{Ext}_R^n(A,B)$ 现在如下定义 (在自然同构意义下):
+\begin{definition}
+在关于 $A,B$ 的自然同构意义下, 对每对左 $R$-模 $A,B$,
+\[
+ \operatorname{Ext}_R^n(A,B)\cong\operatorname{LExt}_R^n(A,B)
+ \cong\operatorname{RExt}_R^n(A,B).
+\]
+\end{definition}
+Ext 这一名称源自 $\operatorname{Ext}_R^1(C,A)$ 的元素与 以 $A$ 为核、$C$ 为商的扩张的等价类 (短正合列 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$) 之间的一一对应. 这一关系及其对每个 $\operatorname{Ext}^n$ 的推广可参阅 MacLane 的《Homology》\cite{maclane1963}.
+\paragraph{性质.} 首先, $\operatorname{Ext}_R^n$ 具有 $\operatorname{LExt}_R^n,\operatorname{RExt}_R^n$ 的全体性质.
+\proposition{XII:4.2}{函子 $\operatorname{Ext}_R^n(-,-)$ 为从左 $R$-模到 Abel 群的加性双函子, 对第一个变量反变, 对第二个变量共变.}
+\proposition{XII:4.3}{对每个投射分解 $\mathcal P\longrightarrow A$ 和内射分解 $B\longrightarrow\mathcal J$, 存在自然同构
+\[
+ \operatorname{Ext}_R^n(A,B)\cong H^n(\Hom_R(\mathcal P,B))
+ \cong H^n(\Hom_R(A,\mathcal J)).
+\]}
+\sourcepage{503}
+这由 Ext 的定义及导出函子的定义得出.
+\statement{定理}{XII:4.4}{(1) 若 $A$ 投射, 则对所有 $n\geqq1$, $\operatorname{Ext}_R^n(A,B)=0$.
+
+(2) 若 $B$ 内射, 则对所有 $n\geqq1$, $\operatorname{Ext}_R^n(A,B)=0$.
+
+(3) 对每个正合列 $\mathcal A:0\longrightarrow A\longrightarrow A'\longrightarrow A''\longrightarrow0$ 及模 $B$, 存在对 $\mathcal A,B$ 自然的正合列
+\[
+\begin{aligned}
+ 0&\longrightarrow\Hom_R(A'',B)\longrightarrow\Hom_R(A',B)
+ \longrightarrow\Hom_R(A,B)\\
+ &\longrightarrow\operatorname{Ext}_R^1(A'',B)\longrightarrow\operatorname{Ext}_R^1(A',B)
+ \longrightarrow\operatorname{Ext}_R^1(A,B)\longrightarrow\cdots\\
+ &\longrightarrow\operatorname{Ext}_R^n(A'',B)\longrightarrow\operatorname{Ext}_R^n(A',B)
+ \longrightarrow\operatorname{Ext}_R^n(A,B)\longrightarrow\cdots.
+\end{aligned}
+\]
+
+(4) 对每个正合列 $\mathcal B:0\longrightarrow B\longrightarrow B'\longrightarrow B''\longrightarrow0$ 及模 $A$, 存在对 $A,\mathcal B$ 自然的正合列
+\[
+\begin{aligned}
+ 0&\longrightarrow\Hom_R(A,B)\longrightarrow\Hom_R(A,B')
+ \longrightarrow\Hom_R(A,B'')\\
+ &\longrightarrow\operatorname{Ext}_R^1(A,B)\longrightarrow\operatorname{Ext}_R^1(A,B')
+ \longrightarrow\operatorname{Ext}_R^1(A,B'')\longrightarrow\cdots\\
+ &\longrightarrow\operatorname{Ext}_R^n(A,B)\longrightarrow\operatorname{Ext}_R^n(A,B')
+ \longrightarrow\operatorname{Ext}_R^n(A,B'')\longrightarrow\cdots.
+\end{aligned}
+\]}
+这由定理 \ref{XII:3.6} 与 \ref{XII:3.10} 得出. 事实上, 由定理 \ref{XII:3.8} 与 \ref{XII:3.12}, 在零次函子为 Hom、且伴有自然连接同态的意义下, $\operatorname{Ext}_R^n(A,B)$ 在自然同构意义下为唯一具有性质 (1) 与 (3) 的双函子, 也是唯一具有性质 (2) 与 (4) 的双函子.
+
+此外, $\operatorname{Ext}_R$ 从 Hom 继承性质. 读者可以证明下列性质:
+\proposition{XII:4.5}{$\operatorname{Ext}_R^1(C,A)=0$ 当且仅当每个短正合列 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 分裂; 模 $M$ 投射当且仅当对所有 $B$, $\operatorname{Ext}_R^1(M,B)=0$; 模 $M$ 内射当且仅当对所有 $A$, $\operatorname{Ext}_R^1(A,M)=0$.}
+\proposition{XII:4.6}{若 $A$ 为左 $R$、右 $S$-双模, $B$ 为左 $R$、右 $T$-双模, 则 $\operatorname{Ext}_R^n(A,B)$ 为左 $S$、右 $T$-双模. 特别地, 若 $R$ 交换且 $A,B$ 为 $R$-模, 则 $\operatorname{Ext}_R^n(A,B)$ 为 $R$-模.}
+\proposition{XII:4.7}{对每个左 $R$-模族 $(B_i)_{i\in I}$, 存在对 $A$ 与 $(B_i)_{i\in I}$ 自然的同构
+\[
+ \operatorname{Ext}_R^n\Bigl(A,\prod_{i\in I}B_i\Bigr)
+ \cong\prod_{i\in I}\operatorname{Ext}_R^n(A,B_i).
+\]}
+\proposition{XII:4.8}{对每个左 $R$-模族 $(A_i)_{i\in I}$, 存在对 $(A_i)_{i\in I}$ 与 $B$ 自然的同构
+\[
+ \operatorname{Ext}_R^n\Bigl(\bigoplus_{i\in I}A_i,B\Bigr)
+ \cong\prod_{i\in I}\operatorname{Ext}_R^n(A_i,B).
+\]}
+\paragraph{Abel 群.} $R=\mathbb Z$ 的情形提供了 Ext 群的若干例子.
+\proposition{XII:4.9}{对所有 $n\geqq2$ 及 Abel 群 $A,B$, $\operatorname{Ext}_{\mathbb Z}^n(A,B)=0$.}
+\sourcepage{504}
+\begin{proof}
+设 $R$ 为 PID. 自由 $R$-模的每个子模均自由. 所以每个 $R$-模 $A$ 具有自由分解 $\mathcal F:0\longrightarrow F_1\longrightarrow F_0\longrightarrow A\longrightarrow0$, 其中对所有 $n\geqq2$, $F_n=0$. 此时当 $n\geqq2$ 时, $\Hom_R(F_n,B)=0$, 且 $\operatorname{Ext}_R^n(A,B)\cong H^n(\Hom_R(\mathcal F,B))=0$, 对每个 $R$-模 $B$ 成立.
+\end{proof}
+若 $A\cong\mathbb Z$ 为无穷循环群, 则对所有 $B$, $\operatorname{Ext}_{\mathbb Z}^1(A,B)=0$, 因为 $A$ 投射. $A\cong\mathbb Z_m$ 为有限循环群的情形是一道习题:
+\proposition{XII:4.10}{对每个 Abel 群 $B$, 存在对 $B$ 自然的同构 $\operatorname{Ext}_{\mathbb Z}^1(\mathbb Z_m,B)\cong B/mB$.}
+将命题 \ref{XII:4.8} 与 \ref{XII:4.10} 结合, 得到 $A$ 有限生成时的 $\operatorname{Ext}_{\mathbb Z}^1(A,B)$.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明左 $R$-模 $P$ 投射当且仅当对每个左 $R$-模 $B$, $\operatorname{Ext}_R^1(P,B)=0$. (特别地, 环 $R$ 半单当且仅当对所有左 $R$-模 $A,B$, $\operatorname{Ext}_R^1(A,B)=0$.)
+\item 证明左 $R$-模 $J$ 内射当且仅当对每个左 $R$-模 $A$, $\operatorname{Ext}_R^1(A,J)=0$.
+\item 证明 $\operatorname{Ext}_R^1(C,A)=0$ 当且仅当每个短正合列 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 分裂.
+\item 证明左 $R$-模 $J$ 内射当且仅当对 $R$ 的每个左理想 $L$, $\operatorname{Ext}_R^1(R/L,J)=0$.
+\item 说明当 $A$ 为左 $R$、右 $S$-双模, $B$ 为左 $R$、右 $T$-双模时, $\operatorname{Ext}_R^n(A,B)$ 如何成为左 $S$、右 $T$-双模.
+\item 证明: 对每个左 $R$-模族 $(B_i)_{i\in I}$, 存在对 $A$ 与 $(B_i)_{i\in I}$ 自然的同构
+\[
+ \operatorname{Ext}_R^n\Bigl(A,\prod_{i\in I}B_i\Bigr)
+ \cong\prod_{i\in I}\operatorname{Ext}_R^n(A,B_i).
+\]
+(可仿照定理 \ref{XII:4.1} 的证明.)
+\item 证明: 对每个左 $R$-模族 $(A_i)_{i\in I}$, 存在对 $(A_i)_{i\in I}$ 与 $B$ 自然的同构
+\[
+ \operatorname{Ext}_R^n\Bigl(\bigoplus_{i\in I}A_i,B\Bigr)
+ \cong\prod_{i\in I}\operatorname{Ext}_R^n(A_i,B).
+\]
+(可仿照定理 \ref{XII:4.1} 的证明.)
+\item 证明环 $R$ 为左遗传环当且仅当对所有左 $R$-模 $A,B$ 及 $n\geqq2$, $\operatorname{Ext}_R^n(A,B)=0$.\ednote{原书缺少 $n$ 的范围, 应为所有 $n\geqq2$.}
+\item 证明: 对每个 Abel 群 $B$, 存在对 $B$ 自然的同构 $\operatorname{Ext}_{\mathbb Z}^1(\mathbb Z_m,B)\cong B/mB$.
+\item 证明若 Abel 群 $A$ 可被 $m$ 除尽 (若 $mA=A$), 则每个短正合列 $0\longrightarrow A\longrightarrow B\longrightarrow\mathbb Z_m\longrightarrow0$ 分裂.
+\item 给出 Abel 群的 Schur 定理的另一个证明: 若 $m,n$ 互素且 $mA=nC=0$, 则每个短正合列 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 分裂.
+\item 证明对每个挠 Abel 群 $A$, $\operatorname{Ext}_{\mathbb Z}^1(A,\mathbb Z)\cong\Hom_{\mathbb Z}(A,\mathbb Q/\mathbb Z)$.
+\sourcepage{505}
+\item 设 $A$ 为 Abel 群, 使得 $pA=0$, 其中 $p$ 为素数. 证明对每个 Abel 群 $B$, $\operatorname{Ext}_{\mathbb Z}^1(A,B)\cong\Hom_{\mathbb Z}(A,B/pB)$.
+\end{enumerate}
+
+\section{Tor}
+Tor 之于张量积, 犹如 Ext 之于 Hom.
+\begin{definition}
+对每个右 $R$-模 $A$ 与左 $R$-模 $B$, 右正合函子 $A\otimes_R-$ 与 $-\otimes_R B$ 有左导出函子, 暂时记为 $\operatorname{RTor}_R^n(A,-)$ 与 $\operatorname{LTor}_R^n(-,B)$, 它们与 $A\otimes_R B=\operatorname{RTor}_R^0(A,B)=\operatorname{LTor}_R^0(A,B)$ 构成正连通序列, 使得只要 $P,Q$ 投射且 $n>0$, $\operatorname{RTor}_R^n(A,P)=\operatorname{LTor}_R^n(Q,B)=0$.
+\end{definition}
+模同态 $\varphi:A\longrightarrow A'$ 与 $\psi:B\longrightarrow B'$ 诱导自然变换 $\varphi\otimes_R-$ (从 $A\otimes_R-$ 到 $A'\otimes_R-$) 及 $-\otimes_R\psi$ (从 $-\otimes_R B$ 到 $-\otimes_R B'$), 由定理 \ref{XII:3.3}, 它们诱导从 $\operatorname{RTor}_R^n(A,-)$ 到 $\operatorname{RTor}_R^n(A',-)$ 的自然变换 $\operatorname{RTor}_R^n(\varphi,-)$ 及从 $\operatorname{LTor}_R^n(-,B)$ 到 $\operatorname{LTor}_R^n(-,B')$ 的自然变换 $\operatorname{LTor}_R^n(-,\psi)$. 如第 4 节, 这使得 $\operatorname{RTor}_R^n$ 与 $\operatorname{LTor}_R^n$ 成为从右、左 $R$-模到 Abel 群的加性双函子, 对两个变量均共变.
+\statement{定理}{XII:5.1}{对每个右 $R$-模 $A$ 与左 $R$-模 $B$ 以及每个 $n>0$, 存在对 $A$ 与 $B$ 自然的同构 $\operatorname{LTor}_R^n(A,B)\cong\operatorname{RTor}_R^n(A,B)$.}
+定理 \ref{XII:5.1} 的证明与定理 \ref{XII:4.1} 类似, 可以托付给读者.
+\begin{definition}
+在关于 $A,B$ 的自然同构意义下, 对每个右 $R$-模 $A$ 与左 $R$-模 $B$,
+\[
+ \operatorname{Tor}_R^n(A,B)\cong\operatorname{LTor}_R^n(A,B)
+ \cong\operatorname{RTor}_R^n(A,B).
+\]
+\end{definition}
+Abel 群 $\operatorname{Tor}_R^n(A,B)$ 为 $A$ 与 $B$ 的挠积, 得名于 Abel 群的情形, 其中 $\operatorname{Tor}_{\mathbb Z}^1(A,B)$ 由 $A,B$ 的挠部分决定 (见下文命题 \ref{XII:5.9} 及习题).
+\paragraph{性质.} 首先, $\operatorname{Tor}_R^n$ 具有 $\operatorname{LTor}_R^n,\operatorname{RTor}_R^n$ 的所有性质.
+\proposition{XII:5.2}{$\operatorname{Tor}_R^n(-,-)$ 为从右、左 $R$-模到 Abel 群的加性双函子, 对两个变量均共变.}
+\proposition{XII:5.3}{对每个投射分解 $\mathcal P\longrightarrow A$ 与 $\mathcal Q\longrightarrow B$, 存在自然同构
+\[
+ \operatorname{Tor}_R^n(A,B)\cong H_n(\mathcal P\otimes_R B)
+ \cong H_n(A\otimes_R\mathcal Q).
+\]}
+\sourcepage{506}
+这由 Tor 的定义及左导出函子的定义得出.
+\statement{定理}{XII:5.4}{(1) 若 $A$ 投射, 则对所有 $n\geqq1$, $\operatorname{Tor}_R^n(A,B)=0$.
+
+(2) 若 $B$ 投射, 则对所有 $n\geqq1$, $\operatorname{Tor}_R^n(A,B)=0$.
+
+(3) 对每个正合列 $\mathcal A:0\longrightarrow A\longrightarrow A'\longrightarrow A''\longrightarrow0$ 与左 $R$-模 $B$, 存在对 $\mathcal A,B$ 自然的正合列
+\[
+\begin{aligned}
+ &\cdots\longrightarrow\operatorname{Tor}_R^n(A,B)
+ \longrightarrow\operatorname{Tor}_R^n(A',B)
+ \longrightarrow\operatorname{Tor}_R^n(A'',B)\longrightarrow\cdots\\
+ &\qquad\longrightarrow\operatorname{Tor}_R^1(A'',B)
+ \longrightarrow A\otimes_R B\longrightarrow A'\otimes_R B
+ \longrightarrow A''\otimes_R B\longrightarrow0.
+\end{aligned}
+\]
+
+(4) 对每个正合列 $\mathcal B:0\longrightarrow B\longrightarrow B'\longrightarrow B''\longrightarrow0$ 与右 $R$-模 $A$, 存在对 $A,\mathcal B$ 自然的正合列
+\[
+\begin{aligned}
+ &\cdots\longrightarrow\operatorname{Tor}_R^n(A,B)
+ \longrightarrow\operatorname{Tor}_R^n(A,B')
+ \longrightarrow\operatorname{Tor}_R^n(A,B'')\longrightarrow\cdots\\
+ &\qquad\longrightarrow\operatorname{Tor}_R^1(A,B'')
+ \longrightarrow A\otimes_R B\longrightarrow A\otimes_R B'
+ \longrightarrow A\otimes_R B''\longrightarrow0.
+\end{aligned}
+\]}
+这由定理 \ref{XII:3.2} 得出. 事实上, 由定理 \ref{XII:3.4}, 在零次函子为张量积、且伴有自然连接同态的意义下, $\operatorname{Tor}_R^n$ 在自然同构意义下为唯一具有性质 (1) 与 (3) 的双函子, 也是唯一具有性质 (2) 与 (4) 的双函子.
+此外, Tor 从张量积继承许多性质.
+\proposition{XII:5.5}{对每个右 $R$-模 $A$ 与左 $R$-模 $B$, 存在对 $A,B$ 自然的同构 $\operatorname{Tor}_R^n(A,B)\cong\operatorname{Tor}_{R^{\mathrm{op}}}^n(B,A)$.}
+\begin{proof}
+存在对 $A,B$ 自然的同构 $A\otimes_R B\cong B\otimes_{R^{\mathrm{op}}}A$, $a\otimes b\longmapsto b\otimes a$. 若 $\mathcal P\longrightarrow A$ 为右 $R$-模 $A$ 的投射分解, 则 $\mathcal P\longrightarrow A$ 为左 $R^{\mathrm{op}}$-模 $A$ 的投射分解, 且同构 $P_n\otimes_R B\cong B\otimes_{R^{\mathrm{op}}}P_n$ 构成链映射 $\mathcal P\otimes_R B\cong B\otimes_{R^{\mathrm{op}}}\mathcal P$. 故 \ref{XII:5.3} 给出同构
+\[
+\begin{aligned}
+ \operatorname{Tor}_R^n(A,B)&\cong H_n(\mathcal P\otimes_R B)
+ \cong H_n(B\otimes_{R^{\mathrm{op}}}\mathcal P)\\
+ &\cong\operatorname{Tor}_{R^{\mathrm{op}}}^n(B,A)
+\end{aligned}
+\]
+它们对 $\mathcal P,B$ 自然. 此时 $\operatorname{Tor}_R^n(A,B)\cong\operatorname{Tor}_{R^{\mathrm{op}}}^n(B,A)$ 对 $A$ 自然, 因为 $A$ 的同态可提升至其投射分解.
+\end{proof}
+故若 $R$ 交换, 则 $\operatorname{Tor}_R^n(B,A)\cong\operatorname{Tor}_R^n(A,B)$.
+
+以下两个结果为习题.
+\proposition{XII:5.6}{若 $A$ 为左 $S$、右 $R$-双模, $B$ 为左 $R$、右 $T$-双模, 则 $\operatorname{Tor}_R^n(A,B)$ 为左 $S$、右 $T$-双模. 特别地, 若 $R$ 交换且 $A,B$ 为 $R$-模, 则 $\operatorname{Tor}_R^n(A,B)$ 为 $R$-模.}
+\proposition{XII:5.7}{对每个左 $R$-模族 $(B_i)_{i\in I}$, 存在对 $A$ 与 $(B_i)_{i\in I}$ 自然的同构
+\[
+ \operatorname{Tor}_R^n\Bigl(A,\bigoplus_{i\in I}B_i\Bigr)
+ \cong\bigoplus_{i\in I}\operatorname{Tor}_R^n(A,B_i).
+\]}
+\sourcepage{507}
+类似地, $\operatorname{Tor}_R^n(\bigoplus_{i\in I}A_i,B)\cong\bigoplus_{i\in I}\operatorname{Tor}_R^n(A_i,B)$.
+\paragraph{Abel 群.} $R=\mathbb Z$ 的情形给出 Tor 群的例子.
+\proposition{XII:5.8}{对所有 $n\geqq2$ 及 Abel 群 $A,B$, $\operatorname{Tor}_{\mathbb Z}^n(A,B)=0$.}
+\begin{proof}
+更一般地, 设 $R$ 为 PID. 自由 $R$-模的每个子模均自由. 所以每个 $R$-模 $A$ 具有自由分解 $\mathcal F:0\longrightarrow F_1\longrightarrow F_0\longrightarrow A\longrightarrow0$, 其中对所有 $n\geqq2$, $F_n=0$. 则当 $n\geqq2$ 时, $F_n\otimes_R B=0$ 且 $\operatorname{Tor}_R^n(A,B)\cong H_n(\mathcal F\otimes_R B)=0$, 对每个 $R$-模 $B$ 成立.\ednote{原书一般 PID 情形的 Tor 下标误印为 $\mathbb Z$.}
+\end{proof}
+若 $A\cong\mathbb Z$ 为无穷循环群, 则对所有 $B$, $\operatorname{Tor}_{\mathbb Z}^1(A,B)=0$, 因为 $A$ 投射. $A\cong\mathbb Z_m$ 为有限循环群的情形是一道习题:
+\proposition{XII:5.9}{对每个 Abel 群 $B$, 存在对 $B$ 自然的同构 $\operatorname{Tor}_{\mathbb Z}^1(\mathbb Z_m,B)\cong\{b\in B\mid mb=0\}$.}
+命题 \ref{XII:5.7} 与 \ref{XII:5.9} 给出只要 $A$ 有限生成时的 $\operatorname{Tor}_{\mathbb Z}^1(A,B)$.
+\paragraph{平坦模.} Tor 给出平坦模的其他刻画.
+\proposition{XII:5.10}{对右 $R$-模 $A$, 下列性质等价: (1) $A$ 平坦; (2) 对每个左 $R$-模 $B$, $\operatorname{Tor}_R^1(A,B)=0$; (3) 对每个左 $R$-模 $B$ 和 $n\geqq1$, $\operatorname{Tor}_R^n(A,B)=0$.}
+\begin{proof}
+设 $\mathcal Q\longrightarrow B$ 为投射分解. 若 $A$ 平坦, 则 $A\otimes_R-$ 正合, 序列 $\cdots\longrightarrow A\otimes_R Q_1\longrightarrow A\otimes_R Q_0\longrightarrow A\otimes_R B\longrightarrow0$ 正合, 且对所有 $n\geqq1$, $\operatorname{Tor}_R^n(A,B)\cong H_n(A\otimes_R\mathcal Q)=0$.
+
+反之, 若对每个左 $R$-模 $B$, $\operatorname{Tor}_R^1(A,B)=0$, 且 $0\longrightarrow B\longrightarrow B'\longrightarrow B''\longrightarrow0$ 为短正合列, 则
+\[
+ 0=\operatorname{Tor}_R^1(A,B'')\longrightarrow A\otimes_R B
+ \longrightarrow A\otimes_R B'\longrightarrow A\otimes_R B''\longrightarrow0
+\]
+短正合; 故 $A$ 平坦.
+\end{proof}
+特别地, Abel 群 $A$ 无挠当且仅当对每个 Abel 群 $B$, $\operatorname{Tor}_{\mathbb Z}^1(A,B)=0$.
+\proposition{XII:5.11}{右 $R$-模 $A$ 平坦当且仅当对 $R$ 的每个左理想 $L$, $A\otimes_R L\longrightarrow A\otimes_R\vphantom{R}{}_RR$ 为单射.}
+\begin{proof}
+假设对 $R$ 的每个左理想 $L$, $A\otimes_R L\longrightarrow A\otimes_R R$ 为单射. 则 $0\longrightarrow L\longrightarrow\vphantom{R}{}_RR\longrightarrow R/L\longrightarrow0$ 诱导正合列
+\[
+\begin{aligned}
+ \operatorname{Tor}_R^1(A,\vphantom{R}{}_RR)\longrightarrow\operatorname{Tor}_R^1(A,R/L)
+ &\longrightarrow A\otimes_R L\\
+ &\longrightarrow A\otimes_R\vphantom{R}{}_RR
+\end{aligned}
+\]
+其中由定理 \ref{XII:5.4}, $\operatorname{Tor}_R^1(A,\vphantom{R}{}_RR)=0$, 且 $A\otimes_R L\longrightarrow A\otimes_R\vphantom{R}{}_RR$ 为单射. 因此 $\operatorname{Tor}_R^1(A,R/L)=0$.
+\sourcepage{508}
+现在, 设 $B$ 为有限生成左 $R$-模 $C$ 的子模. 因为 $C$ 有限生成, 存在塔
+\[
+ B=C_0\subseteq C_1\subseteq C_2\subseteq\cdots\subseteq C_n=C,
+\]
+其中每个 $C_{i+1}$ 由 $C_i$ 与 $C$ 的一个生成元生成. 此时 $C_{i+1}/C_i$ 为循环模, 对某个 $R$ 的左理想 $L$, $C_{i+1}/C_i\cong R/L$. 故 $\operatorname{Tor}_R^1(A,C_{i+1}/C_i)=0$ 且正合列
+\[
+ \operatorname{Tor}_R^1(A,C_{i+1}/C_i)\longrightarrow A\otimes_R C_i
+ \longrightarrow A\otimes_R C_{i+1}
+\]
+表明 $A\otimes_R C_i\longrightarrow A\otimes_R C_{i+1}$ 为单射. 因此 $A\otimes_R B\longrightarrow A\otimes_R C$ 为单射. 因为只要 $C$ 有限生成就有这一结论, 由命题 XI.8.5, $A$ 平坦.
+\end{proof}
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 调整定理 \ref{XII:4.1} 的证明从而证明 $\operatorname{Tor}_R^n$ 的两个定义等价 (定理 \ref{XII:5.1}).
+\item 说明当 $A$ 为左 $S$、右 $R$-双模, $B$ 为左 $R$、右 $T$-双模时, $\operatorname{Tor}_R^n(A,B)$ 如何成为左 $S$、右 $T$-双模.
+\item 证明: 对每个左 $R$-模族 $(B_i)_{i\in I}$, 存在对 $A$ 与 $(B_i)_{i\in I}$ 自然的同构
+\[
+ \operatorname{Tor}_R^n\Bigl(A,\bigoplus_{i\in I}B_i\Bigr)
+ \cong\bigoplus_{i\in I}\operatorname{Tor}_R^n(A,B_i).
+\]
+\item 设 $(B_i)_{i\in I}$ 为左 $R$-模的直系. 证明存在对 $A$ 与 $(B_i)_{i\in I}$ 自然的同构
+\[
+ \operatorname{Tor}_R^n(A,\varinjlim_{i\in I}B_i)
+ \cong\varinjlim_{i\in I}\operatorname{Tor}_R^n(A,B_i).
+\]
+\item 设 $R$ 为左遗传环. 证明对所有右 $R$-模 $A$、左 $R$-模 $B$ 及 $n\geqq2$, $\operatorname{Tor}_R^n(A,B)=0$.\ednote{原书缺少 $n$ 的范围, 应为所有 $n\geqq2$.}
+\item 证明对所有 Abel 群 $A,B$, $\operatorname{Tor}_{\mathbb Z}^1(A,B)$ 为挠群.
+\item 证明: 对每个 Abel 群 $B$, 存在对 $B$ 自然的同构 $\operatorname{Tor}_{\mathbb Z}^1(\mathbb Z_m,B)\cong\{b\in B\mid mb=0\}$.
+\item 证明对所有有限 Abel 群 $A,B$, $\operatorname{Tor}_{\mathbb Z}^1(A,B)\cong A\otimes_{\mathbb Z}B$ (此同构并非自然的或典范的).
+\item 设 $m,n$ 互素, $A,B$ 为 Abel 群, 使得 $mA=nB=0$. 证明 $\operatorname{Tor}_{\mathbb Z}^1(A,B)=0$.
+\item 证明对每个挠 Abel 群 $B$, 存在自然同构 $\operatorname{Tor}_{\mathbb Z}^1(\mathbb Q/\mathbb Z,B)\cong B$.
+\item 令 $T(B)=\{b\in B\mid nb=0\text{ 对某个 }n\ne0\}$ 为 $B$ 的挠部分. 利用上一题证明存在自然同构 $\operatorname{Tor}_{\mathbb Z}^1(\mathbb Q/\mathbb Z,B)\cong T(B)$.
+\item 证明右 $R$-模 $A$ 平坦当且仅当对 $R$ 的每个有限生成左理想 $L$, $\operatorname{Tor}_R^1(A,R/L)=0$.
+\item 右 $R$-模 $A$ 的平坦分解是正合列 $\mathcal F\longrightarrow A$, 其中 $F_0,F_1,F_2,\dots$ 均平坦. 证明存在对 $\mathcal F,B$ 自然的同构 $\operatorname{Tor}_R^n(A,B)\cong H_n(\mathcal F\otimes_R B)$.
+\end{enumerate}
+\sourcepage{509}
+\section{泛系数定理}
+对适当的复形 $\mathcal C$, 泛系数定理从 $\mathcal C$ 的同调计算 $\Hom_R(\mathcal C,A)$ 的上同调群与 $\mathcal C\otimes_R A$ 的同调群. 特别地, 拓扑空间的 (以任意 Abel 群为系数的) 同调群与上同调群由其奇异同调群决定.
+
+两个泛系数定理均要求闭链模与边界模投射. 当每个 $C_n$ 投射且 $R$ 为相应一侧的遗传环时, 这一情形最自然地出现, 因为投射模的子模投射. 例如, $R$ 可为任何 Dedekind 整环或 PID, 如 $\mathbb Z$.
+\statement{定理}{XII:6.1}{(\bilingualterm[shang tong diao fan xi shu ding li 92550a47]{上同调泛系数定理}{Universal Coefficient Theorem for Cohomology}) 设 $R$ 为左遗传环; 设 $\mathcal C$ 为投射左 $R$-模的复形, $M$ 为任意左 $R$-模. 对每个 $n\in\mathbb Z$, 存在正合列
+\[
+\begin{aligned}
+ 0\longrightarrow\operatorname{Ext}_R^1(H_{n-1}(\mathcal C),M)
+ &\longrightarrow H^n(\mathcal C,M)\\
+ &\longrightarrow\Hom_R(H_n(\mathcal C),M)\longrightarrow0,
+\end{aligned}
+\]
+它对 $\mathcal C,M$ 自然, 并通过对 $M$ 自然的同态分裂.}
+特别地, 拓扑空间 $X$ 的奇异上同调由其同调决定:
+\[
+ H^n(X,G)\cong
+ \Hom_{\mathbb Z}(H_n(X),G)\oplus\operatorname{Ext}_{\mathbb Z}^1(H_{n-1}(X),G).
+\]
+\begin{proof}
+每个 $\partial_n:C_n\longrightarrow C_{n-1}$ 诱导交换方形图
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ C_n\arrow[r,"\partial_n"]\arrow[d,swap,"\pi_n"]&C_{n-1}\\
+ B_{n-1}\arrow[r,hook,swap,"\kappa_{n-1}"]&Z_{n-1}\arrow[u,hook,swap,"\iota_{n-1}"]
+\end{tikzcd}
+\]
+其中 $Z_{n-1}=\Ker\partial_{n-1}$, $\iota_{n-1}$ 与 $\kappa_{n-1}$ 为包含同态, $B_{n-1}=\Img\partial_n$, 且对所有 $x\in C_n$, $\pi_nx=\partial_nx$. 此时序列
+\[
+ 0\longrightarrow Z_n\xrightarrow{\iota_n}C_n\xrightarrow{\pi_n}B_{n-1}\longrightarrow0
+\]
+正合. 由 $H_n=H_n(\mathcal C)$ 的定义, 还有短正合列
+\[
+ 0\longrightarrow B_n\xrightarrow{\kappa_n}Z_n\xrightarrow{\rho_n}H_n\longrightarrow0.
+\]
+这两个序列诱导对 $\mathcal C,M$ 自然的交换图 $\mathcal D$ (下页顶部); 底行与前两列为定理 \ref{XII:4.4} 中长正合列的一部分, 并终止于 $0$, 因为 $B_n,Z_n\subseteq C_n$ 投射, 从而对所有 $n$, $\operatorname{Ext}_R^1(B_n,M)=0$, $\operatorname{Ext}_R^1(Z_n,M)=0$. 此时下文引理 \ref{XII:6.2} 给出泛系数列
+\[
+\begin{aligned}
+ 0\longrightarrow\operatorname{Ext}_R^1(H_{n-1}(\mathcal C),M)
+ &\xrightarrow{\mu}H^n(\mathcal C,M)\\
+ &\xrightarrow{\sigma}\Hom_R(H_n(\mathcal C),M)\longrightarrow0,
+\end{aligned}
+\]
+它对 $\mathcal D$ 自然, 因而对 $\mathcal C,M$ 自然.
+\sourcepage{510}
+\[
+ \includegraphics[width=\linewidth]{figures/ch12-source-510-diagram.pdf}
+\]
+此外, 正合列 $0\longrightarrow Z_n\xrightarrow{\iota_n}C_n\xrightarrow{\pi_n}B_{n-1}\longrightarrow0$ 分裂, 因为 $B_{n-1}$ 投射, 因而对某个 $\xi_n:C_n\longrightarrow Z_n$, $\xi_n\iota_n=1_{Z_n}$. 由下文引理 \ref{XII:6.2}, $\sigma\tau\xi_n^*\rho_n^*$ 为 $\Hom_R(H_n,M)$ 上的恒等同态, 其中 $\tau:\Ker\partial_{n+1}^*\longrightarrow\Ker\partial_{n+1}^*/\Img\partial_n^*$ 为投影; 故泛系数列分裂. 同态 $\tau\xi_n^*\rho_n^*$ (当 $\mathcal C$ 固定时) 对 $M$ 自然, 但对 $\mathcal C$ 不自然, 因为 $\xi_n$ 无自然的选取.
+\end{proof}
+\statement{引理}{XII:6.2}{每个交换图 $\mathcal D$, 其中中间一行为零序列
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=1.5em]
+ \&\&0\arrow[d,phantom]\&0\arrow[d]\&\\
+ 0\arrow[r]\&A'\arrow[r,"\varphi'"]\&B'\arrow[r,"\psi'"]\arrow[u]\&C'\arrow[d,"\gamma"]\&\\
+ \&A\arrow[r,"\varphi"]\arrow[d,swap,"\alpha"]\&B\arrow[r,"\psi"]\arrow[u,swap,"\beta'"]\&C\&\\
+ \&A''\arrow[r,swap,"\varphi''"]\arrow[d]\&B''\arrow[r,swap,"\psi''"]\arrow[u,"\beta''"]\&C''\arrow[r]\&0\\
+ \&0\&0\arrow[u]\&\&
+\end{tikzcd}
+\]
+而其他行与列正合, 诱导对 $\mathcal D$ 自然的正合列
+\[
+ 0\longrightarrow C''\xrightarrow{\mu}\Ker\psi/\Img\varphi
+ \xrightarrow{\sigma}A'\longrightarrow0.
+\]
+此外, $\beta'\xi=1_{B'}$ 蕴含 $\sigma\pi\xi\varphi'=1_{A'}$, 其中 $\pi:\Ker\psi\longrightarrow\Ker\psi/\Img\varphi$ 为投影.}
+\begin{proof}
+因为 $\gamma$ 为单射且 $\alpha$ 为满射,
+\[
+\begin{aligned}
+ \Ker\psi/\Img\varphi&=\Ker(\gamma\psi'\beta')/\Img(\beta''\varphi''\alpha)\\
+ &=\Ker(\psi'\beta')/\Img(\beta''\varphi'').
+\end{aligned}
+\]
+现在, $\beta'$ 将 $\Ker(\psi'\beta')=(\beta')^{-1}(\Ker\psi')$ 送满至 $\Ker\psi'=\Img\varphi'\cong A'$, 并将 $\Img(\beta''\varphi'')$ 送至 $0$. 因此 $\beta'$ 诱导同态 $\sigma:\Ker\psi/\Img\varphi\longrightarrow
+\sourcepage{511}
+A'$, 对所有 $b\in\Ker\psi$, 它将 $\pi b=b+\Img\varphi$ 送至 $(\varphi')^{-1}\beta'b$.
+
+其次, $\beta''$ 将 $B''$ 送满至 $\Ker\beta'\subseteq\Ker\psi$, 并将 $\Img\varphi''$ 送满至 $\Img(\beta''\varphi'')=\Img\varphi$, 从而 $\pi\beta''\varphi''=0$.\ednote{原书误少写 $\varphi''$.} 由引理 X.1.2, 对某个同态 $\mu:C''\longrightarrow\Ker\psi/\Img\varphi$, $\pi\beta''=\mu\psi''$; 对所有 $b''\in B''$, $\mu$ 将 $\psi''b''$ 送至 $\pi\beta''b''$:
+\[
+\begin{tikzcd}[column sep=2em,row sep=large]
+ \Img\varphi\arrow[r,"\subseteq"]&\Ker\psi\arrow[r,"\pi"]&\Ker\psi/\Img\varphi\arrow[r]&0\\
+ A''\arrow[r,swap,"\varphi''"]&B''\arrow[r,swap,"\psi''"]\arrow[u,swap,"\beta''"]&C''\arrow[r]\arrow[u,dashed,"\mu"]&0
+\end{tikzcd}
+\]
+$\mu$ 与 $\sigma$ 的构造表明它们对 $\mathcal D$ 自然. 序列
+\[
+ 0\longrightarrow C''\xrightarrow{\mu}\Ker\psi/\Img\varphi
+ \xrightarrow{\sigma}A'\longrightarrow0
+\]
+的正合性容易证明. 若 $\mu\psi''b''=0$, 则 $\beta''b''\in\Img\varphi=\Img(\beta''\varphi'')$, 对某个 $a''\in A''$, $\beta''b''=\beta''\varphi''a''$, $b''=\varphi''a''$, 且 $\psi''b''=0$; 故 $\mu$ 为单射. 其次, $\varphi'\sigma\mu\psi''=\varphi'\sigma\pi\beta''=\beta'\beta''=0$; 故 $\sigma\mu=0$. 反之, 若 $\sigma\pi b=0$, 则 $\beta'b=0$, 对某个 $b''\in B''$, $b=\beta''b''$, 且 $\pi b=\pi\beta''b''=\mu\psi''b''\in\Im\mu$. 若 $a'\in A'$, 则对某个 $b\in B$, $\varphi'a'=\beta'b$, 且 $b\in\Ker\psi$, 因为 $\psi b=\gamma\psi'\beta'b=\gamma\psi'\varphi'a'=0$, $\varphi'\sigma\pi b=\beta'b=\varphi'a'$, 且 $a'=\sigma\pi b$; 故 $\sigma$ 为满射.
+
+最后, $\beta'\xi=1_{B'}$ 蕴含 $\psi\xi\varphi'=\gamma\psi'\beta'\xi\varphi'=\gamma\psi'\varphi'=0$, $\Img(\xi\varphi')\subseteq\Ker\psi$, $\varphi'\sigma\pi\xi\varphi'=\beta'\xi\varphi'=\varphi'$, 且 $\sigma\pi\xi\varphi'=1_{A'}$.
+\end{proof}
+\statement{定理}{XII:6.3}{(\bilingualterm[tong diao fan xi shu ding li dfbeea89]{同调泛系数定理}{Universal Coefficient Theorem for Homology}) 设 $R$ 为右遗传环; 设 $\mathcal C$ 为投射右 $R$-模的复形, $M$ 为任意左 $R$-模. 对每个 $n\in\mathbb Z$, 存在正合列
+\[
+\begin{aligned}
+ 0\longrightarrow H_n(\mathcal C)\otimes_R M
+ &\longrightarrow H_n(\mathcal C\otimes_R M)\\
+ &\longrightarrow\operatorname{Tor}_R^1(H_{n-1}(\mathcal C),M)\longrightarrow0,
+\end{aligned}
+\]
+它对 $\mathcal C,M$ 自然并通过对 $M$ 自然的同态分裂.}
+特别地, 拓扑空间 $X$ 的以 Abel 群 $G$ 为系数的奇异同调由它单纯的同调决定:
+\[
+ H_n(X,G)\cong(H_n(X)\otimes_{\mathbb Z}G)
+ \oplus\operatorname{Tor}_{\mathbb Z}^1(H_{n-1}(X),G).
+\]
+\begin{proof}
+定理 \ref{XII:6.1} 的证明中的交换方形图与正合列
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ C_n\arrow[r,"\partial_n"]\arrow[d,swap,"\pi_n"]&C_{n-1}\\
+ B_{n-1}\arrow[r,hook,swap,"\kappa_{n-1}"]&Z_{n-1}\arrow[u,hook,swap,"\iota_{n-1}"]
+\end{tikzcd}
+\]
+\[
+\begin{gathered}
+ 0\longrightarrow Z_n\xrightarrow{\iota_n}C_n\xrightarrow{\pi_n}B_{n-1}\longrightarrow0,\\
+ 0\longrightarrow B_n\xrightarrow{\kappa_n}Z_n\xrightarrow{\rho_n}H_n\longrightarrow0
+\end{gathered}
+\]
+诱导对 $\mathcal C,M$ 自然的交换图 $\mathcal D$ (下页顶部), 其底行与前两列为
+\sourcepage{512}
+\[
+ \includegraphics[width=\linewidth]{figures/ch12-source-512-diagram.pdf}
+\]
+定理 \ref{XII:5.4} 中长正合列的一部分, 并以 $0$ 结尾, 因为 $B_n,Z_n\subseteq C_n$ 投射, 从而对所有 $n$, $\operatorname{Tor}_R^1(B_n,M)=0$, $\operatorname{Tor}_R^1(Z_n,M)=0$. 引理 \ref{XII:6.2} 此时给出泛系数列
+\[
+\begin{aligned}
+ 0\longrightarrow H_n(\mathcal C)\otimes_R M
+ &\xrightarrow{\mu} H_n(\mathcal C\otimes_R M)\\
+ &\xrightarrow{\sigma}\operatorname{Tor}_R^1(H_{n-1}(\mathcal C),M)\longrightarrow0,
+\end{aligned}
+\]
+它对 $\mathcal D$ 自然, 因而对 $\mathcal C,M$ 自然. 此外, 正合列 $0\longrightarrow Z_n\xrightarrow{\iota_n}C_n\xrightarrow{\pi_n}B_{n-1}\longrightarrow0$ 分裂, 因为 $B_{n-1}$ 投射, 且对某个 $\xi_n:B_{n-1}\longrightarrow C_n$, $\pi_n\xi_n=1_{B_{n-1}}$. 由引理 \ref{XII:6.2}, $\sigma\tau\overline\xi_n\chi$ 为 $\operatorname{Tor}_R^1(H_{n-1},M)$ 上的恒等同态,\ednote{原书将 $H_{n-1}$ 误印为 $H_n$, 以下投影分子、分母也分别应为 $n$ 和 $n+1$.} 其中 $\tau:\Ker\overline\partial_n\longrightarrow\Ker\overline\partial_n/\Img\overline\partial_{n+1}$ 为投影. 所以泛系数列分裂. 如前所述, $\tau\overline\xi_n\chi$ (当 $\mathcal C$ 固定时) 对 $M$ 自然, 但对 $\mathcal C$ 不自然.
+\end{proof}
+
+\section{群的上同调}
+群的上同调由 Eilenberg 与 MacLane \cite{eilenberg1942} 发现, 已成为群论的一个重要工具. 本节包含少量定义及早期结果.
+\paragraph{上链.} 以下 $G$ 为任意群, 用乘法书写. 由推论 II.12.7, $G$ 对 Abel 群 $A$ (用加法书写) 的群扩张 $1\longrightarrow A\longrightarrow E\longrightarrow G\longrightarrow1$ 由 $G$ 通过自同构在 $A$ 上的群作用 (等价地, 同态 $G\longrightarrow\Aut(A)$) 以及因子集 $s$ 决定, 即映射 $s:G\times G\longrightarrow A$ 使得 $s_{x,1}=0=s_{1,y}$ 且
+\[
+ s_{x,y}+s_{xy,z}=xs_{y,z}+s_{x,yz}
+\]
+对所有 $x,y,z\in G$ 成立. 由推论 II.12.8, $G$ 对 $A$ 的两个扩张等价当且仅当它们具有相同的 $G$ 在 $A$ 上的作用, 且其因子
+\sourcepage{513}
+集 $s,t$ 满足
+\[
+ s_{x,y}-t_{x,y}=u_x+xu_y-u_{xy}
+\]
+对所有 $x,y\in G$ 成立, 其中 $u_x\in A$ 且 $u_1=0$, 即 $s-t$ 为分裂因子集.
+
+对每个维数 $n\geqq0$ 定义上链及其上边界, 使得因子集为 $2$-上闭链, 分裂因子集为 $2$-上边界.
+\begin{definition}
+设 $A$ 为 Abel 群, 群 $G$ 通过自同构作用于其上. 对每个 $n\geqq0$, $G$ 上的以 $A$ 为值的 $n$-上链是映射 $u:G^n\longrightarrow A$, 使得只要某个 $i$ 满足 $x_i=1$, 就有 $u_{x_1,\dots,x_n}=0$. $n$-上链 $u$ 的上边界是 $(n+1)$-上链
+\[
+\begin{aligned}
+ (\delta^n u)_{x_1,\dots,x_{n+1}}
+ &=x_1u_{x_2,\dots,x_{n+1}}\\
+ &\quad+\sum_{1\leqq i\leqq n}(-1)^i
+ u_{x_1,\dots,x_ix_{i+1},\dots,x_{n+1}}
+ +(-1)^{n+1}u_{x_1,\dots,x_n}.
+\end{aligned}
+\]
+\end{definition}
+读者将验证, 当某个 $i$ 使得 $x_i=1$ 时, $(\delta u)_{x_1,\dots,x_{n+1}}=0$. 等式 $\delta^{n+1}\delta^nu=0$ 由下文命题 \ref{XII:7.5} 得出, 但也可直接验证.
+\begin{definition}
+设 $A$ 为 Abel 群, 群 $G$ 通过自同构作用于其上. 关于逐点加法, $n$-上链、$n$-上闭链、$n$-上边界构成 Abel 群 $C^n(G,A)$, $Z^n(G,A)=\Ker\delta^n$ 与 $B^n(G,A)=\Img\delta^{n-1}\subseteq Z^n(G,A)$ (其中 $B^0(G,A)=0$). $G$ 的以 $A$ 为系数的第 $n$ 个\bilingualrepeat[shang tong diao qun 26c8b9d1]{上同调群}{cohomology group}为 $H^n(G,A)=Z^n(G,A)/B^n(G,A)$.
+\end{definition}
+特别地, $0$-上链 $u:G^0=\{\varnothing\}\longrightarrow A$ 为 $A$ 的一个元素; 它的上边界为 $(\delta u)_x=xu-u$. $1$-上链是映射 $u:G\longrightarrow A$, 使得 $u_1=0$. $2$-上边界 $(\delta u)_{x,y}=xu_y-u_{xy}+u_x$ 为分裂因子集. $2$-上链为映射 $u:G\times G\longrightarrow A$, 使得对所有 $x,y\in G$, $u_{x,1}=0=u_{1,y}$; 它的上边界为 $(\delta u)_{x,y,z}=xu_{y,z}-u_{xy,z}+u_{x,yz}-u_{x,y}$. 故因子集为 $2$-上闭链. 由上述内容, $H^2(G,A)$ 的元素与具有给定作用、以 $A$ 为核而 $G$ 为商的群扩张的等价类之间存在一一对应: $H^2(G,A)$ 分类这些扩张.
+
+读者将验证以下更简单的例子:
+\proposition{XII:7.1}{(1) $H^0(G,A)\cong\{a\in A\mid xa=a\text{ 对所有 }x\in G\}$.
+
+(2) 若 $G$ 在 $A$ 上的作用平凡 (若对所有 $x,a$, $xa=a$), 则 $H^0(G,A)\cong A$ 且 $H^1(G,A)\cong\Hom(G,A)$.}
+在 (2) 中, $G$ 到 $A$ 的群同态可逐点相加, 因为 $A$ 为 Abel 群; 这使集合 $\Hom(G,A)$ 成为 Abel 群.
+\proposition{XII:7.2}{若 $G$ 有限且 $n\geqq1$, 则 $H^n(G,A)$ 为挠群, 且 $H^n(G,A)$ 的每个元素的阶整除 $G$ 的阶; 若 $A$ 可除且无挠, 则 $H^n(G,A)=0$ (实际上只需乘以 $|G|$ 是 $A$ 的自同构).}
+\sourcepage{514}
+\begin{proof}
+设 $u$ 为 $n$-上链. 定义 $(n-1)$-上链 $v_{x_1,\dots,x_{n-1}}=\sum_{x\in G}u_{x_1,\dots,x_{n-1},x}$. 则
+\[
+\begin{aligned}
+ &\sum_{x\in G}(\delta^nu)_{x_1,\dots,x_n,x}
+ =x_1\sum_{x\in G}u_{x_2,\dots,x_n,x}\\
+ &\quad+\sum_{1\leqq i<n}(-1)^i\sum_{x\in G}
+ u_{x_1,\dots,x_ix_{i+1},\dots,x_n,x}\\
+ &\quad+(-1)^n\sum_{x\in G}u_{x_1,\dots,x_{n-1},x_nx}
+ +(-1)^{n+1}\sum_{x\in G}u_{x_1,\dots,x_n}\\
+ &=x_1v_{x_2,\dots,x_n}+\sum_{1\leqq i<n}(-1)^i
+ v_{x_1,\dots,x_ix_{i+1},\dots,x_n}\\
+ &\quad+(-1)^nv_{x_1,\dots,x_{n-1}}+(-1)^{n+1}mu_{x_1,\dots,x_n}\\
+ &=(\delta^{n-1}v)_{x_1,\dots,x_n}+(-1)^{n+1}mu_{x_1,\dots,x_n},
+\end{aligned}
+\]
+其中 $m=|G|$. 若 $u$ 为 $n$-上闭链, 则 $mu\in\Img\delta^{n-1}$ 且 $m\operatorname{cls}u=0$.
+
+设 $u$ 为 $n$-上闭链, $v$ 如上. 若 $A$ 可除且无挠, 则对每个 $a\in A$ 存在唯一的 $b\in A$ 使得 $mb=a$. 因而存在唯一的 $(n-1)$-上链 $w$ 使得 $mw=v$.\ednote{原书误印为 $n$-上链.} 此时 $m\delta w=\delta v=(-1)^nmu$; 因为 $A$ 无挠, 这蕴含 $u=(-1)^n\delta w$, $\operatorname{cls}u=0$.
+\end{proof}
+\paragraph{$G$-模.} 现在我们构造模的复形, 其上同调群为 $G$ 的上同调群.
+
+借助第 IX.7 节的群代数, 可以赋予群 $G$ 通过自同构作用于其上的 Abel 群以模结构. 设 $R$ 为交换环 (含幺). 存在具有基 $G$ 的自由 $R$-模 $R[G]$; $R[G]$ 的元素为 $G$ 的元素的具有系数 $k_x\in R$ 的线性组合 $k=\sum_{x\in G}k_xx$, 其中除有限多个 $x\in G$ 外, $k_x=0$. 在 $R[G]$ 上有扩张 $G$ 的乘法的双线性乘法: 当 $k,\ell\in R[G]$ 时, $m=k\ell$ 满足
+\[
+ m_x=\sum_{y,z\in G,\ yz=x}k_y\ell_z
+\]
+对所有 $x\in G$ 成立. 这使得 $R[G]$ 成为环, 即 $G$ 的群环或群代数.
+\proposition{XII:7.3}{对每个 Abel 群 $A$, $G$ 通过自同构在 $A$ 上的群作用与 (含幺) $\mathbb Z[G]$-模结构之间存在一一对应.}
+这类似于命题 IX.7.3. $G$ 的群作用 $(g,a)\longmapsto ga$ 延拓为 $\mathbb Z[G]$ 的模作用 $(\sum_{x\in G}k_xx)a=\sum_{x\in G}k_xxa$; 读者将验证这定义了命题 \ref{XII:7.3} 中的一一对应.
+
+以下, $G$-模指 $\mathbb Z[G]$-模; 等价地, 指群 $G$ 通过自同构作用于其上的 Abel 群.
+\paragraph{Bar 分解.} Bar 分解得名于下文 $B_n$ 的生成元 $[x_1,\dots,x_n]$ 的原记号 $[x_1|x_2|\cdots|x_n]$.
+
+对每个 $n\geqq0$, 设 $B_n$ 为由全部
+\sourcepage{515}
+$G$ 的 $n$ 个元素 $x_i\ne1$ 的序列 $[x_1,\dots,x_n]$ 生成的自由 $G$-模. 为方便起见令
+\[
+ [x_1,\dots,x_n]=0\qquad\text{只要某个 }i\text{ 使得 }x_i=1.
+\]
+特别地, $B_0$ 为具有一个生成元 $[\ ]$ 的自由 $G$-模 $\mathbb Z[G]$.
+\statement{引理}{XII:7.4}{对每个 $n\geqq1$, 存在唯一的模同态 $\partial_n:B_n\longrightarrow B_{n-1}$ 使得
+\[
+\begin{aligned}
+ \partial_n[x_1,\dots,x_n]
+ &=x_1[x_2,\dots,x_n]\\
+ &\quad+\sum_{1\leqq i<n}(-1)^i[x_1,\dots,x_ix_{i+1},\dots,x_n]\\
+ &\quad+(-1)^n[x_1,\dots,x_{n-1}]
+\end{aligned}
+\]
+对所有 $x_1,\dots,x_n\in G$ 成立. 此外, $\partial_n\partial_{n+1}=0$.\ednote{原书复合顺序误为 $\partial_{n+1}\partial_n$.}}
+证明作为习题. 下文给出 $\partial_n\partial_{n+1}=0$ 的另一证明.
+\begin{definition}
+$G$-模的正复形
+\[
+ \cdots\longrightarrow B_2\xrightarrow{\partial_2}B_1
+ \xrightarrow{\partial_1}B_0\longrightarrow0\cdots
+\]
+为 $G$ 的\bilingualterm[bar fu xing 4e967afd]{Bar 复形}{bar complex}.
+\end{definition}
+\proposition{XII:7.5}{对每个 $G$-模 $A$, 存在对 $A$ 自然的同构 $C^n(G,A)\cong\Hom_{\mathbb Z[G]}(B_n,A)$, 使得方形图
+\[
+\begin{tikzcd}[ampersand replacement=\&,column sep=large,row sep=large]
+ C^n(G,A)\arrow[r,"\cong"]\arrow[d,swap,"\delta^n"]\&\Hom_{\mathbb Z[G]}(B_n,A)\arrow[d,"\partial_{n+1}^*"]\\
+ C^{n+1}(G,A)\arrow[r,swap,"\cong"]\&\Hom_{\mathbb Z[G]}(B_{n+1},A)
+\end{tikzcd}
+\]
+对每个 $n\geqq0$ 交换. 所以在对 $A$ 自然的同构意义下, $G$ 的上同调群就是其 Bar 复形的上同调群.}
+\begin{proof}
+因为 $B_n$ 由对所有 $i$ 满足 $x_i\ne1$ 的全体 $[x_1,\dots,x_n]$ 自由生成, 每个 $n$-上链 $u$ 诱导唯一的同态 $\theta^nu:B_n\longrightarrow A$, 使得
+\[
+ (\theta^nu)[x_1,\dots,x_n]=u_{x_1,\dots,x_n}
+\]
+只要对所有 $i$, $x_i\ne1$. 此时 $\theta^nu[x_1,\dots,x_n]=u_{x_1,\dots,x_n}$ 对所有 $x_1,\dots,x_n\in G$ 成立, 因为若某个 $x_i=1$, 两边均为 $0$. 显然 $\theta^n:C^n(G,A)\longrightarrow\Hom_{\mathbb Z[G]}(B_n,A)$ 为同构, 且对 $A$ 自然.
+
+$\partial_n$ 的定义特意选取以保证 $\partial_{n+1}^*\theta^n=\theta^{n+1}\delta^n$: 对每个 $u\in C^n(G,A)$, $\partial_{n+1}^*(\theta^nu)=(\theta^nu)\circ\partial_{n+1}$; 故对所有 $x_1,\dots,x_{n+1}\in G$,
+\[
+\begin{aligned}
+ (\partial_{n+1}^*\theta^nu)[x_1,\dots,x_{n+1}]
+ &=(\theta^nu)\partial_{n+1}[x_1,\dots,x_{n+1}]\\
+ &=(\theta^nu)x_1[x_2,\dots,x_{n+1}]\\
+ &\quad+\sum_{1\leqq i\leqq n}(-1)^i(\theta^nu)[x_1,\dots,x_ix_{i+1},\dots,x_{n+1}]\\
+ &\quad+(-1)^{n+1}(\theta^nu)[x_1,\dots,x_n]\\
+ &=x_1u_{x_2,\dots,x_{n+1}}\\
+ &\quad+\sum_{1\leqq i\leqq n}(-1)^i u_{x_1,\dots,x_ix_{i+1},\dots,x_{n+1}}\\
+ &\quad+(-1)^{n+1}u_{x_1,\dots,x_n}\\
+ &=(\delta^nu)_{x_1,\dots,x_{n+1}}
+ =\theta^{n+1}(\delta^nu)[x_1,\dots,x_{n+1}].
+\end{aligned}
+\]
+\end{proof}
+\sourcepage{516}
+因为每个 $B_n$ 为投射 $G$-模, 定理 \ref{XII:1.7} 给出:
+\statement{定理}{XII:7.6}{(正合上同调列) 对 $G$-模的每个短正合列 $\mathcal E:0\longrightarrow A\longrightarrow A'\longrightarrow A''\longrightarrow0$, 存在正合列
+\[
+\begin{aligned}
+ \cdots\longrightarrow H^n(G,A)\longrightarrow H^n(G,A')
+ &\longrightarrow H^n(G,A'')\\
+ &\longrightarrow H^{n+1}(G,A)\longrightarrow\cdots,
+\end{aligned}
+\]
+它对 $\mathcal E$ 自然.}
+Bar 复形还有另一个性质. 设 $\mathbb Z$ 为平凡 $G$-模. 存在唯一的模同态 $\varepsilon:B_0\longrightarrow\mathbb Z$ 使得 $\varepsilon[\ ]=1$. 因为 $G$ 在 $\mathbb Z$ 上的作用平凡, 有 $\varepsilon x[\ ]=x1=1$, 以及
+\[
+ \varepsilon\Bigl(\sum_{x\in G}k_xx[\ ]\Bigr)=\sum_{x\in G}k_x
+ \quad\text{对所有 }k=\sum_{x\in G}k_xx\in\mathbb Z[G].
+\]
+\proposition{XII:7.7}{$\mathcal B:\cdots\longrightarrow B_2\xrightarrow{\partial_2}B_1
+ \xrightarrow{\partial_1}B_0\xrightarrow{\varepsilon}\mathbb Z$ 为平凡 $G$-模 $\mathbb Z$ 的自由分解.}
+\begin{proof}
+忘掉其 $G$-模结构, $B_n$ 为自由 Abel 群: $B_n$ 的每个元素均唯一地为生成元 $[x_1,\dots,x_n]$ 的具有 $\mathbb Z[G]$ 中系数的线性组合, 其中 $x_i\in G$ 且对所有 $i$, $x_i\ne1$; 因此 $B_n$ 的每个元素均唯一地为具有 $\mathbb Z$ 中系数的、形如 $x[x_1,\dots,x_n]$ 的元素的线性组合, 其中 $x\in G$, $x_i\in G$, 对所有 $i$, $x_i\ne1$.
+
+由上述内容, 存在唯一的 Abel 群同态 $s_n:B_n\longrightarrow B_{n+1}$ (它将给出 $1_{\mathcal B}$ 到 $0$ 的链同伦), 使得
+\[
+ s_nx[x_1,\dots,x_n]=[x,x_1,\dots,x_n]
+\]
+只要对所有 $i$, $x_i\ne1$. 若某个 $x_i=1$, 等式 $s_nx[x_1,\dots,x_n]=[x,x_1,\dots,x_n]$ 也成立. 令 $s_{-1}:\mathbb Z\longrightarrow B_0$, $m\longmapsto m[\ ]$; 对所有 $n<-1$ 令 $s_n=0$. 则 $\varepsilon s_{-1}=1_{\mathbb Z}$. 因为 $\varepsilon x[\ ]=1$, 对所有 $x\in G$,
+\[
+ \partial_1s_0x[\ ]=\partial_1[x]=x[\ ]-[\ ]=x[\ ]-s_{-1}\varepsilon x[\ ],
+\]
+且 $\partial_1s_0+s_{-1}\varepsilon=1_{B_0}$. 类似地,
+\[
+\begin{aligned}
+ \partial_{n+1}s_nx[x_1,\dots,x_n]
+ &=\partial_{n+1}[x,x_1,\dots,x_n]\\
+ &=x[x_1,\dots,x_n]-[xx_1,\dots,x_n]\\
+ &\quad+\sum_{1\leqq i<n}(-1)^{i+1}[x,x_1,\dots,x_ix_{i+1},\dots,x_n]\\
+ &\quad+(-1)^{n+1}[x,x_1,\dots,x_{n-1}],\\
+ s_{n-1}\partial_nx[x_1,\dots,x_n]
+ &=s_{n-1}xx_1[x_2,\dots,x_n]\\
+ &\quad+\sum_{1\leqq i<n}(-1)^is_{n-1}x[x_1,\dots,x_ix_{i+1},\dots,x_n]\\
+ &\quad+(-1)^ns_{n-1}x[x_1,\dots,x_{n-1}];
+\end{aligned}
+\]
+\ednote{原书第一式的求和范围及乘积下标错置, 此处按展开 $\partial_{n+1}[x,x_1,\dots,x_n]$ 订正.}
+故 $\partial_{n+1}s_nx[x_1,\dots,x_n]=x[x_1,\dots,x_n]-s_{n-1}\partial_nx[x_1,\dots,x_n]$ 且 $\partial_{n+1}s_n+s_{n-1}\partial_n=1_{B_n}$.
+
+等式 $\varepsilon\partial_1=0$ 此时给出 $\partial_1\partial_2s_1=\partial_1(1-s_0\partial_1)=\partial_1-\partial_1s_0\partial_1=\partial_1-(1-s_{-1}\varepsilon)\partial_1=0$, 从而 $\partial_1\partial_2=0$, 因为 $B_2$ 作为 $G$-模由 $\Img s_1$ 生成.
+\sourcepage{517}
+类似地, $\partial_{n-1}\partial_n=0$ 蕴含
+\[
+\begin{aligned}
+ \partial_n\partial_{n+1}s_n&=\partial_n(1-s_{n-1}\partial_n)
+ =\partial_n-\partial_ns_{n-1}\partial_n\\
+ &=\partial_n-(1-s_{n-2}\partial_{n-1})\partial_n=0
+\end{aligned}
+\]
+且 $\partial_n\partial_{n+1}=0$, 因为 $\Img s_n$ 作为 $G$-模生成 $B_{n+1}$. 故对所有 $n$, $\partial_n\partial_{n+1}=0$.
+
+现在, $s$ 是 $\mathcal B$ 上的恒等映射到 $0:\mathcal B\longrightarrow\mathcal B$ 的链同伦. 由 \ref{XII:1.2}, $H_n(1_{\mathcal B})=H_n(0)$; 故对所有 $n$, $H_n(\mathcal B)=0$ 且 $\mathcal B$ 正合.\ednote{这里的链同伦是增广复形作为 Abel 群复形的链同伦, 不要求 $s_n$ 为 $G$-模同态.}
+\end{proof}
+\begin{definition}
+$\mathcal B:\cdots\longrightarrow B_2\xrightarrow{\partial_2}B_1
+ \xrightarrow{\partial_1}B_0\xrightarrow{\varepsilon}\mathbb Z$ 为 $G$ 的\bilingualterm[bar fen jie f7612fc9]{Bar 分解}{bar resolution}.
+\end{definition}
+现在将命题 \ref{XII:7.7} 与 \ref{XII:4.3} 结合得到下述结果:
+\statement{定理}{XII:7.8}{存在对 $A$ 自然的同构 $H^n(G,A)\cong\operatorname{Ext}_{\mathbb Z[G]}^n(\mathbb Z,A)$, 其中 $\mathbb Z$ 为平凡 $G$-模.}
+\paragraph{自由群.} 使用定理 \ref{XII:7.8}, 一些群的上同调可以由 $\mathbb Z$ 的其他投射分解来计算. 我们处理自由群的情形, 将循环群留作习题. 令
+\[
+ I(G)=\Bigl\{\sum_{x\in G}k_xx\in\mathbb Z[G]\ \Bigm|\ \sum_{x\in G}k_x=0\Bigr\};
+\]
+等价地, $I(G)=\{k\in\mathbb Z[G]\mid\varepsilon(k[\ ])=0\}$, 所以 $I(G)$ 是 $\mathbb Z[G]$ 的理想.
+\statement{引理}{XII:7.9}{若 $G$ 为 $(x_i)_{i\in I}$ 上的自由群, 则 $I(G)$ 为具有基 $(x_i-1)_{i\in I}$ 的自由 $G$-模.}
+\begin{proof}
+令 $M$ 为 $I(G)$ 的由全体 $x_i-1$ 生成的子模. 我们对约化字 $x\in G$ 的长度归纳证明对所有 $x\in G$, $x-1\in M$: 事实上, 若 $x\ne1$, 则 $x=x_iy$ 或 $x=x_i^{-1}y$, 其中 $y$ 比 $x$ 短, 且归纳假设给出 $x_iy-1=x_i(y-1)+(x_i-1)\in M$ 或 $x_i^{-1}y-1=x_i^{-1}(y-1)-x_i^{-1}(x_i-1)\in M$. 此时 $k=\sum_{x\in G}k_xx\in I(G)$ 蕴含 $k=\sum_{x\in G}k_x(x-1)\in M$, 因为 $\sum_{x\in G}k_x=0$. 因此 $I(G)=M$ 由全体 $x_i-1$ 生成.
+
+为证明 $(x_i-1)_{i\in I}$ 在 $I(G)$ 中线性无关, 我们证明对每个 $G$-模 $A$ 及 $a_i\in A$, 存在模同态 $\varphi:I(G)\longrightarrow A$, 使得对所有 $i$, $\varphi(x_i-1)=a_i$. 特别地, 存在同态 $\varphi_j:I(G)\longrightarrow\mathbb Z[G]$, 使得 $\varphi_j(x_j-1)=1$, 对所有 $i\ne j$, $\varphi_j(x_i-1)=0$; 故 $\sum_{i\in I}k_i(x_i-1)=0$ 蕴含对所有 $j$, $k_j=\varphi_j(\sum_{i\in I}k_i(x_i-1))=0$. (或者, $(x_i-1)_{i\in I}$ 具有刻画基的泛性质.)
+
+给定 $a_i\in A$, 如下对所有 $x\in G$ 定义 $u(x)\in A$ (以便一旦构造了 $\varphi$, 就有 $u(x)=\varphi(x-1)$). 若 $x=1$, 则 $u(x)=0$. 若 $x\ne1$, 则 $x=x_iy$ 或 $x=x_i^{-1}y$, 其中 $y$ 比 $x$ 短; 当 $x_iy$ 或 $x_i^{-1}y$ 约化时, 令
+\[
+ u(x_iy)=x_iu(y)+a_i,\qquad
+ u(x_i^{-1}y)=x_i^{-1}u(y)-x_i^{-1}a_i.
+ \tag{1}
+\]
+特别地, $u(x_i)=a_i$. 此时 (1) 对所有 $x_i$ 与 $y$ 成立: 若 $x_iy$ 非约化, 则 $y=x_i^{-1}z$,
+\sourcepage{518}
+且 $x_iu(x_i^{-1}z)+a_i=x_i(x_i^{-1}u(z)-x_i^{-1}a_i)+a_i=u(z)=u(x_iy)$; 若 $x_i^{-1}y$ 非约化, 则 $y=x_iz$, 且 $x_i^{-1}u(x_iz)-x_i^{-1}a_i=x_i^{-1}(x_iu(z)+a_i)-x_i^{-1}a_i=u(z)=u(x_i^{-1}y)$.
+
+我们对 $x\in G$ 的长度归纳证明对所有 $x,y\in G$,
+\[
+ u(xy)=xu(y)+u(x)
+ \tag{2}
+\]
+(从而 $u$ 为 $1$-上闭链). 事实上, 当 $x=1$ 时 (2) 成立. 若 $x\ne1$, 则 $x=x_iz$ 或 $x=x_i^{-1}z$, 其中 $z$ 比 $x$ 短; 由 (1) 与归纳假设, 或者
+\[
+\begin{aligned}
+ u(xy)&=u(x_izy)=x_iu(zy)+a_i\\
+ &=x_izu(y)+x_iu(z)+a_i=xu(y)+u(x),
+\end{aligned}
+\]
+或者
+\[
+\begin{aligned}
+ u(xy)&=u(x_i^{-1}zy)=x_i^{-1}u(zy)-x_i^{-1}a_i\\
+ &=x_i^{-1}zu(y)+x_i^{-1}u(z)-x_i^{-1}a_i=xu(y)+u(x).
+\end{aligned}
+\]
+\ednote{原书最后一式 $x_i^{-1}a_i$ 的符号印为正号, 应为负号.}
+现在对每个 $k=\sum_{x\in G}k_xx=\sum_{x\in G}k_x(x-1)\in I(G)$, 定义 $\varphi(k)=\sum_{x\in G}k_xu(x)\in A$. 此时 $\varphi$ 可加且 $\varphi(x_i-1)=u(x_i)-u(1)=a_i$. 对所有 $x\in G$ 与 $k=\sum_{y\in G}k_yy\in I(G)$, $xk=\sum_{y\in G}k_yxy$, 且 (2) 给出
+\[
+\begin{aligned}
+ \varphi(xk)&=\sum_{y\in G}k_yu(xy)=\sum_{y\in G}k_yxu(y)+\sum_{y\in G}k_yu(x)\\
+ &=\sum_{y\in G}k_yxu(y)=x\varphi(k),
+\end{aligned}
+\]
+因为 $\sum_{y\in G}k_y=0$. 故 $\varphi$ 为模同态.
+\end{proof}
+\proposition{XII:7.10}{当 $G$ 为自由群时, 对所有 $n\geqq2$, $H^n(G,A)=0$.}
+\begin{proof}
+由引理 \ref{XII:7.9}, $\cdots\longrightarrow0\longrightarrow0\longrightarrow I(G)\longrightarrow\mathbb Z[G]\longrightarrow\mathbb Z$ 为 $\mathbb Z$ 的投射分解; 故当 $n\geqq2$ 时, $\operatorname{Ext}_{\mathbb Z[G]}^n(\mathbb Z,A)=0$.
+\end{proof}
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 设 $A$ 为 Abel 群. 证明 $G$ 通过自同构在 $A$ 上的群作用与 $A$ 上的 (含幺) $\mathbb Z[G]$-模结构之间存在一一对应.
+\item 令 $u\in C^n(G,A)$. 直接验证 $\delta^nu\in C^{n+1}(G,A)$ 且 $\delta^{n+1}\delta^nu=0$.
+\item 给出 Bar 分解中 $\partial_n\partial_{n+1}=0$ 的直接证明.
+\item 证明 $H^0(G,A)\cong\{a\in A\mid xa=a\text{ 对所有 }x\in G\}$.
+\item 证明当 $G$ 在 $A$ 上作用平凡时, $H^1(G,A)\cong\Hom(G,A)$.
+\item 证明当 $G$ 有限且\hspace{-.5pt} $\mathbb R$ 与 $\mathbb Z$ 为平凡 $G$-模时,\hspace{-.6pt} $H^2(G,\mathbb Z)\allowbreak\cong\Hom(G,\mathbb R/\mathbb Z)$.\ednote{原书缺少有限性或适当的上同调消失条件, 例如取 $G=\mathbb Z$ 时左边为 $0$, 右边非零; 若 $G$ 有限结论成立.}
+\item 利用命题 \ref{XII:7.2} 给出 Maschke 定理的另一个证明: 若 $G$ 有限且 $K$ 为特征不整除 $|G|$ 的域, 则 $K[G]$ 半单. (提示: 乘以 $|G|$ 为任意 $K[G]$-模的自同构.)
+\sourcepage{519}
+\item 证明对每个群 $G$ 及 $G$-模 $A$, $\Hom_{\mathbb Z[G]}(I(G),A)\cong Z^1(G,A)$. (提示: 同构将 $\varphi:I(G)\longrightarrow A$ 送至 $x\longmapsto\varphi(x-1)$.)
+\item 证明: 若 $G$ 有限且 $A$ 为有限生成 $G$-模, 则 $A$ 作为 Abel 群有限生成, 且对所有 $n\geqq1$, $H^n(G,A)$ 有限.
+\item 设 $G=\langle c\mid c^m=1\rangle$ 为阶 $m$ 的循环群, 令 $p=1+c+\cdots+c^{m-1}$, $q=c-1\in\mathbb Z[G]$. 证明 $\mathbb Z$ 有自由分解
+\[
+ \cdots\mathbb Z[G]\xrightarrow{q^*}\mathbb Z[G]\xrightarrow{p^*}
+ \mathbb Z[G]\xrightarrow{q^*}\mathbb Z[G]\xrightarrow{\varepsilon}\mathbb Z,
+\]
+其中 $p^*$ 与 $q^*$ 由乘以 $p$ 和 $q$ 诱导. 然后求 $H^n(G,A)$.
+\end{enumerate}
+
+\section{投射维数}
+在存在有限投射分解时, 模 $M$ 的投射维数是存在投射分解 $0\longrightarrow P_n\longrightarrow\cdots\longrightarrow P_0\longrightarrow M\longrightarrow0$ 的最小非负整数 $n$; 否则为 $\infty$. 本节包含一般性质.
+\paragraph{合冲.} 首先给出模 $A$ 的合冲的若干性质; 在 $A$ 的投射分解 $\cdots P_2\xrightarrow{\partial_2}P_1\xrightarrow{\partial_1}P_0\xrightarrow{\varepsilon}A\longrightarrow0$ 中, 合冲为模 $K_0=\Ker\varepsilon$, $K_n=\Ker\partial_n$. 合冲有短正合列 $0\longrightarrow K_0\longrightarrow P_0\longrightarrow A\longrightarrow0$, $0\longrightarrow K_n\longrightarrow P_n\longrightarrow K_{n-1}\longrightarrow0$.
+\proposition{XII:8.1}{对每个模 $B$ 及 $n\geqq1$, 存在对 $B$ 自然的同构
+\[
+\begin{aligned}
+ \operatorname{Ext}^{n+1}(A,B)&\cong\operatorname{Ext}^n(K_0,B)
+ \cong\operatorname{Ext}^{n-1}(K_1,B)\\
+ &\cong\cdots\cong\operatorname{Ext}^1(K_{n-1},B).
+\end{aligned}
+\]}
+\begin{proof}
+因为所有 $P_m$ 投射, 定理 \ref{XII:4.4} 与正合列 $0\longrightarrow K_0\longrightarrow P_0\longrightarrow A\longrightarrow0$, $0\longrightarrow K_m\longrightarrow P_m\longrightarrow K_{m-1}\longrightarrow0$ 给出对 $B$ 自然的正合列, 对每个 $k,m\geqq1$,
+\[
+\begin{gathered}
+ 0\longrightarrow\operatorname{Ext}^n(K_0,B)
+ \longrightarrow\operatorname{Ext}^{n+1}(A,B)\longrightarrow0,\\
+ 0\longrightarrow\operatorname{Ext}^k(K_m,B)
+ \longrightarrow\operatorname{Ext}^{k+1}(K_{m-1},B)\longrightarrow0.
+\end{gathered}
+\]
+\ednote{原书两个连接同态的方向及第二式的指标颠倒; 这里遵长正合列的自然方向订正, 所得同构不变.}
+\end{proof}
+关于合冲还有唯一性结果.
+\begin{definition}
+当对某些投射模 $P,Q$, $P\oplus A\cong Q\oplus B$ 时, 称两个模 $A,B$ 为\bilingualterm[tou she deng jia e0af5627]{投射等价}{projectively equivalent}的.
+\end{definition}
+\proposition{XII:8.2}{若 $K_0,K_1,\dots$ 与 $L_0,L_1,\dots$ 为模 $A$ 的两个投射分解 $\mathcal P\longrightarrow A$, $\mathcal Q\longrightarrow A$ 中的合冲, 则对所有 $n\geqq0$, $K_n$ 与 $L_n$ 投射等价.}
+\begin{proof}
+首先证明 Schanuel 引理: 在具有正合行的图 (实线箭头, 下页) 中, 若 $P,Q$ 投射且 $\theta$ 为同构, 则 $P\oplus L\cong Q\oplus K$:
+\sourcepage{520}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ 0\arrow[r]&K\arrow[r,"\mu"]\arrow[d,dotted,swap,"\alpha"]&P\arrow[r,"\sigma"]\arrow[d,dotted,"\beta"]&A\arrow[r]\arrow[d,"\theta"]&0\\
+ 0\arrow[r]&L\arrow[r,swap,"\nu"]&Q\arrow[r,swap,"\tau"]&A\arrow[r]&0
+\end{tikzcd}
+\]
+由 \ref{XII:2.1}, 图可以补全为交换图 (所有箭头). 定义 $\kappa:K\longrightarrow P\oplus L$ 与 $\rho:P\oplus L\longrightarrow Q$, $\kappa x=(\mu x,\alpha x)$ 且 $\rho(p,y)=\beta p-\nu y$. 则 $\kappa$ 如 $\mu$ 一样是单射, $\rho$ 为满射 (给定 $q\in Q$, 取 $p$ 使 $\sigma p=\theta^{-1}\tau q$, 则 $\beta p-q\in\Img\nu$), 且 $\rho\kappa=0$;\ednote{原书称 $\rho$ 如 $\beta$ 一样满射, 但 $\beta$ 未必满射; 并将 $\rho\kappa$ 印为 $\rho\mu$.} 此外, $\rho(p,y)=\beta p-\nu y=0$ 蕴含 $\theta\sigma p=\tau\beta p=\tau\nu y=0$, $\sigma p=0$, 对某个 $x\in K$, $p=\mu x$, $\nu\alpha x=\beta\mu x=\beta p=\nu y$, $y=\alpha x$, 且 $(p,y)=\kappa x$. 所以序列
+\[
+ 0\longrightarrow K\xrightarrow{\kappa}P\oplus L\xrightarrow{\rho}Q\longrightarrow0
+\]
+正合. 因为 $Q$ 投射, 这一序列分裂, 且 $P\oplus L\cong Q\oplus K$.
+
+现在对 $n$ 归纳证明 $K_n$ 与 $L_n$ 投射等价. 首先, 由 Schanuel 引理, $K_0$ 与 $L_0$ 投射等价. 一般地, 任意模 $P,Q$ 给出正合列
+\[
+ 0\longrightarrow K_{n+1}\xrightarrow{\mu}P\oplus P_{n+1}
+ \xrightarrow{\sigma}P\oplus K_n\longrightarrow0,
+\]
+其中 $\mu x=(0,x)$ 且 $\sigma(x,y)=(x,\partial y)$, 以及类似的序列
+\[
+ 0\longrightarrow L_{n+1}\xrightarrow{\nu}Q\oplus Q_{n+1}
+ \xrightarrow{\tau}Q\oplus L_n\longrightarrow0.
+\]
+若 $P,Q$ 投射且 $P\oplus K_n\cong Q\oplus L_n$, 则 $P\oplus P_{n+1}$ 与 $Q\oplus Q_{n+1}$ 投射, 且 Schanuel 引理给出 $P\oplus P_{n+1}\oplus L_{n+1}\cong Q\oplus Q_{n+1}\oplus K_{n+1}$.
+\end{proof}
+模 $A$ 在内射分解 $0\longrightarrow A\xrightarrow{\eta}J^0\xrightarrow{\delta^0}J^1\xrightarrow{\delta^1}\cdots$ 中的余合冲为模 $L^0=\operatorname{Coker}\eta$, $L^1=\operatorname{Coker}\delta^0,\dots$. 它们有类似的性质 (见习题).
+\paragraph{模.} 现在定义模的投射维数.
+\proposition{XII:8.3}{设 $n\geqq0$. 对模 $A$, 约定 $K_{-1}=A$, 下列条件等价:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $A$ 有投射分解 $0\longrightarrow P_n\longrightarrow\cdots\longrightarrow P_0\longrightarrow A\longrightarrow0$;
+\item 对所有 $m\geqq n+1$ 与所有模 $B$, $\operatorname{Ext}^m(A,B)=0$;
+\item 对所有模 $B$, $\operatorname{Ext}^{n+1}(A,B)=0$;
+\item 在 $A$ 的每个投射分解中, 第 $(n-1)$ 个合冲投射;
+\item 在 $A$ 的某个投射分解中, 第 $(n-1)$ 个合冲投射.
+\end{enumerate}
+\ednote{当 $n=0$ 时, 可约定第 $-1$ 个合冲为 $A$, 或直接使用 (1)--(3).}}
+\begin{proof}
+(3) 蕴含 (4): 由 \ref{XII:8.1} (当 $n=0$ 时由 $K_{-1}=A$), 对所有 $B$, $\operatorname{Ext}^1(K_{n-1},B)\allowbreak=\operatorname{Ext}^{n+1}(A,B)\allowbreak=0$; 故由 \ref{XII:4.5}, $K_{n-1}$ 投射. 显然 (1) 蕴含 (2), (2) 蕴含 (3), (4) 蕴含 (5), (5) 蕴含 (1).
+\end{proof}
+\begin{definition}
+若存在整数 $n\geqq0$ 使得
+\sourcepage{521}
+命题 \ref{XII:8.3} 中的等价条件成立, 则最小的这种整数为模 $A$ 的\bilingualterm[tou she wei shu 51568b37]{投射维数}{projective dimension} $\operatorname{pd}A$ 或 $\operatorname{pd}_R A$; 否则 $\operatorname{pd}A=\infty$.
+\end{definition}
+例如, 由 \ref{XII:4.5}, $\operatorname{pd}A=0$ 当且仅当 $A$ 投射; 由 \ref{XII:4.9}, 对每个 Abel 群 $A$, $\operatorname{pd}_{\mathbb Z}A\leqq1$. 习题给出 $\operatorname{pd}A=\infty$ 的例子.
+\proposition{XII:8.4}{若 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 正合, 则:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $\operatorname{pd}B\leqq\max(\operatorname{pd}A,\operatorname{pd}C)$;
+\item $\operatorname{pd}A\leqq\max(\operatorname{pd}B,\operatorname{pd}C-1)$;
+\item $\operatorname{pd}C\leqq\max(\operatorname{pd}A+1,\operatorname{pd}B)$;
+\item 若 $B$ 投射, 则或者 $A,C$ 投射, 或者 $\operatorname{pd}C=1+\operatorname{pd}A$.
+\end{enumerate}}
+\begin{proof}
+(1). 若 $\operatorname{pd}A,\operatorname{pd}C\leqq n$, 则对每个模 $M$, $0=\operatorname{Ext}^{n+1}(C,M)\longrightarrow\operatorname{Ext}^{n+1}(B,M)\longrightarrow\operatorname{Ext}^{n+1}(A,M)=0$ 正合; 故对所有 $M$, $\operatorname{Ext}^{n+1}(B,M)=0$ 且 $\operatorname{pd}B\leqq n$.
+
+(2). 若 $\operatorname{pd}B\leqq n$, $\operatorname{pd}C\leqq n+1$, 则对每个模 $M$, $0=\operatorname{Ext}^{n+1}(B,M)\longrightarrow\operatorname{Ext}^{n+1}(A,M)\longrightarrow\operatorname{Ext}^{n+2}(C,M)=0$ 正合; 故对所有 $M$, $\operatorname{Ext}^{n+1}(A,M)=0$ 且 $\operatorname{pd}A\leqq n$.
+
+(3). 若 $\operatorname{pd}A\leqq n$, $\operatorname{pd}B\leqq n+1$, 则对每个模 $M$, $0=\operatorname{Ext}^{n+1}(A,M)\longrightarrow\operatorname{Ext}^{n+2}(C,M)\longrightarrow\operatorname{Ext}^{n+2}(B,M)=0$ 正合; 故对所有 $M$, $\operatorname{Ext}^{n+2}(C,M)=0$ 且 $\operatorname{pd}C\leqq n+1$.
+
+(4). 若 $B,C$ 投射, 则序列分裂, $B\cong A\oplus C$, 且 $A$ 投射. 若 $B$ 投射而 $C$ 不投射, 则 $\operatorname{pd}B=0$, $\operatorname{pd}C\geqq1$, 由 (2)、(3), $\operatorname{pd}A\leqq\operatorname{pd}C-1$, $\operatorname{pd}C\leqq\operatorname{pd}A+1$; 故 $\operatorname{pd}C=\operatorname{pd}A+1$.
+\end{proof}
+\proposition{XII:8.5}{$\operatorname{pd}(\bigoplus_{i\in I}A_i)=\sup_{i\in I}\operatorname{pd}A_i$.}
+证明作为习题.
+
+内射维数类似定义:
+\proposition{XII:8.6}{对模 $B$, 下列条件等价:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $B$ 有内射分解 $0\longrightarrow B\longrightarrow J_0\longrightarrow\cdots\longrightarrow J_n\longrightarrow0$;
+\item 对所有 $m\geqq n+1$ 与所有模 $A$, $\operatorname{Ext}^m(A,B)=0$;
+\item 对所有模 $A$, $\operatorname{Ext}^{n+1}(A,B)=0$.
+\end{enumerate}}
+\begin{definition}
+若存在整数 $n\geqq0$ 使得命题 \ref{XII:8.6} 中的等价条件成立, 则最小的这种整数为模 $B$ 的\bilingualterm[nei she wei shu fb5c4e88]{内射维数}{injective dimension} $\operatorname{id}B$ 或 $\operatorname{id}_R B$; 否则 $\operatorname{id}B=\infty$.
+\end{definition}
+内射维数具有类似于命题 \ref{XII:8.4} 与 \ref{XII:8.5} 的性质 (见习题).
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 设 $A,B$ 投射等价. 证明对每个模 $C$ 及 $n>0$, $\operatorname{Ext}^n(A,C)\cong\operatorname{Ext}^n(B,C)$.\ednote{此处须 $n>0$.}
+\sourcepage{522}
+\item 设 $F$ 为具有左导出函子 $L_1,L_2,\dots$ 的共变右正合函子. 设 $K_0,K_1,\dots$ 为 $A$ 的合冲. 证明
+\[
+ L_{n+1}A\cong L_nK_0\cong L_{n-1}K_1\cong\cdots\cong L_1K_{n-1}.
+\]
+\item 设 $F$ 为具有右导出函子 $R^1,R^2,\dots$ 的共变左正合函子.\ednote{原书误印 contravariant; 余合冲的内射分解对应共变右导出函子.} 设 $L^0,L^1,\dots$ 为 $B$ 的余合冲. 证明
+\[
+ R^{n+1}B\cong R^nL^0\cong R^{n-1}L^1\cong\cdots\cong R^1L^{n-1}.
+\]
+故对每个模 $A$,
+\[
+\begin{aligned}
+ \operatorname{Ext}^{n+1}(A,B)&\cong\operatorname{Ext}^n(A,L^0)
+ \cong\operatorname{Ext}^{n-1}(A,L^1)\\
+ &\cong\cdots\cong\operatorname{Ext}^1(A,L^{n-1}).
+\end{aligned}
+\]
+\item 定义内射等价的模. 若 $L^0,L^1,\dots$ 与 $M^0,M^1,\dots$ 为模 $A$ 的两个内射分解 $A\longrightarrow\mathcal J$, $A\longrightarrow\mathcal K$ 中的余合冲, 证明对所有 $n\geqq0$, $L^n$ 与 $M^n$ 内射等价.
+\item 设 $p$ 为素数, 令 $R=\mathbb Z/p^2\mathbb Z$ 与 $A=p\mathbb Z/p^2\mathbb Z$. 证明 $\cdots\xrightarrow{p^*}R\xrightarrow{p^*}R\xrightarrow{p^*}R\xrightarrow{\varepsilon}A\longrightarrow0$ 正合, 其中 $p^*$ 为乘以 $p$ 且 $\varepsilon1=p$; 故 $\operatorname{pd}_R A=\infty$.
+\item 证明 $\operatorname{pd}(\bigoplus_{i\in I}A_i)=\sup_{i\in I}\operatorname{pd}A_i$.
+\item 设 $A\ne0$ 有一个长为 $n=\operatorname{pd}_R A<\infty$ 的有限投射分解, 其中每项均为有限生成投射模. 证明 $\operatorname{Ext}_R^n(A,R)\ne0$.\ednote{原书没有这些限制; 当 $A\ne0$ 有由有限生成投射模组成的有限投射分解时, 可利用对偶与末项映射分裂的判据证明. 一般情形需另核.}
+\item 证明模 $B$ 有内射分解 $0\longrightarrow B\longrightarrow J_0\longrightarrow\cdots\longrightarrow J_n\longrightarrow0$ 当且仅当对所有 $A$, $\operatorname{Ext}^{n+1}(A,B)=0$, 此时对所有 $A$ 及所有 $m\geqq n+1$, $\operatorname{Ext}^m(A,B)=0$.
+\item 证明当 $0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow0$ 正合时, $\operatorname{id}B\leqq\max(\operatorname{id}A,\operatorname{id}C)$.
+\item 证明 $\operatorname{id}(\prod_{i\in I}A_i)=\sup_{i\in I}\operatorname{id}A_i$.
+\end{enumerate}
+在以下习题中, $\rho:S\longrightarrow R$ 为环同态, 从而每个左 $R$-模 $A$ 也是左 $S$-模. 利用命题 \ref{XII:8.4} 与 \ref{XII:8.5} 证明:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=11]
+\item 对每个左 $R$-模 $A$, $\operatorname{pd}_S A\leqq\operatorname{pd}_R A+\operatorname{pd}_S R$.
+\item 若只要 $A\ne0$ 且 $\operatorname{pd}_R A\leqq1$ 就有 $\operatorname{pd}_S A=\operatorname{pd}_R A+\operatorname{pd}_S R$, 则只要 $A\ne0$ 且 $\operatorname{pd}_R A<\infty$ 就有 $\operatorname{pd}_S A=\operatorname{pd}_R A+\operatorname{pd}_S R$.
+\end{enumerate}
+
+\section{整体维数}
+环 $R$ 的左整体维数为其左 $R$-模的投射维数的上确界. 我们证明 Hilbert 合冲定理, 它在 $K$ 为域时给出 $K[X_1,\dots,X_n]$ 的整体维数.
+
+由命题 \ref{XII:8.3} 与 \ref{XII:8.6}, 对任意环 $R$, 下列性质等价: (1) 对每个左 $R$-模 $A$, $\operatorname{pd}A\leqq n$; (2) 对所有左 $R$-模 $A,B$, $\operatorname{Ext}_R^{n+1}(A,B)=0$; (3) 对每个左 $R$-模 $B$, $\operatorname{id}B\leqq n$.
+\begin{definition}
+若存在整数 $n\geqq0$, 使得对所有左 $R$-模 $A,B$, $\operatorname{Ext}_R^{n+1}(A,B)=0$, 则最小的这种整数为环 $R$ 的\bilingualterm[zuo zheng ti wei shu 711d13cc]{左整体维数}{left global dimension} $\operatorname{lgld}R$; 否则 $\operatorname{lgld}R=\infty$.
+\end{definition}
+例如 $\operatorname{lgld}R=0$ 当且仅当每个左 $R$-模投射, 当且仅当 $R$ 半单. 由命题 \ref{XII:4.9}, $\operatorname{lgld}\mathbb Z=1$. 事实上, $\operatorname{lgld}R=1$ 当且仅当 $R$ 为左遗传环但非半单 (见习题).
+\sourcepage{523}
+环 $R$ 也有\bilingualterm[you zheng ti wei shu 362060bf]{右整体维数}{right global dimension} $\operatorname{rgld}R$, 类似定义, 以右 $R$-模代替左 $R$-模. 第 X.6 节中左遗传但非右遗传的环的例子表明, 左右整体维数可能不同. 然而, 若 $R$ 交换, 则 $R$ 的两个整体维数相等, $R$ 的整体维数为 $\operatorname{gld}R=\operatorname{lgld}R=\operatorname{rgld}R$.
+
+我们的主要结果在 $K$ 为域时给出 $\operatorname{gld}K[X_1,\dots,X_n]$:
+\statement{定理}{XII:9.1}{(Hilbert 合冲定理) 对每个域 $K$, $\operatorname{gld}K[X_1,\dots,X_n]=n$.}
+Hilbert 原本的陈述适用于 $K[X_1,\dots,X_n]$ 的理想, 断言在适当的投射分解中, 它们维数高于 $n$ 的合冲为零. 我们从一个更一般的陈述导出定理 \ref{XII:9.1}:
+\statement{定理}{XII:9.2}{对任意非零环 $R$, $\operatorname{lgld}R[X]=\operatorname{lgld}R+1$.\ednote{若允许零环, 按本书非负维数约定其整体维数为零, 不满足此公式; 因此补明非零假设.}}
+定理 \ref{XII:9.2} 的证明使用换环构造. 因为 $R$ 为 $R[X]$ 的子环, 每个左 $R[X]$-模特别是左 $R$-模. 反之, 每个左 $R$-模 $A$ 有泛左 $R[X]$-模 $\overline A=R[X]\otimes_R A$ (命题 XI.5.10). 注意下列性质.
+\statement{引理}{XII:9.3}{设 $A$ 为左 $R$-模. $\overline A=R[X]\otimes_R A$ 的每个元素可唯一写成和 $\sum_k X^k\otimes a_k$, 其中对所有 $k$, $a_k\in A$, 且除有限多个 $k$ 外, $a_k=0$. 所以作为 $R$-模, $\overline A$ 为 $A$ 的副本的直和.}
+\begin{proof}
+作为右 $R$-模, $R[X]$ 自由, 基为 $1,X,X^2,\dots$; 故 \ref{XII:9.3} 由 XI.5.9 得出.
+\end{proof}
+\statement{引理}{XII:9.4}{若 $P$ 为投射 $R$-模, 则 $\overline P$ 为投射 $R[X]$-模. 反之, 投射 $R[X]$-模作为 $R$-模也投射.}
+\begin{proof}
+若 $F\cong\bigoplus_{i\in I}\vphantom{R}{}_RR$ 为自由左 $R$-模, 则
+\[
+ \overline F\cong\bigoplus_{i\in I}R[X]\otimes_R\vphantom{R}{}_RR
+ \cong\bigoplus_{i\in I}R[X]
+\]
+为自由左 $R[X]$-模. 现在若 $P$ 为投射 $R$-模, 则对某个 $Q$, $P\oplus Q$ 为自由 $R$-模, $\overline{P\oplus Q}\cong\overline P\oplus\overline Q$ 为自由 $R[X]$-模, 且 $\overline P$ 为投射 $R[X]$-模. 反之, 自由 $R[X]$-模 $\bigoplus_{i\in I}R[X]$ 为 $\vphantom{R}{}_RR$ 的副本的直和, 作为 $R$-模自由; 故投射 $R[X]$-模作为 $R$-模也投射.
+\end{proof}
+\statement{引理}{XII:9.5}{对每个左 $R$-模 $A$, $\operatorname{pd}_{R[X]}\overline A=\operatorname{pd}_R A$.}
+\begin{proof}
+若 $\operatorname{pd}_R A\leqq n$, 则 $A$ 有 (在 $R$ 上的) 投射分解 $0\longrightarrow P_n\longrightarrow\cdots\longrightarrow P_0\longrightarrow A\longrightarrow0$; 因为 $R[X]$ 作为右 $R$-模平坦, $0\longrightarrow\overline P_n\longrightarrow\cdots\longrightarrow\overline P_0\longrightarrow\overline A\longrightarrow0$ 正合, 且由 \ref{XII:9.4}, 是 $R[X]$ 上的投射分解; 故 $\operatorname{pd}_{R[X]}\overline A\leqq n$. 反之, 若 $\operatorname{pd}_{R[X]}\overline A\leqq n$, 则 $\overline A$ 在
+\sourcepage{524}
+$R[X]$ 上有投射分解 $0\longrightarrow Q_n\longrightarrow\cdots\longrightarrow Q_0\longrightarrow\overline A\longrightarrow0$, 由 \ref{XII:9.4}, 它也是 $R$ 上的投射分解; 因此 $\operatorname{pd}_R\overline A\leqq n$, 由 \ref{XII:8.5}, \ref{XII:9.3}, $\operatorname{pd}_R A=\operatorname{pd}_R\overline A\leqq n$.
+\end{proof}
+\statement{引理}{XII:9.6}{对每个 $R[X]$-模 $A$, 存在正合列 $0\longrightarrow\overline A\longrightarrow\overline A\longrightarrow A\longrightarrow0$.}
+\begin{proof}
+由 \ref{XII:9.3}, $\overline A$ 的每个元素均为和 $\sum_{0\leqq k\leqq m}X^k\otimes a_k$, 其中 $a_k\in A$. 故存在 $R[X]$-同态 $\sigma:\overline A\longrightarrow A$ 使得 $\sigma(X^k\otimes a)=X^ka$, 且 $\sigma$ 为满射. 因为 $A$ 为 $R[X]$-模, 也存在 $R[X]$-同态 $\mu:\overline A\longrightarrow\overline A$ 使得 $\mu(X^k\otimes a)=(X^k\otimes Xa)-(X^{k+1}\otimes a)$. 则
+\[
+\begin{aligned}
+ \mu\Bigl(\sum_{0\leqq k\leqq m}X^k\otimes a_k\Bigr)
+ &=\sum_{0\leqq k\leqq m}X^k\otimes Xa_k
+ -\sum_{0\leqq k\leqq m}X^{k+1}\otimes a_k\\
+ &=1\otimes Xa_0+\sum_{1\leqq k\leqq m}X^k\otimes(Xa_k-a_{k-1})\\
+&\quad-X^{m+1}\otimes a_m.
+\end{aligned}
+\]
+我们证明 $0\longrightarrow\overline A\xrightarrow{\mu}\overline A\xrightarrow{\sigma} A\longrightarrow0$ 正合.
+
+若 $\mu(\sum_{0\leqq k\leqq m}X^k\otimes a_k)=0$, 则 $Xa_0=0$, 对所有 $1\leqq k\leqq m$, $Xa_k-a_{k-1}=0$, 且 $a_m=0$; 故对所有 $0\leqq k\leqq m$, $a_k=0$. 所以 $\mu$ 为单射.
+\enlargethispage{2pt}
+
+其次, $\sigma\mu=0$, 因为对所有 $k,a$, $\sigma\mu(X^k\otimes a)=\sigma(X^k\otimes Xa)-\sigma(X^{k+1}\otimes a)=0$.
+
+最后, 设 $\sigma(\sum_{0\leqq k\leqq m+1}X^k\otimes c_k)=\sum_{0\leqq k\leqq m+1}X^kc_k=0$. 由
+\[
+ -a_m=c_{m+1},\qquad a_{k-1}=Xa_k-c_k\quad(1\leqq k\leqq m)
+\]
+定义 $a_m,\dots,a_1,a_0$. 则
+\[
+\begin{aligned}
+ Xa_0&=X^2a_1-Xc_1=X^3a_2-X^2c_2-Xc_1\\
+ &=\cdots=X^{m+1}a_m-X^mc_m-\cdots-Xc_1\\
+ &=-X^{m+1}c_{m+1}-X^mc_m-\cdots-Xc_1=c_0,
+\end{aligned}
+\]
+且 $\mu(\sum_{0\leqq k\leqq m}X^k\otimes a_k)=\sum_{0\leqq k\leqq m+1}X^k\otimes c_k$.
+\end{proof}
+\statement{推论}{XII:9.7}{$\operatorname{lgld}R[X]\leqq\operatorname{lgld}R+1$.}
+\begin{proof}
+若 $\operatorname{lgld}R=\infty$, 则对每个 $n<\infty$, 存在 $R$-模 $A$ 使得 $\operatorname{pd}_R A\geqq n$, 由 \ref{XII:9.5}, $\operatorname{pd}_{R[X]}\overline A\geqq n$; 所以 $\operatorname{lgld}R[X]=\infty$. 若 $\operatorname{lgld}R=n<\infty$, 且 $A$ 为任意 $R[X]$-模, 则由 \ref{XII:9.5}, $\operatorname{pd}_{R[X]}\overline A=\operatorname{pd}_R A\leqq n$; 由 \ref{XII:9.6} 及 \ref{XII:8.4}, $\operatorname{pd}_{R[X]}A\leqq n+1$; 故 $\operatorname{lgld}R[X]\leqq n+1$.
+\end{proof}
+为证明反向不等式, 我们使用另一种换环. 作为环, $R\cong R[X]/(X)$; 投影 $R[X]\longrightarrow R$ 将 $r_0+r_1X+r_2X^2+\cdots\in R[X]$ 送至 $r_0$. 所以每个左 $R$-模 $A$ 也是左 $R[X]$-模, 其中 $(r_0+r_1X+\cdots)a=r_0a$, 特别地, $XA=0$. 此外, 对所有 $R$-模 $A,B$, $\Hom_R(A,B)=\Hom_{R[X]}(A,B)$.
+
+若 $C$ 为 $R[X]$-模, 则 $XC$ 为 $C$ 的子模, 因为 $X$ 在 $R[X]$ 中中心, 且 $C/XC$ 为 $R$-模, 其中 $r(c+XC)=rc+XC$ 对
+\sourcepage{525}
+所有 $r\in R,c\in C$ 成立. 读者将验证 $C/XC\cong R\otimes_{R[X]}C$ 为 $C$ 的泛 $R$-模.
+\statement{引理}{XII:9.8}{对每个左 $R$-模 $A$, 存在自然同构
+\[
+ \Hom_R(A,R)\cong\operatorname{Ext}_{R[X]}^1(A,R[X]).
+\]}
+\begin{proof}
+设 $\mu:R[X]\longrightarrow R[X]$ 为乘以 $X$. $R[X]$-模及同态的正合列
+\[
+ 0\longrightarrow R[X]\xrightarrow{\mu}R[X]\longrightarrow R\longrightarrow0
+\]
+诱导正合列
+\[
+\begin{aligned}
+ \Hom_{R[X]}(A,R[X])&\longrightarrow\Hom_{R[X]}(A,R)=\Hom_R(A,R)\\
+ &\longrightarrow\operatorname{Ext}_{R[X]}^1(A,R[X])
+ \xrightarrow{\mu_*}\operatorname{Ext}_{R[X]}^1(A,R[X]),
+\end{aligned}
+\]
+它对 $A$ 自然, 其中 $\mu_*=\operatorname{Ext}_{R[X]}^1(A,\mu)$.\ednote{原书第一行错误地将 $\Hom_R(A,R)$ 与 $\Hom_{R[X]}(A,R[X])$ 等同; 应如上.} 若 $\varphi:A\longrightarrow R[X]$ 为 $R[X]$-模同态, 则对所有 $a\in A$, $X\varphi a=\varphi(Xa)=0$, 因为 $A$ 为 $R$-模; 故 $\varphi=0$. 所以 $\Hom_{R[X]}(A,R[X])=0$.
+
+其次, 对 $R[X]$ 在 $R[X]$ 上的任意内射分解 $\mathcal J:J^0\longrightarrow J^1\cdots$, $\operatorname{Ext}_{R[X]}^1(A,R[X])=H^1(\Hom_{R[X]}(A,\mathcal J))$. 乘以 $X$ 为同态 $\mu^n:J^n\longrightarrow J^n$; 这些同态构成提升 $\mu$ 的链映射, 因而诱导所有 $\operatorname{Ext}_{R[X]}^1(A,\mu)$. 特别地, 对每个上闭链 $\alpha:A\longrightarrow J^1$, $\mu_*(\operatorname{cls}\alpha)=\operatorname{cls}\mu^1\alpha$. 因为 $A$ 为 $R$-模, 对所有 $a\in A$, $\mu^1\alpha a=X\alpha a=\alpha(Xa)=0$. 故 $\mu_*=0$. 所以 $\Hom_{R[X]}(A,R)\longrightarrow\operatorname{Ext}_{R[X]}^1(A,R[X])$ 为同构.
+\end{proof}
+\statement{引理}{XII:9.9}{对每个 $R$-模 $A$, $\operatorname{Ext}_R^n(A,R)\cong\operatorname{Ext}_{R[X]}^{n+1}(A,R[X])$.}
+\begin{proof}
+首先证明对每个投射 $R$-模 $P$ 及 $n>1$, $\operatorname{Ext}_{R[X]}^n(P,R[X])=0$.\ednote{原书两处 $n>0$ 应为 $n>1$; 由引理 9.8 可知一阶一般不为零.} 由 \ref{XII:9.4}, \ref{XII:9.3}, $\overline P$ 为投射 $R[X]$-模, 且 $\overline P/X\overline P\cong P$. 现在, 乘以 $X$, $\mu:\overline P\longrightarrow\overline P$, 在 $\overline P$ 上为单射, 因为它在某个自由 $R[X]$-模 $F\supseteq\overline P$ 上为单射. 故 $R[X]$-模及同态的序列
+\[
+ 0\longrightarrow\overline P\xrightarrow{\mu}\overline P\longrightarrow P\longrightarrow0
+\]
+正合, 且诱导正合列
+\[
+ \operatorname{Ext}_{R[X]}^{n-1}(\overline P,R[X])
+ \longrightarrow\operatorname{Ext}_{R[X]}^n(P,R[X])
+ \longrightarrow\operatorname{Ext}_{R[X]}^n(\overline P,R[X]),
+\]
+其中 $\operatorname{Ext}_{R[X]}^{n-1}(\overline P,R[X])=\operatorname{Ext}_{R[X]}^n(\overline P,R[X])=0$, 因为 $\overline P$ 投射. 故 $\operatorname{Ext}_{R[X]}^n(P,R[X])=0$.\ednote{原书长正合列的两个外项指标有误, 按正合列的自然方向订正.}
+
+现在有函子 $G^0=\Hom_R(-,R)$ 及 $G^n=\operatorname{Ext}_{R[X]}^{n+1}(-,R[X])$, $n>0$, 由 \ref{XII:9.8}, \ref{XII:4.4} 它们构成从 $R$-模到 Abel 群的反变函子的负连通序列. 因为只要 $P$ 投射且 $n>0$, $G^nP=0$, 由 \ref{XII:3.12}, $G^1,\dots,G^n,\dots$ 在
+\sourcepage{526}
+自然同构意义下为 $G^0$ 的右导出函子; 换言之, 存在自然同构 $\operatorname{Ext}_{R[X]}^{n+1}(A,R[X])\cong\operatorname{Ext}_R^n(A,R)$.
+\end{proof}
+现在可以完成定理 \ref{XII:9.2} 的证明. 由 \ref{XII:9.7}, $\operatorname{lgld}R[X]\leqq\operatorname{lgld}R+1$, 当 $\operatorname{lgld}R=\infty$ 时取等号. 假设 $\operatorname{lgld}R=n<\infty$. 则对某个 $R$-模 $A$, $\operatorname{pd}_R A=n$: 对所有 $B$, $\operatorname{Ext}_R^{n+1}(A,B)=0$, 但对某个 $B$, $\operatorname{Ext}_R^n(A,B)\ne0$. 令 $D=R[X]\otimes_R B$. 由引理 \ref{XII:9.3}, 乘以 $X$ 在 $D$ 上为单射, 且 $D/XD\cong B$. 引理 \ref{XII:9.8} 的证明适用于 $0\to D\xrightarrow{X}D\to B\to0$: 对任何满足 $XA=0$ 的模 $A$, $X$ 在 $\operatorname{Ext}^1_{R[X]}(A,D)$ 上诱导零映射 (将乘以 $X$ 提升至内射分解即可), 且 $\Hom_{R[X]}(A,D)=0$. 因而
+\[
+ \Hom_R(A,B)\cong\operatorname{Ext}_{R[X]}^1(A,D).
+\]
+对投射 $R$-模 $P$, 引理 \ref{XII:9.9} 的证明给出 $\operatorname{Ext}_{R[X]}^{k+1}(P,D)=0$ ($k>0$), 因为 $P$ 作为 $R[X]$-模有长至多为 $1$ 的投射分解. 再由定理 \ref{XII:3.12} 得到自然同构
+\[
+ \operatorname{Ext}_{R[X]}^{n+1}(A,D)
+ \cong\operatorname{Ext}_R^n(A,B)\ne0.
+\]
+所以 $\operatorname{lgld}R[X]\geqq n+1$.\ednote{原书从自由模 $F$ 的 $\operatorname{Ext}_R^n(A,F)\ne0$ 推到 $\operatorname{Ext}_R^n(A,R)\ne0$ 有缺口; 8.5 并不给出 Ext 第二变量的无限直和性质. 上文以习题4的一般换环公式修复证明.}\hfill$\square$
+
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明 $\operatorname{lgld}R=1$ 当且仅当 $R$ 左遗传但非半单.
+\item 证明 $\operatorname{lgld}R=\sup\{\operatorname{pd}(R/L)\mid L\text{ 为 }R\text{ 的左理想}\}$. (使用余合冲.)
+\item 验证对每个 $R[X]$-模 $C$, $R\otimes_{R[X]}C\cong C/XC$, 其中 $R$ 为左 $R$、右 $R[X]$-双模, 且对所有 $r\in R$, $rX=0$.
+\item 设 $B$ 为 $R[X]$-模, $X$ 的作用在 $B$ 上为单射. 证明对每个 $R$-模 $A$, $\operatorname{Ext}_R^n(A,B/XB)\cong\operatorname{Ext}_{R[X]}^{n+1}(A,B)$. (可调整引理 \ref{XII:9.8} 的证明.)
+\item 设 $S$ 为环. 令 $R=S/Sc$, 其中 $c$ 为 $S$ 的中心元, 且不是单位或零因子. 设 $B$ 为 $S$-模, $c$ 在 $B$ 上的作用为单射. 证明对每个 $R$-模 $A$, $\operatorname{Ext}_R^n(A,B/cB)\cong\operatorname{Ext}_S^{n+1}(A,B)$.\ednote{原书右端下标误印为 $R[X]$.}
+\end{enumerate}

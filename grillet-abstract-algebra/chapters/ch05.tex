@@ -1,0 +1,1448 @@
+% physical 203, printed 191
+\chapter{Galois 理论}
+\sourcepage{203}
+代数学始于 al-Khowarizmi 解二次方程之时. 下一步是求解三次和四次方程, 由 Cardano 发表于 \cite{cardano1545}. 然而五次方程抵御了所有类似的求解努力, 直到 Abel \cite{abel1824} 与 Galois \cite{galois1830} 证明不存在这样的解法. Abel 的解法未能孕育后续的理论发展, 而 Galois 的思想开创了现在以他命名的理论, 尽管 Galois 本人没有域的明确概念. 自 Artin 在 20 世纪 20 年代的讲座以来, 现代理论基本上没有变化.
+
+Galois 理论在适当扩张的中间域 $K\subseteq F\subseteq E$ 与它们的 $K$-自同构群的子群之间建立一一对应. 这使得群论能够应用于域论. 例如, 一个多项式方程可用根式求解当且仅当相应的群可解 (如第 II.9 节所定义).
+
+第 II.7 节、II.9 节及第 IV.1 至 IV.5 节是必要的基础. 第 4 节和第 9 节可略过.
+
+\section{分裂域}
+多项式集的分裂域是其根在某个代数闭包中生成的域. 本节包含分裂域的基本性质与所有有限域的确定.
+
+\innerhead{分裂域} 在第 IV.2 节, 我们已经看到系数在域 $K$ 中的每个多项式在 $K$ 的某个域扩张中有根. 当某多项式的全部根在一个扩张中时, 称它在该扩张中分裂:
+
+\begin{definition}
+若非零多项式 $f\in K[X]$ 在 $E[X]$ 中有分解 $f(X)=a(X-\alpha_1)(X-\alpha_2)\cdots(X-\alpha_n)$, 则称 $f$ 在 $K$ 的域扩张 $E$ 中\bilingualrepeat[fen lie d4daf331]{分裂}{splits}.
+\end{definition}
+
+在上文中, $a\in K$ 为 $f$ 的首项系数, $n$ 为 $f$ 的次数, $\alpha_1,\ldots,\alpha_n\in E$ 为 $f$ 在 $E$ 中的 (不一定互异的) 根. 例如, 每个非零多项式 $f\in K[X]$ 在 $K$ 的代数闭包 $\overline K$ 中分裂.\ednote{本节分裂及分裂域的定义均限于非零多项式; 原书未显式排除零多项式.}
+
+\begin{definition}
+设 $K$ 为域. 非零多项式
+% physical 204, printed 192
+\sourcepage{204}
+$f\in K[X]$ 在 $K$ 上的一个\bilingualterm[fen lie yu 639e6f76]{分裂域}{splitting field}是 $K$ 的一个域扩张 $E$, 使得 $f$ 在 $E$ 中分裂, 且 $E$ 由 $f$ 的根在 $K$ 上生成. 非零多项式集 $S\subseteq K[X]$ 在 $K$ 上的一个分裂域是 $K$ 的一个域扩张 $E$, 使得每个 $f\in S$ 在 $E$ 中分裂, 且 $E$ 由所有 $f\in S$ 的根在 $K$ 上生成.
+\end{definition}
+特别地, 由 \hyperref[IV:3.3]{3.3} 知分裂域是代数扩张. 每个非零多项式集 $S\subseteq K[X]$ 均有一个分裂域, 它由所有 $f\in S$ 在 $\overline K$ 中的根在 $K$ 上生成, 并且我们将证明, 它在 $K$-同构意义下唯一.
+
+\statement{引理}{V:1.1}{若 $E$ 和 $F$ 均为 $S\subseteq K[X]$ 在 $K$ 上的分裂域, 且 $F\subseteq\overline K$, 则对每个 $K$-同态 $\varphi:E\longrightarrow\overline K$ 有 $\varphi E=F$.}
+\begin{proof}
+每个 $f\in S$ 在 $E[X]$ 中有在因子排列意义下唯一的分解 $f(X)=a(X-\alpha_1)(X-\alpha_2)\cdots(X-\alpha_n)$, 在 $F[X]\subseteq\overline K[X]$ 中有唯一分解 $f(X)=a(X-\beta_1)(X-\beta_2)\cdots(X-\beta_n)$. 因为 $\varphi$ 在 $K$ 上为恒等映射, 在 $\overline K[X]$ 中
+\[
+f=\,^\varphi f=a(X-\varphi\alpha_1)(X-\varphi\alpha_2)
+\cdots(X-\varphi\alpha_n);
+\]
+因此 $\varphi\{\alpha_1,\ldots,\alpha_n\}=\{\beta_1,\ldots,\beta_n\}$. 故 $\varphi$ 将 $E$ 中所有 $f\in S$ 的全部根构成的集合 $R$ 映到 $F$ 中所有 $f\in S$ 的全部根构成的集合 $T$ 上. 由 \hyperref[IV:1.9]{IV.1.9}, $\varphi$ 将 $E=K(R)$ 映到 $K(T)=F$ 上.\ednote{原书将此根集也记作 $S$, 与多项式集的记号重复.}
+\end{proof}
+
+当 $S=\{f\}$ 时, 引理 \hyperref[V:1.1]{1.1} 的证明表明每个 $K$-同态 $F\longrightarrow\overline K$ 置换 $f$ 的根. 这一现象将在后续各节考察. 由 \hyperref[IV:4.2]{IV.4.2}, 每个分裂域都有一个到 $\overline K$ 中的 $K$-同态; 因而引理 \hyperref[V:1.1]{1.1} 给出唯一性结果:
+
+\proposition{V:1.2}{每个非零多项式集 $S\subseteq K[X]$ 都有一个在 $K$ 上的分裂域 $E\subseteq\overline K$; 此外, $S$ 在 $K$ 上的所有分裂域均 $K$-同构.}
+相应地, 我们称 $S$ 在 $K$ 上的分裂域 (the splitting field).
+
+\innerhead{有限域} 有限域 $F$ 具有素数特征 $p\ne0$ 且为 $\mathbb Z_p$ 的有限扩张; 故 $F$ 的阶为 $|F|=p^n$, 其中某个 $n=[F:\mathbb Z_p]>0$.
+
+\statement{定理}{V:1.3}{对每个素数 $p$ 及每个 $n>0$, 在同构意义下恰有一个阶为 $p^n$ 的域 $F$; $F$ 是 $X^{p^n}-X$ 在 $\mathbb Z_p$ 上的分裂域, 且它的所有元素都是 $X^{p^n}-X$ 的根.}
+\begin{proof}
+设 $F$ 为阶为 $p^n$ 的域. 由 \hyperref[IV:1.6]{IV.1.6} 知, 乘法群 $F^*=F\setminus\{0\}$ 为循环群; 由于 $|F^*|=p^n-1$, 对所有 $x\in F^*$ 有 $x^{p^n-1}=1$, 且对所有 $x\in F$, $x^{p^n}=x$. 故 $F$ 的元素均为 $f(X)=X^{p^n}-X$ 的根; 由于 $f$ 至多有 $p^n$ 个根, $F$ 由 $f$ 的所有根组成. 因此 $F$ 是 $f$ 在 $\mathbb Z_p$ 上的分裂域, 且在同构意义下唯一.
+
+反之, 设 $F$ 为 $f(X)=X^{p^n}-X$ 在 $\mathbb Z_p$ 上的分裂域. 则 $F$ 的特征为 $p$. $f$ 在 $F$ 中的根构成 $F$ 的子域: $0$ 和 $1$ 是 $f$ 的根, 且当 $\alpha,\beta$ 是 $f$ 的根时, $\alpha-\beta$ 也是, 且当 $\beta\ne0$ 时 $\alpha\beta^{-1}$ 也是, 因为由 \hyperref[III:4.4]{III.4.4},
+\[
+\begin{aligned}
+(\alpha-\beta)^{p^n}&=\alpha^{p^n}-\beta^{p^n}=\alpha-\beta,\\
+(\alpha\beta^{-1})^{p^n}&=\alpha^{p^n}\beta^{-p^n}=\alpha\beta^{-1}.
+\end{aligned}
+\]
+由于 $F$ 由 $f$ 的根生成, 可知 $F$ 由 $f$ 的根组成. 现在, 由 \hyperref[III:5.9]{III.5.9}, $f$ 的所有根为单根, 因为 $f'(X)=-1$;\ednote{原书引用 III.5.12, 应为 III.5.9.} 因此
+% physical 205, printed 193
+\sourcepage{205}
+$f$ 在 $F$ 中有 $p^n$ 个根, 而 $F$ 有 $p^n$ 个元素.
+\end{proof}
+
+阶为 $q=p^n$ 的域是 \bilingualterm[galois yu c778eac6]{Galois 域}{Galois field} $GF(q)$, 以 Galois \cite{galois1830} 命名, 他证明方程 $X^{p^n}-X=0$ 的“模 $p$ 的虚根”可以相加与相乘. Galois 域的性质提供了一些有趣的练习.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item $X^3-2$ 在 $\mathbb Q$ 上的分裂域是什么?
+\item $X^4+5X^2+6$ 在 $\mathbb Q$ 上的分裂域是什么?
+\item 制作 $GF(4)$ 的加法表与乘法表.
+\item 制作 $GF(8)$ 的加法表与乘法表.
+\item 设 $K$ 为特征 $p\ne0$ 的域. 证明 $K$ 含有阶为 $p^n$ 的子域, 当且仅当 $X^{p^n}-X$ 在 $K$ 中分裂, 此时 $K$ 恰有一个阶为 $p^n$ 的子域.
+\item 证明阶为 $p^n$ 的域含有阶为 $p^m$ 的子域当且仅当 $m$ 整除 $n$.
+\item 设 $L,M$ 为域 $K$ 的子域, 它们的阶分别为 $p^\ell$ 和 $p^m$. 证明 $L\cap M$ 的阶为 $p^d$, 其中 $d=\gcd(\ell,m)$.
+\end{enumerate}
+\section{正规扩张}
+正规扩张是某个多项式集的分裂域. 本节包含基本性质, 并应用于完全域.
+
+\innerhead{定义} 由 \hyperref[IV:4.4]{IV.4.4}, \hyperref[IV:4.5]{IV.4.5} 知 $K$ 的每个代数扩张都包含在 $K$ 的一个代数闭包 $\overline K$ 中, 它在 $K$-同构意义下唯一. 正规扩张由下列等价性质定义.
+\proposition{V:2.1}{对代数扩张 $K\subseteq E\subseteq\overline K$, 下列条件等价:
+\begin{enumerate}
+\item $E$ 是一个多项式集在 $K$ 上的分裂域;
+\item 对每个 $K$-同态 $\varphi:E\longrightarrow\overline K$, 有 $\varphi E=E$;
+\item 对每个 $K$-同态 $\varphi:E\longrightarrow\overline K$, 有 $\varphi E\subseteq E$;
+\item 对 $\overline K$ 的每个 $K$-自同构 $\sigma$, 有 $\sigma E=E$;
+\item 对 $\overline K$ 的每个 $K$-自同构 $\sigma$, 有 $\sigma E\subseteq E$;
+\item 每个在 $E$ 中有根的不可约多项式 $q\in K[X]$ 都在 $E$ 中分裂.
+\end{enumerate}
+}
+\begin{proof}
+由 \hyperref[V:1.1]{1.1} 知, (1) 蕴涵 (2); (2) 蕴涵 (3) 且 (4) 蕴涵 (5); (2) 蕴涵 (4) 且 (3) 蕴涵 (5), 因为 $\overline K$ 的每个 $K$-自同构诱导从 $E$ 到 $\overline K$ 的 $K$-同态.
+
+(5) 蕴涵 (6). 设 $q\in K[X]$ 不可约, 且在 $E$ 中有一个根 $\alpha$. 可假定 $q$ 首一; 此时 $q=\operatorname{Irr}(\alpha:K)$. 对 $q$ 在 $\overline K$ 中的每个根 $\beta$,
+% physical 206, printed 194
+\sourcepage{206}
+\hyperref[IV:2.4]{IV.2.4} 给出从 $K(\alpha)\subseteq E$ 到 $\overline K$ 的将 $\alpha$ 映为 $\beta$ 的 $K$-同态 $\varphi$. 由 \hyperref[IV:4.7]{IV.4.7}, $\varphi$ 延拓为 $\overline K$ 的一个 $K$-自同构 $\sigma$.\ednote{原书此处 IV.4.5 应为 IV.4.7.} 则由 (5) 知 $\beta=\sigma\alpha\in E$. 故 $E$ 包含 $q$ 在 $\overline K$ 中的每个根; 因此 $q$ 在 $E$ 中分裂.
+
+(6) 蕴涵 (1). $E$ 是 $S=\{\operatorname{Irr}(\alpha:K)\in K[X]\mid\alpha\in E\}$ 的一个分裂域: 每个 $q=\operatorname{Irr}(\alpha:K)\in S$ 都在 $E$ 中有根 $\alpha$, 并且由 (6) 知, 在 $E$ 中分裂; 此外, $E$ 由所有 $q\in S$ 的所有根组成.
+\end{proof}
+
+\begin{definition}
+域 $K$ 的满足命题 \hyperref[V:2.1]{2.1} 中对 $K$ 的某个代数闭包成立的等价条件的代数扩张称为 $K$ 的\bilingualterm[zheng gui kuo zhang 36b045c1]{正规扩张}{normal extension}.
+\end{definition}
+\innerhead{共轭} 正规扩张也可以如下定义.
+\begin{definition}
+设 $K$ 为域. $\alpha\in\overline K$ 在 $K$ 上的一个\bilingualterm[gong e yuan 169e90b3]{共轭元}{conjugate}是任一个 $\overline K$ 的 $K$-自同构下 $\alpha$ 的像. $K$ 的一个代数扩张 $E\subseteq\overline K$ 的\bilingualterm[gong e yu 5e6d066d]{共轭域}{conjugate field}是任一个 $\overline K$ 的 $K$-自同构下 $E$ 的像.
+\end{definition}
+
+例如, $\mathbb C$ 的一个 $\mathbb R$-自同构 $\sigma$ 必满足 $(\sigma i)^2+1=\sigma(i^2+1)=0$; 因此, 或者 $\sigma i=i$ 且 $\sigma$ 为 $\mathbb C$ 上的恒等映射, 或者 $\sigma i=-i$ 且 $\sigma$ 为通常的复共轭. 故复数 $z$ 在 $\mathbb R$ 上其共轭元为自身及通常的共轭复数 $\overline z$ (当 $z\in\mathbb R$ 时二者重合).
+
+\proposition{V:2.2}{在域 $K$ 上, $\alpha\in\overline K$ 的共轭元是 $\operatorname{Irr}(\alpha:K)$ 在 $\overline K$ 中的根.}
+\begin{proof}
+若 $\sigma$ 为 $\overline K$ 的 $K$-自同构, 则 $\sigma\alpha$ 为 $q=\operatorname{Irr}(\alpha:K)$ 的一个根, 因为 $q(\sigma\alpha)=\,^\sigma q(\sigma\alpha)=\sigma q(\alpha)=0$. 反之, 若 $\beta$ 是 $q$ 在 $\overline K$ 中的一个根, 则由 \hyperref[IV:2.4]{IV.2.4} 知, 存在从 $K(\alpha)\subseteq\overline K$ 到 $\overline K$ 的将 $\alpha$ 映为 $\beta$ 的 $K$-同态 $\varphi$, 由 \hyperref[IV:4.7]{IV.4.7} 知其延拓为 $\overline K$ 的 $K$-自同构 $\sigma$.\ednote{本证明中的 $E$ 未定义, 但只需 $K(\alpha)\subseteq\overline K$.}
+\end{proof}
+
+\proposition{V:2.3}{对代数扩张 $K\subseteq E\subseteq\overline K$, 下列条件等价:
+\begin{enumerate}
+\item $E$ 为 $K$ 的正规扩张;
+\item $E$ 包含 $E$ 的所有元素在 $K$ 上的全部共轭元;
+\item $E$ 只有一个共轭域.
+\end{enumerate}
+}
+\begin{proof}
+(3) 就是命题 \hyperref[V:2.1]{2.1} 的 (4), 且由 \hyperref[V:2.2]{2.2}, (2) 等价于 \hyperref[V:2.1]{2.1} 的 (6).
+\end{proof}
+
+\innerhead{性质} 正规扩张这一类扩张具有一些基本性质, 读者可以很容易给出它们的证明.
+\proposition{V:2.4}{若 $F$ 在 $K$ 上正规且 $K\subseteq E\subseteq F$, 则 $F$ 在 $E$ 上正规.}
+\proposition{V:2.5}{若 $E$ 在 $K$ 上正规且合成域 $EF$ 存在, 则 $EF$ 在 $KF$ 上正规.}
+\proposition{V:2.6}{$K$ 的正规扩张的每个合成域均为 $K$ 的正规扩张.}
+% physical 207, printed 195
+\sourcepage{207}
+\proposition{V:2.7}{$K$ 的正规扩张 $E\subseteq\overline K$ 的每个交均为 $K$ 的正规扩张.}
+
+人们或许期望有另外两个塔性质: 若 $F$ 在 $K$ 上正规且 $K\subseteq E\subseteq F$, 则 $E$ 在 $K$ 上正规; 若 $K\subseteq E\subseteq F$, $E$ 在 $K$ 上正规且 $F$ 在 $E$ 上正规, 则 $F$ 在 $K$ 上正规. 这两个陈述都是错误的; 后续各节将解释原因.
+
+由 \hyperref[V:2.7]{2.7} 知, 对 $K$ 的任意代数扩张 $K\subseteq E\subseteq\overline K$, 存在 $K$ 的最小的包含 $E$ 的正规扩张 $N\subseteq\overline K$, 即 $K$ 的所有包含 $E$ 的正规扩张 $N\subseteq\overline K$ 的交.
+\proposition{V:2.8}{$K$ 的最小的含有 $K$ 的代数扩张 $E\subseteq\overline K$ 的正规扩张 $N\subseteq\overline K$ 为 $E$ 的所有共轭域的合成域.}
+\begin{proof}
+由 \hyperref[V:2.1]{2.1} 知, $K$ 的含有 $E$ 的正规扩张含有 $E$ 的所有共轭域, 因而含有它们的合成域. 反之, $E$ 的所有共轭域的合成域在 $K$ 上正规, 因为 $\overline K$ 的一个 $K$-自同构置换 $E$ 的共轭域, 所以使它们的合成域保持不变.
+\end{proof}
+
+\proposition{V:2.9}{域 $K$ 的每个有限 (分别为可分、有限可分) 扩张 $E\subseteq\overline K$ 都包含于 $K$ 的一个有限 (可分、有限可分) 正规扩张.}
+\begin{proof}
+若 $E\subseteq\overline K$ 有限, 则由 \hyperref[IV:5.4]{IV.5.4} 知只有有限个从 $E$ 到 $\overline K$ 的 $K$-同态. 由于 $\overline K$ 的 $K$-自同构在 $E$ 上的限制是 $K$-同态, $E$ 仅有有限个共轭域; 它们的合成域 $F$ 由 \hyperref[IV:3.8]{IV.3.8} 知是 $K$ 的有限扩张,\ednote{此处原书引用 IV.3.5 应为 IV.3.8.} 并由 \hyperref[V:2.8]{2.8} 知它在 $K$ 上正规. 一般地若 $E$ 在 $K$ 上可分, 则 $E$ 的共轭域 $\sigma E\cong E$ 亦然, 由 \hyperref[IV:5.11]{IV.5.11} 知它们的合成域也可分.
+\end{proof}
+
+本节余下结果需要纯不可分扩张 (见第 IV.6 节), 初读时可以略过.
+
+\proposition{V:2.10}{若 $E\subseteq\overline K$ 是 $K$ 的正规扩张, 则
+\[
+F=\{\alpha\in E\mid \text{对 }\overline K\text{ 的每个 }K\text{-自同构 }\sigma,\ \sigma\alpha=\alpha\}
+\]
+是 $K$ 的纯不可分扩张, 且 $E$ 是 $F$ 的可分扩张.}
+\begin{proof}
+首先, $F$ 为 $E$ 的子域且 $K\subseteq F$. 若 $\alpha\in F$, 则由 \hyperref[IV:4.7]{IV.4.7} 知, 从 $K(\alpha)$ 到 $\overline K$ 的每个 $K$-同态 $\varphi$ 延拓为 $\overline K$ 的一个 $K$-自同构; 故 $\varphi(\alpha)=\alpha$ 且 $\varphi$ 在 $K(\alpha)$ 上为恒等映射. 因此 $[K(\alpha):K]_s=1$. 故 $\alpha\in K(\alpha)$ 在 $K$ 上纯不可分, 且 $F$ 在 $K$ 上纯不可分.
+
+现在设 $\alpha\in E$. 设 $\varphi_1,\ldots,\varphi_n$ 为从 $K(\alpha)$ 到 $\overline K$ 的互异 $K$-同态; 其中一个, 不妨设 $\varphi_1$, 是包含同态 $K(\alpha)\longrightarrow\overline K$. 由于每个 $\varphi_i$ 都延拓为 $\overline K$ 的一个 $K$-自同构 $\sigma_i$, 对所有 $i$ 有 $\sigma_iE=E$ 且 $\varphi_i\alpha=\sigma_i\alpha\in E$; 此外, $\varphi_1\alpha,\ldots,\varphi_n\alpha$ 互异: 若 $\varphi_i\alpha=\varphi_j\alpha$, 则 $\varphi_i=\varphi_j$, 因为 $K(\alpha)$ 由 $\alpha$ 生成. 令
+\[
+f(X)=(X-\varphi_1\alpha)(X-\varphi_2\alpha)\cdots(X-\varphi_n\alpha)\in E[X].
+\]
+% physical 208, printed 196
+\sourcepage{208}
+则 $f(\alpha)=0$, 因为 $\varphi_1\alpha=\alpha$, 且 $f$ 可分, 因为 $\varphi_1\alpha,\ldots,\varphi_n\alpha$ 互异. 若 $\sigma$ 为 $\overline K$ 的一个 $K$-自同构, 则 $\sigma\varphi_1,\ldots,\sigma\varphi_n$ 是从 $K(\alpha)$ 到 $\overline K$ 的互异 $K$-同态, $\{\sigma\varphi_1,\ldots,\sigma\varphi_n\}=\{\varphi_1,\ldots,\varphi_n\}$, $\sigma$ 置换 $\varphi_1\alpha,\ldots,\varphi_n\alpha$, 且 $\,^\sigma f=f$. 因此 $f$ 的所有系数均在 $F$ 中, $f\in F[X]$. 由于 $f(\alpha)=0$, $\operatorname{Irr}(\alpha:F)$ 整除 $f$ 且可分; 故 $\alpha$ 在 $F$ 上可分. 因而 $E$ 在 $F$ 上可分.
+\end{proof}
+
+完全域构成了一类相当好的域, 可以将我们关于正规扩张和纯不可分扩张的新知识应用到它们上.
+
+\begin{definition}
+当 $K$ 的特征为 $0$, 或者 $K$ 的特征为 $p\ne0$ 且 $K$ 的每个元素在 $K$ 中有 $p$ 次方根时, 称域 $K$ 为\bilingualterm[wan quan yu 141cb807]{完全域}{perfect field}. \hfill$\square$
+\end{definition}
+\proposition{V:2.11}{有限域与代数闭域是完全域.}
+\begin{proof}
+代数闭域当然是完全域. 若 $K$ 为有限域, 则 $K$ 的特征为某个素数 $p\ne0$, 由 \hyperref[III:4.4]{III.4.4} 知 $\pi:x\mapsto x^p$ 为单射; 因而 $\pi$ 为满射, 且 $K$ 为完全域.
+\end{proof}
+\statement{引理}{V:2.12}{完全域没有真纯不可分扩张.}
+\begin{proof}
+由 \hyperref[IV:5.5]{IV.5.5} 可设 $K$ 的特征为 $p\ne0$. 若 $K$ 为完全域, 则 $K$ 包含每个 $a\in K$ 在 $\overline K$ 中的 $p$ 次方根; 由归纳法, $K$ 包含每个 $a\in K$ 在 $\overline K$ 中的 $p^m$ 次方根. 因此只有 $K$ 的元素在 $K$ 上纯不可分.
+\end{proof}
+\proposition{V:2.13}{完全域的每个代数扩张均可分.}
+\begin{proof}
+设 $K$ 为完全域, $E\subseteq\overline K$ 为 $K$ 的代数扩张. 由 \hyperref[V:2.8]{2.8} 知, $E$ 包含于 $K$ 的一正规扩张 $N$, 由 \hyperref[V:2.10]{2.10} 知, $N$ 是 $K$ 的一个纯不可分扩张 $F$ 的可分扩张. 由 \hyperref[V:2.12]{2.12}, $F=K$; 故 $E\subseteq N$ 在 $K$ 上可分.
+\end{proof}
+
+\proposition{V:2.14}{完全域的每个代数扩张均为完全域.}
+证明是一个练习. (读者不必抱怨.)
+
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 求 $\sqrt[3]{2}$ 在 $\mathbb Q$ 上的共轭元.
+\item 求 $\sqrt2+\sqrt3$ 在 $\mathbb Q$ 上的共轭元.
+\end{enumerate}
+证明下列结果:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=3]
+\item 若 $F$ 在 $K$ 上正规且 $K\subseteq E\subseteq F$, 则 $F$ 在 $E$ 上正规.
+\item 若 $E$ 在 $K$ 上正规且合成域 $EF$ 存在, 则 $EF$ 在 $KF$ 上正规.
+\item 若 $E,F$ 在 $K$ 上正规, 则 $E\cap F$ 在 $K$ 上正规.
+\item $K$ 的正规扩张 $E\subseteq\overline K$ 的每个交都是 $K$ 的正规扩张.
+\item 若 $E,F$ 在 $K$ 上正规, 则 $EF$ (若存在) 在 $K$ 上正规.
+\item 域 $K$ 的正规扩张的每个合成域均为 $K$ 的正规扩张.
+% physical 209, printed 197
+\sourcepage{209}
+\item 域 $K$ 为完全域当且仅当 $K^{1/p^\infty}=K$ (在特征 $p\ne0$ 时).
+\item 当 $K$ 的特征为 $p\ne0$ 时, $K(X)$ 不是完全域.
+\item 域 $K$ 为完全域当且仅当 $K$ 的每个代数扩张均可分.
+\item 完全域的每个代数扩张均为完全域.
+\end{enumerate}
+
+\section{Galois 扩张}
+Galois 扩张是正规且可分的扩张. 本节的主要结果是 Galois 扩张的中间域与其 $K$-自同构群的子群间的一一对应.
+\begin{definition}
+域 $K$ 的一个\bilingualterm[galois kuo zhang bb9a26be]{Galois 扩张}{Galois extension}是 $K$ 的正规且可分的扩张 $E$; 此时称 $E$ 在 $K$ 上 Galois.
+\end{definition}
+
+若 $K$ 的特征为 $0$, 则 $K$ 的每个正规扩张均是 $K$ 的 Galois 扩张; 例如, $\overline K$ 在 $K$ 上 Galois. 特征为 $p$ 的有限域是 $\mathbb Z_p$ 的 Galois 扩张.
+
+Galois 扩张的基本性质由正规扩张与可分扩张的性质得出:
+\proposition{V:3.1}{若 $F$ 在 $K$ 上 Galois 且 $K\subseteq E\subseteq F$, 则 $F$ 在 $E$ 上 Galois.}
+\proposition{V:3.2}{若 $F$ 在 $K$ 上 Galois 且 $E\subseteq F$ 在 $K$ 上正规, 则 $E$ 在 $K$ 上 Galois.}
+\proposition{V:3.3}{若 $E$ 在 $K$ 上 Galois 且合成域 $EF$ 存在, 则 $EF$ 在 $KF$ 上 Galois.}
+\proposition{V:3.4}{$K$ 的 Galois 扩张的每个合成域均为 $K$ 的 Galois 扩张.}
+\proposition{V:3.5}{$K$ 的 Galois 扩张 $E\subseteq\overline K$ 的每个交均为 $K$ 的 Galois 扩张.}
+
+\innerhead{基本定理} 这一主要结果将两种构造联系起来.
+\begin{definition}
+域 $K$ 的 Galois 扩张 $E$ 的 \bilingualterm[galois qun a9dc734c]{Galois 群}{Galois group} $\Gal(E:K)$ (也称 $E$ 在 $K$ 上的 Galois 群) 是全体 $E$ 的 $K$-自同构组成的群.
+\end{definition}
+
+例如, $\mathbb C=\overline{\mathbb R}$ 在 $\mathbb R$ 上的 Galois 群有两个元素, $\mathbb C$ 上的恒等映射及复共轭.
+
+\proposition{V:3.6}{若 $E$ 为 $K$ 的有限 Galois 扩张, 则 $|\Gal(E:K)|=[E:K]$.\ednote{原陈述需要 $E/K$ 为有限扩张. 例如 $\mathbb Q$ 的所有二次根式生成的无穷 Galois 扩张是可数的, 其 Galois 群却为可数多个二元群的直积, 不可数.}}
+\begin{proof}
+若 $E\subseteq\overline K$ 在 $K$ 上正规, 则从 $E$ 到 $\overline K$ 的每个 $K$-同态将 $E$ 映到 $E$ 上, 且 (作为有序对的集合) 是 $E$ 的一个 $K$-自同构. 故当 $E$ 在 $K$ 上可分时, $|\Gal(E:K)|=[E:K]_s=[E:K]$.
+\end{proof}
+% physical 210, printed 198
+\sourcepage{210}
+\begin{definition}
+设 $E$ 为域且 $G$ 为 $E$ 的一个自同构群. $G$ 的\bilingualterm[bu dong yu 45e5eb26]{不动域}{fixed field}为 $\operatorname{Fix}_E(G)=\{\alpha\in E\mid \text{对所有 }\sigma\in G,\ \sigma\alpha=\alpha\}$.
+\end{definition}
+可看出 $\operatorname{Fix}_E(G)$ 为 $E$ 的子域. 例如, 若 $G=\Gal(\mathbb C:\mathbb R)$, 则 $\operatorname{Fix}_{\mathbb C}(G)=\mathbb R$. 只要 $G$ 有限, 就有类似的结果:
+\proposition{V:3.7}{(Artin) 若 $G$ 为域 $E$ 的有限自同构群, 则 $E$ 为 $F=\operatorname{Fix}_E(G)$ 的有限 Galois 扩张, 且 $\Gal(E:F)=G$.}
+\begin{proof}
+设 $\alpha\in E$. 因为 $G$ 有限, $G\alpha$ 为有限集, $G\alpha=\{\alpha_1,\ldots,\alpha_n\}$, 其中 $n\leqq|G|$, $\alpha_1,\ldots,\alpha_n\in E$ 互异, 且不妨设 $\alpha_1=\alpha$. 设 $f_\alpha(X)=(X-\alpha_1)(X-\alpha_2)\cdots(X-\alpha_n)\in E[X]$. 则 $f_\alpha(\alpha)=0$ 且 $f_\alpha$ 可分. 此外, 每个 $\sigma\in G$ 置换 $\alpha_1,\ldots,\alpha_n$, 因而 $\,^\sigma f_\alpha=f_\alpha$; 因此 $f_\alpha\in F[X]$. 故 $\alpha$ 在 $F$ 上代数, $\operatorname{Irr}(\alpha:F)$ 整除 $f_\alpha$, 且 $\alpha$ 在 $F$ 上可分. 所以 $E$ 在 $F$ 上代数且可分. (这也可由 \hyperref[V:2.10]{2.10} 得出.) 事实上, $E$ 在 $F$ 上有限, 且由 \hyperref[IV:5.13]{IV.5.13} 知 $[E:F]\leqq|G|$, 因为对每个 $\alpha\in E$, 有 $\deg\operatorname{Irr}(\alpha:F)\leqq\deg f_\alpha\leqq|G|$. 可看出 $E$ 为全体多项式 $f_\alpha\in F[X]$ ($\alpha\in E$) 的分裂域; 故 $E$ 在 $F$ 上正规.
+
+由 \hyperref[V:3.6]{3.6} 知 $|\Gal(E:F)|=[E:F]\leqq|G|$. 但每个 $\sigma\in G$ 都为 $E$ 的 $F$-自同构, 所以 $G\subseteq\Gal(E:F)$. 因此 $\Gal(E:F)=G$.
+\end{proof}
+
+\proposition{V:3.8}{若 $E$ 为 $K$ 的 Galois 扩张, 则 $\Gal(E:K)$ 的不动域为 $K$.}
+\begin{proof}
+设 $G=\Gal(E:K)$. 则 $K\subseteq\operatorname{Fix}_E(G)$. 反之, 设 $\alpha\in\operatorname{Fix}_E(G)$. 由 \hyperref[IV:4.5]{IV.4.5} 知, 存在代数闭包 $\overline K\supseteq E$. 由 \hyperref[IV:4.7]{IV.4.7} 知, 从 $K(\alpha)$ 到 $\overline K$ 的每个 $K$-同态 $\varphi$ 延拓为 $\overline K$ 的一个 $K$-自同构 $\sigma$; 因为 $E$ 在 $K$ 上正规, $\sigma$ 在 $E$ 上的限制 $\tau$ 是 $E$ 的一个 $K$-自同构.\ednote{这里 $\psi$ 应为 $\sigma$.} 故 $\varphi\alpha=\tau\alpha=\alpha$, 且 $\varphi$ 为从 $K(\alpha)$ 到 $\overline K$ 的包含同态. 因此 $[K(\alpha):K]_s=1$. 由于 $K(\alpha)\subseteq E$ 在 $K$ 上可分, 这蕴涵 $K(\alpha)=K$ 且 $\alpha\in K$. (或者, 由 \hyperref[V:2.10]{2.10} 知 $\operatorname{Fix}_E(G)$ 在 $K$ 上纯不可分; 因此 $\operatorname{Fix}_E(G)=K$.)
+\end{proof}
+命题 \hyperref[V:3.1]{3.1}, \hyperref[V:3.7]{3.7} 和 \hyperref[V:3.8]{3.8} 给出基本定理:
+\statement{定理}{V:3.9}{(Galois 理论基本定理) 设 $E$ 为域 $K$ 的有限 Galois 扩张.
+
+若 $F$ 是 $E$ 的包含 $K$ 的子域, 则 $E$ 为 $F$ 的有限 Galois 扩张, 且 $F$ 是 $\Gal(E:F)$ 的不动域.
+
+若 $H$ 是 $\Gal(E:K)$ 的子群, 则 $F=\operatorname{Fix}_E(H)$ 为 $E$ 的包含 $K$ 的子域, 并且 $\Gal(E:F)=H$.
+
+这定义了中间域 $K\subseteq F\subseteq E$ 与 $\Gal(E:K)$ 的子群之间的一一对应.}
+定理 \hyperref[V:3.9]{3.9} 中 $E$ 在 $K$ 上有限的假设不能省略. $E$ 在 $K$ 上无限时的情况见下一节.
+
+\innerhead{性质} 我们为定理 \hyperref[V:3.9]{3.9} 补充下列性质.
+% physical 211, printed 199
+\sourcepage{211}
+\proposition{V:3.10}{设 $F_1,F_2,F_3$ 为 $K$ 的有限 Galois 扩张 $E$ 的中间域, 对应的 Galois 群 $\Gal(E:F_i)$ 为 $H_i$ ($i=1,2,3$).
+\begin{enumerate}
+\item $F_1\subseteq F_2$ 当且仅当 $H_1\supseteq H_2$;
+\item $F_1=F_2F_3$ 当且仅当 $H_1=H_2\cap H_3$;
+\item $F_1=F_2\cap F_3$ 当且仅当 $H_1$ 是 $H_2\cup H_3$ 生成的子群;
+\item 当 $E\subseteq\overline K$ 时, $F_1$ 与 $F_2$ 共轭当且仅当 $H_1$ 与 $H_2$ 在 $\Gal(E:K)$ 中共轭.
+\end{enumerate}
+}
+\begin{proof}
+我们证明 (4), 并将 (1), (2), (3) 留作练习. 首先, $F_1$ 与 $F_2$ 共轭, 当且仅当对某个 $\tau\in\Gal(E:K)$ 有 $\tau F_2=F_1$: 事实上, $\tau$ 可以延拓为 $\overline K$ 的 $K$-自同构 $\sigma$; 反之, 若对 $\overline K$ 的某个 $K$-自同构 $\sigma$ 有 $\sigma F_2=F_1$, 则 $\sigma$ 在正规扩张 $E$ 上有限制 $\tau$, $\tau$ 为 $E$ 的一个 $K$-自同构, 且 $\tau F_2=F_1$.
+
+现若 $K\subseteq F\subseteq E$ 且 $\sigma,\tau\in\Gal(E:K)$, 则 $\sigma\in\Gal(E:\tau F)$ 当且仅当对任意 $\alpha\in F$, 有 $\sigma\tau\alpha=\tau\alpha$; 等价地, $\tau^{-1}\sigma\tau$ 为 $F$-自同构, 或 $\sigma\in\tau\Gal(E:F)\tau^{-1}$. 因此 $\Gal(E:\tau F)=\tau\Gal(E:F)\tau^{-1}$. 反之, 若对某个 $\tau\in\Gal(E:K)$ 有 $\Gal(E:F_3)=\tau\Gal(E:F)\tau^{-1}$, 则 $F_3=\tau F$.
+\end{proof}
+接下来的两个性质类似于群的同构定理.
+\proposition{V:3.11}{若 $E$ 为 $K$ 的有限 Galois 扩张, 则中间域 $K\subseteq F\subseteq E$ 在 $K$ 上正规当且仅当 $\Gal(E:F)$ 在 $\Gal(E:K)$ 中正规, 此时 $\Gal(F:K)\cong\Gal(E:K)/\Gal(E:F)$.}
+\begin{proof}
+由 \hyperref[V:3.10]{3.10} 的 (4) 知, $F$ 在 $K$ 上正规 ($F$ 只有一个共轭域) 当且仅当 $\Gal(E:F)$ 在 $\Gal(E:K)$ 中正规. 现设 $F$ 在 $K$ 上正规. 由 \hyperref[V:3.2]{3.2}, $F$ 在 $K$ 上 Galois. 故每个 $\sigma\in\Gal(E:K)$ 在 $F$ 上有限制 $\sigma|_F$, 它是 $F$ 的 $K$-自同构. 则 $\Phi:\sigma\mapsto\sigma|_F$ 是从 $\Gal(E:K)$ 到 $\Gal(F:K)$ 的同态, 且为满射, 因为 $F$ 的每个 $K$-自同构都延拓为 $\overline K$ 的一个 $K$-自同构, 而后者在正规扩张 $E$ 上的限制是 $E$ 的 $K$-自同构; 且 $\Ker\Phi=\Gal(E:F)$.
+\end{proof}
+
+\proposition{V:3.12}{若 $E$ 为 $K$ 的有限 Galois 扩张, $F$ 为 $K$ 的域扩张, 且合成域 $EF$ 有定义, 则 $EF$ 为 $F$ 的有限 Galois 扩张, $E$ 为 $E\cap F$ 的有限 Galois 扩张, 且 $\Gal(EF:F)\cong\Gal(E:E\cap F)$.}
+\begin{proof}
+由 \hyperref[V:3.3]{3.3}, \hyperref[V:3.1]{3.1} 知, $EF$ 为 $F$ 的 Galois 扩张, 且 $E$ 为 $E\cap F\subseteq E$ 的 Galois 扩张; $E$ 在 $E\cap F$ 上有限, 因为 $E$ 在 $K\subseteq E\cap F$ 上有限, 且由 \hyperref[IV:3.8]{IV.3.8} 知 $EF$ 在 $F$ 上有限.
+
+因为 $E$ 在 $E\cap F$ 上正规, $E$ 是某些 $E\cap F$ 上多项式的分裂域, 故 $EF$ 的每个 $F$-自同构 $\sigma$ 都使 $E$ 保持不变, 在 $E$ 上有限制, 它是一个 $E\cap F$-自同构, 因为 $\sigma$ 在 $F$ 上为恒等映射. 由此得到从 $\Gal(EF:F)$ 到 $\Gal(E:E\cap F)$ 的同态 $\Theta:\sigma\mapsto\sigma|_E$. 由于 $EF$ 由 $E\cup F$ 生成, $EF$ 的一个 $K$-同态
+% physical 212, printed 200
+\sourcepage{212}
+唯一地由它在 $E$ 与 $F$ 上的限制确定; 故 $\Theta$ 为单射.
+
+若 $\alpha\in E$, 则对所有 $\sigma\in\Gal(EF:F)$ 有 $\sigma|_E\alpha=\alpha$, 当且仅当对所有 $\sigma\in\Gal(EF:F)$ 有 $\sigma\alpha=\alpha$, 而由 \hyperref[V:3.8]{3.8} 知, 当且仅当 $\alpha\in F$. 故 $E\cap F$ 是 $\Img\Theta\subseteq\Gal(E:E\cap F)$ 的不动域; 由 \hyperref[V:3.9]{3.9} 知 $\Img\Theta=\Gal(E:E\cap F)$.
+\end{proof}
+
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 设 $F_1,F_2$ 为 $K$ 的有限 Galois 扩张 $E$ 的中间域, 相应的 Galois 群为 $H_1,H_2$. 证明 $F_1\subseteq F_2$ 当且仅当 $H_1\supseteq H_2$.
+\item 设 $F_1,F_2,F_3$ 为 $K$ 的有限 Galois 扩张 $E$ 的中间域, 对应的 Galois 群 $\Gal(E:F_i)$ 为 $H_i$ ($i=1,2,3$). 证明 $F_1=F_2F_3$ 当且仅当 $H_1=H_2\cap H_3$.
+\item 设 $F_1,F_2,F_3$ 为 $K$ 的有限 Galois 扩张 $E$ 的中间域, 对应的 Galois 群 $\Gal(E:F_i)$ 为 $H_i$ ($i=1,2,3$). 证明 $F_1=F_2\cap F_3$ 当且仅当 $H_1$ 为 $H_2\cup H_3$ 生成的子群.
+\item 两个偏序集 $X,Y$ 之间的一个 Galois 联络是一对逆序映射 $F:X\longrightarrow Y$, $G:Y\longrightarrow X$ ($x'\leqq x''$ 蕴涵 $Fx'\geqq Fx''$, $y'\leqq y''$ 蕴涵 $Gy'\geqq Gy''$), 使得对所有 $x,y$ 有 $FGy\geqq y$ 且 $GFx\geqq x$. 证明 $F,G$ 诱导 $\{x\in X\mid GFx=x\}$ 与 $\{y\in Y\mid FGy=y\}$ 之间互为逆映射的逆序双射.
+\item 设 $F$ 为阶为 $p^n$ 的有限域. 证明 $\Gal(F:\mathbb Z_p)$ 为阶为 $n$ 的循环群.\ednote{原书此处 $p^{n-1}$ 应为 $n$.}
+\item 设 $K$ 为特征 $0$ 的域, 且设 $\varepsilon\in\overline K$ 为单位根 (对某个 $n>0$ 有 $\varepsilon^n=1$). 证明 $K(\varepsilon)$ 在 $K$ 上 Galois, 且 $\Gal(K(\varepsilon):K)$ 为 Abel 群.
+\end{enumerate}
+\section{无限 Galois 扩张}
+本节可以略过. 它包含将 Galois 理论基本定理推广至无限 Galois 扩张的 Krull 定理.
+
+\innerhead{Galois 群} Krull 定理赋予 Galois 群一个拓扑, 其构造基于这些群的某些性质.
+
+\proposition{V:4.1}{设 $E$ 在 $K$ 上 Galois, 且 $K\subseteq F\subseteq E$. 若 $[F:K]$ 有限, 则
+\[
+[\Gal(E:K):\Gal(E:F)]=[F:K].
+\]
+此外, $\Gal(E:F)$ 在 $\Gal(E:K)$ 中正规当且仅当 $F$ 在 $K$ 上正规.\ednote{指数等于域扩张次数的断言需限定 $[F:K]$ 有限; 一般情形下左侧等于 $[F:K]_s$, 无穷时不必等于 $[F:K]$.}}
+\begin{proof}
+由 \hyperref[V:3.1]{3.1}, $E$ 在 $F$ 上 Galois. 从 $F$ 到 $\overline K\supseteq E$ 的每个 $K$-同态都是 $E$ 的某个 $K$-自同构在 $F$ 上的限制. 现在, $\sigma,\tau\in\Gal(E:K)$ 在 $F$ 上的限制相同当且仅当 $\sigma^{-1}\tau$ 在 $F$ 上为恒等映射, 当且仅当 $\sigma^{-1}\tau\in\Gal(E:F)$. 故 $\Gal(E:F)$ 的左陪集与从 $F$ 到 $\overline K$ 的 $K$-同态之间存在一一对应, 且
+\[
+[\Gal(E:K):\Gal(E:F)]=[F:K]_s,\qquad\text{有限时等于 }[F:K].
+\]
+陈述的其余部分留给读者.
+\end{proof}
+
+\proposition{V:4.2}{设 $E$ 为 $K$ 的 Galois 扩张, 且设 $\mathcal F$ 为 $K$ 的有限扩张 $F\subseteq E$ 的所有 Galois 群 $\Gal(E:F)\subseteq\Gal(E:K)$ 构成的集合.
+% physical 213, printed 201
+\sourcepage{213}
+\begin{enumerate}
+\item 每个 $H\in\mathcal F$ 在 $\Gal(E:K)$ 中均有有限指标.
+\item $\bigcap_{H\in\mathcal F}H=1$.
+\item $\mathcal F$ 对有限交封闭.
+\item 每个 $H\in\mathcal F$ 含有 $\Gal(E:K)$ 的一个正规子群 $N\in\mathcal F$.
+\end{enumerate}
+}
+\begin{proof}
+(1) 由 \hyperref[V:4.1]{4.1} 得出.
+
+(2). 设 $\sigma\in\bigcap_{H\in\mathcal F}H$. 若 $\alpha\in E$, 则 $K(\alpha)\subseteq E$ 在 $K$ 上有限, $\Gal(E:K(\alpha))\in\mathcal F$, $\sigma\in\Gal(E:K(\alpha))$, 且 $\sigma\alpha=\alpha$. 故 $\sigma=1_E$.
+
+(3). 设 $H_1=\Gal(E:F_1)$ 与 $H_2=\Gal(E:F_2)$, 其中 $F_1,F_2\subseteq E$ 在 $K$ 上有限. 则由 \hyperref[IV:3.8]{IV.3.8} 知 $F_1F_2$ 在 $K$ 上有限, 且 $\Gal(E:F_1F_2)=H_1\cap H_2$, 因为 $\sigma\in\Gal(E:K)$ 在 $F_1F_2$ 上为恒等映射当且仅当 $\sigma$ 在 $F_1$ 上和在 $F_2$ 上均为恒等映射. 故 $H_1\cap H_2\in\mathcal F$.
+
+(4). $K$ 的每个有限扩张 $F\subseteq E\subseteq\overline K$ 都包含于 $K$ 的有限正规扩张 $N$ 中, 即 $F$ 的所有共轭域的合成域, 且 $N\subseteq E$, 因为 $F$ 的每个共轭域都包含于 $E$ 的 [一个共轭域] 中. 则由 \hyperref[V:4.1]{4.1}, 有 $\Gal(E:N)\normalleqq\Gal(E:K)$, 且 $\Gal(E:N)\subseteq\Gal(E:F)$.
+\end{proof}
+
+由 \hyperref[V:4.2]{4.2}, Galois 群的平凡子群为有限指标正规子群的交. 故并非每个群都是 Galois 群 (见习题). 但是我们将在第 7 节看到, 每个有限群都是 Galois 群.
+
+\innerhead{Krull 拓扑} 设 $X,Y$ 为集合, $M$ 为从 $X$ 到 $Y$ 的映射的一个集合. 对每个 $f\in M$ 和 $X$ 的有限子集 $S$ 令
+\[
+V(f,S)=\{g\in M\mid\text{对所有 }s\in S,\ g(s)=f(s)\}.
+\]
+若 $h\in V(f,S)\cap V(g,T)$, 则 $V(f,S)\cap V(g,T)=V(h,S\cup T)$. 故集合 $V(f,S)$ 构成一个拓扑的基, 称为 $M$ 上的\bilingualterm[you xian tuo pu fd7a5900]{有限拓扑}{finite topology}.
+
+\proposition{V:4.3}{设 $E$ 为 $K$ 的 Galois 扩张. 令
+
+$\mathcal N$ 为 $\mathcal F$ 中正规子群 $N$ 的所有陪集构成的集合,
+
+$\mathcal L$ 为 $\mathcal F$ 中子群 $H$ 的所有左陪集构成的集合, 且令
+
+$\mathcal R$ 为 $\mathcal F$ 中子群 $H$ 的所有右陪集构成的集合.
+
+则 $\mathcal N$ 为 $\Gal(E:K)$ 上有限拓扑的基, $\mathcal L$ 和 $\mathcal R$ 亦然.}
+\begin{proof}
+设 $H=\Gal(E:F)\in\mathcal F$, 其中 $F\subseteq E$ 在 $K$ 上有限. 则对 $E$ 的某个有限子集 $S$ 有 $F=K(S)$. 若 $\sigma,\tau\in\Gal(E:K)$, 则 $\tau\in V(\sigma,S)$ 当且仅当对所有 $\alpha\in K(S)$ 有 $\sigma\alpha=\tau\alpha$, 当且仅当 $\sigma^{-1}\tau\in H$. 故 $V(\sigma,S)=\sigma H$. 因此 $\mathcal L$ 是 $\Gal(E:K)$ 上有限拓扑的基.
+
+若 $A,B\in\mathcal N$ 且 $\sigma\in A\cap B$, 则 $A=\sigma M$, $B=\sigma N$, 其中 $M,N\in\mathcal F$ 是某些正规子群, 且 $A\cap B=\sigma(M\cap N)\in\mathcal N$, 因为由 \hyperref[V:4.2]{4.2} 知 $M\cap N\in\mathcal F$. 故 $\mathcal N$ 为一个拓扑的基. 现在, $\mathcal L,\mathcal N$ 是同一个
+% physical 214, printed 202
+\sourcepage{214}
+拓扑的基: $\mathcal N\subseteq\mathcal L$; 反之, 由 \hyperref[V:4.2]{4.2} 知每个子群 $H\in\mathcal F$ 包含正规子群 $N\in\mathcal F$. 类似地, $\mathcal R$ 和 $\mathcal N$ 是同一个拓扑的基, 因为右陪集 $H\sigma$ 亦可由其中的正规子群 $N\in\mathcal F$ 的陪集覆盖.
+\end{proof}
+
+$\Gal(E:K)$ 上的有限拓扑也称为 \bilingualterm[krull tuo pu 2d4c7c1c]{Krull 拓扑}{Krull topology}. 其开集为 $\mathcal N$ 中元素的并, 等价地, 为 $\mathcal L$ (或 $\mathcal R$) 中元素的并. 与作者办公室的门不同, 每个子群 $H\in\mathcal F$ 既开又闭 (因为其补集是 $H$ 的左陪集的并).
+
+若 $\Gal(E:K)$ 有限, 则由 \hyperref[V:4.2]{4.2} 知 $\{1\}$ 是有限多个 $\mathcal F$ 中子群的交, 从而为开集, 有限拓扑为离散拓扑. 一般情形如下:
+\proposition{V:4.4}{在有限拓扑下, $\Gal(E:K)$ 是紧 Hausdorff 且全不连通的.}
+\begin{proof}
+令 $G=\Gal(E:K)$. 设 $\sigma,\tau\in G$, $\sigma\ne\tau$. 则对某个 $H\in\mathcal F$, 有 $\sigma^{-1}\tau\notin H$, 因为由 \hyperref[V:4.2]{4.2} 知 $\bigcap_{H\in\mathcal F}H=1$, 且此时 $\sigma H,\tau H\in\mathcal L$ 不相交. 故 $G$ 为 Hausdorff 空间. 又 $\sigma H$ 和 $G\setminus\sigma H$ 均为开集 ($G\setminus\sigma H$ 为 $H$ 的左陪集的并), 且 $\sigma\in\sigma H$, $\tau\in G\setminus\sigma H$. 故 $G$ 全不连通.
+
+$G$ 紧由 Tychonoff 定理得出. 我们给出一个直接证明: 证明 $G$ 上的每个超滤子 $\mathcal U$ 都收敛于某个 $\sigma\in G$.
+
+每个 $\alpha\in E$ 都属于 $K$ 的一个有限扩张 $F\subseteq E$ (例如 $K(\alpha)$). 则 $H=\Gal(E:F)\in\mathcal F$ 有有限指标, $G$ 是 $H$ 的有限多个左陪集的并, 且对某个 $\tau\in G$ 有 $\tau H\in\mathcal U$, 因为 $\mathcal U$ 为超滤子. 假设 $\alpha\in F,F'$, 其中 $F,F'\subseteq E$ 在 $K$ 上有限, 且 $\tau H,\tau'H'\in\mathcal U$, 其中 $H=\Gal(E:F)$, $H'=\Gal(E:F')$. 则 $\tau H\cap\tau'H'\in\mathcal U$ 包含某个 $\upsilon\in G$, $\upsilon^{-1}\tau\in H=\Gal(E:F)$, $\upsilon^{-1}\tau'\in H'=\Gal(E:F')$, 且 $\upsilon^{-1}\tau\alpha=\alpha=\upsilon^{-1}\tau'\alpha$, 因为 $\alpha\in F\cap F'$. 故 $\tau\alpha=\tau'\alpha$. 因此如下定义映射 $\sigma:E\longrightarrow E$ 是良定义的: 当 $\alpha\in F$ 且 $\tau H\in\mathcal U$ 时, 令 $\sigma\alpha=\tau\alpha$, 其中 $F\subseteq E$ 在 $K$ 上有限, $\tau\in G$, 且 $H=\Gal(E:F)$.
+
+若 $\alpha,\beta\in E$, 则 $F=K(\alpha,\beta)$ 在 $K$ 上有限, $H=\Gal(E:F)\in\mathcal F$, 且对某个 $\tau\in G$ 有 $\tau H\in\mathcal U$. 故 $\sigma\alpha=\tau\alpha$, $\sigma\beta=\tau\beta$, 且
+\[
+\begin{aligned}
+\sigma(\alpha+\beta)&=\sigma\alpha+\sigma\beta,\\
+\sigma(\alpha\beta)&=(\sigma\alpha)(\sigma\beta).
+\end{aligned}
+\]
+又对任意 $x\in K$, 有 $\sigma x=\tau x=x$. 所以 $\sigma$ 为 $E$ 的一个 $K$-自同态. 因为 $E$ 在 $K$ 上正规, $\sigma E=E$, 且 $\sigma\in G$.
+
+设 $H=\Gal(E:F)\in\mathcal F$, 其中 $F\subseteq E$ 在 $K$ 上有限. 如上, 对某个 $\tau\in G$ 有 $\tau H\in\mathcal U$, 则对所有 $\alpha\in F$ 有 $\sigma\alpha=\tau\alpha$, $\tau^{-1}\sigma\in\Gal(E:F)=H$, 且 $\sigma H=\tau H\in\mathcal U$. 故 $\mathcal U$ 包含 $\sigma$ 的每个邻域.
+\end{proof}
+
+\innerhead{Krull 定理} Krull 定理中的一一对应建立于 Galois 扩张的中间域和其 Galois 群在有限拓扑下的闭子群之间. 下述结果解释其中的原因.
+\proposition{V:4.5}{若 $E$ 为 $K$ 的 Galois 扩张且 $H$ 为 $\Gal(E:K)$ 的子群, 则 $E$ 为 $F=\operatorname{Fix}_E(H)$ 的 Galois 扩张, 且 $\Gal(E:F)$ 为 $H$ 在 $\Gal(E:K)$ 中的闭包.}
+\begin{proof}
+由 \hyperref[V:3.1]{3.1} 知 $E$ 在 $F$ 上 Galois. 设 $\sigma\in\overline H$ 且 $\alpha\in F$. 则 $K(\alpha)\subseteq F$ 在 $K$ 上有限, $U=\Gal(E:K(\alpha))\in\mathcal F$, $\sigma U$ 为开集, 且
+% physical 215, printed 203
+\sourcepage{215}
+存在 $\tau\in H\cap\sigma U$. 则 $\tau^{-1}\sigma\in U$, $\tau^{-1}\sigma\alpha=\alpha$, 且 $\sigma\alpha=\tau\alpha=\alpha$. 故 $\sigma\in\Gal(E:F)$.
+
+反之, 设 $\sigma\in\Gal(E:F)$. 设 $U=\Gal(E:L)\in\mathcal F$, 其中 $L\subseteq E$ 在 $K$ 上有限. 则 $LF$ 在 $F$ 上有限; 由 \hyperref[V:2.9]{2.9} 知 $LF$ 包含于 $F$ 的一个有限正规扩张 $N\subseteq E$ 中 (即 $LF$ 的所有共轭域的合成域, 它们均包含于 $E$). 则 $N$ 为 $F$ 的有限 Galois 扩张. 对 $N$ 取限制给出从 $\Gal(E:F)$ 到 $\Gal(N:F)$ 的同态 $\Phi:\tau\mapsto\tau|_N$. 现在, $F=\operatorname{Fix}_E(H)$; 因此 $F=\operatorname{Fix}_N(\Phi(H))$. 在 $F$ 的有限 Galois 扩张 $N$ 中, 这蕴涵 $\Phi(H)=\Gal(N:F)$. 则对某个 $\tau\in H$ 有 $\Phi(\sigma)=\Phi(\tau)$, 从而 $\sigma|_N=\tau|_N$, $\sigma|_L=\tau|_L$, $\sigma^{-1}\tau\in\Gal(E:L)=U$, 且 $\tau\in\sigma U\cap H$. 因此 $\sigma$ 的每个邻域都与 $H$ 相交, 且 $\sigma\in\overline H$.
+\end{proof}
+Krull 定理由命题 \hyperref[V:3.1]{3.1}, \hyperref[V:4.5]{4.5} 和 \hyperref[V:3.8]{3.8} 得出:
+
+\statement{定理}{V:4.6}{(Krull) 设 $E$ 为域 $K$ 的 Galois 扩张.
+
+若 $F$ 为 $E$ 的包含 $K$ 的子域, 则 $E$ 为 $F$ 的 Galois 扩张, 且 $F$ 为 $\Gal(E:F)$ 的不动域.
+
+若 $H$ 为 $\Gal(E:K)$ 在有限拓扑下的闭子群, 则 $F=\operatorname{Fix}_E(H)$ 为 $E$ 的包含 $K$ 的子域, 且 $\Gal(E:F)=H$.
+
+这定义了中间域 $K\subseteq F\subseteq E$ 与 $\Gal(E:K)$ 的闭子群之间的一一对应.}
+若 $E$ 在 $K$ 上有限, 则 $\Gal(E:K)$ 具有离散拓扑, 每个子群都是闭的, 且 Krull 定理归结为定理 \hyperref[V:3.9]{3.9}. 读者可以容易地将命题 \hyperref[V:3.10]{3.10}, \hyperref[V:3.11]{3.11}, \hyperref[V:3.12]{3.12} 推广到任意 Galois 扩张.
+
+\innerhead{一个例子} 这个例子来自 McCarthy \cite{mccarthy1966}, 具有不可数多个有限指标子群, 只有其中可数多个是闭的. 因而一个 Galois 群可能只有相对少的闭子群; 有限指标子群在有限拓扑下未必闭; 且有限拓扑的开集比第 I.5 节末提到的预有限拓扑的开集少.
+
+设 $P$ 为全体不小于 $3$ 的素数的集合, $E\subseteq\mathbb C$ 由所有素数 $p\in P$ 的平方根在 $\mathbb Q$ 上生成; $E$ 为所有多项式 $X^2-p$ 的集合的分裂域, 且在 $\mathbb Q$ 上 Galois.
+
+令 $G=\Gal(E:\mathbb Q)$. 由于 $\operatorname{Irr}(\sqrt p:\mathbb Q)=X^2-p$, $\sqrt p$ 在 $\mathbb Q$ 上仅有两个共轭元 $\sqrt p$ 和 $-\sqrt p$. 故对 $E$ 的每个 $\mathbb Q$-自同构 $\sigma$, 有 $\sigma\sqrt p=\sqrt p$ 或 $\sigma\sqrt p=-\sqrt p$. 反之, 对 $P$ 的每个子集 $S$, 存在 $E$ 的一个 $\mathbb Q$-自同构 $\sigma$, 使得对所有 $p\in S$ 有 $\sigma\sqrt p=-\sqrt p$, 且对所有 $p\in P\setminus S$ 有 $\sigma\sqrt p=\sqrt p$.\ednote{这里利用了不同素数的平方类在 $\mathbb Q^*/\mathbb Q^{*2}$ 中线性无关. 因此任意有限个这样的平方根生成的扩张次数为 $2^r$ (其中 $r$ 为素数个数), 可独立指定各平方根的符号; 这些有限扩张上的自同构彼此相容, 遂给出 $E$ 上的自同构.} 因此 $|G|=2^{\aleph_0}$ 且 $G$ 不可数.
+
+对 $E$ 的每个 $\mathbb Q$-自同构 $\sigma$, 还有 $\sigma^2=1$. 因此 $G$ 为 Abel 群, 且为 $\mathbb Z_2$ 上的向量空间. 设 $B$ 为 $G$ 在 $\mathbb Z_2$ 上的一组基. 则 $B$ 不可数, 因为 $G$ 不可数. 对每个 $\beta\in B$, $B\setminus\{\beta\}$ 生成 $G$ 的一个指标为 $2$ 的子群. 因此 $G$ 有不可数多个有限指标子群.
+% physical 216, printed 204
+\sourcepage{216}
+另一方面, 与 $\mathbb Q$ 的所有代数扩张一样, $E$ 是可数的. 若 $F\subseteq E$ 在 $\mathbb Q$ 上有限, 则由 \hyperref[IV:5.12]{IV.5.12} 知对某个 $\alpha\in E$ 有 $F=\mathbb Q(\alpha)$. 因此 $\mathbb Q$ 的有限扩张 $F\subseteq E$ 只有可数多个. 由 \hyperref[V:4.6]{4.6} 知 $G$ 至多有可数多个有限指标闭子群 (而由不同的二次子域可知确有可数无穷多个).
+
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 给定 $K$ 的 Galois 扩张 $E$ 及 $K\subseteq F\subseteq E$, 证明 $\Gal(E:F)$ 在 $\Gal(E:K)$ 中正规当且仅当 $F$ 在 $K$ 上正规, 此时 $\Gal(F:K)\cong\Gal(E:K)/\Gal(E:F)$.
+\item 在任意群中, 证明两个有限指标子群的交为有限指标子群.
+\item 在任意群中, 证明每个有限指标子群都包含一个有限指标正规子群.
+\item 在群 $G$ 中, 证明单位元构成的子群是有限指标正规子群的交当且仅当 $G$ 可以嵌入有限群的直积 (即同构于此直积的子群). (这类群称为预有限群 (profinite).)\ednote{原书的 profinite 用词较宽. 现代通常将这类抽象群称为剩余有限群 (residually finite), 而 profinite group 指有限群的逆极限, 带有紧 Hausdorff 全不连通的拓扑.}
+\item 证明加法群 $\mathbb Q$ 不是预有限群.
+\item 用 Tychonoff 定理证明 $\Gal(E:K)$ 在有限拓扑下紧.
+\item 在 Galois 群中, 证明乘法 $(\sigma,\tau)\mapsto\sigma\tau$ 与取逆 $\sigma\mapsto\sigma^{-1}$ 在有限拓扑下连续.
+\item 设 $F_1,F_2,F_3$ 为 $K$ 的 Galois 扩张 $E$ 的中间域, Galois 群分别为 $H_1,H_2,H_3$. 证明 $F_1=F_2F_3$ 当且仅当 $H_1=H_2\cap H_3$.
+\item 设 $F_1,F_2,F_3$ 为 $K$ 的 Galois 扩张 $E$ 的中间域, Galois 群分别为 $H_1,H_2,H_3$. 证明 $F_1=F_2\cap F_3$ 当且仅当 $H_1$ 是 $H_2\cup H_3$ 生成的子群的闭包.
+\item 设 $E$ 为 $K$ 的 Galois 扩张, $F$ 为 $K$ 的域扩张, 使得合成域 $EF$ 有定义. 证明 $EF$ 为 $F$ 的 Galois 扩张, $E$ 为 $E\cap F$ 的 Galois 扩张, 且 $\Gal(EF:F)\cong\Gal(E:E\cap F)$. 这个同构是否连续? 它是否为同胚?
+\end{enumerate}
+
+\section{多项式}
+本节研究次数至多为 $4$ 的多项式的分裂域. 这提供 Galois 群的具体例子. 关于多项式方程的内容可以略过, 但它展示了古老的结果与现代 Galois 理论间的美妙联系.
+
+\innerhead{一般结果} 从任意多项式开始.
+\begin{definition}
+非零多项式 $f\in K[X]$ 在域 $K$ 上的 \bilingualrepeat[galois qun a9dc734c]{Galois 群}{Galois group} $\Gal(f:K)$ 是它在 $K$ 上的分裂域的全体 $K$-自同构构成的群. \hfill$\square$
+\end{definition}
+
+若 $E\subseteq\overline K$ 为 $f\in K[X]$ 在 $K$ 上的分裂域, 则 $E$ 在 $K$ 上有限, 且它的 $K$-自同构群 $G$ 有限; 由 \hyperref[V:3.7]{3.7} 知, $E$ 是
+% physical 217, printed 205
+\sourcepage{217}
+$F=\operatorname{Fix}_E(G)$ 的有限 Galois 扩张, 且 $\Gal(f:K)=G=\Gal(E:F)$. 则由 \hyperref[IV:5.12]{IV.5.12} 知, 对某个 $\alpha\in E$ 有 $E=F(\alpha)$, 并且 $E$ 为可分不可约多项式 $\operatorname{Irr}(\alpha:F)$ 在 $F$ 上的分裂域. 故任意多项式的 Galois 群都是一个有限 Galois 扩张的 Galois 群, 也是一个可分不可约多项式的 Galois 群 (可能在较大的域上).
+
+若 $f$ 在 $K$ 上可分, 则其在 $\overline K$ 中的根在 $K$ 上可分, 其分裂域 $E$ 在 $K$ 上可分, $E$ 是 $K$ 的 Galois 扩张, 且 $\Gal(f:K)=\Gal(E:K)$.
+\proposition{V:5.1}{设 $\alpha_1,\ldots,\alpha_n$ 为 $f\in K[X]$ 在 $\overline K$ 中的互异根. 每个 $\tau\in\Gal(f:K)$ 置换 $f$ 在 $\overline K$ 中的根; 故 $\Gal(f:K)$ 同构于对称群 $S_n$ 的一个子群 $G$. 若 $f$ 可分且不可约, 则 $n$ 整除 $|G|$, 且 $G$ 为 $S_n$ 的传递子群.}
+\begin{proof}
+设 $E$ 为 $f$ 的分裂域. 若 $\tau$ 为 $E$ 的 $K$-自同构, 且 $f(\alpha)=0$, 则 $f(\tau\alpha)=\,^\tau f(\tau\alpha)=\tau f(\alpha)=0$; 因而 $\tau$ 置换 $f$ 的根并诱导置换 $\sigma\in S_n$, 使得对任意 $i$ 有 $\tau\alpha_i=\alpha_{\sigma i}$. 由于 $E$ 由 $\alpha_1,\ldots,\alpha_n$ 生成, $\tau$ 由 $\sigma$ 唯一确定, 且映射 $\varphi:\tau\mapsto\sigma$ 为单射; $\varphi$ 为同态, 因为 $\tau\tau'\alpha_i=\tau\alpha_{\sigma'i}=\alpha_{\sigma\sigma'i}$. 故 $\Gal(f:K)$ 同构于 $S_n$ 的子群 $G=\Img\varphi$.
+
+若 $f$ 可分且不可约, 则 $f$ 的次数为 $n$, 对每个 $i$ 有 $f/a_n=\operatorname{Irr}(\alpha_i:K)$, 其中 $a_n$ 为 $f$ 的首项系数, $K(\alpha_i)\subseteq E$ 在 $K$ 上的次数为 $n$, 且 $\Gal(f:K)=\Gal(E:K)$ 有一个指标为 $n$ 的子群 $\Gal(E:K(\alpha_i))$. 故 $n$ 整除 $|\Gal(f:K)|=|G|$. 对每个 $i,j$, 存在 $E$ 的一个 $K$-自同构 $\tau$ 使得 $\tau\alpha_i=\alpha_j$; 故 $G$ 是传递的 (对每个 $i,j$ 存在某个 $\sigma\in G$, 使得 $\sigma i=j$).
+\end{proof}
+对于可分不可约多项式 $f\in K[X]$, \hyperref[V:5.1]{5.1} 蕴涵下列结果. 若 $f$ 的次数为 $2$, 则 $\Gal(f:K)\cong S_2$ 是阶为 $2$ 的循环群. 若 $f$ 的次数为 $3$, 则或者 $\Gal(f:K)\cong S_3$, 或者 $\Gal(f:K)\cong A_3$ 为阶为 $3$ 的循环群.
+
+\innerhead{例} 可以相当详细地分析 $f(X)=X^3-2$ 在 $\mathbb Q$ 上的 Galois 群 $G$ 与分裂域 $E\subseteq\mathbb C$. 首先, 由 Eisenstein 判据知 $f$ 不可约. $f$ 的复根为 $\rho=\sqrt[3]{2}\in\mathbb R$, $j\rho$, $j^2\rho$, 其中 $j=-1/2+i\sqrt3/2$ 为一个本原三次单位根. 故 $E=\mathbb Q(\rho,j\rho,j^2\rho)=\mathbb Q(\rho,j)$, 且 $E$ 有一个中间域 $\mathbb Q(\rho)\subseteq\mathbb R$. 可知 $[\mathbb Q(\rho):\mathbb Q]=3$ 且 $[E:\mathbb Q(\rho)]=2$. 故 $[E:\mathbb Q]=6$, 且由 \hyperref[V:5.1]{5.1} 知 $G=\Gal(E:\mathbb Q)\cong S_3$. 其次, $S_3$ 由 $3$-轮换 $(1\ 2\ 3)$ 与对换 $(2\ 3)$ 生成; 故 $G$ 由 $\gamma$ 和 $\tau$ 生成, 其中
+\[
+\begin{aligned}
+\gamma\rho&=j\rho,&\gamma(j\rho)&=j^2\rho,&\gamma(j^2\rho)&=\rho,&\gamma j&=j,\\
+\tau\rho&=\rho,&\tau(j\rho)&=j^2\rho,&\tau(j^2\rho)&=j\rho,&\tau j&=j^2,
+\end{aligned}
+\]
+并且 $G=\{1,\gamma,\gamma^2,\tau,\gamma\tau,\gamma^2\tau\}$. $G$ 的子群为 $1,G$ 与
+\[
+\{1,\tau\},\quad\{1,\gamma\tau\},\quad\{1,\gamma^2\tau\},\quad\{1,\gamma,\gamma^2\}.
+\]
+% physical 218, printed 206
+\sourcepage{218}
+故 $E$ 有四个中间域 $\mathbb Q\subsetneqq F\subsetneqq E$. $\{1,\tau\}$ 的不动域 $F$ 包含 $\rho$, 且在 $\mathbb Q$ 上次数为 $3$, 因为 $[E:F]=|\Gal(E:F)|=2$; 故它为 $\mathbb Q(\rho)$. 类似地, $\{1,\gamma\tau\}$ 的不动域为 $\mathbb Q(j^2\rho)$, 它在 $\mathbb Q$ 上次数为 $3$; $\{1,\gamma^2\tau\}$ 的不动域为 $\mathbb Q(j\rho)$, 它在 $\mathbb Q$ 上次数为 $3$; $\{1,\gamma,\gamma^2\}$ 的不动域为 $\mathbb Q(j)$, 它在 $\mathbb Q$ 上次数为 $2$ 且在 $\mathbb Q$ 上正规, 因为 $\{1,\gamma,\gamma^2\}\normalleqq G$. \hfill$\square$
+
+\innerhead{三次多项式} 设 $f(X)=a_n(X-\alpha_1)\cdots(X-\alpha_n)$ 为系数在域 $K$ 中且次数 $n\geqq1$ 的多项式, 在 $\overline K$ 中的根 $\alpha_1,\ldots,\alpha_n$ 未必互异. $f$ 的判别式为
+\[
+\operatorname{Dis}(f)=a_n^{2n-2}\prod_{1\leqq i<j\leqq n}(\alpha_i-\alpha_j)^2.
+\]
+判别式的一些性质, 例如 $\operatorname{Dis}(f)\in K$, 第 IV.7 节有证明.
+
+\proposition{V:5.2}{若 $f\in K[X]$ 可分且域 $K$ 的特征不是 $2$, 则 $\Gal(f:K)$ 诱导奇置换, 当且仅当 $\operatorname{Dis}(f)$ 在 $K$ 中没有平方根.\ednote{此陈述及证明需假设 $f$ 可分. 若允许重根, 例如 $(X^2-2)^2\in\mathbb Q[X]$ 的判别式为零, 但交换其两个互异根的自同构诱导奇置换.}}
+\begin{proof}
+$f$ 的分裂域 $E$ 含有所有 $\alpha_i$, 并含有 $\operatorname{Dis}(f)$. 我们看到 $\operatorname{Dis}(f)=d^2$, 其中 $d=a_n^{n-1}\prod_{1\leqq i<j\leqq n}(\alpha_i-\alpha_j)$. 对相邻两根的形式对换, 乘积 $d$ 改变符号; 故当 $\tau$ 诱导偶置换时 $\tau d=d$, 当 $\tau$ 诱导奇置换时 $\tau d=-d\ne d$. 若 $d\in K$, 等价地若 $\operatorname{Dis}(f)$ 在 $K$ 中有一个平方根 (必为 $d$ 或 $-d$), 则没有 $\tau\in\Gal(f:K)$ 诱导奇置换. 若 $d\notin K$, 则对某个 $\tau\in\Gal(f:K)$ 有 $\tau d\ne d$, 因为 $K$ 为 $\Gal(f:K)$ 的不动域, 且某个 $\tau\in\Gal(f:K)$ 诱导奇置换.
+\end{proof}
+\statement{推论}{V:5.3}{设 $f\in K[X]$ 为次数为 $3$ 的可分不可约多项式, 且 $K$ 的特征不为 $2$. 若 $\operatorname{Dis}(f)$ 在 $K$ 中有平方根, 则 $\Gal(f:K)\cong A_3$; 否则 $\Gal(f:K)\cong S_3$.\ednote{本推论也须保留命题 5.2 中 $\operatorname{char}K\ne2$ 的条件.}}
+\begin{proof}
+我们已经看到 $\Gal(f:K)$ 同构于 $A_3$ 或 $S_3$.
+\end{proof}
+已知 $X^3+pX+q$ 的判别式为 $-4p^3-27q^2$. 例如, 由 Eisenstein 判据知 $f(X)=X^3-2\in\mathbb Q[X]$ 不可约; $\operatorname{Dis}(f)=-27\times2^2=-108$ 在 $\mathbb Q$ 中无平方根; 故 $\Gal(f:\mathbb Q)\cong S_3$. 在这个例子中, $f$ 在 $\overline{\mathbb Q}\subseteq\mathbb C$ 中的根是通过先向 $\mathbb Q$ 添加 $-108$ 的平方根 (等价地, $-3$ 的一个平方根), 然后添加 $2$ 的立方根得到的; 这对应于分裂域的结构 $\mathbb Q\subsetneqq\mathbb Q(j)\subsetneqq E$ 与 Galois 群的结构 $S_3\supsetneqq A_3\supsetneqq1$.
+
+\innerhead{Cardano 公式} Cardano 的十六世纪方法 \cite{cardano1545} 给出三次多项式的根的公式, 以及通过逐次添加平方根与立方根得到它们的明确方法.
+
+设 $K$ 为特征既不是 $2$ 又不是 $3$ 的域, 并设 $f(X)=aX^3+bX^2+cX+d\in K[X]$, 其中 $a\ne0$. 一般方程 $f(x)=0$
+% physical 219, printed 207
+\sourcepage{219}
+首先通过代换 $x=y-b/(3a)$ 化简为 $g(y)=a(y^3+py+q)=0$ 的形式, 其中 $p,q\in K$, 因为 $p,q$ 是 $a,b,c,d$ 的有理函数. 注意 $\operatorname{Dis}(f)=\operatorname{Dis}(g)$, 因为 $f,g$ 有相同的首项系数与根的差.
+
+为解等价的首一方程 $x^3+px+q=0$, 令 $x=u+v$, 得
+\[
+\begin{aligned}
+(u+v)^3+p(u+v)+q
+&=u^3+v^3+(3uv+p)(u+v)+q=0.
+\end{aligned}
+\]
+若 $3uv+p=0$, 则 $u^3,v^3$ 满足 $u^3v^3=-p^3/27$ 及 $u^3+v^3=-q$, 并且是预解多项式 $(X-u^3)(X-v^3)=X^2+qX-p^3/27\in K[X]$ 的根:
+\[
+u^3=\frac{-q+\sqrt{q^2+4p^3/27}}2,\quad
+v^3=\frac{-q-\sqrt{q^2+4p^3/27}}2,
+\]
+从而得到 Cardano 公式:
+
+\proposition{V:5.4}{若 $K$ 的特征不是 $2$ 或 $3$, 且 $p,q\in K$, 则 $X^3+pX+q$ 在 $\overline K$ 中的根为
+\[
+u+v=\sqrt[3]{\frac{-q+\sqrt{q^2+4p^3/27}}2}
++\sqrt[3]{\frac{-q-\sqrt{q^2+4p^3/27}}2},
+\]
+其中立方根选取得使 $uv=-p/3$.}
+
+\innerhead{四次方程} 下面的方法解四次方程, 并给出逐次添加平方根和立方根而构造其根的显式公式. Cardano 有更简单的解法, 但它与 Galois 群的联系不像这个方法这么好.
+
+设 $f(X)=aX^4+bX^3+cX^2+dX+e\in K[X]$, 其中 $a\ne0$, 且 $K$ 的特征不是 $2$. 用代换 $x=y-b/(4a)$ 简化方程 $f(x)=0$, 使它成为 $g(y)=a(y^4+py^2+qy+r)=0$ 的形式, 其中 $p,q,r\in K$ 是 $a,b,c,d,e$ 的有理函数. $f$ 的根 $\alpha_1,\ldots,\alpha_4$ 与 $g$ 在 $\overline K$ 中的根 $\beta_1,\ldots,\beta_4$ 之间的关系为: 对所有 $i$, 有 $\alpha_i=-b/(4a)+\beta_i$. 特别地, $\operatorname{Dis}(f)=\operatorname{Dis}(g)$.
+
+在 $\overline K[X]$ 中,
+\[
+g(X)=a(X^4+pX^2+qX+r)=a(X-\beta_1)(X-\beta_2)(X-\beta_3)(X-\beta_4),
+\]
+由此
+\[
+\sum_i\beta_i=0,\quad \sum_{i<j}\beta_i\beta_j=p,\quad
+\sum_{i<j<k}\beta_i\beta_j\beta_k=-q,\quad
+\beta_1\beta_2\beta_3\beta_4=r.
+\]
+令
+\[
+\begin{aligned}
+u&=-(\beta_1+\beta_2)(\beta_3+\beta_4)=(\beta_1+\beta_2)^2,\\
+v&=-(\beta_1+\beta_3)(\beta_2+\beta_4)=(\beta_1+\beta_3)^2,\\
+w&=-(\beta_1+\beta_4)(\beta_2+\beta_3)=(\beta_1+\beta_4)^2;
+\end{aligned}
+\]
+% physical 220, printed 208
+\sourcepage{220}
+等价地,
+\[
+\begin{aligned}
+u&=-\left(\alpha_1+\alpha_2+\frac b{2a}\right)
+\left(\alpha_3+\alpha_4+\frac b{2a}\right)
+=\left(\alpha_1+\alpha_2+\frac b{2a}\right)^2,\\
+v&=-\left(\alpha_1+\alpha_3+\frac b{2a}\right)
+\left(\alpha_2+\alpha_4+\frac b{2a}\right)
+=\left(\alpha_1+\alpha_3+\frac b{2a}\right)^2,\\
+w&=-\left(\alpha_1+\alpha_4+\frac b{2a}\right)
+\left(\alpha_2+\alpha_3+\frac b{2a}\right)
+=\left(\alpha_1+\alpha_4+\frac b{2a}\right)^2.
+\end{aligned}
+\]
+繁琐的计算 (读者也许不会原谅我们) 给出
+\[
+u+v+w=-2p,\quad uv+uw+vw=p^2-4r,\quad uvw=q^2.
+\]
+因此 $u,v,w$ 为 $f$ 与 $g$ 的\bilingualterm[yu jie duo xiang shi 0093e312]{预解多项式}{resolvent polynomial}的根, 即
+\[
+\begin{aligned}
+s(X)&=(X-u)(X-v)(X-w)\\
+&=X^3+2pX^2+(p^2-4r)X-q^2\in K[X].
+\end{aligned}
+\]
+注意 $u-v=(\beta_1-\beta_4)(\beta_2-\beta_3)$, $u-w=(\beta_1-\beta_3)(\beta_2-\beta_4)$, $v-w=(\beta_1-\beta_2)(\beta_3-\beta_4)$, 因而 $\operatorname{Dis}(s)=\prod_{i<j}(\beta_i-\beta_j)^2$ 且 $\operatorname{Dis}(f)=\operatorname{Dis}(g)=a^6\operatorname{Dis}(s)$.
+
+现 $\beta_1+\beta_2=u'$ 是 $u$ 的平方根, $\beta_1+\beta_3=v'$ 是 $v$ 的平方根, $\beta_1+\beta_4=w'$ 是 $w$ 的平方根, 且
+\[
+\begin{aligned}
+u'v'w'&=(\beta_1+\beta_2)(\beta_1+\beta_3)(\beta_1+\beta_4)\\
+&=\beta_1^2\sum_i\beta_i+\sum_{i<j<k}\beta_i\beta_j\beta_k=-q.
+\end{aligned}
+\]
+最后, $u'+v'+w'=3\beta_1+\beta_2+\beta_3+\beta_4=2\beta_1$; 类似地, $u'-v'-w'=2\beta_2$, $-u'+v'-w'=2\beta_3$, $-u'-v'+w'=2\beta_4$, 得到 $\beta_1,\beta_2,\beta_3,\beta_4$ 的公式:
+
+\pagebreak[4]\proposition{V:5.5}{若 $K$ 的特征不是 $2$, 且 $p,q,r\in K$, 则 $X^4+pX^2+qX+r$ 在 $\overline K$ 中的根为
+\[
+\begin{aligned}
+\beta_1&=\tfrac12(u'+v'+w'),&\beta_2&=\tfrac12(u'-v'-w'),\\
+\beta_3&=\tfrac12(-u'+v'-w'),&\beta_4&=\tfrac12(-u'-v'+w'),
+\end{aligned}
+\]
+其中 $u',v',w'$ 是预解多项式 $s(X)=X^3+2pX^2+(p^2-4r)X-q^2$ 的根 $u,v,w$ 的平方根, 选取得使 $u'v'w'=-q$.}
+
+若 $K$ 的特征不是 $2$ 或 $3$, 则 $u,v,w$ 的 Cardano 公式给出 $\beta_1,\ldots,\beta_4$ 的显式公式及 $\alpha_1,\ldots,\alpha_4$ 的显式公式, 表明它们可由 $K$ 通过逐次添加平方根和立方根得到.
+
+\innerhead{四次多项式} 四次多项式的 Galois 群反映了命题 \hyperref[V:5.5]{5.5} 中其根的构造.
+\proposition{V:5.6}{设 $f(X)=aX^4+bX^3+cX^2+dX+e\in K[X]$ 为次数为 $4$ 的可分不可约多项式, 其中域 $K$ 的
+% physical 221, printed 209
+\sourcepage{221}
+特征不是 $2$. 设 $F\subseteq\overline K$ 为其预解多项式的分裂域. 则 $[F:K]$ 整除 $6$ 且:
+\begin{enumerate}
+\item 若 $[F:K]=6$, 则 $\Gal(f:K)\cong S_4$.
+\item 若 $[F:K]=3$, 则 $\Gal(f:K)\cong A_4$.
+\item 若 $[F:K]=2$, 则当 $f$ 在 $F$ 上不可约时 $\Gal(f:K)\cong D_4$, 否则 $\Gal(f:K)$ 为阶为 $4$ 的循环群.
+\item 若 $[F:K]=1$, 则 $\Gal(f:K)\cong V_4$.
+\end{enumerate}
+}
+\begin{proof}
+$f$ 的预解多项式 $s$ 可分, 因为 $a^6\operatorname{Dis}(s)=\operatorname{Dis}(f)\ne0$. 故其根 $u,v,w$ 全部互异. 设 $E\subseteq\overline K$ 和 $F=K(u,v,w)\subseteq\overline K$ 分别为 $f,s$ 的分裂域. 由 \hyperref[V:5.5]{5.5} 知 $E\subseteq K(u',v',w')$, 其中 $u',v',w'$ 为 $u,v,w$ 的平方根, 使得 $u'v'w'\in K$. 若 $q\ne0$, 则由 $w'=-q/(u'v')$ 知 $E\subseteq F(u',v')$; 若 $q=0$, 则至少一个平方根为零, 将 $u,v,w$ 重新排列使 $w'=0$ 即同样成立. 因而 $[E:F]\leqq4$.\ednote{若 $q=0$ 且其中一个平方根为零, 应选择另外两个非零平方根 (或者当其余亦为零时直接省去), 仍有次数不超过 4.} 又 $F$ 在 $K$ 上 Galois; $\Gal(s:K)$ 同构于 $S_3$ 的子群, 且 $[F:K]=|\Gal(s:K)|$ 整除 $6$.
+
+在处理 (1) 至 (4) 前先研究 $S_4$. $S_4$ 的正规子群
+\[
+ V=\{1,(1\ 2)(3\ 4),(1\ 3)(2\ 4),(1\ 4)(2\ 3)\}
+\]
+同构于 $V_4$. $(1\ 2)(3\ 4)\in V$ 的中心化子 $C$ 由所有满足下列条件之一的置换 $\sigma$ 构成: $\sigma\{1,2\}=\{1,2\}$ 且 $\sigma\{3,4\}=\{3,4\}$, 或 $\sigma\{1,2\}=\{3,4\}$ 且 $\sigma\{3,4\}=\{1,2\}$. 由于 $(1\ 2)(3\ 4)$ 在 $S_4$ 中有三个共轭元, $C$ 有八个元素, 由 $(1\ 2)$, $(3\ 4)$, $(1\ 3\ 2\ 4)$, $(1\ 4\ 2\ 3)$ 及 $V$ 的元素构成, 它们均与 $(1\ 2)(3\ 4)$ 可交换. 故 $C$ 为 $S_4$ 的一个 Sylow $2$-子群. 可以看出 $C\cong D_4$. $(1\ 3)(2\ 4)$ 和 $(1\ 4)(2\ 3)$ 的中心化子为 $S_4$ 的另两个 Sylow $2$-子群, 由类似的置换构成. 故 $\sigma\in S_4$ 与 $V$ 的每个元素可交换当且仅当 $\sigma\in V$.
+
+由 \hyperref[V:5.1]{5.1}, $\Gal(f:K)$ 同构于 $S_4$ 的子群 $G$: 每个 $\tau\in\Gal(f:K)$ 置换 $f$ 的根 $\alpha_1,\ldots,\alpha_4$, 并诱导置换 $\sigma\in S_4$, 使得 $\tau\alpha_i=\alpha_{\sigma i}$. 等式
+\[
+\begin{aligned}
+u&=-\left(\alpha_1+\alpha_2+\frac b{2a}\right)
+\left(\alpha_3+\alpha_4+\frac b{2a}\right)
+=\left(\alpha_1+\alpha_2+\frac b{2a}\right)^2,\\
+v&=-\left(\alpha_1+\alpha_3+\frac b{2a}\right)
+\left(\alpha_2+\alpha_4+\frac b{2a}\right)
+=\left(\alpha_1+\alpha_3+\frac b{2a}\right)^2,\\
+w&=-\left(\alpha_1+\alpha_4+\frac b{2a}\right)
+\left(\alpha_2+\alpha_3+\frac b{2a}\right)
+=\left(\alpha_1+\alpha_4+\frac b{2a}\right)^2
+\end{aligned}
+\]
+表明 $\tau$ 也置换 $u,v,w$. 若 $\sigma\in V$, 则由同样的等式可知 $\tau u=u$, $\tau v=v$, 且 $\tau w=w$. 反之, 若 $\tau u=u$, $\tau v=v$, 且 $\tau w=w$, 则 $\tau u=u\ne v,w$, 从而 $\sigma$ 保持两组集合 $\{1,2\}$, $\{3,4\}$ 所组成的无序划分不变\ednote{这里还可有两组集合相互交换的情形, 但 $\sigma$ 仍与 $(1\ 2)(3\ 4)$ 可交换.} 且 $\sigma$ 与 $(1\ 2)(3\ 4)$ 可交换; 类似地, $\sigma$ 与 $(1\ 3)(2\ 4)$ 和 $(1\ 4)(2\ 3)$ 可交换; 故 $\sigma\in V$. 因此 $\tau\in\Gal(E:F)$ 当且仅当 $\sigma\in V$, 并且 $\Gal(E:F)\cong G\cap V$. 由 \hyperref[V:3.11]{3.11},
+\[
+\Gal(F:K)\cong\Gal(E:K)/\Gal(E:F)\cong G/(G\cap V).
+\]
+
+由 \hyperref[V:5.1]{5.1}, $G\cong\Gal(f:K)$ 为 $S_4$ 的传递子群 $G$, 其阶可被 $4$ 整除. 因此 $|G|=4,8,12$ 或 $24$. 若 $|G|=24$, 则 $\Gal(f:K)\cong S_4$
+% physical 222, printed 210
+\sourcepage{222}
+且 $[F:K]=6$, 因为 $[E:K]=24$, $[E:F]\leqq4$ 且 $[F:K]\leqq6$.
+
+若 $|G|=12$, 则 $G=A_4$, 因为 $A_4$ 是 $S_4$ 的唯一阶为 $12$ 的子群; 故 $\Gal(f:K)\cong A_4$, $V\subseteq G$, $\Gal(F:K)\cong G/V$ 的阶为 $3$, 且 $[F:K]=3$.
+
+若 $|G|=8$, 则 $G$ 是 $S_4$ 的三个 Sylow $2$-子群之一; 故 $\Gal(f:K)\cong D_4$, $V\subseteq G$, $\Gal(F:K)\cong G/V$ 的阶为 $2$, 且 $[F:K]=2$. 由于 $V$ 传递且 $V\subseteq G$, 对每个 $i$ 存在某个 $\tau\in\Gal(f:K)$ 使得 $\tau\alpha_1=\alpha_i$, 且 $\tau$ 诱导某个 $\sigma\in V$; 则 $\tau\in\Gal(E:F)$; 故 $\alpha_i$ 是 $\operatorname{Irr}(\alpha_1:F)$ 的一个根. 因此 $\operatorname{Irr}(\alpha_1:F)$ 在 $E$ 中有四个互异的根且次数至少为 $4$. 又因 $f(\alpha_1)=0$, 故 $f$ 为 $\operatorname{Irr}(\alpha_1:F)$ 的常数倍, 在 $F[X]$ 中不可约.
+
+最后, 设 $|G|=4$. 若 $G=V$, 则 $\Gal(f:K)\cong V_4$, $\Gal(F:K)=1$, 且 $[F:K]=1$. 否则, $G$ 为循环群, 由一个 $4$-轮换生成, $\Gal(f:K)$ 为阶为 $4$ 的循环群, $\Gal(F:K)\cong G/(G\cap V)$ 的阶为 $2$, 且 $[F:K]=2$; 则 $G\cap V\cong\Gal(E:F)$ 不传递, 故由 \hyperref[V:5.1]{5.1} 知 $f$ 在 $F$ 上不可约的条件不成立.
+\end{proof}
+
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 求域 $K\subseteq E\subseteq F$, 使得 $F$ 在 $K$ 上正规但 $E$ 在 $K$ 上不正规.
+\item 设 $f\in\mathbb R[X]$ 的次数为 $3$. $\operatorname{Dis}(f)$ 的符号与 $f$ 的实根的数目有何关系?
+\item 设 $f\in\mathbb R[X]$ 的次数为 $4$. $\operatorname{Dis}(f)$ 的符号与 $f$ 的实根的数目有何关系?
+\end{enumerate}
+在下列习题中, 求给定多项式在给定域上的 Galois 群, 以及其分裂域的所有中间域.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=4]
+\item $X^3-X-1$, 在 $\mathbb Q$ 上.
+\item $X^3-10$, 在 $\mathbb Q$ 上.
+\item $(X^2-2)(X^2-3)$, 在 $\mathbb Q$ 上.
+\item $X^4-3$, 在 $\mathbb Q$ 上.
+\end{enumerate}
+在下列习题中, 求给定多项式在给定域上的 Galois 群.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=8]
+\item $X^3-X-1$, 在 $\mathbb Q(\sqrt{-23})$ 上.
+\item $X^3-10$, 在 $\mathbb Q(\sqrt2)$ 上.
+\item $X^3-10$, 在 $\mathbb Q(\sqrt{-3})$ 上.
+\item $X^4-3$, 在 $\mathbb Q(\sqrt3)$ 上.
+\item $X^4-3$, 在 $\mathbb Q(\sqrt{-3})$ 上.
+\item $X^4+X+3$, 在 $\mathbb Q$ 上.
+\end{enumerate}
+以下习题针对本节的最后一部分, 可能已经略过.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=14]
+\item 使用 Cardano 公式求 $X^3-3X+1$ 在 $\mathbb C$ 中的根.
+% physical 223, printed 211
+\sourcepage{223}
+\item 验证 \hyperref[V:5.5]{5.5} 的证明中的 $u+v+w=-2p$, $uv+uw+vw=p^2-4r$ 和 $uvw=q^2$.
+\item Cardano 通过将方程 $x^4+px^2+qx+r=0$ 改写为 $(x^2+y)^2=\cdots$ 并选取 $y$ 使得右边为一个完全平方而求解. 补全细节.
+\item 求 $X^4+3X+3$ 在 $\mathbb C$ 中的根.
+\item 求 $X^4+3X+3$ 在 $\mathbb Q$ 上的 Galois 群.
+\end{enumerate}
+
+\section{分圆理论}
+单词 “cyclotomy” 的希腊语词根意为“圆”和“切割”, 尤如将单位圆等分成 $n$ 条圆弧. 本节使用 Galois 理论而不是剪刀来研究复单位根、它们的不可约多项式以及它们在 $\mathbb Q$ 上生成的域. 这给出了 Galois 群的更多例子. 应用包括 Wedderburn 关于有限除环的定理、关于算术级数中素数的 Dirichlet 定理的一个特殊情形, 以及每个有限 Abel 群都是 $\mathbb Q$ 的某一有限扩张的 Galois 群的证明.
+
+除了第 9 节所引用的命题 \hyperref[V:6.5]{6.5} 以外, 本节材料以后不会使用.
+
+\innerhead{分圆多项式} 回顾 $\mathbb C$ 中的 $n$ 次单位根为复数 $\varepsilon_k=\cos(2\pi k/n)+i\sin(2\pi k/n)$, $0\leqq k<n$. $n$ 次单位根 $\varepsilon_k$ 为本原根当且仅当 $k$ 与 $n$ 互素, 所以有 $\varphi(n)$ 个本原 $n$ 次单位根, 其中 $\varphi$ 为 Euler 函数.
+
+\begin{definition}
+第 $n$ 个\bilingualterm[fen yuan duo xiang shi ab82cad3]{分圆多项式}{cyclotomic polynomial}是所有 $X-\varepsilon$ 的乘积 $\Phi_n(X)\in\mathbb C[X]$, 其中 $\varepsilon$ 为本原 $n$ 次单位根.
+\end{definition}
+例如, $\Phi_1(X)=X-1$; $\Phi_2(X)=X+1$; $\Phi_3(X)=(X-j)(X-\overline j)=X^2+X+1$; $\Phi_4(X)=(X-i)(X+i)=X^2+1$.
+
+分圆多项式具有一些基本性质.
+\proposition{V:6.1}{对任意整数 $n,q\geqq2$, 有 $\Phi_n(q)\in\mathbb R$ 且 $\Phi_n(q)>q-1$.}
+\begin{proof}
+数 $\Phi_n(q)$ 为 $\varphi(n)$ 个复数 $q-\varepsilon$ 的乘积, 其中 $|\varepsilon|=1$, $\varepsilon\ne1$. 故 $|q-\varepsilon|>q-1\geqq1$ 且 $|\Phi_n(q)|>(q-1)^{\varphi(n)}\geqq q-1$. 此外 $\Phi_n(q)$ 为正实数, 因为数 $q-\varepsilon$ 或成对共轭, 或为实数.
+\end{proof}
+
+\proposition{V:6.2}{$X^n-1=\prod_{d\mid n}\Phi_d(X)$.}
+\begin{proof}
+若 $\varepsilon$ 的阶为 $d$ (即 $\varepsilon^d=1$ 且对所有 $0<k<d$ 有 $\varepsilon^k\ne1$), 则 $d$ 整除 $n$, 且 $\varepsilon$ 为本原 $d$ 次单位根. 按阶数分类给出
+\[
+X^n-1=\prod_{\varepsilon^n=1}(X-\varepsilon)
+=\prod_{d\mid n}\biggl(\prod_{\varepsilon\text{ 的阶为 }d}(X-\varepsilon)\biggr)
+=\prod_{d\mid n}\Phi_d(X).
+\]
+\end{proof}
+由于 $\Phi_n$ 的次数为 $\varphi(n)$, 命题 \hyperref[V:6.2]{6.2} 蕴涵 $n=\sum_{d\mid n}\varphi(d)$, 这
+% physical 224, printed 212
+\sourcepage{224}
+就是 \hyperref[II:1.8]{II.1.8}. 利用 \hyperref[V:6.2]{6.2}, 可以递归计算 $\Phi_n$. 例如,
+\[
+\Phi_6(X)=\frac{X^6-1}{(X-1)(X+1)(X^2+X+1)}=X^2-X+1.
+\]
+\proposition{V:6.3}{$\Phi_n$ 为具有整数系数的首一多项式.}
+\begin{proof}
+用归纳法. 首先, $\Phi_1(X)=X-1$ 为首一的且具有整数系数. 若 $n>1$, 则在 $\mathbb Z[X]$ 中以首一多项式 $\prod_{d\mid n,\ d<n}\Phi_d\in\mathbb Z[X]$ 除 $X^n-1\in\mathbb Z[X]$, 由 \hyperref[V:6.2]{6.2} 得到 $\Phi_n(X)$.
+\end{proof}
+\proposition{V:6.4}{对所有 $n>0$, $\Phi_n$ 在 $\mathbb Q[X]$ 中不可约.}
+\begin{proof}
+假设 $\Phi_n$ 在 $\mathbb Q[X]$ 中不是不可约的. 则 $\Phi_n\in\mathbb Z[X]$ 在 $\mathbb Z[X]$ 中不是不可约的, 且对于某些非常数 $q,r\in\mathbb Z[X]$, 有 $\Phi_n(X)=q(X)r(X)$. 可假定 $q$ 不可约. 由于 $\Phi_n$ 首一, $q,r$ 的首项系数均为 $\pm1$, 还可以假定 $q,r$ 首一. 非常数多项式 $q,r$ 分别有复根 $\varepsilon,\zeta$, 它们是本原 $n$ 次单位根, 因为它们也是 $\Phi_n$ 的根. 故对某个 $k>0$, 有 $\zeta=\varepsilon^k$ (因为 $\varepsilon$ 本原), 且 $k$ 与 $n$ 互素 (因为 $\zeta$ 本原). 选择 $\varepsilon$ 与 $\zeta$ 使得 $k$ 尽可能小. 则 $k>1$: 否则 $\zeta=\varepsilon$ 是 $\Phi_n$ 的一个重根.
+
+设 $p$ 为 $k$ 的一个素因子. 则 $p$ 不整除 $n$, $\varepsilon^p$ 本原, 且 $\Phi_n(\varepsilon^p)=0$. 若 $q(\varepsilon^p)=0$, 则 $\zeta=(\varepsilon^p)^{k/p}$, 与 $\varepsilon,\zeta$ 的选择矛盾. 因此 $r(\varepsilon^p)=0$. 但 $k\geqq p$ 尽可能小, 故 $k=p$. 此外, $q(X)$ 在 $\mathbb Q[X]$ 中整除 $r(X^p)$, 因为 $q=\operatorname{Irr}(\varepsilon:\mathbb Q)$ 且 $r(\varepsilon^p)=0$, 因而对某个 $s\in\mathbb Q[X]$ 有 $r(X^p)=q(X)s(X)$. 由于 $q$ 首一, $\mathbb Z[X]$ 中的多项式除法给出 $s\in\mathbb Z[X]$, 故 $q$ 在 $\mathbb Z[X]$ 中整除 $r(X^p)$.
+
+从 $\mathbb Z$ 到 $\mathbb Z_p$ 上的投影 $a\mapsto\overline a$ 诱导从 $\mathbb Z[X]$ 到 $\mathbb Z_p[X]$ 的同态 $f\mapsto\overline f$: 若 $r(X)=r_mX^m+\cdots+r_0$, 则
+\[
+\overline r(X)=X^m+\overline r_{m-1}X^{m-1}+\cdots+\overline r_0.
+\]
+由 \hyperref[V:1.3]{1.3} 知, 对所有 $\overline a\in\mathbb Z_p$ 有 $\overline a^p=\overline a$, 所以
+\[
+\overline r(X)^p=X^{mp}+\overline r_{m-1}^pX^{(m-1)p}+\cdots+
+\overline r_0^p=\overline r(X^p).
+\]
+故 $\overline q$ 整除 $\overline r^p$, 且 $\overline q,\overline r$ 有一个公共不可约因子 $\overline t\in\mathbb Z_p[X]$. 则 $\overline t^2$ 整除 $\overline q\,\overline r$, 后者整除 $\overline f(X)=X^n-\overline1\in\mathbb Z_p[X]$, 因为由 \hyperref[V:6.2]{6.2} 知 $qr=\Phi_n$ 整除 $X^n-1$; 故 $\overline f$ 在 $\overline{\mathbb Z}_p$ 中有一个重根. 但 $\overline f'(X)=\overline nX^{n-1}\ne0$, 因为 $p$ 不整除 $n$, 因而 $\overline f$ 与 $\overline f'$ 在 $\overline{\mathbb Z}_p$ 中无公共根, 且 $\overline f$ 可分. 这就是所需的矛盾.
+\end{proof}
+
+\begin{definition}
+第 $n$ 个\bilingualterm[fen yuan yu 0533334c]{分圆域}{cyclotomic field}为 $\mathbb Q(\varepsilon_n)\subseteq\mathbb C$, 其中 $\varepsilon_n\in\mathbb C$ 是一个本原 $n$ 次单位根.
+\end{definition}
+\proposition{V:6.5}{域 $\mathbb Q(\varepsilon_n)$ 为 $\mathbb Q$ 的 Galois 扩张; $[\mathbb Q(\varepsilon_n):\mathbb Q]=\varphi(n)$; 且 $\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)$ 同构于 $\mathbb Z_n$ 的可逆元群 $U_n$.}
+\begin{proof}
+首先, 包含全部复 $n$ 次单位根的 $\mathbb Q(\varepsilon_n)$ 为 $X^n-1$ 的分裂域并且在 $\mathbb Q$ 上 Galois. 其次, $\Phi_n(\varepsilon_n)=0$, 从而
+% physical 225, printed 213
+\sourcepage{225}
+由 \hyperref[V:6.4]{6.4} 知 $\Phi_n=\operatorname{Irr}(\varepsilon_n:\mathbb Q)$; 故 $[\mathbb Q(\varepsilon_n):\mathbb Q]=\varphi(n)$.
+
+群 $U_n$ 由所有与 $n$ 互素的 $k\in\mathbb Z_n$ 构成. 设 $C=\langle\varepsilon_n\rangle$ 为所有复 $n$ 次单位根的乘法群, 它为阶为 $n$ 的循环群. $C$ 的一个自同态将 $\varepsilon_n$ 映为某个 $\varepsilon_n^k$, 则将 $\varepsilon_n^i$ 映为 $\varepsilon_n^{ki}$, 且为自同构当且仅当 $k,n$ 互素. 因此 $C$ 的自同构群 $\Aut(C)$ 同构于 $U_n$. 现在, 每个 $\sigma\in\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)$ 置换 $X^n-1$ 的根, 并诱导 $C$ 的自同构 $\sigma|_C$. 这给出从 $\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)$ 到 $\Aut(C)\cong U_n$ 的同态 $\sigma\mapsto\sigma|_C$, 它为单射, 因为 $\mathbb Q(\varepsilon_n)$ 由 $\varepsilon_n$ 生成, 故为双射, 因为 $|\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)|=\varphi(n)=|U_n|$.
+\end{proof}
+
+习题给出 $\mathbb Q(\varepsilon_n)$ 的其他性质.
+
+\innerhead{除环} 除环是每个非零元素都是可逆元的环. 交换除环为域. 第 I.7 节的四元数代数 $\mathbb H$ 是一个除环但不是域. 在第 VIII.5 节我们证明除环上的一个有限生成向量空间具有有限基, 且它的所有基都有相同数目的元素; 性急的读者现在就可以证明.
+
+\statement{定理}{V:6.6}{(Wedderburn \cite{wedderburn1905}) 每个有限除环均为域.}
+\begin{proof}
+设 $D$ 为有限除环. $D$ 的中心 $K=\{x\in D\mid \text{对所有 }y\in D,\ xy=yx\}$ 是 $D$ 的子域. 设 $n$ 为 $D$ 作为 $K$ 上向量空间的维数. 我们证明 $n=1$.
+
+设 $|K|=q$, 故 $|D|=q^n$. $D\setminus\{0\}$ 的中心有 $q-1$ 个元素. $a\in D\setminus\{0\}$ 的中心化子为 $L\setminus\{0\}$, 其中 $L=\{x\in D\mid xa=ax\}$. 现在, $L$ 为 $D$ 的一个子环, 且为除环, 并且 $L$ 包含 $K$. 因此 $D$ 为 $L$ 上的向量空间, $L$ 为 $K$ 上的向量空间. 读者可验证 $\dim_K D=(\dim_LD)(\dim_K L)$, 所以 $d=\dim_K L$ 整除 $n$. 则 $|L|=q^d$, $a$ 的中心化子有 $q^d-1$ 个元素, 而 $a$ 的共轭类有 $(q^n-1)/(q^d-1)$ 个元素. 此外, 当 $a\notin K$ 时 $q^d<q^n$, 因为此时 $L\subsetneqq D$. 故乘法群 $D\setminus\{0\}$ 的类方程为
+\[
+q^n-1=(q-1)+\sum\frac{q^n-1}{q^d-1},
+\]
+其中和的每一项对应一个非中心共轭类, 在该项中 $d<n$ 且 $d\mid n$. 现在, 由 \hyperref[V:6.2]{6.2} 知 $q^n-1=\prod_{d\mid n}\Phi_d(q)$. 若 $d<n$ 且 $d\mid n$, 则
+\[
+\begin{aligned}
+q^n-1&=\Phi_n(q)\prod_{c\mid n,\ c<n}\Phi_c(q)\\
+&=\Phi_n(q)\prod_{c\mid d}\Phi_c(q)
+\prod_{\substack{c\mid n,\ c<n\\c\nmid d}}\Phi_c(q)\\
+&=\Phi_n(q)(q^d-1)\prod_{\substack{c\mid n,\ c<n\\c\nmid d}}\Phi_c(q),
+\end{aligned}
+\]
+且 $\Phi_n(q)$ 整除 $q^n-1$ 和 $(q^n-1)/(q^d-1)$. 因此 $\Phi_n(q)$ 整除 $q-1$. 但当 $n>1$ 时, 由 \hyperref[V:6.1]{6.1} 知 $\Phi_n(q)>q-1$. 故 $n=1$.
+\end{proof}
+
+% physical 226, printed 214
+\sourcepage{226}
+\innerhead{Dirichlet 定理} 此定理的一般形式归功于 Dirichlet \cite{dirichlet1837}, 断言每个首项与公差互素的正整数等差数列中都有无穷多个素数.\ednote{一般定理须假设等差数列的首项与公差互素.} 我们使用分圆多项式证明一个特殊情形:
+\statement{定理}{V:6.7}{(Dirichlet) 对每个正整数 $n$, 存在无穷多个素数 $p\equiv1\pmod n$.}
+\noindent 证明从一个引理开始.
+\statement{引理}{V:6.8}{设 $p$ 为素数且 $m,n>0$. 若 $p$ 整除 $\Phi_n(m)$, 则 $p$ 不整除 $m$, 且 $p$ 整除 $n$ 或 $p\equiv1\pmod n$.}
+\begin{proof}
+由 \hyperref[V:6.2]{6.2} 知 $\Phi_n(m)$ 整除 $m^n-1$; 故 $p$ 整除 $m^n-1$, 且不整除 $m$. 设 $k$ 为 $\overline m$ 在乘法群 $\mathbb Z_p\setminus\{0\}$ 中的阶; $k$ 整除 $|\mathbb Z_p\setminus\{0\}|=p-1$, 且整除 $n$, 因为在 $\mathbb Z_p$ 中 $\overline m^n=\overline1$. 令 $\ell=n/k$.
+
+若 $\ell=1$, 则 $n=k$ 整除 $p-1$, 且 $p\equiv1\pmod n$.
+
+设 $\ell>1$. 由于 $k$ 的每个因子都是 $n$ 的因子, 有
+\[
+\prod_{d\mid n,\ d<n}\Phi_d(X)=f(X)\prod_{d\mid k}\Phi_d(X),
+\]
+其中 $f$ 为分圆多项式的乘积. 因此由 \hyperref[V:6.2]{6.2},
+\[
+\begin{aligned}
+m^{k\ell}-1&=\Phi_n(m)\prod_{d\mid n,\ d<n}\Phi_d(m)\\
+&=\Phi_n(m)(m^k-1)f(m).
+\end{aligned}
+\]
+在 $\mathbb Z[X]$ 中约去非零多项式 $X^k-1$ 后再令 $X=m$, 得
+\[
+\Phi_n(m)f(m)=(m^k)^{\ell-1}+(m^k)^{\ell-2}+\cdots+1.
+\]
+故 $p$ 整除右端 (即使 $m=1$ 时也成立).
+现 $m^k\equiv1\pmod p$; 故 $p$ 整除 $\ell$ 和 $n=k\ell$.
+\end{proof}
+\begin{proof}[定理 6.7 的证明]
+可假定 $n>1$. 对每个 $k\geqq2$, 由 \hyperref[V:6.1]{6.1} 知 $\Phi_{kn}(kn)>kn-1>1$, 且 $\Phi_{kn}(kn)$ 有一个素因子 $p$. 由 \hyperref[V:6.8]{6.8} 知 $p$ 不整除 $kn$; 故 $p\equiv1\pmod{kn}$ 且 $p>kn$. 因此有任意大的素数 $p\equiv1\pmod n$.
+\end{proof}
+
+\hyperref[V:6.7]{6.7} 的证明显示了代数学对数论的帮助. 现在数论将帮助代数学.
+
+\proposition{V:6.9}{每个有限 Abel 群是 $\mathbb Q$ 的一个有限扩张的 Galois 群.}
+\begin{proof}
+有限 Abel 群 $G$ 为阶分别为 $n_1,\ldots,n_r$ 的循环群的直和 $G=C_{n_1}\oplus C_{n_2}\oplus\cdots\oplus C_{n_r}$. 由 \hyperref[V:6.7]{6.7} 知存在互异素数 $p_1,\ldots,p_r$, 使得对一切 $i$, 有 $p_i\equiv1\pmod{n_1n_2\cdots n_r}$. 令 $n=p_1p_2\cdots p_r$.
+
+由 \hyperref[V:6.5]{6.5} 知 $\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)\cong U_n$. 若 $k,\ell$ 互素, 则 $\mathbb Z_{k\ell}\cong\mathbb Z_k\oplus\mathbb Z_\ell$; 由于 $(u,v)\in\mathbb Z_k\times\mathbb Z_\ell$ 为可逆元当且仅当 $u,v$ 是可逆元, 则 $U_{k\ell}\cong U_k\oplus U_\ell$. 因此
+\[
+\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)\cong U_n
+\cong U_{p_1}\oplus U_{p_2}\oplus\cdots\oplus U_{p_r}.
+\]
+现在, $U_{p_i}$ 为阶为 $p_i-1$ 的循环群, 因为 $\mathbb Z_{p_i}$ 为域, 且 $n_i$ 整除 $p_i-1$; 因而 $U_{p_i}$ 有一个指标为 $n_i$ 的子群 $H_i$. 此时 $U_{p_i}/H_i\cong C_{n_i}$, 且 $U_{p_1}\oplus U_{p_2}\oplus\cdots\oplus U_{p_r}$ 有一个子群 $H_1\oplus H_2\oplus\cdots\oplus H_r$, 使得
+\[
+(U_{p_1}\oplus\cdots\oplus U_{p_r})/(H_1\oplus\cdots\oplus H_r)\cong G.
+\]
+因此
+% physical 227, printed 215
+\sourcepage{227}
+$\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)$ 有一个子群 $H$, 使得 $\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)/H\cong G$; 则 $H$ 的不动域 $F$ 为 $\mathbb Q$ 的有限 Galois 扩张, 且 $G\cong\Gal(F:\mathbb Q)$.
+\end{proof}
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 求所有 $n\leqq10$ 的 $\Phi_n$.
+\item 求 $\Phi_{12}$ 和 $\Phi_{18}$.
+\item 证明 $\Phi_n(0)=\pm1$, 且当 $n>1$ 为奇数时 $\Phi_n(0)=1$.
+\item 证明当 $n>1$ 为奇数时, $\Phi_{2n}(X)=\Phi_n(-X)$.
+\end{enumerate}
+拥有多项式除法软件和漫长冬夜的读者现在可以提出一个猜想并将其推翻, 即 $\Phi_n$ 的所有系数都是 $0$ 或 $\pm1$.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=5]
+\item 设 $p$ 为素数. 证明当 $p$ 整除 $n$ 时, $\Phi_{np}(X)=\Phi_n(X^p)$; 当 $p$ 不整除 $n$ 时, $\Phi_{np}(X)=\Phi_n(X^p)/\Phi_n(X)$.
+\item 设 $n$ 可被某个素数 $p$ 的平方 $p^2$ 整除. 证明所有复本原 $n$ 次单位根的和为 $0$.
+\item 证明 $\mathbb Q(\varepsilon_m)\mathbb Q(\varepsilon_n)=\mathbb Q(\varepsilon_{\operatorname{lcm}(m,n)})$.
+\item 证明 $\mathbb Q(\varepsilon_m)\cap\mathbb Q(\varepsilon_n)=\mathbb Q(\varepsilon_{\gcd(m,n)})$. (可以使用 \hyperref[V:3.11]{3.11}.)
+\item 求使得 $\Gal(\mathbb Q(\varepsilon_n):\mathbb Q)$ 不是循环群的最小 $n>0$.
+\item 设 $D\subseteq E\subseteq F$ 为除环, 每一个均为下一个的子环. 证明 $\dim_D F=(\dim_E F)(\dim_D E)$ (均取左向量空间或均取右向量空间).\ednote{原书此处字母不一致; 按题设应写成 $\dim_D F=(\dim_E F)(\dim_D E)$.}
+\item[*11.] 证明除环上的有限生成向量空间有有限基, 且它的所有基所含元素个数相同.
+\end{enumerate}
+
+\section{范数与迹}
+范数与迹是在每个有限域扩张上定义的函数. 在本节中, 建立它们的基本性质, 并使用所得结果构造所有具有循环 Galois 群的 Galois 扩张.
+
+\begin{definition}
+回顾有限维向量空间 $V$ 的线性变换 $T$ 有行列式和迹: 它们是 $T$ 在 $V$ 的任意一组基下的矩阵的行列式与迹 (全体对角元素的和). 若
+\[
+c(X)=\det(T-XI)=(-1)^nX^n+(-1)^{n-1}c_{n-1}X^{n-1}
++\cdots+c_0
+\]
+是 $T$ 的特征多项式, 则 $T$ 的行列式为 $c_0$, 而它的迹为 $c_{n-1}$. 特别地, $T$ 在 $V$ 的一组基下的矩阵的行列式与迹不依赖于基的选择.
+\end{definition}
+
+域 $K$ 的一个有限扩张 $E$ 是 $K$ 上的有限维向量空间, 且乘以 $\alpha\in E$ 是 $E$ 的线性变换 $\gamma\mapsto\alpha\gamma$.
+
+\begin{definition}
+设 $E$ 为域 $K$ 的有限扩张. $\alpha\in E$ 在 $K$ 上的\bilingualterm[fan shu fb44cdea]{范数}{norm} $\operatorname N_K^E(\alpha)$ 与\bilingualterm[ji a5fefc79]{迹}{trace} $\operatorname{Tr}_K^E(\alpha)$ 是 $E$ 的线性变换 $T_\alpha:\gamma\mapsto\alpha\gamma$ 的行列式与迹.
+\end{definition}
+% physical 228, printed 216
+\sourcepage{228}
+$\operatorname N_K^E(\alpha)$ 与 $\operatorname{Tr}_K^E(\alpha)$ 都是 $K$ 的元素. 当 $K\subseteq E$ 为所关注的唯一扩张时, 分别将 $\operatorname N_K^E(\alpha)$ 和 $\operatorname{Tr}_K^E(\alpha)$ 记为 $\operatorname N(\alpha)$ 和 $\operatorname{Tr}(\alpha)$.
+
+例如, 在 $\mathbb R$ 的有限扩张 $\mathbb C$ 中, 乘以 $z=a+bi$ 是线性变换
+\[
+x+iy\mapsto(ax-by)+i(bx+ay),
+\]
+它在基 $\{1,i\}$ 下的矩阵为 $\bigl(\begin{smallmatrix}a&-b\\ b&a\end{smallmatrix}\bigr)$; 故 $z$ 的范数为 $a^2+b^2=z\overline z$, 迹为 $2a=z+\overline z$.
+
+一般而言, $\alpha\in E$ 的范数和迹还可以由从 $E$ 到 $\overline K$ 的 $K$-同态以及 $\alpha$ 的共轭元计算. 首先证明下述引理:
+
+\statement{引理}{V:7.1}{若 $E$ 在 $K$ 上有限且 $\alpha\in E$, 则 $\det(T_\alpha-XI)=(-1)^nq(X)^\ell$, 其中 $n=[E:K]$, $q=\operatorname{Irr}(\alpha:K)$, 且 $\ell=[E:K(\alpha)]$.}
+\begin{proof}
+对任意 $a\in K$ 及 $\beta,\gamma\in E$, 有 $T_{a\beta}=aT_\beta$, $T_{\beta+\gamma}=T_\beta+T_\gamma$, 且 $T_{\beta\gamma}=T_\beta T_\gamma$. 故对任意 $f\in K[X]$ 有 $f(T_\alpha)=T_{f(\alpha)}$. 特别地, $q(T_\alpha)=T_{q(\alpha)}=0$. (所以 $q$ 是 $T_\alpha$ 的极小多项式.)
+
+选取 $E$ 在 $K$ 上的一组基. $T_\alpha$ 在所选基下的矩阵 $M$ 的系数在 $K$ 中, 也可将它视为 $\overline K$ 上的矩阵, 且 $T_\alpha$ 的特征多项式 $c(X)=\det(T_\alpha-XI)$ 也是 $M$ 的特征多项式. 在 $K[X]$ 中, $c$ 是其首项系数 $(-1)^n$ 和首一不可约多项式 $r_1,\ldots,r_\ell\in K[X]$ 的乘积, 其中 $\ell$ 为某个整数. 若 $\lambda\in\overline K$ 是 $r_j$ 的一个根, 则 $c(\lambda)=0$, $\lambda$ 为 $M$ 的特征值, 对某个 $\overline K^n$ 中的 $v\ne0$ 有 $Mv=\lambda v$, $M^iv=\lambda^iv$, 对每个 $f\in K[X]$ 有 $f(M)v=f(\lambda)v$, $q(\lambda)v=q(M)v=0$, 并且 $q(\lambda)=0$. 因此 $r_j=\operatorname{Irr}(\lambda:K)=q$. 故 $c=(-1)^nq^\ell$. 则
+\[
+\ell=\frac{\deg c}{\deg q}=\frac{[E:K]}{[K(\alpha):K]}=[E:K(\alpha)].
+\]
+\end{proof}
+
+\proposition{V:7.2}{设 $E$ 为 $K$ 的次数为 $n$ 的有限扩张. 设 $\alpha_1,\ldots,\alpha_r\in\overline K$ 为 $\alpha\in E$ 的互异共轭元, 且设 $\varphi_1,\ldots,\varphi_t$ 为互异的从 $E$ 到 $\overline K$ 的 $K$-同态. 则 $r,t$ 整除 $n$ 且
+\[
+\begin{aligned}
+\operatorname N_K^E(\alpha)&=(\alpha_1\cdots\alpha_r)^{n/r}
+=((\varphi_1\alpha)\cdots(\varphi_t\alpha))^{n/t}\in K,\\
+\operatorname{Tr}_K^E(\alpha)&=\frac nr(\alpha_1+\cdots+\alpha_r)
+=\frac nt(\varphi_1\alpha+\cdots+\varphi_t\alpha)\in K.
+\end{aligned}
+\]
+}
+范数与迹常由这些公式定义.
+
+\begin{proof}
+$\alpha$ 的共轭元为 $q=\operatorname{Irr}(\alpha:K)$ 的根, 由 \hyperref[IV:5.1]{IV.5.1} 知所有这些根具有相同的重数 $m$. 故
+\[
+\begin{aligned}
+q(X)&=(X-\alpha_1)^m\cdots(X-\alpha_r)^m\\
+&=X^{rm}-m(\alpha_1+\cdots+\alpha_r)X^{rm-1}\\
+&\quad+\cdots+(-1)^{rm}(\alpha_1\cdots\alpha_r)^m.
+\end{aligned}
+\]
+则 $[K(\alpha):K]=rm$ 整除 $n$ 且 $\ell=[E:K(\alpha)]=n/(rm)$. 由 \hyperref[V:7.1]{7.1} 知 $c(X)=\det(T_\alpha-XI)=(-1)^nq(X)^\ell$. $c$ 的常数系数为
+\[
+\operatorname N(\alpha)=(-1)^n(-1)^{rm\ell}(\alpha_1\cdots\alpha_r)^{m\ell}
+=(\alpha_1\cdots\alpha_r)^{n/r},
+\]
+% physical 229, printed 217
+\sourcepage{229}
+因为 $rm\ell=n$. $\alpha$ 的迹为 $(-1)^{n-1}$ 乘以 $c$ 中 $X^{n-1}$ 的系数:
+\[
+\begin{aligned}
+\operatorname{Tr}(\alpha)
+&=(-1)^{n-1}(-1)^n(-\ell)m(\alpha_1+\cdots+\alpha_r)\\
+&=\frac nr(\alpha_1+\cdots+\alpha_r).
+\end{aligned}
+\]
+其次, $t=[E:K]_s$, 由 \hyperref[IV:5.4]{IV.5.4} 知它整除 $n$.\ednote{原书引用 IV.5.2 应为 IV.5.4.} 由于 $q$ 在 $\overline K$ 中有 $r$ 个互异根, 存在 $r$ 个从 $K(\alpha)$ 到 $\overline K$ 的 $K$-同态, 将 $\alpha$ 映为 $\alpha_1,\ldots,\alpha_r$. 每个都可以用 $k=[E:K(\alpha)]_s$ 种方式延拓到 $E$. 故 $t=kr$;
+\[
+\begin{aligned}
+(\varphi_1\alpha)\cdots(\varphi_t\alpha)&=(\alpha_1\cdots\alpha_r)^k;\\
+\varphi_1\alpha+\cdots+\varphi_t\alpha&=k(\alpha_1+\cdots+\alpha_r).
+\end{aligned}
+\]
+因为 $(n/r)/k=n/t$, 这就完成证明.
+\end{proof}
+
+命题 \hyperref[V:7.2]{7.2} 在某些情形下变得更简单, 读者容易验证.
+
+\statement{推论}{V:7.3}{设 $E$ 在 $K$ 上有限且设 $\alpha\in E$.
+\begin{enumerate}
+\item 若 $\alpha\in K$, 则 $\operatorname N_K^E(\alpha)=\alpha^n$ 且 $\operatorname{Tr}_K^E(\alpha)=n\alpha$, 其中 $n=[E:K]$;
+\item 若 $E=K(\alpha)$ 在 $K$ 上可分, 则 $\operatorname N_K^E(\alpha)$ 为 $\alpha$ 的共轭元的乘积, 而 $\operatorname{Tr}_K^E(\alpha)$ 为它们的和;
+\item 若 $E$ 在 $K$ 上不可分, 则 $\operatorname{Tr}_K^E(\alpha)=0$;
+\item 若 $E$ 在 $K$ 上 Galois, 且 Galois 群为 $G$, 则 $\operatorname N_K^E(\alpha)=\prod_{\sigma\in G}\sigma\alpha$ 且 $\operatorname{Tr}_K^E(\alpha)=\sum_{\sigma\in G}\sigma\alpha$.
+\end{enumerate}
+}
+
+\innerhead{性质}
+\proposition{V:7.4}{若 $E$ 在 $K$ 上有限, 则对任意 $\alpha,\beta\in E$, 有 $\operatorname N_K^E(\alpha\beta)=\operatorname N_K^E(\alpha)\operatorname N_K^E(\beta)$, 且 $\operatorname{Tr}_K^E(\alpha+\beta)=\operatorname{Tr}_K^E(\alpha)+\operatorname{Tr}_K^E(\beta)$.}
+\begin{proof}
+在命题 \hyperref[V:7.2]{7.2} 中, $\varphi_1,\ldots,\varphi_t$ 为同态.
+\end{proof}
+
+\proposition{V:7.5}{(塔性质) 若 $K\subseteq E\subseteq F$ 在 $K$ 上有限, 则对任意 $\alpha\in F$,\ednote{原书的 $\alpha\in E$ 可以且应推广为 $\alpha\in F$, 下述证明即适用于任意 $\alpha\in F$.}
+\[
+\operatorname N_K^F(\alpha)=\operatorname N_K^E(\operatorname N_E^F(\alpha)),\quad
+\operatorname{Tr}_K^F(\alpha)=\operatorname{Tr}_K^E(\operatorname{Tr}_E^F(\alpha)).
+\]
+}
+\begin{proof}
+可假定 $F\subseteq\overline K$, 并取 $\overline E=\overline K$. 令 $m=[E:K]$ 且 $n=[F:E]$, 设 $\varphi_1,\ldots,\varphi_t$ 为互异的从 $E$ 到 $\overline K$ 的 $K$-同态, 并设 $\psi_1,\ldots,\psi_u$ 为互异的从 $F$ 到 $\overline E=\overline K$ 的 $E$-同态. 与证明 $[F:K]_s=[E:K]_s[F:E]_s$ 时一样, 设 $\sigma_1,\ldots,\sigma_t$ 为延拓 $\varphi_1,\ldots,\varphi_t$ 的 $\overline K$ 的 $K$-自同构. 若 $\chi:F\longrightarrow\overline K$ 为 $K$-同态, 则对某个 $i$ 有 $\chi|_E=\varphi_i$, $\sigma_i^{-1}\chi:F\longrightarrow\overline K$ 为 $E$-同态, $\sigma_i^{-1}\chi=\psi_j$ (对某个 $j$), 且 $\chi=\sigma_i\psi_j$. 故从 $F$ 到 $\overline K$ 的 $K$-同态为 $tu$ 个互异的映射 $\sigma_i\psi_j$. 现在使用 \hyperref[V:7.2]{7.2}: 由于 $\operatorname N_E^F(\alpha)\in E$,
+\[
+\begin{aligned}
+\operatorname N_K^F(\alpha)
+&=\biggl(\prod_{i,j}\sigma_i\psi_j\alpha\biggr)^{mn/(tu)}\\
+&=\biggl(\prod_i\sigma_i\biggl(\prod_j\psi_j\alpha\biggr)^{n/u}\biggr)^{m/t}\\
+&=\biggl(\prod_i\sigma_i\operatorname N_E^F(\alpha)\biggr)^{m/t}\\
+&=\biggl(\prod_i\varphi_i\operatorname N_E^F(\alpha)\biggr)^{m/t}
+=\operatorname N_K^E(\operatorname N_E^F(\alpha)),
+\end{aligned}
+\]
+对 $\operatorname{Tr}_K^F(\alpha)$ 同理.
+\end{proof}
+
+Hilbert 定理 90 是打开循环扩张之门的钥匙. 像许多好的定理一样, 它需要一个引理.
+% physical 230, printed 218
+\sourcepage{230}
+\statement{引理}{V:7.6}{设 $E,F$ 为 $K$ 的域扩张. 从 $E$ 到 $F$ 的互异 $K$-同态在 $F$ 上线性无关.}
+\begin{proof}
+假设存在等式 $\gamma_1\varphi_1+\cdots+\gamma_n\varphi_n=0$, 其中 $n>0$, $\gamma_1,\ldots,\gamma_n\in F$ 不全为 $0$, 且 $\varphi_1,\ldots,\varphi_n$ 是互异的从 $E$ 到 $F$ 的 $K$-同态. 在所有这样的等式中, 有一个 $n$ 尽可能小的等式. 则对所有 $i$ 有 $\gamma_i\ne0$, 且 $n\geqq2$. 因为 $\varphi_n\ne\varphi_1$, 故对某个 $\alpha\in E$ 有 $\varphi_n\alpha\ne\varphi_1\alpha$. 则对所有 $\beta\in E$,
+\[
+\begin{aligned}
+\gamma_1(\varphi_1\alpha)(\varphi_1\beta)+\cdots+
+\gamma_n(\varphi_n\alpha)(\varphi_n\beta)
+&=\gamma_1\varphi_1(\alpha\beta)+\cdots+\gamma_n\varphi_n(\alpha\beta)=0,\\
+\gamma_1(\varphi_n\alpha)(\varphi_1\beta)+\cdots+
+\gamma_n(\varphi_n\alpha)(\varphi_n\beta)&=0.
+\end{aligned}
+\]
+用第一个和减去第二个和, 对所有 $\beta\in E$ 得
+\[
+\begin{aligned}
+&\gamma_1(\varphi_1\alpha-\varphi_n\alpha)(\varphi_1\beta)+\cdots\\
+&\quad+\gamma_{n-1}(\varphi_{n-1}\alpha-\varphi_n\alpha)(\varphi_{n-1}\beta)=0
+\end{aligned}
+\]
+并得到一个更短的等式
+\[
+\begin{aligned}
+&\gamma_1(\varphi_1\alpha-\varphi_n\alpha)\varphi_1+\cdots\\
+&\quad+\gamma_{n-1}(\varphi_{n-1}\alpha-\varphi_n\alpha)\varphi_{n-1}=0,
+\end{aligned}
+\]
+其中有非零系数 $\gamma_1(\varphi_1\alpha-\varphi_n\alpha)$. 这就是所需矛盾.
+\end{proof}
+\statement{引理}{V:7.7}{(Hilbert 定理 90 \cite{hilbert1897}) 设 $E$ 为 $K$ 的有限 Galois 扩张. 若 $\Gal(E:K)$ 为循环群, $\Gal(E:K)=\langle\tau\rangle$, 则对任意 $\alpha\in E$:
+\begin{enumerate}
+\item $\operatorname N_K^E(\alpha)=1$ 当且仅当存在某个 $\gamma\in E$, $\gamma\ne0$, 使得 $\alpha=\tau\gamma/\gamma$.
+\item $\operatorname{Tr}_K^E(\alpha)=0$ 当且仅当存在某个 $\gamma\in E$, 使得 $\alpha=\tau\gamma-\gamma$.
+\end{enumerate}
+}
+\begin{proof}
+若 $\gamma\in E$, $\gamma\ne0$, 则由 \hyperref[V:7.3]{7.3},
+\[
+\operatorname N(\tau\gamma)=\prod_{\sigma\in G}\sigma\tau\gamma
+=\prod_{\sigma\in G}\sigma\gamma=\operatorname N(\gamma),
+\]
+其中 $G=\Gal(E:K)$; 故由 \hyperref[V:7.4]{7.4} 知 $\operatorname N(\tau\gamma/\gamma)=1$.
+
+反之, 假定 $\operatorname N(\alpha)=1$. 令 $[E:K]=n$. 当 $n=1$ 时结论显然, 因而下设 $n\geqq2$. 则 $\Gal(E:K)=\{1,\tau,\ldots,\tau^{n-1}\}$. 由 \hyperref[V:7.6]{7.6}, $1,\tau,\ldots,\tau^{n-1}$ 在 $E$ 上线性无关;\ednote{为推出下述组合非零, 应使用它们在 $E$ 上线性无关, 这也是引理 7.6 实际给出的结论.} 因此
+\[
+1+\alpha\tau+\alpha(\tau\alpha)\tau^2+\cdots+
+\alpha(\tau\alpha)\cdots(\tau^{n-2}\alpha)\tau^{n-1}\ne0
+\]
+且对某个 $\beta\in E$,
+\[
+\begin{aligned}
+\delta&=\beta+\alpha\tau\beta+\alpha(\tau\alpha)(\tau^2\beta)+\cdots\\
+&\quad+\alpha(\tau\alpha)\cdots(\tau^{n-2}\alpha)(\tau^{n-1}\beta)\ne0.
+\end{aligned}
+\]
+若 $\operatorname N(\alpha)=\alpha(\tau\alpha)\cdots(\tau^{n-2}\alpha)(\tau^{n-1}\alpha)=1$, 则
+\[
+\begin{aligned}
+\alpha(\tau\delta)&=\alpha\tau\beta+
+\alpha(\tau\alpha)(\tau^2\beta)+\cdots\\
+&\quad+\alpha(\tau\alpha)\cdots(\tau^{n-1}\alpha)(\tau^n\beta)=\delta,
+\end{aligned}
+\]
+因为 $\tau^n=1$; 故 $\alpha=\tau\gamma/\gamma$, 其中 $\gamma=\delta^{-1}$.
+
+类似地, 若 $\gamma\in E$, 则由 \hyperref[V:7.3]{7.3},
+\[
+\operatorname{Tr}(\tau\gamma)=\sum_{\sigma\in G}\sigma\tau\gamma
+=\sum_{\sigma\in G}\sigma\gamma=\operatorname{Tr}(\gamma),
+\]
+其中 $G=\Gal(E:K)$; 故由 \hyperref[V:7.4]{7.4} 知 $\operatorname{Tr}(\tau\gamma-\gamma)=0$.
+
+反之, 假定 $\operatorname{Tr}(\alpha)=0$. 由于 $1,\tau,\ldots,\tau^{n-1}$ 在 $E$ 上线性无关, 有 $1+\tau+\cdots+\tau^{n-1}\ne0$, 并且对某个 $\beta\in E$ 有 $\operatorname{Tr}(\beta)=\beta+\tau\beta+\cdots+$
+% physical 231, printed 219
+\sourcepage{231}
+$\tau^{n-1}\beta\ne0$. 令
+\[
+\begin{aligned}
+\delta&=\alpha\tau\beta+(\alpha+\tau\alpha)(\tau^2\beta)+\cdots\\
+&\quad+(\alpha+\tau\alpha+\cdots+\tau^{n-2}\alpha)(\tau^{n-1}\beta).
+\end{aligned}
+\]
+若 $\operatorname{Tr}(\alpha)=\alpha+\tau\alpha+\cdots+\tau^{n-1}\alpha=0$, 则
+\[
+\begin{aligned}
+\tau\delta&=(\tau\alpha)(\tau^2\beta)+(\tau\alpha+\tau^2\alpha)(\tau^3\beta)\\
+&\quad+\cdots+(\tau\alpha+\tau^2\alpha+\cdots+\tau^{n-2}\alpha)(\tau^{n-1}\beta)-\alpha\beta.
+\end{aligned}
+\]
+故 $\delta-\tau\delta=\alpha\tau\beta+\alpha\tau^2\beta+\cdots+
+\alpha\tau^{n-1}\beta+\alpha\beta=\alpha\operatorname{Tr}(\beta)$ 且 $\alpha=\tau\gamma-\gamma$, 其中 $\gamma=-\delta/\operatorname{Tr}(\beta)$.
+\end{proof}
+
+循环扩张是具有有限循环 Galois 群的扩张. 这些扩张通常由添加一个 $n$ 次根而产生.
+\begin{definition}
+\bilingualterm[xun huan kuo zhang b9f2ec4d]{循环扩张}{cyclic extension}是其 Galois 群为循环群的有限 Galois 扩张.
+\end{definition}
+\proposition{V:7.8}{设 $n>0$. 设 $K$ 为特征或者为 $0$, 或者不整除 $n$, 且含有一个本原 $n$ 次单位根的域.
+
+若 $E$ 为 $K$ 的次数为 $n$ 的循环扩张, 则 $E=K(\alpha)$, 其中 $\alpha^n\in K$.
+
+若 $E=K(\alpha)$, 其中 $\alpha^n\in K$, 则 $E$ 为 $K$ 的循环扩张, $m=[E:K]$ 整除 $n$, 且 $\alpha^m\in K$.}
+\begin{proof}
+由假设, $K$ 含有一个本原 $n$ 次单位根 $\varepsilon\in K$.
+
+设 $E$ 为 $K$ 的次数为 $n$ 的循环扩张, 且 $\Gal(E:K)=\langle\tau\rangle$. 因为 $\operatorname N(\varepsilon)=\varepsilon^n=1$, 由 \hyperref[V:7.7]{7.7} 知对某个 $\alpha\in E$, $\alpha\ne0$, 有 $\tau\alpha=\varepsilon\alpha$. 则 $\tau(\alpha^n)=(\tau\alpha)^n=\alpha^n$; 故对所有 $\sigma\in\Gal(E:K)$ 有 $\sigma(\alpha^n)=\alpha^n$, 且 $\alpha^n\in K$. 由于 $\alpha$ 有 $n$ 个共轭元 $\alpha,\tau\alpha=\varepsilon\alpha,\ldots,\tau^{n-1}\alpha=\varepsilon^{n-1}\alpha$, 有 $n$ 个从 $K(\alpha)$ 到 $\overline K$ 的 $K$-同态, $[K(\alpha):K]=[E:K]$, 且 $K(\alpha)=E$.
+
+现在设 $E=K(\alpha)$, 其中 $\alpha^n=c\in K$. 可假定 $E\subseteq\overline K$ 且 $\alpha\notin K$. 在 $\overline K$ 中, $X^n-c\in K[X]$ 的根为 $\alpha,\varepsilon\alpha,\ldots,\varepsilon^{n-1}\alpha$. 故 $X^n-c$ 可分, 其分裂域为 $E$, 且 $E$ 在 $K$ 上 Galois.
+
+若 $\sigma\in\Gal(E:K)$, 则 $\sigma\alpha$ 为 $X^n-c$ 的一个根, 且对某个 $i$ 有 $\sigma\alpha=\varepsilon^i\alpha$. 这给出从 $\Gal(E:K)$ 到所有 $n$ 次单位根的乘法群的一个同态, 它为单射, 因为 $\alpha$ 生成 $E$. 后一个群为阶为 $n$ 的循环群; 故 $\Gal(E:K)$ 为循环群且其阶 $m$ 整除 $n$. 设 $\Gal(E:K)=\langle\tau\rangle$ 且 $\tau\alpha=\varepsilon^j\alpha$; 则 $\varepsilon^j$ 的阶为 $m$, $\tau(\alpha^m)=(\tau\alpha)^m=\alpha^m$, 对一切 $\sigma\in\Gal(E:K)$ 有 $\sigma\alpha^m=\alpha^m$, 且 $\alpha^m\in K$.
+\end{proof}
+
+若在 \hyperref[V:7.8]{7.8} 中需要, 则可轻易添加本原 $n$ 次单位根:
+\proposition{V:7.9}{单位根 $\varepsilon\in\overline K$ 对某个 $n>0$ 为本原 $n$ 次单位根; 若 $K$ 的特征为 $p\ne0$, 则 $p$ 不整除 $n$; $K(\varepsilon)$ 为 $K$ 的次数至多为 $n$ 的 Galois 扩张; 且 $\Gal(K(\varepsilon):K)$ 为 Abel 群.}
+证明是个愉快的练习. 在 \hyperref[V:7.9]{7.9} 中, 可能有 $[K(\varepsilon):K]<n$, 且 $\Gal(K(\varepsilon):K)$ 可能不是循环群; 这提供更多的好练习.
+% physical 232, printed 220
+\sourcepage{232}
+若 $K$ 的特征为 $p\ne0$, 则恒等式 $(\alpha-\beta)^p=\alpha^p-\beta^p$ 表明 $p$ 次方根唯一, 且不在基域中的这种根在基域上不可分, 并且完全不能生成 $K$ 的次数为 $p$ 的循环扩张. 故 \hyperref[V:7.8]{7.8} 在此情形失效. 为得到次数为 $p$ 的循环扩张, 必须用另一个多项式取代 $X^p-c$:
+\proposition{V:7.10}{(Artin--Schreier) 设 $K$ 为特征为 $p\ne0$ 的域.
+
+若 $E$ 为 $K$ 的次数为 $p$ 的循环扩张, 则 $E=K(\alpha)$, 其中 $\alpha^p-\alpha\in K$.
+
+若 $E=K(\alpha)$, 其中 $\alpha^p-\alpha\in K$, $\alpha\notin K$, 则 $E$ 为 $K$ 的次数为 $p$ 的循环扩张.}
+\begin{proof}
+设 $E$ 为 $K$ 的次数为 $p$ 的循环扩张, 且 $\Gal(E:K)=\langle\tau\rangle$. 因为 $\operatorname{Tr}(1)=p1=0$, 由 \hyperref[V:7.7]{7.7} 知对某个 $\alpha\in E$ 有 $\tau\alpha-\alpha=1$. 则对任意 $i$, 有 $\tau^i\alpha=\alpha+i$; 故 $\alpha$ 有 $p$ 个共轭元 $\tau^i\alpha=\alpha+i$, $0\leqq i<p$; 存在 $p$ 个从 $K(\alpha)$ 到 $\overline K$ 的 $K$-同态; $[K(\alpha):K]=[E:K]$; 且 $K(\alpha)=E$. 又因 $\tau(\alpha^p-\alpha)=(\alpha+1)^p-(\alpha+1)=\alpha^p-\alpha$, 且 $\tau$ 生成 Galois 群, 故 $\alpha^p-\alpha\in K$.\ednote{原书第一部分证明遗漏了此不动性论证.}
+
+现在设 $E=K(\alpha)$, 其中 $c=\alpha^p-\alpha\in K$ 且 $\alpha\notin K$. 可假定 $E\subseteq\overline K$. 因为 $K$ 的特征为 $p$, $(\alpha+1)^p-(\alpha+1)=\alpha^p-\alpha=c$; 因此 $X^p-X-c\in K[X]$ 的根为 $\alpha,\alpha+1,\ldots,\alpha+p-1$. 故 $X^p-X-c$ 可分, 其分裂域为 $E$, 且 $E$ 在 $K$ 上 Galois. 此外, $\operatorname{Irr}(\alpha:K)$ 整除 $X^p-X-c$; 故 $[E:K]\leqq p$. 对某个 $\tau\in\Gal(E:K)$ 有 $\tau\alpha=\alpha+1$;\ednote{原书此断言需要补证: 因为扩张正规且非平凡, 存在自同构使 $\alpha\mapsto\alpha+i$, 其中 $i\in\mathbb F_p^\times$; 适当取该自同构的幂即可使 $i$ 变为 $1$.} 则对任意 $i=1,2,\ldots,p-1$ 有 $\tau^i\alpha=\alpha+i\ne\alpha$, $\tau^p\alpha=\alpha$, 且 $\tau$ 在 $\Gal(E:K)$ 中的阶为 $p$. 因此 $\Gal(E:K)=\langle\tau\rangle$, $\Gal(E:K)$ 有阶 $p$, 且 $[E:K]=p$.
+\end{proof}
+
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明当 $E$ 在 $K$ 上不可分时, 对任意 $\alpha\in E$ 有 $\operatorname{Tr}_K^E(\alpha)=0$.
+\item 证明当 $E$ 在 $K$ 上可分时, 对某个 $\alpha\in E$ 有 $\operatorname{Tr}_K^E(\alpha)\ne0$.
+\item 当 $\alpha\in E=\mathbb Q(\sqrt n)\subseteq\mathbb R$, 其中 $n>0$ 时, 求 $\operatorname N_{\mathbb Q}^E(\alpha)$ 和 $\operatorname{Tr}_{\mathbb Q}^E(\alpha)$.
+\item 当 $\alpha\in E=\mathbb Q(i\sqrt n)\subseteq\mathbb C$, 其中 $n>0$ 时, 求 $\operatorname N_{\mathbb Q}^E(\alpha)$ 和 $\operatorname{Tr}_{\mathbb Q}^E(\alpha)$.
+\item 当 $n$ 为正整数时, 求 $\mathbb Q[i\sqrt n]\subseteq\mathbb C$ 的可逆元.
+\item 设 $\alpha=\sqrt2+\sqrt3$ 且 $E=\mathbb Q(\alpha)\subseteq\mathbb R$. 求 $\operatorname N_{\mathbb Q}^E(\alpha)$ 和 $\operatorname{Tr}_{\mathbb Q}^E(\alpha)$.
+\item 设 $\alpha=\sqrt2+i\sqrt3$ 且 $E=\mathbb Q(\alpha)\subseteq\mathbb C$. 求 $\operatorname N_{\mathbb Q}^E(\alpha)$ 和 $\operatorname{Tr}_{\mathbb Q}^E(\alpha)$.
+\item 证明单位根总是对某个 $n>0$ 为本原 $n$ 次单位根, 其中若特征为 $p\ne0$, 则 $p$ 不整除 $n$.
+\item 证明当 $\varepsilon\in\overline K$ 为本原 $n$ 次单位根时, $K(\varepsilon)$ 为 $K$ 的次数至多为 $n$ 的 Galois 扩张.
+\item 证明当 $\varepsilon\in\overline K$ 为单位根时, $\Gal(K(\varepsilon):K)$ 为 Abel 群.
+\item 证明当 $\varepsilon\in\overline K$ 为本原 $n$ 次单位根时, $[K(\varepsilon):K]<n$ 是可能的. (作者把例子埋在本书的某处, 却弄丢了地图.)
+\item 证明当 $\varepsilon\in\overline K$ 为本原 $n$ 次单位根时, $\Gal(K(\varepsilon):K)$ 未必为循环群.
+% physical 233, printed 221
+\sourcepage{233}
+\end{enumerate}
+
+\section{根式可解性}
+“根式”是 $n$ 次方根的总称. 当一个多项式方程的解可由逐次添加 $n$ 次方根 (其中 $n$ 可以变化) 得到时, 称该方程为根式可解的. 我们在第 5 节已经看到, 次数至多为 $4$ 的方程通常有这一性质. 本节给出一个更精细的根式可解性定义, 并将其与 Galois 群的可解性联系起来. (事实上, 可解群就是因这一联系而得名的.) 主要应用是 Abel 定理: 次数为 $5$ 或更高次的一般方程根式不可解.
+
+\innerhead{可解性} 由 \hyperref[V:7.8]{7.8} 知, 在含有本原 $n$ 次单位根且特征为零或不整除 $n$ 的域上, 由 $n$ 次方根生成的扩张为循环扩张, 而次数为 $n$ 的循环扩张亦如此得到. 当特征 $p\ne0$ 且考虑次数为 $p$ 的循环扩张时, 命题 \hyperref[V:7.10]{7.10} 表明, 后一种情形下多项式 $X^p-X-c$ 的根比 $p$ 次方根 (即 $X^p-c$ 的根) 是更好的选择. 因而我们如下正式定义根式.
+
+\begin{definition}
+若或者对某个 $n>0$ 有 $\alpha^n\in K$ 且 $K$ 的特征为零或不整除 $n$, 或者 $\alpha^p-\alpha\in K$, 其中 $p\ne0$ 为 $K$ 的特征, 则称 $K$ 的域扩张中的一个元素 $\alpha$ 为 $K$ 上的\bilingualterm[gen shi yuan 93b576d3]{根式元}{radical element}. $K$ 的一个\bilingualterm[gen shi kuo zhang 2e58ff61]{根式扩张}{radical extension}是单扩张 $E=K(\alpha)$, 其中 $\alpha$ 为 $K$ 上的根式元.
+\end{definition}
+
+\begin{definition}
+当存在根式扩张塔 $K=F_0\subseteq F_1\subseteq\cdots\subseteq F_r$, 使得 $E\subseteq F_r$ 时, 称域扩张 $K\subseteq E$ 是\bilingualterm[gen shi ke jie 6f192664]{根式可解}{solvable by radicals}的, 或称 $E$ 在 $K$ 上根式可解. 当多项式的分裂域在 $K$ 上根式可解时, 称多项式在 $K$ 上根式可解.
+\end{definition}
+
+所以, 当 $E$ 的所有元素“均可通过同一有限次的逐次添加根式从 $K$ 得到”时, $E$ 在 $K$ 上根式可解; 当多项式的根具有这一性质时, 该多项式在 $K$ 上根式可解. 更确切地说, 在根式扩张塔 $K=F_0\subseteq F_1\subseteq\cdots\subseteq F_r$ 中, $F_1$ 的元素是某个 $K$ 上的根式元 $\alpha\in F_1$ 的系数在 $K$ 中的多项式函数; $F_2$ 的元素是某个 $F_1$ 上的根式元 $\beta\in F_2$ 的系数在 $F_1$ 中的多项式函数; 依此类推. 我们在第 5 节已看到, 次数至多为 $4$ 的多项式的根可以写成这一形式, 只要 $K$ 的特征不是 $2$ 或 $3$, 此时次数至多为 $4$ 的多项式根式可解.
+
+读者将通过证明这些全新的根式概念的基本性质来熟悉它们:
+
+\proposition{V:8.1}{若 $F$ 在 $K$ 上根式可解且 $K\subseteq E\subseteq F$, 则 $E$ 在 $K$ 上根式可解且 $F$ 在 $E$ 上根式可解.
+
+若 $K\subseteq E\subseteq F$, $E$ 在 $K$ 上根式可解且 $F$ 在 $E$ 上根式可解, 则 $F$ 在 $K$ 上根式可解.
+
+若 $E$ 为 $K$ 的根式扩张且合成域 $EF$ 存在, 则 $EF$ 为 $KF$ 的根式扩张.
+
+若 $E$ 在 $K$ 上根式可解且合成域 $EF$ 存在, 则 $EF$ 在 $KF$ 上根式可解.}
+
+% physical 234, printed 222
+\sourcepage{234}
+本节的主要结果如下:
+\statement{定理}{V:8.2}{域 $K$ 的扩张根式可解当且仅当它包含于一个 $K$ 的有限 Galois 扩张, 其 Galois 群可解.}
+\begin{proof}
+设 $E$ 在 $K$ 上根式可解, 从而对某个根式扩张 $F_i=F_{i-1}(\alpha_i)$ 的塔 $K=F_0\subseteq F_1\subseteq\cdots\subseteq F_r$ 有 $E\subseteq F_r$, 其中 $\alpha_i$ 为 $F_{i-1}$ 上的根式元: 或者对某个 $n_i>0$ 有 $\alpha_i^{n_i}\in F_{i-1}$ 且 $K$ 的特征为零或不整除 $n_i$, 或者 $\alpha_i^p-\alpha_i\in F_{i-1}$, 其中 $p\ne0$ 为 $K$ 的特征, 并令 $n_i=p$. 可假定 $F_r\subseteq\overline K$. 我们构造一个更好的塔. 首先向 $K$ 添加一个精心选择的单位根, 以便使用 \hyperref[V:7.8]{7.8}; 然后添加 $\alpha_1,\ldots,\alpha_r$ 的共轭元\ednote{原书此处应为 $\alpha_1,\ldots,\alpha_r$.}, 以获得一个正规扩张.
+
+若 $K$ 的特征为 $0$, 则令 $m=n_1n_2\cdots n_r$; 若 $K$ 的特征为 $p\ne0$, 则令 $n_1n_2\cdots n_r=p^tm$, 其中 $p$ 不整除 $m$. 在任一情形下, 若 $K$ 的特征为零或不整除 $n_i$, 则 $n_i$ 整除 $m$. 设 $\varepsilon\in\overline K$ 为一个本原 $m$ 次单位根. 则对于 $m$ 的每个因子 $\ell$, $K(\varepsilon)$ 含有一个本原 $\ell$ 次单位根, 即 $\varepsilon^{m/\ell}$. 合成域 $K(\varepsilon)F_r$ 为 $K$ 的有限扩张并包含于 $K$ 的有限正规扩张 $N$; $N$ 为 $K(\varepsilon)F_r=K(\varepsilon,\alpha_1,\ldots,\alpha_r)$ 的所有共轭域的合成域, 由 $\varepsilon,\alpha_1,\ldots,\alpha_r$ 的所有共轭元在 $K$ 上生成. 设 $\varphi_0,\varphi_1,\ldots,\varphi_{n-1}$ 为从 $F_r$ 到 $\overline K$ 的 $K$-同态. $\alpha_i$ 的全部共轭元就是 $\varphi_j\alpha_i$. 令
+\[
+K\subseteq K(\varepsilon)=L_0\subseteq L_1\subseteq\cdots\subseteq L_s,
+\]
+其中 $s=nr$, 且对所有 $1\leqq i\leqq r$ 及 $0\leqq j<n$ 有 $L_{jr+i}=L_{jr+i-1}(\varphi_j\alpha_i)$. 则 $L_s$ 由 $\varepsilon,\alpha_1,\ldots,\alpha_r$ 的所有共轭元在 $K$ 上生成, 因为 $K(\varepsilon)$ 已经包含 $\varepsilon$ 的所有共轭元, 且 $L_s=N$. 此外, $\varphi_jF_i\subseteq L_{jr+i}$: 事实上, $F_0=K\subseteq L_{jr}$, 且 $\varphi_jF_{i-1}\subseteq L_{jr+i-1}$ 蕴涵
+\[
+\begin{aligned}
+\varphi_jF_i&=\varphi_j(F_{i-1}(\alpha_i))
+=(\varphi_jF_{i-1})(\varphi_j\alpha_i)\\
+&\subseteq L_{jr+i-1}(\varphi_j\alpha_i)=L_{jr+i}.
+\end{aligned}
+\]
+因为 $\alpha_i$ 为 $F_{i-1}$ 上的根式元, $\varphi_j\alpha_i$ 为 $\varphi_jF_{i-1}$ 上的根式元, 且为 $L_{jr+i-1}$ 上的根式元. 故每个 $L_{k-1}\subseteq L_k$ 是根式扩张; $K\subseteq K(\varepsilon)$ 亦然. 最后, $E\subseteq F_r=K(\alpha_1,\ldots,\alpha_r)\subseteq N$. 我们现在拥有一个以正规扩张 $L_s=N\supseteq E$ 结束的根式扩张塔.
+
+设 $\beta_k=\varphi_j\alpha_i$, 其中 $k=jr+i$. 若 $\alpha_i^{n_i}\in F_{i-1}$, 其中 $K$ 的特征为零或不整除 $n_i$, 则 $\beta_k^{n_i}\in L_{k-1}$, 且 $K(\varepsilon)\subseteq L_{k-1}$ 包含一个本原 $n_i$ 次单位根, 因为 $n_i$ 整除 $m$; 由 \hyperref[V:7.8]{7.8} 知, $L_k$ 在 $L_{k-1}$ 上 Galois, 且 $\Gal(L_k:L_{k-1})$ 为循环群. 若 $\alpha_i^p-\alpha_i\in F_{i-1}$, 其中 $p\ne0$ 为 $K$ 的特征, 则 $\beta_k^p-\beta_k\in\varphi_jF_{i-1}\subseteq L_{k-1}$; 若 $\beta_k\in L_{k-1}$, 扩张平凡; 否则由 \hyperref[V:7.10]{7.10} 知 $L_k$ 同样在 $L_{k-1}$ 上 Galois, 且 $\Gal(L_k:L_{k-1})$ 为循环群. 最后, 由 \hyperref[V:7.9]{7.9} 知 $K(\varepsilon)$ 在 $K$ 上 Galois 且 $\Gal(K(\varepsilon):K)$ 为 Abel 群. 因此 $N$ 在 $K$ 上可分, 并为 $K$ 的 Galois 扩张. 由 \hyperref[V:3.11]{3.11}, 中间域 $K\subseteq L_0\subseteq\cdots\subseteq N$ 给出正规列
+\[
+\begin{aligned}
+1=\Gal(N:L_s)&\normalleqq\Gal(N:L_{s-1})\normalleqq\cdots\\
+&\normalleqq\Gal(N:L_0)\normalleqq\Gal(N:K),
+\end{aligned}
+\]
+% physical 235, printed 223
+\sourcepage{235}
+其因子群均为 Abel 群, 因为它们同构于 $\Gal(L_k:L_{k-1})$ 和 $\Gal(L_0:K)$. 因此 $\Gal(N:K)$ 可解.
+
+对于逆命题, 证明: 若 $K$ 的一个有限 Galois 扩张 $E\subseteq\overline K$ 具有可解 Galois 群, 则 $E$ 在 $K$ 上根式可解; 此时由 \hyperref[V:8.1]{8.1} 知每个扩张 $K\subseteq F\subseteq E$ 在 $K$ 上根式可解. 设 $n=[E:K]$.
+
+再次首先向 $K$ 添加一个本原 $m$ 次单位根 $\varepsilon$, 其中若 $K$ 的特征为 $0$, 则 $m=n$; 若 $K$ 的特征为 $p\ne0$, 则 $p^tm=n$ 且 $p$ 不整除 $m$. 如上, $F=K(\varepsilon)$ 含有一个本原 $\ell$ 次单位根, 对 $m$ 的每个因子 $\ell$ 如此. 由 \hyperref[V:3.12]{3.12}, $EF$ 为 $F$ 的有限 Galois 扩张,\ednote{原书引用 3.11, 应为 3.12.} 且 $\Gal(EF:F)\cong\Gal(E:E\cap F)\leqq\Gal(E:K)$; 故 $[EF:F]$ 整除 $n$, $\Gal(EF:F)$ 可解, 且 $\Gal(EF:F)$ 有合成列
+\[
+1=H_0\normalleqq H_1\normalleqq\cdots\normalleqq H_{r-1}
+\normalleqq H_r=\Gal(EF:F)
+\]
+其因子群 $H_i/H_{i-1}$ 为素数阶的循环群. 这给出不动域 $F_i=\operatorname{Fix}_{EF}(H_i)$ 的一个塔
+\[
+F=F_r\subseteq F_{r-1}\subseteq\cdots\subseteq F_1\subseteq F_0=EF;
+\]
+由 \hyperref[V:3.11]{3.11}, $F_{i-1}$ 为 $F_i$ 的 Galois 扩张, 且 $\Gal(F_{i-1}:F_i)\cong H_i/H_{i-1}$ 为素数阶 $p_i$ 的循环群. 若 $p_i$ 不是 $K$ 的特征, 则 $p_i$ 整除 $n$, $p_i$ 整除 $m$, $F$ 含有一个本原 $p_i$ 次单位根, 且由 \hyperref[V:7.8]{7.8} 知 $F_{i-1}$ 为 $F_i$ 的根式扩张. 若 $p_i$ 为 $K$ 的特征, 则由 \hyperref[V:7.10]{7.10} 知 $F_{i-1}$ 同样为 $F_i$ 的根式扩张. 故 $EF$ 在 $F$ 上根式可解. 又 $F=K(\varepsilon)$ 为 $K$ 的根式扩张, 因此由 \hyperref[V:8.1]{8.1} 知 $E\subseteq EF$ 在 $K$ 上根式可解.
+\end{proof}
+
+粗略地说, Abel 定理断言, 不存在仅用和、积、商与 $n$ 次方根、由系数计算根且适用于所有五次或更高次多项式的公式. 为给出更精确的陈述, 定义:
+
+\begin{definition}
+域 $K$ 上的次数为 $n$ 的\bilingualterm[yi ban duo xiang shi 1bce3100]{一般多项式}{general polynomial}为
+\[
+g(X)=A_nX^n+A_{n-1}X^{n-1}+\cdots+A_0\in K(A_0,A_1,\ldots,A_n)[X],
+\]
+其中 $A_0,A_1,\ldots,A_n$ 为未定元. \hfill$\square$
+\end{definition}
+一般 $n$ 次方程为 $A_nX^n+A_{n-1}X^{n-1}+\cdots+A_0=0$. 当 $K$ 的特征不是 $2$ 时, 一般二次方程可用根式求解: $AX^2+BX+C$ 的根的公式
+\[
+X_1,X_2=\frac{-B\pm\sqrt{B^2-4AC}}{2A}
+\]
+表明它们位于 $K(A,B,C)$ 的一个根式扩张中. 第 5 节较长但类似的公式表明, 当 $K$ 的特征不是 $2$ 或 $3$ 时, 一般三次与四次多项式根式可解. 对一般多项式而言, 根式可解性表达的意思是, 存在一个只使用域运算和根式 ($n$ 次方根, 以及当 $K$ 的特征为 $p\ne0$ 时的多项式 $X^p-X-c$ 的根), 由多项式的系数计算其根的公式.
+% physical 236, printed 224
+\sourcepage{236}
+\statement{定理}{V:8.3}{(Abel \cite{abel1824}) 一般 $n$ 次多项式根式可解, 当且仅当 $n\leqq4$.}
+Abel 定理由系数与根之间的关系, 以及初等对称多项式的性质得出.
+\begin{definition}
+当对每个置换 $\sigma\in S_n$, 有
+\[
+f(X_{\sigma1},X_{\sigma2},\ldots,X_{\sigma n})=f(X_1,\ldots,X_n)
+\]
+时, 称多项式 $f\in K[X_1,\ldots,X_n]$ 或有理分式 $f\in K(X_1,\ldots,X_n)$ 是\bilingualterm[dui chen 3cd575be]{对称}{symmetric}的. $X_1,\ldots,X_n$ 的\bilingualterm[chu deng dui chen duo xiang shi 3f0ed037]{初等对称多项式}{elementary symmetric polynomial} $s_0,s_1,\ldots,s_n$ 为 $s_0=1$ 及
+\[
+s_k(X_1,\ldots,X_n)=\sum_{1\leqq i_1<i_2<\cdots<i_k\leqq n}
+X_{i_1}X_{i_2}\cdots X_{i_k},\quad k=1,2,\ldots,n.
+\]
+\end{definition}
+$s_1,\ldots,s_n$ 是对称的, 可以直接证明, 但是也由下列结果得出:
+\proposition{V:8.4}{在 $K(X_1,\ldots,X_n)[X]$ 中,
+\[
+(X-X_1)(X-X_2)\cdots(X-X_n)
+=\sum_{0\leqq k\leqq n}(-1)^ks_k(X_1,\ldots,X_n)X^{n-k}.
+\]
+}
+\begin{proof}
+展开 $(X-X_1)(X-X_2)\cdots(X-X_n)$ 得到一个和, 其项为所有乘积 $t_1t_2\cdots t_n$, 其中对每个 $1\leqq i\leqq n$, 或者 $t_i=X$ 或者 $t_i=-X_i$. 乘积 $t_1t_2\cdots t_n$ 中 $t_i=-X_i$ 出现 $k$ 次时, 该乘积等于 $(-1)^k X_{i_1}X_{i_2}\cdots X_{i_k}X^{n-k}$, 其中某些 $1\leqq i_1<i_2<\cdots<i_k\leqq n$. 所有这样的乘积的和为 $(-1)^ks_k(X_1,\ldots,X_n)X^{n-k}$.
+\end{proof}
+
+\proposition{V:8.5}{对任意域 $K$, $K(X_1,\ldots,X_n)$ 是 $K(s_1,\ldots,s_n)$ 的 Galois 扩张, 其 Galois 群同构于对称群 $S_n$.}
+\begin{proof}
+对每个 $\sigma\in S_n$, $\sigma:f(X_1,\ldots,X_n)\mapsto f(X_{\sigma1},X_{\sigma2},\ldots,X_{\sigma n})$ 为 $K(X_1,\ldots,X_n)$ 的自同构. 则 $G=\{\sigma\mid\sigma\in S_n\}$ 为 $E=K(X_1,\ldots,X_n)$ 的有限自同构群. 由 \hyperref[V:3.7]{3.7} 知, $E$ 为 $S=\operatorname{Fix}_E(G)$ 的有限 Galois 扩张且 $\Gal(E:S)=G\cong S_n$.\ednote{原书引用 3.6 应为 3.7 (Artin 定理).}
+
+现在, $S$ 由所有对称有理分式组成. 故 $s_1,\ldots,s_n\in S$ 且 $L=K(s_1,\ldots,s_n)\subseteq S$. 由 \hyperref[V:8.4]{8.4}, $f(X)=(X-X_1)(X-X_2)\cdots(X-X_n)\in L[X]$. 故 $E$ 为可分多项式 $f$ 在 $L$ 上的分裂域, 且在 $L$ 上 Galois. $E$ 的 $L$-自同构必须置换 $f$ 的根, 并唯一地由其在 $X_1,\ldots,X_n$ 处的值确定; 故 $E$ 至多有 $n!$ 个 $L$-自同构, 且 $[E:L]\leqq n!$. 但 $L\subseteq S$, 且 $[E:S]=n!$. 因此 $[E:L]=[E:S]$, $L=S$, 且 $\Gal(E:L)\cong S_n$.
+\end{proof}
+\statement{推论}{V:8.6}{$X_1,\ldots,X_n$ 的每个对称有理分式都是 $X_1,\ldots,X_n$ 的初等对称多项式的有理函数.}
+\begin{proof}
+这由 \hyperref[V:8.5]{8.5} 的证明中的等式 $S=L$ 得出.
+\end{proof}
+
+\statement{推论}{V:8.7}{在 $K(X_1,\ldots,X_n)$ 中, 初等对称多项式 $s_1,\ldots,s_n$ 在 $K$ 上代数无关.}
+\begin{proof}
+由 \hyperref[IV:8.6]{IV.8.6}, $K(X_1,\ldots,X_n)$ 有超越次数 $n$, 且由于 $K(X_1,\ldots,X_n)$ 在 $K(s_1,\ldots,s_n)$ 上代数, 存在超越基 $B\subseteq\{s_1,\ldots,s_n\}$; 故 $B=\{s_1,\ldots,s_n\}$.
+\end{proof}
+% physical 237, printed 225
+\sourcepage{237}
+\statement{推论}{V:8.8}{每个有限群都同构于某个 Galois 群.}
+\begin{proof}
+这由命题 \hyperref[V:8.5]{8.5} 得出, 因为由 Cayley 定理 \hyperref[II:3.2]{II.3.2} 知, 每个有限群都同构于某个 $S_n$ 的子群, 再应用有限 Galois 对应, 即得该子群为相应不动域上的 Galois 群.
+\end{proof}
+
+现在回到 $n$ 次一般多项式:
+\[
+g(X)=A_nX^n+A_{n-1}X^{n-1}+\cdots+A_0\in K(A_0,A_1,\ldots,A_n)[X].
+\]
+\proposition{V:8.9}{$n$ 次一般多项式的 Galois 群同构于对称群 $S_n$.}
+\begin{proof}
+我们证明 $n$ 次一般多项式也可以由其根定义. 令 $A$ 为另一未定元, 并令
+\[
+ S=K(A)(s_1,\ldots,s_n)\subseteq K(A)(X_1,\ldots,X_n),
+\]
+且令
+\[
+\begin{aligned}
+f(X)&=A(X-X_1)(X-X_2)\cdots(X-X_n)\\
+&\in K(A,X_1,\ldots,X_n)[X].
+\end{aligned}
+\]
+由 \hyperref[V:8.4]{8.4} 知, $f$ 的系数 $a_0,a_1,\ldots,a_{n-1}$ 为
+\[
+a_{n-k}=(-1)^kAs_k(X_1,\ldots,X_n)\in S.
+\]
+故 $f\in S[X]$, 且 $K(A)(X_1,\ldots,X_n)$ 为 $f$ 在 $S$ 上的一个分裂域. 由 \hyperref[V:8.5]{8.5}, $K(A)(X_1,\ldots,X_n)$ 在 $S$ 上 Galois, 且其 Galois 群同构于 $S_n$. 故 $f$ 的 Galois 群同构于 $S_n$. 现在, 由 \hyperref[V:8.7]{8.7} 知 $a_0,a_1,\ldots,a_{n-1}$ 在 $K(A)$ 上代数无关. 故存在同构
+\[
+S=K(a_0,\ldots,a_{n-1},A)\cong K(A_0,A_1,\ldots,A_n)
+\]
+将 $f$ 映为 $g$. 因而 $f,g$ 的 Galois 群同构.
+\end{proof}
+
+Abel 定理现在由命题 \hyperref[V:8.9]{8.9} 与定理 \hyperref[V:8.2]{8.2} 得出, 因为在第 II.9 节已经看到 $S_n$ 可解当且仅当 $n\leqq4$.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明每个次数为 $2$ 的扩张均为根式扩张, 或许特征为 $2$ 的情形除外.
+\item 设 $K$ 的特征为 $p\ne0$ 且 $c\in K$. 证明 $X^p-X-c\in K[X]$ 或者在 $K$ 中分裂, 或者在 $K[X]$ 中不可约.
+\item 证明: 若 $F$ 在 $K$ 上根式可解且 $K\subseteq E\subseteq F$, 则 $E$ 在 $K$ 上根式可解且 $F$ 在 $E$ 上根式可解.
+\item 证明: 若 $K\subseteq E\subseteq F$, $E$ 在 $K$ 上根式可解, 且 $F$ 在 $E$ 上根式可解, 则 $F$ 在 $K$ 上根式可解.
+\item 证明: 若 $E$ 为 $K$ 的根式扩张且合成域 $EF$ 存在, 则 $EF$ 为 $KF$ 的根式扩张.
+\item 证明: 若 $E$ 在 $K$ 上根式可解且合成域 $EF$ 存在, 则 $EF$ 在 $KF$ 上根式可解.
+\item 求域 $K\subseteq E\subseteq F$, 使得 $F$ 在 $K$ 上正规但 $E$ 在 $K$ 上不正规.
+\item 求域 $K\subseteq E\subseteq F$, 使得 $E$ 在 $K$ 上正规且 $F$ 在 $E$ 上正规, 但 $F$ 在 $K$ 上不正规.
+\end{enumerate}
+% physical 238, printed 226
+\sourcepage{238}
+\section{几何作图}
+这里所谓的几何作图, 是平面 Euclid 几何中只用直尺与圆规作出点及其他图形的步骤; 利用这些古老的工具可作出通过任意两点的直线以及任意圆心与半径的圆. 古代几何学家曾为许多特定的任务设计了尺规作图法, 但在某些情形下, 尽管反复尝试, 还是没有找到作图法, 这些情形在当时成为著名的问题. 本节将解释其中的原因.
+
+\innerhead{可作性} 尺规作图至少需要两个起始点 $P,Q$, 由它们可以作出点、直线和圆. 在我们的定义中, “可作的”是“可利用直尺与圆规从 $P,Q$ 作出的”简称; 线是直线或圆.
+\begin{definition}
+设 $P,Q$ 为 Euclid 平面中的两个不同的点.
+\begin{enumerate}[label=(\alph*)]
+\item $P,Q$ 可作;
+\item 若 $A\ne B$ 与 $C$ 为可作点, 则直线 $AB$ 以及以 $AB$ 为半径、$C$ 为圆心的圆可作;
+\item 不同可作线的交点可作;
+\item 若一个点或线可通过有限次应用 (b) 与 (c) 从 $P,Q$ 得到, 则它是可作的.
+\end{enumerate}
+\end{definition}
+
+例如, 当 $A,B,C$ 为互不相同的可作点时, 平行四边形 $ABCD$ 的第四个点可作: 以 $AB$ 为半径且 $C$ 为圆心的圆可作; 以 $AC$ 为半径且 $B$ 为圆心的圆可作; 它们的交点 (包括 $D$) 可作. 特别地, 通过 $C$ 且平行于 $AB$ 的直线可作. 幸运的是, 即使 $A,B,C$ 在同一直线上, 这个作图仍然奏效.\ednote{若 $B=C\ne A$, 两圆重合; 此时可直接在线 $AB$ 上截取等长线段得到第四点. 图中的顶点沿周界排列为 $A,B,D,C$, 原书称其为 $ABCD$.}
+\[
+\begin{tikzpicture}[scale=0.85,line cap=round,line join=round]
+\coordinate (A) at (0,0);
+\coordinate (B) at (.45,1.15);
+\coordinate (C) at (1.85,0);
+\coordinate (D) at (2.30,1.15);
+\draw (A)--(B)--(D)--(C)--cycle;
+\node[below left,inner sep=1.5pt] at (A) {$A$};
+\node[above left,inner sep=1.5pt] at (B) {$B$};
+\node[below right,inner sep=1.5pt] at (C) {$C$};
+\node[above right,inner sep=1.5pt] at (D) {$D$};
+\end{tikzpicture}
+\]
+
+用 Cartesian 坐标系, 即用一对实数或单个复数表示 Euclid 平面中的每个点, 可使可作性变得更清楚. 我们将原点 $O$ 放在 $P$ 处, 并选取坐标轴和长度单位, 使得 $Q$ 由复数 $1$ 表示.
+\begin{definition}
+当 Euclid 平面中的相应点 (由 $P,Q$) 可作时, 称一个复数 (由 $0,1$)\bilingualterm[ke zuo 314dca35]{可作}{constructible}.
+\end{definition}
+\proposition{V:9.1}{可作复数构成 $\mathbb C$ 的一个子域.}
+\begin{proof}
+数 $0,1$ 可作. 设 $a,b\in\mathbb C$ 可作, 并设 $A,B$ 为相应的点. 则 $a+b$ 对应于
+% physical 239, printed 227
+\sourcepage{239}
+平行四边形 $OABC$ 的第四个点 $C$, 因而可作; $a-b$ 对应于平行四边形 $BOAD$ 的第四个点 $D$, 因而可作.
+
+若 $a$ 或 $b$ 为零, 则 $ab=0$ 可作. 否则, 乘积 $ab$ 对应于点 $C$, 使得三角形 $OQA$ 与 $OBC$ 相似 (按对应的有向角取同向相似). 射线 $OB$ 上满足 $OR=OQ=1$ 的点 $R$ 可作. 则与 $OQA$ 全等的三角形 $ORD$ 可作. 过 $B$ 且与 $RD$ 平行的直线可作. 它在 $C$ 与 $OD$ 相交, 故 $C$ 可作:
+\[
+\begin{tikzpicture}[scale=1.05,line join=round,line cap=round]
+% from the original: OQA, ORD, and OBC, with parallel RD and BC.
+\coordinate (O) at (0,0);
+\coordinate (Q) at (1,0);
+\coordinate (A) at (1.48,.47);
+\coordinate (B) at (1.2,1.27);
+\coordinate (R) at (.687,.727);
+\coordinate (D) at (.6749,1.3991);
+\coordinate (C) at (1.1791,2.4436);
+\draw (O)--(Q)--(A)--cycle;
+\draw (O)--(R)--(B)--(C)--(O);
+\draw (R)--(D);
+\node[below left,inner sep=1.5pt] at (O) {$O$};
+\node[below,inner sep=1.5pt] at (Q) {$Q$};
+\node[right,inner sep=1.5pt] at (A) {$A$};
+\node[right,inner sep=1.5pt] at (B) {$B$};
+\node[below right,inner sep=1.5pt] at (R) {$R$};
+\node[left,inner sep=1.5pt] at (D) {$D$};
+\node[above,inner sep=1.5pt] at (C) {$C$};
+\begin{scope}[xshift=3.0cm,yshift=.02cm]
+\coordinate (O2) at (0,0);
+\coordinate (Q2) at (1,0);
+\coordinate (A2) at (1.48,.47);
+\coordinate (B2) at (1.2,1.27);
+\coordinate (E2) at (.777,-.431);
+\draw (O2)--(B2)--(A2)--(O2)--(Q2)--(E2)--(O2);
+\node[below left,inner sep=1.5pt] at (O2) {$O$};
+\node[right,inner sep=1.5pt] at (Q2) {$Q$};
+\node[right,inner sep=1.5pt] at (A2) {$A$};
+\node[above,inner sep=1.5pt] at (B2) {$B$};
+\node[below,inner sep=1.5pt] at (E2) {$E$};
+\end{scope}
+\end{tikzpicture}
+\]
+当 $b\ne0$ 时, 对应于 $a/b$ 的点 $E$ 同样可作, 因为三角形 $OQE$ 与 $OBA$ 相似.
+\end{proof}
+
+特别地, 有理数可作. 读者会乐意证明下列性质:
+\statement{引理}{V:9.2}{若 $z^2$ 可作, 则 $z$ 可作. 若 $z=x+iy$, 其中 $x,y\in\mathbb R$, 则 $z$ 可作当且仅当 $x,y$ 可作.}
+\innerhead{主要结果} 在解析几何中, 直线与圆的交点通过解一次方程与二次方程求得. 故可作复数在 $\mathbb Q$ 上代数. 我们的主要结果给出完整叙述:
+\statement{定理}{V:9.3}{复数 (由 $0,1$) 可作当且仅当它属于由 $\mathbb Q$ 出发逐次作二次扩张而得到的域; 等价地, 它属于 $\mathbb Q$ 的一个次数为 $2$ 的幂的有限正规扩张.\ednote{原定理的充分性不成立: 正确的等价条件是 $z$ 属于一个由逐次二次扩张得到的域, 或等价地, $z$ 的最小多项式的分裂域在 $\mathbb Q$ 上的次数为 $2$ 的幂. 反例可取 $X^4-X-1$ 的根, 此多项式模 2 不可约, 其预解三次多项式 $X^3+4X-1$ 在 $\mathbb Q$ 上不可约, 判别式为 $-283$ 非平方数; 由 5.6 知其 Galois 群为 $S_4$, 故根虽为四次代数数却不可尺规作出. 后文应使用上述修正的条件.}}
+\noindent 证明: 当复数属于 $\mathbb Q$ 的一个次数为 $2$ 的幂的有限正规扩张时, 称其为 $2$-可作的.
+\statement{引理}{V:9.4}{复数 $z$ 为 $2$-可作的, 当且仅当它属于由 $\mathbb Q$ 出发逐次作二次扩张得到的有限扩张, 当且仅当其极小多项式的分裂域在 $\mathbb Q$ 上的次数为 $2$ 的幂.\ednote{原书前两个条件等价, 但不蕴涵第三个条件. 后续论证应将 $2$-可作定义为第三个条件.}}
+证明可通过有限 $2$-群的合成列及二次扩张塔的正规闭包构造得到. 特别地, $2$-可作复数是那些可通过从 $\mathbb Q$ 逐次添加平方根得到的复数. 我们欲证明一个复数可作当且仅当它 $2$-可作. 意料之中, 这两类数具有相同的基本性质:
+\statement{引理}{V:9.5}{$2$-可作复数构成 $\mathbb C$ 的子域.}
+\begin{proof}
+设 $a,b\in\mathbb C$ 为 $2$-可作的. 由 \hyperref[V:9.4]{9.4} 知 $a,b$ 属于 $\mathbb Q$ 的次数为 $2$ 的幂的有限正规扩张 $E,F$. 由 \hyperref[V:3.4]{3.4}, \hyperref[V:3.12]{3.12},\ednote{原书此处引用 3.2、3.11, 应为 3.4、3.12.}
+% physical 240, printed 228
+\sourcepage{240}
+合成域 $EF$ 为 $\mathbb Q$ 的 Galois 扩张, 其次数为 $2$ 的幂, 因为 $\Gal(F:\mathbb Q)$ 和 $\Gal(EF:F)\cong\Gal(E:E\cap F)\leqq\Gal(E:\mathbb Q)$ 的阶均为 $2$ 的幂. 故 $a-b\in EF$, 且当 $b\ne0$ 时 $a/b\in EF$, 均为 $2$-可作的.
+\end{proof}
+
+\statement{引理}{V:9.6}{若 $z^2$ 为 $2$-可作的, 则 $z$ 为 $2$-可作的. 若 $x,y\in\mathbb R$, 则 $z=x+iy$ 为 $2$-可作的当且仅当 $x,y$ 为 $2$-可作的.}
+
+这里简述其证明: 若 $z^2$ 属于二次扩张塔的末端域, 添加其平方根 $z$ 仍为二次扩张塔中的元素. 若 $z$ 为 $2$-可作, 则其复共轭属于包含 $z$ 的同一有限正规扩张, 故也为 $2$-可作. 由 9.5 以及 $i$ 为 $2$-可作知, $x=(z+\overline z)/2$、$y=(z-\overline z)/(2i)$ 均为 $2$-可作; 反向同理. 我们接着证明 \hyperref[V:9.3]{9.3}. 根据定义, 当一个点或线 (直线或圆) 能从给定的两点 $P,Q$ 通过有限次使用 (b), (c) 得到时, 它可由此两点作出. 可作复数 $z$ 为 $2$-可作的, 通过对相应点的作图过程中 (c) 的使用次数归纳证明. 若没有使用 (c), 则 $z$ 是 $0$ 或 $1$, 并为 $2$-可作的.
+
+当一条线有系数为 $2$-可作的方程时, 称其为 $2$-可作的. 设点 $A,B\ne A,C$ 对应于 $2$-可作数. 由 \hyperref[V:9.6]{9.6} 知它们的坐标 $2$-可作. 直线 $AB$ 和以 $AB$ 为半径且 $C$ 为圆心的圆 $2$-可作, 因为它们的方程
+\[
+\begin{gathered}
+(x_B-x_A)(y-y_A)=(y_B-y_A)(x-x_A),\\
+(x-x_C)^2+(y-y_C)^2=(x_A-x_B)^2+(y_A-y_B)^2
+\end{gathered}
+\]
+由 \hyperref[V:9.5]{9.5} 知有 $2$-可作的系数. 现在, 两条 $2$-可作直线的交点具有 $2$-可作的坐标. $2$-可作直线 $y=ax+b$ 与 $2$-可作圆 $x^2+y^2+cx+dy+e=0$ 的交点由二次方程
+\[
+x^2+(ax+b)^2+cx+d(ax+b)+e=0
+\]
+求得, 它的系数与判别式 $\delta$ 为 $2$-可作的; 若 $\delta\geqq0$, 则由 \hyperref[V:9.6]{9.6} 知 $\sqrt\delta$ 为 $2$-可作的, 且交点具有 $2$-可作的坐标 (垂直直线的情形直接代入 $x=\text{常数}$). 两个 $2$-可作圆 $x^2+y^2+ax+by+c=0$ 与 $x^2+y^2+dx+ey+f=0$ 的交点也是 $x^2+y^2+ax+by+c=0$ 与 $2$-可作直线 $ax+by+c=dx+ey+f$ 的交点, 并有 $2$-可作的坐标. 在每个情形下, 由 \hyperref[V:9.6]{9.6} 知交点对应于 $2$-可作复数. 完成归纳.
+
+反之, 设 $z\in\mathbb C$ 为 $2$-可作的. 由 \hyperref[V:9.4]{9.4} 知 $z$ 属于 $\mathbb Q$ 的次数为 $2$ 的幂 $2^r$ 的有限正规扩张 $E$. 我们证明二次扩张塔的每个元素均可作, 对塔的长度 $r$ 归纳. 若 $r=0$, 则 $z\in\mathbb Q$ 可作. 一般而言, $E$ 在 $\mathbb Q$ 上的 Galois 群为有限 $2$-群, 并有一个因子群为阶为 $2$ 的循环群的正规列. 故 $E$ 有一个次数为 $2$ 的扩张塔 $\mathbb Q=F_0\subseteq F_1\subseteq\cdots\subseteq F_r=E$. 现在, 可以直接使用 \hyperref[V:7.8]{7.8}, 因为 $-1$ 是本原二次单位根,\ednote{此处实际只需二次扩张, $\mathbb Q$ 含有本原二次单位根 $-1$, 已足够应用 7.8.} 但可如下论证. 由于 $[E:F_{r-1}]=2$, 对某个 $\alpha$ 有 $E=F_{r-1}(\alpha)$, 且 $q=\operatorname{Irr}(\alpha:F_{r-1})$ 有次数 $2$,\ednote{应为 $\operatorname{Irr}(\alpha:F_{r-1})$.} 对某些 $b,c\in F_{r-1}$ 有 $q(X)=X^2+bX+c$. 则 $\alpha=\frac12(-b\pm\sqrt{b^2-4c})$ 且 $E=F_{r-1}(\beta)$, 其中 $\beta^2=b^2-4c\in F_{r-1}$. 现由归纳假设知 $\beta^2$ 可作, 由 \hyperref[V:9.2]{9.2} 知 $\beta$ 可作, 且由 \hyperref[V:9.1]{9.1} 知 $z\in F_r$ 可作, 因为对
+% physical 241, printed 229
+\sourcepage{241}
+某些 $x,y\in F_{r-1}$ 有 $z=x+\beta y$, 且由归纳假设知 $x,y$ 可作. \hfill$\square$
+
+\innerhead{应用} 有了定理 \hyperref[V:9.3]{9.3}, 回到 Euclid 几何.
+\statement{推论}{V:9.7}{不存在能够三等分角 (即把任意角分成相等的三部分) 的尺规作图.}
+\begin{proof}
+若一个 $\pi/3$ 角可以三等分, 则复数 $\varepsilon=e^{i\pi/9}$ 可作. 但是 $\varepsilon$ 为本原 $18$ 次单位根; 由 \hyperref[V:6.5]{6.5} 知, $\varepsilon$ 在 $\mathbb Q$ 上的次数为 $\varphi(18)=6$, 不可作.
+\end{proof}
+
+按照同样的精神, 读者将处理另外两个问题.
+\statement{推论}{V:9.8}{不存在能倍立方 (即作出体积为任意给定立方体体积的二倍的立方体的边) 的尺规作图.}
+\statement{推论}{V:9.9}{不存在能化圆为方 (即作出面积等于任意给定圆的面积的正方形) 的尺规作图.}
+最后一个问题是将圆分成 $n$ 条等长圆弧; 等价地, 作一个 $n$ 边的正多边形. 它的解决需要一个定义.
+\begin{definition}
+\bilingualterm[fermat su shu 7317d004]{Fermat 素数}{Fermat prime}是形如 $2^{2^n}+1$ 的素数.
+\end{definition}
+
+例如, $2^{2^0}+1=3$, $2^{2^1}+1=5$, $2^{2^2}+1=17$, $2^{2^3}+1=257$, 且 $2^{2^4}+1=65537$ 为 Fermat 素数. 据作者所知, 写作此书时没有发现其他 Fermat 素数.
+\statement{引理}{V:9.10}{若 $2^k+1$ 为素数, 则 $k$ 为 $2$ 的幂.}
+\begin{proof}
+若 $k$ 不是 $2$ 的幂, 则 $k=2^ij$, 其中 $j>1$ 为奇数. 则每个 $m^j+1$ 都可被 $m+1$ 整除, 且 $2^k+1=(2^{2^i})^j+1$ 可被 $2^{2^i}+1$ 整除.
+\end{proof}
+
+\statement{推论}{V:9.11}{(Gauss \cite{gauss1801}) $n$ 边正多边形可由其半径尺规作出当且仅当 $n$ 为 $2$ 的幂与互异 Fermat 素数的乘积.}
+故 $2,3,4,5$ 或 $6$ 边正多边形均可作, 但 $7$ 边或 $9$ 边正多边形不可作.
+\begin{proof}
+$n$ 边正多边形可由其半径作出当且仅当本原 $n$ 次单位根 $\varepsilon_n=e^{2i\pi/n}$ 可作. 由 \hyperref[V:6.5]{6.5} 知 $\varepsilon_n$ 在 $\mathbb Q$ 上的次数为 $\varphi(n)$. 将 $n$ 写成 $2$ 的一个幂与互异奇素数的正整数次幂的乘积 $n=2^mp_1^{m_1}\cdots p_r^{m_r}$. 则
+\[
+\varphi(n)=\varphi(2^m)p_1^{m_1-1}(p_1-1)\cdots p_r^{m_r-1}(p_r-1).
+\]
+故 $\varphi(n)$ 为 $2$ 的幂当且仅当 $m_1=\cdots=m_r=1$ 且 $p_1-1,\ldots,p_r-1$ 为 $2$ 的幂; 等价地, $n$ 为 $2$ 的幂与互异奇素数的乘积, 由 \hyperref[V:9.10]{9.10} 知这些素数都是 Fermat 素数.\ednote{若 $m=0$, 公式中 $2^{m-1}$ 应取为 $\varphi(1)=1$. 此结论本身正确, 可由 $\mathbb Q(\varepsilon_n)$ 是 Galois 扩张而应用修正后的定理 9.3.}
+\end{proof}
+% physical 242, printed 230
+\sourcepage{242}
+\exercises
+对下列习题, 给出几何解法.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明 $y$ 轴可作.
+\item 证明: 若 $z=x+iy$, 其中 $x,y\in\mathbb R$, 则 $z$ 可作当且仅当 $x,y$ 可作.
+\item 证明下述结果. 设 $A$ 为可作点. 证明存在一个可作点 $B$, 使得 $OB=\sqrt{OA}$. 提示: 当圆上的点 $R$ 投影到直径 $CD$ 上的点 $S$ 时, $CS\cdot DS=RS^2$.
+\item 证明: 若 $z\in\mathbb C$ 且 $z^2$ 可作, 则 $z$ 可作.
+\item 给定半径, 设计正五边形的尺规作图.
+\end{enumerate}
+对下列习题, 给出代数解法.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=6]
+\item 证明复数 $z$ 为 $2$-可作的当且仅当它属于一个由 $\mathbb Q$ 出发逐次作二次扩张得到的有限扩张, 当且仅当其极小多项式的分裂域在 $\mathbb Q$ 上的次数为 $2$ 的幂. (见引理 \hyperref[V:9.4]{9.4} 的译校注.)
+\item 证明: 若 $z\in\mathbb C$ 且 $z^2$ 为 $2$-可作的, 则 $z$ 为 $2$-可作的.
+\item 证明: 若 $z=x+iy$, 其中 $x,y\in\mathbb R$, 则 $z$ 为 $2$-可作的当且仅当 $x,y$ 为 $2$-可作的.
+\item 证明: 若 $K$ 的特征不是 $2$, 则次数为 $2$ 的每个扩张 $K\subseteq E$ 均为根式扩张.
+\item 证明不存在能对任意立方体倍立方的尺规作图.
+\item 证明不存在能将任意圆化为方的尺规作图. (可以将 $\pi$ 为超越数视为已知.)
+\end{enumerate}

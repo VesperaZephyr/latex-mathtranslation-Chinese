@@ -1,0 +1,1302 @@
+\chapter{范畴}
+\sourcepage{593}
+抽象代数的一个特征是, 它不关心群、环、模等是由什么构成的, 而只研究它们的元素怎样相互联系 (通过运算、子群等).
+
+范畴论是抽象的进一步发展: 它不关心元素, 而只研究群、环、模等怎样相互联系 (通过同态). 这个富有成效的思想由 Eilenberg 和 MacLane \cite{eilenberg1945} 提出. 它统一了数学众多部分的概念, 提供了至关重要的概念上的理解, 并使我们能够迅速得到一些有用的性质. 本章简要介绍这一主题, 包括函子、极限、Abel 范畴、伴随函子、三元组化及簇的性质.
+\section{定义和例子}
+范畴论对数学的基础提出了挑战, 因为它适用于称为真类的汇集, 例如全体集合的类、全体群的类等, 它们过于庞大而不能成为集合, 因对它们的考虑本身会导致悖论, 在标准的 Zermelo--Fraenkel 集合论中被排除 (见附录 A 第 3 节).
+
+至少可以用三种方式处理这个困难:
+\begin{enumerate}
+\item 使用 Gödel--Bernays 集合论公理. 这些公理本质上等价于 Zermelo--Fraenkel 的公理 (两者可证明相同的结果), 但从一开始就承认类, 并包含同时适用于类及集合的选择公理. 然而它们不是一般公认的标准集合论公理.
+\item 如 MacLane \cite{maclane1971} 那样, 一开始即假定存在 Zermelo--Fraenkel 集合论的一个集合模型 $U$ (一个宇宙). 这一假设并非 Zermelo--Fraenkel 公理的一部分, 但与其相容, 并使所有必要的工作在集合 $U$ 内完成, 从而避开真类.\ednote{采用 Grothendieck 宇宙时通常需要比 ZF 更强的集合论假设; 不能由 ZF 自身无条件推出这种宇宙的存在或相容性.}
+\item 如 Jech \cite{jech1978} 那样, 从后门悄悄引入类.
+\end{enumerate}
+\sourcepage{594}
+Zermelo--Fraenkel 集合论不允许类, 但允许属于类的陈述, 例如“$G$ 是群”. 这一空隙允许有限地使用“类”, 它们并不是实际的汇集, 而是隶属陈述的方便的简写. 此时必须小心避免被禁止的做法, 例如对真类运用选择公理, 或使其属于另一个类.
+
+作者认为第三种方法对研究生更自然 (虽不一定对从事研究的数学家更好). 它使论述更详尽, 但偶尔也更笨拙.
+
+此外, 与类打交道也不都是难处. 某些定义可由集合推广到类: 例如包含关系 $\mathcal A\subseteq\mathcal B$ 指“$A\in\mathcal A$ 蕴含 $A\in\mathcal B$”, 笛卡尔积中的 $X\in\mathcal A\times\mathcal B$ 指“$X$ 是有序对 $X=(A,B)$, 其中 $A\in\mathcal A$, $B\in\mathcal B$”. $\mathcal A$ 到 $\mathcal B$ 中的类函数为类 $\mathcal F\subseteq\mathcal A\times\mathcal B$, 使得对每个 $A\in\mathcal A$, 存在唯一的 $B\in\mathcal B$ 满足 $(A,B)\in\mathcal F$ (特别地, $(A,B)\in\mathcal F$, $(A,C)\in\mathcal F$ 蕴含 $B=C$); 此时 $(A,B)\in\mathcal F$ 简记为 $B=\mathcal F(A)$, $\mathcal F$ 为 $A$ 指定 $B$. 小类是集合.
+\paragraph{定义.} 范畴的定义使得集合与映射构成范畴, 群及其同态构成范畴, 拓扑空间与连续映射构成范畴, 等等.
+\begin{definition}
+\bilingualterm[fan chou a15b0e69]{范畴}{category} $\mathcal C$ 具有:
+\begin{itemize}
+\item 一个类, 其元素为 $\mathcal C$ 的\bilingualterm[dui xiang 31a958c3]{对象}{object};
+\item 一个类, 其元素为 $\mathcal C$ 的\bilingualterm[tai she 86de94a9]{态射}{morphism}或箭头;
+\item 两个类函数, 它们为 $\mathcal C$ 的每个态射指定一个\bilingualterm[ding yi yu 0988fedc]{定义域}{domain}与一个\bilingualterm[yu yu 12406704]{余域}{codomain}, 它们均为 $\mathcal C$ 的对象;
+\item 一个类函数, 它为 $\mathcal C$ 的某些态射对 $(\alpha,\beta)$ 指定其复合或积 $\alpha\beta$, 它是 $\mathcal C$ 的态射, 使得:
+\begin{enumerate}
+\item $\alpha\beta$ 有定义当且仅当 $\alpha$ 的定义域为 $\beta$ 的余域, 此时 $\alpha\beta$ 的定义域为 $\beta$ 的定义域, 余域为 $\alpha$ 的余域;
+\item 对 $\mathcal C$ 的每个对象 $A$, 存在\bilingualterm[heng deng tai she 87ef0445]{恒等态射}{identity morphism} $1_A$, 其定义域与余域均为 $A$, 使得每当 $A$ 为 $\alpha$ 的定义域时, $\alpha1_A=\alpha$, 且每当 $A$ 为 $\beta$ 的余域时, $1_A\beta=\beta$;\ednote{原书第二条最后一个条件中的余域应是 $\beta$ 的余域, 而非 $\alpha$ 的余域.}
+\item 若 $\alpha\beta$ 与 $\beta\gamma$ 均有定义, 则 $\alpha(\beta\gamma)=(\alpha\beta)\gamma$.
+\end{enumerate}
+\end{itemize}
+\end{definition}
+公理 (1) 将态射以写在左侧的映射为模型. 定义域为 $A$ 且余域为 $B$ 的态射 $\alpha$ 从 $A$ 到 $B$, 记作箭头 $\alpha:A\longrightarrow B$ 或 $A\xrightarrow{\alpha}B$. 于是 $\alpha\beta$ 有定义当且仅当对某些对象 $A,B,C$, $A\xrightarrow{\beta}B\xrightarrow{\alpha}C$. 读者将证明对每个对象 $A$, 公理 (2) 中的恒等态射 $1_A$ 唯一. 在公理 (3) 中, 若 $\alpha\beta$ 和 $\beta\gamma$ 有定义, 则由 (1), $\alpha(\beta\gamma)$ 与 $(\alpha\beta)\gamma$ 有定义.
+\paragraph{例子.} 只需对映射的定义略作修改, 集合与映射便成为一个范畴的对象与态射:
+\sourcepage{595}
+必须将映射 $A\longrightarrow B$ 与它和真包含映射的复合 $A\longrightarrow B\hookrightarrow C$ 看成不同的态射, 后者由相同的有序对组成但有不同的余域. 可通过将 $A$ 到 $B$ 中的映射定义为有序三元组 $(A,f,B)$ 来做到这一点, 其中 $f$ 为通常的有序对的集合. 此时集合与映射 (写在左侧) 成为范畴 $\mathsf{Sets}$ 的对象与态射; 集合的恒等态射为其通常的恒等映射; $\mathsf{Sets}$ 中的复合为通常的映射复合.
+
+在映射的同一定义下, 群及其同态是范畴 $\mathsf{Grps}$ 的对象与态射; Abel 群及其同态是范畴 $\mathsf{Abs}$ 的对象与态射; 左 $R$-模及其同态是范畴 $\vphantom{R}{}_R\mathsf{Mods}$ 的对象与态射; 等等.
+
+若范畴的对象类与态射类都是集合, 则称范畴为\bilingualterm[xiao fan chou d9de50c8]{小范畴}{small category}; 它的组成部分可以汇集到一个集合中. 范畴 $\mathsf{Sets}$、$\mathsf{Grps}$、$\vphantom{R}{}_R\mathsf{Mods}$ 等不是小范畴, 但也有一些有用的小范畴的例子.
+
+回忆预序集是带有自反且传递的二元关系 $\leqq$ 的集合; 偏序集是其一个例子. 每个预序集 $I$ 可视为小范畴, 其对象为 $I$ 的元素, 态射为 $\leqq$ 的元素 (即 $I$ 的元素的有序对 $(i,j)$, 使 $i\leqq j$). 定义域与余域由 $(i,j):i\longrightarrow j$ 给出, 从而“箭头向上”; 复合由 $(j,k)(i,j)=(i,k)$ 给出.
+\paragraph{图.} 图类似于没有复合的小范畴, 它给出小范畴的其他例子.
+\begin{definition}
+小有向图或简称\bilingualterm[tu 8013578e]{图}{graph} $\mathcal G$ 由下列数据组成:
+\begin{itemize}
+\item 一个集合, 其元素为 $\mathcal G$ 的顶点或结点;
+\item 一个集合, 其元素为 $\mathcal G$ 的边或箭头;
+\item 两个映射, 为 $\mathcal G$ 的每条边指定一个起点和一个终点, 它们均为 $\mathcal G$ 的顶点.
+\end{itemize}
+\end{definition}
+起点为 $i$ 且终点为 $j$ 的边 $a$ 从 $i$ 到 $j$, 记作箭头 $a:i\longrightarrow j$ 或 $i\xrightarrow{a}j$. 图将被用作抽象图表, 例如方形图与三角形图:
+\[
+\begin{tikzcd}[row sep=1.5em,column sep=1.8em]
+ \bullet\arrow[r]\arrow[d]&\bullet\arrow[d]&&\bullet\arrow[r]\arrow[d]&\bullet\arrow[dl]\\
+ \bullet\arrow[r]&\bullet&&\bullet&
+\end{tikzcd}
+\]
+每个小范畴都是图. 反之, 每个图 $\mathcal G$ 生成一个小范畴, 如下. 图 $\mathcal G$ 中从顶点 $i$ 到顶点 $j$ 的非空路径
+\[
+ i\xrightarrow{a_1}\bullet\xrightarrow{a_2}\bullet\cdots\bullet\xrightarrow{a_n}j
+\]
+为序列 $(i,a_1,\dots,a_n,j)$, 其中 $n>0$, $i$ 为 $a_1$ 的起点, 对所有 $k<n$, $a_k$ 的终点是 $a_{k+1}$ 的起点, 且 $a_n$ 的终点为 $j$.
+\sourcepage{596}
+对每个顶点 $i$, 也有一条从 $i$ 到 $i$ 的空路径 $(i,i)$. 路径以连接的方式复合:
+\[
+ (j,b_1,\dots,b_n,k)(i,a_1,\dots,a_m,j)=(i,a_1,\dots,a_m,b_1,\dots,b_n,k).
+\]
+\proposition{XVI:1.1}{图 $\mathcal G$ 的顶点与路径是小范畴 $\overline{\mathcal G}$ 的对象与态射, 称为 $\mathcal G$ 的\bilingualterm[zi you fan chou f2f7f7f3]{自由范畴}{free category}或路径范畴.}
+这是习题. $\overline{\mathcal G}$ 的一个泛性质在第 3 节陈述.
+\paragraph{单态射与满态射.} 在映射中区分单射、满射与双射. 这些特殊映射的复合性质由下列定义表达.
+\begin{definition}
+在范畴中, \bilingualterm[dan tai she f24a899f]{单态射}{monomorphism}是满足 $\mu\alpha=\mu\beta$ 蕴含 $\alpha=\beta$ 的态射 $\mu$; \bilingualterm[man tai she 88fd5153]{满态射}{epimorphism}是满足 $\alpha\sigma=\beta\sigma$ 蕴含 $\alpha=\beta$ 的态射 $\sigma$; \bilingualrepeat[tong gou edf940b3]{同构}{isomorphism}为有逆态射 $\beta:B\longrightarrow A$ 的态射 $\alpha:A\longrightarrow B$, 使得 $\alpha\beta=1_B$ 且 $\beta\alpha=1_A$.
+\end{definition}
+在许多范畴中, 单态射恰是单射态射, 且这两个术语常可互换使用.
+\proposition{XVI:1.2}{在群及其同态的范畴 $\mathsf{Grps}$ 中, 态射为单态射当且仅当它为单射.}
+\begin{proof}
+设 $\mu:A\longrightarrow B$ 为 $\mathsf{Grps}$ 中的单态射. 假定 $\mu(x)=\mu(y)$. 因 $\mathbb Z$ 在 $\{1\}$ 上自由, 存在同态 $\alpha,\beta:\mathbb Z\longrightarrow A$, 使得 $\alpha(1)=x$, $\beta(1)=y$. 则 $\mu(\alpha(1))=\mu(\beta(1))$, $\mu\circ\alpha=\mu\circ\beta$, $\alpha=\beta$, 且 $x=y$. 因此 $\mu$ 为单射. 逆命题显然.
+\end{proof}
+读者将对 $\mathsf{Sets}$、$\mathsf{Rings}$、$\vphantom{R}{}_R\mathsf{Mods}$ 等证明类似的结果.
+
+将满态射认同于满射态射更为困难, 且不那么成功. 对 $\mathsf{Grps}$ 而言, 这需要带合并的自由积.
+\proposition{XVI:1.3}{在群及其同态的范畴 $\mathsf{Grps}$ 中, 态射为满态射当且仅当它为满射.}
+\begin{proof}
+满同态为满态射. 反之, 设 $\varphi:G\longrightarrow H$ 为非满射的群同态. 构造 $H$ 的同构副本 $H_1,H_2$, 以 $\Img\varphi$ 为子群且满足 $H_1\cap H_2=\Img\varphi$; 将群合并 $H_1\cup H_2$ 嵌入其带合并的自由积 $P$. 同构 $H\cong H_i$ 与单射 $H_i\longrightarrow P$ 给出同态 $\alpha_1\ne\alpha_2:H\longrightarrow P$, 使得 $\alpha_1\circ\varphi=\alpha_2\circ\varphi$.
+\end{proof}
+类似的结果在 $\mathsf{Sets}$ 与 $\vphantom{R}{}_R\mathsf{Mods}$ 中成立, 但在范畴 $\mathsf{Rings}$ 与 $R\text{-}\mathsf{Algs}$ 中不成立 (见习题). 在这些范畴中, 应避免或直接禁止用“满态射”表示“满同态”.
+\paragraph{对偶性.} 每个范畴 $\mathcal C$ 都有\bilingualterm[fan fan chou 0d398034]{反范畴}{opposite category} $\mathcal C^{\mathrm{op}}$, 按下述方式构造. $\mathcal C^{\mathrm{op}}$ 的对象与态射即 $\mathcal C$ 的对象与态射. $\mathcal C^{\mathrm{op}}$ 的定义域与余域函数分别为 $\mathcal C$ 的余域与定义域函数, 从而 $\alpha:A\longrightarrow B$ 在 $\mathcal C$ 中当且仅当 $\alpha:B\longrightarrow A$ 在 $\mathcal C^{\mathrm{op}}$ 中.
+\sourcepage{597}
+$\mathcal C^{\mathrm{op}}$ 中 $\alpha$ 与 $\beta$ 的复合 $\alpha*\beta$ 为 $\mathcal C$ 中 $\beta$ 与 $\alpha$ 的复合 $\beta\alpha$. 因此 $\mathcal C^{\mathrm{op}}$ 与 $\mathcal C$ 相同, 但所有箭头与复合皆反向. 以下结果是容易的习题:
+\proposition{XVI:1.4}{若 $\mathcal C$ 为范畴, 则 $\mathcal C^{\mathrm{op}}$ 为范畴, 称为 $\mathcal C$ 的对偶范畴或反范畴.}
+例如, 预序集 $I$ 有反预序集 $I^{\mathrm{op}}$, 为同一集合, 不过预序为 $I^{\mathrm{op}}$ 中 $i\leqq j$ 当且仅当 $I$ 中 $i\geqq j$; 此时 $I^{\mathrm{op}}$ 是 $I$ 的反范畴. 类似地, 每个图 $\mathcal G$ 有反图 $\mathcal G^{\mathrm{op}}$, 且 $\overline{\mathcal G^{\mathrm{op}}}=\overline{\mathcal G}^{\mathrm{op}}$. 命题 \ref{XVI:1.4} 蕴含一个对偶原理:
+\statement{元定理}{XVI:1.5}{(对偶原理) 适用于所有范畴的定理在所有箭头与复合反向后仍然成立.}
+如元定理 \ref{XIV:1.3}, 对偶原理不证明任何具体命题, 而是应用于已有定理以得出新的结果. 应当记住 \ref{XVI:1.5} 中箭头与复合的反向同时适用于假设与结论. 对偶原理不适用于特定的范畴: 若定理 $T$ 在 $\mathcal C$ 中成立, 则定理 $T^{\mathrm{op}}$ 在 $\mathcal C^{\mathrm{op}}$ 中成立, 但并不由此推出 $T^{\mathrm{op}}$ 在 $\mathcal C$ 中成立 (除非 $T$ 在 $\mathcal C^{\mathrm{op}}$ 中也成立). 例如, 在域及其同态的范畴中, 每个态射为单态射; 若由此得出每个域的同态是满态射, 则是对对偶原理的严重误用; Artin 在九泉之下也要不安了.
+
+我们用以下结果 (留给读者) 来说明对偶性的正确使用:
+\proposition{XVI:1.6}{设 $\alpha,\beta$ 为范畴中的态射, $\alpha\beta$ 有定义. 若 $\alpha$ 和 $\beta$ 为单态射, 则 $\alpha\beta$ 为单态射. 若 $\alpha\beta$ 为单态射, 则 $\beta$ 为单态射.}
+反转箭头与复合将单态射变为满态射, 反之亦然. 因而 \ref{XVI:1.5}, \ref{XVI:1.6} 给出以下结果:
+\proposition{XVI:1.7}{设 $\alpha,\beta$ 为范畴中的态射, $\alpha\beta$ 有定义. 若 $\alpha$ 和 $\beta$ 为满态射, 则 $\alpha\beta$ 为满态射. 若 $\alpha\beta$ 为满态射, 则 $\alpha$ 为满态射.}
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明小范畴是 [由] 预序集 [产生的范畴] 当且仅当对每对对象 $i,j$, 从 $i$ 到 $j$ 至多有一个态射.
+\item 设 $I$ 为预序集 (视为范畴). $I$ 的单态射是什么? 满态射是什么? 同构是什么?
+\item 证明映射为 $\mathsf{Sets}$ 中的单态射当且仅当它为单射.
+\item 证明环 [有单位元] 的同态为 $\mathsf{Rings}$ 中的单态射当且仅当它为单射.
+\item 证明左 $R$-模的同态为 $\vphantom{R}{}_R\mathsf{Mods}$ 中的单态射当且仅当它为单射.
+\sourcepage{598}
+\item 证明映射为 $\mathsf{Sets}$ 中的满态射当且仅当它为满射.
+\item 证明左 $R$-模的同态为 $\vphantom{R}{}_R\mathsf{Mods}$ 中的满态射当且仅当它为满射.
+\item 证明包含同态 $\mathbb Z\longrightarrow\mathbb Q$ 为 $\mathsf{Rings}$ 中的满态射.
+\item 设 $\alpha,\beta$ 为范畴中的态射, $\alpha\beta$ 有定义. 证明: 若 $\alpha,\beta$ 为单态射, 则 $\alpha\beta$ 为单态射; 若 $\alpha\beta$ 为单态射, 则 $\beta$ 为单态射.
+\item 设 $\alpha,\beta$ 为范畴中的态射, $\alpha\beta$ 有定义. 直接证明: 若 $\alpha,\beta$ 为满态射, 则 $\alpha\beta$ 为满态射; 若 $\alpha\beta$ 为满态射, 则 $\alpha$ 为满态射.
+\item 仅用态射与复合, 找到范畴的一组“无对象”公理. (提示: 用恒等态射 $\varepsilon$ 替换对象, 它可由下述条件定义: 每当 $\alpha\varepsilon$ 与 $\varepsilon\beta$ 有定义, $\alpha\varepsilon=\alpha$, $\varepsilon\beta=\beta$.)
+\end{enumerate}
+\section{函子}
+对象通过态射相互联系. 范畴通过函子相互联系; 函子则通过自然变换相互联系.
+\begin{definition}
+范畴 $\mathcal A$ 到范畴 $\mathcal C$ 的\bilingualrepeat[han zi 66543555]{函子}{functor}或\bilingualterm[xie bian han zi 7de2d9b1]{协变函子}{covariant functor} $F$ 为 $\mathcal A$ 的每个对象 $A$ 指定 $\mathcal C$ 的一个对象 $F(A)$, 且为 $\mathcal A$ 的每个态射 $\alpha$ 指定 $\mathcal C$ 的一个态射 $F(\alpha)$, 使
+\begin{enumerate}
+\item 若 $\alpha:A\longrightarrow B$, 则 $F(\alpha):F(A)\longrightarrow F(B)$;
+\item 对 $\mathcal A$ 的每个对象 $A$, $F(1_A)=1_{F(A)}$;
+\item 每当 $\alpha\beta$ 有定义, $F(\alpha\beta)=F(\alpha)F(\beta)$.
+\end{enumerate}
+\end{definition}
+\paragraph{例子.} 我们首次正式遇到的函子的例子 (第 XI 章) 是从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 Abel 群及同态的范畴 $\mathsf{Abs}$ 的函子 $\Hom_R(A,-)$, 及从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Abs}$ 的函子 $A\otimes_R-$.
+
+其他例子早在第 I 章就已隐含出现. 从 $\mathsf{Grps}$ 到 $\mathsf{Sets}$ 的\bilingualterm[yi wang han zi fb02328a]{遗忘函子}{forgetful functor}为每个群 $G$ 指定其底集, 为每个群同态指定其底映射. (群同态与其底映射的唯一区别为前者的定义域和余域为群, 而后者的定义域和余域为集合.) 有类似的从 $\mathsf{Rings}$ 到 $\mathsf{Abs}$、从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Abs}$、从 $R\text{-}\mathsf{Algs}$ 到 $\mathsf{Rings}$、从 $R\text{-}\mathsf{Algs}$ 到 $\vphantom{R}{}_R\mathsf{Mods}$ 的遗忘函子, 等等.
+
+自由群函子 $F$ 为每个集合 $X$ 指定第 I 章第 6 节所构造的 $X$ 上的自由群 $FX$, 此群带有单射 $\iota_X:X\longrightarrow FX$; 自由群函子将映射 $f:X\longrightarrow Y$ 映为唯一同态 $Ff:FX\longrightarrow FY$, 使得 $Ff\circ\iota_X=\iota_Y\circ f$. 好奇的读者将验证 $F$ 确为函子, 并在此前各章中认出其他自由函子.
+\sourcepage{599}
+\paragraph{性质.} 函子可以复合: 若 $F$ 为 $\mathcal A$ 到 $\mathcal B$ 的函子, $G$ 为 $\mathcal B$ 到 $\mathcal C$ 的函子, 则 $G\circ F$ 为 $\mathcal A$ 到 $\mathcal C$ 的函子. 这种复合满足结合律. 此外, 对每个范畴 $\mathcal C$, 存在 $\mathcal C$ 上的\bilingualterm[heng deng han zi d113fe80]{恒等函子}{identity functor} $1_\mathcal C$, 它在 $\mathcal C$ 的对象及态射上是恒等的.
+
+现在范畴与函子类似于一个庞大范畴的对象与态射……只不过不能将真类汇集为类, 也不能将所有范畴汇集为类. 然而这一限制不适用于小范畴:
+\proposition{XVI:2.1}{小范畴及其函子是范畴 $\mathsf{Cats}$ 的对象与态射.}
+\begin{definition}
+设 $F,G$ 为从 $\mathcal A$ 到 $\mathcal B$ 的函子. \bilingualrepeat[zi ran bian huan 85dd8190]{自然变换}{natural transformation} $\tau:F\longrightarrow G$ 为 $\mathcal A$ 的每个对象 $A$ 指定态射 $\tau_A:F(A)\longrightarrow G(A)$, 使得对 $\mathcal A$ 的每个态射 $\alpha:A\longrightarrow B$, $G(\alpha)\tau_A=\tau_B F(\alpha)$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ F(A)\arrow[r,"\tau_A"]\arrow[d,"F(\alpha)"']&G(A)\arrow[d,"G(\alpha)"]\\
+ F(B)\arrow[r,"\tau_B"']&G(B)
+\end{tikzcd}
+\]
+\end{definition}
+也称态射 $\tau_A$ (依赖于 $A$) 关于 $A$ 自然. 若每个 $\tau_A$ 为同构, 则逆同构 $\tau_A^{-1}$ 关于 $A$ 自然, 且 $\tau$ 为\bilingualterm[zi ran tong gou 102ff0e3]{自然同构}{natural isomorphism}. 在此前各章已经遇到自然变换的例子.
+
+自然变换可以复合: 若 $F,G,H:\mathcal A\longrightarrow\mathcal B$ 为函子, $\tau:F\longrightarrow G$, $\upsilon:G\longrightarrow H$ 为自然变换, 则 $\upsilon\tau:F\longrightarrow H$ 为自然变换, 它将 $\upsilon_A\tau_A$ 指定给 $A$. 此复合满足结合律. 此外, 对每个函子 $F:\mathcal A\longrightarrow\mathcal B$, 存在 $F$ 上的恒等自然变换 $1_F$, 它为 $\mathcal A$ 的每个对象 $A$ 指定 $1_{F(A)}$. 从 $\mathcal A$ 到 $\mathcal B$ 的函子及它们的自然变换现在类似于范畴的对象与态射……但一般而言, 函子为真类, 不能汇集为类. 然而, 若 $\mathcal A$ 小, 则从 $\mathcal A$ 到 $\mathcal B$ 的函子及其自然变换是集合, 并得到函子范畴:
+\proposition{XVI:2.2}{设 $\mathcal A$ 为小范畴, $\mathcal B$ 为范畴. 从 $\mathcal A$ 到 $\mathcal B$ 的函子及其自然变换为范畴 $\mathsf{Func}(\mathcal A,\mathcal B)$ 的对象与态射.}
+自然变换也可以与函子复合, 读者将证明:
+\proposition{XVI:2.3}{若 $F,G:\mathcal A\longrightarrow\mathcal B$ 与 $H:\mathcal B\longrightarrow\mathcal C$ 为函子, 且 $\tau:F\longrightarrow G$ 为自然变换, 则 $H\circ\tau:H\circ F\longrightarrow H\circ G$ 为自然变换, 它将 $H(\tau_A)$ 指定给 $A$. 若 $F,G:\mathcal A\longrightarrow\mathcal B$ 与 $K:\mathcal C\longrightarrow\mathcal A$ 为函子, 且 $\tau:F\longrightarrow G$ 为自然变换, 则 $\tau\circ K:F\circ K\longrightarrow G\circ K$ 为自然变换, 它将 $\tau_{K(C)}$ 指定给 $C$.}
+\sourcepage{600}
+利用函子及自然变换, 可以定义两个范畴何时本质上相同.
+\begin{definition}
+两个范畴 $\mathcal A,\mathcal B$ \bilingualrepeat[tong gou edf940b3]{同构}{isomorphism}, 是指存在函子 $F:\mathcal A\longrightarrow\mathcal B$ 与 $G:\mathcal B\longrightarrow\mathcal A$, 使得 $F\circ G=1_\mathcal B$, $G\circ F=1_\mathcal A$.
+\end{definition}
+例如, 预序集的同构也为范畴的同构; Boolean 格范畴与 Boolean 环范畴同构. 但范畴的同构比较少见. 习题将探讨一个限制较少的定义:
+\begin{definition}
+两个范畴 $\mathcal A,\mathcal B$ \bilingualrepeat[deng jia eda245e9]{等价}{equivalence}, 是指存在函子 $F:\mathcal A\longrightarrow\mathcal B$ 与 $G:\mathcal B\longrightarrow\mathcal A$, 以及自然同构 $F\circ G\cong1_\mathcal B$ 和 $G\circ F\cong1_\mathcal A$.
+\end{definition}
+\paragraph{反变函子.} 某些函子, 例如 $\Hom_R(-,A)$, 将箭头反向:
+\begin{definition}
+从范畴 $\mathcal A$ 到范畴 $\mathcal C$ 的\bilingualrepeat[fan bian han zi e4ffc6b4]{反变函子}{contravariant functor} $F$ 为 $\mathcal A$ 的每个对象 $A$ 指定 $\mathcal C$ 的对象 $F(A)$, 为 $\mathcal A$ 的每个态射 $\alpha$ 指定 $\mathcal C$ 的态射 $F(\alpha)$, 使得
+\begin{enumerate}
+\item 若 $\alpha:A\longrightarrow B$, 则 $F(\alpha):F(B)\longrightarrow F(A)$;
+\item 对 $\mathcal A$ 的每个对象 $A$, $F(1_A)=1_{F(A)}$;
+\item 每当 $\alpha\beta$ 有定义, $F(\alpha\beta)=F(\beta)F(\alpha)$.
+\end{enumerate}
+\end{definition}
+等价地, 从 $\mathcal A$ 到 $\mathcal C$ 的反变函子为从 $\mathcal A$ 到 $\mathcal C^{\mathrm{op}}$ 的协变函子, 或从 $\mathcal A^{\mathrm{op}}$ 到 $\mathcal C$ 的协变函子.
+\paragraph{双函子.} 双函子为两个变元的函子, 例如 $\Hom_R(-,-)$ 与 $-\otimes_R-$. 为给出一般定义, 构造如下.
+\begin{definition}
+两个范畴 $\mathcal A,\mathcal B$ 的笛卡尔积是如下定义的范畴 $\mathcal A\times\mathcal B$: $\mathcal A\times\mathcal B$ 的对象为 $\mathcal A$ 的对象 $A$ 与 $\mathcal B$ 的对象 $B$ 的有序对 $(A,B)$; $\mathcal A\times\mathcal B$ 的态射为 $\mathcal A$ 的态射 $\alpha$ 与 $\mathcal B$ 的态射 $\beta$ 的有序对 $(\alpha,\beta)$; 定义域、余域与复合均按分量定义.
+\end{definition}
+于是若在 $\mathcal A$ 中 $\alpha:A\longrightarrow A'$, 且在 $\mathcal B$ 中 $\beta:B\longrightarrow B'$, 则在 $\mathcal A\times\mathcal B$ 中 $(\alpha,\beta):(A,B)\longrightarrow(A',B')$. 此外, $1_{(A,B)}=(1_A,1_B)$.
+\begin{definition}
+从范畴 $\mathcal A$ 和 $\mathcal B$ 到范畴 $\mathcal C$ 的\bilingualterm[shuang han zi 41a61b37]{双函子}{bifunctor}为从 $\mathcal A\times\mathcal B$ 到 $\mathcal C$ 的函子.
+\end{definition}
+严格说来, 这定义了对两个变元均协变的双函子. 例如, $-\otimes_R-$ 为从 $\mathsf{Mods}_R$ 与 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Abs}$ 的双函子; $-\otimes_R-$ 也表示从 $\vphantom{S}{}_S\mathsf{Bims}_R$ 与 $\vphantom{R}{}_R\mathsf{Bims}_T$ 到 $\vphantom{S}{}_S\mathsf{Bims}_T$ 的双函子. ($\vphantom{P}{}_P\mathsf{Bims}_Q$ 为左 $P$-、右 $Q$-双模及其同态的范畴.) 从 $\mathcal A$ 与 $\mathcal B$ 到 $\mathcal C$ 的对第一变元反变、对第二变元协变的双函子为从 $\mathcal A^{\mathrm{op}}\times\mathcal B$ 到 $\mathcal C$ 的函子.
+\sourcepage{601}
+例如, $\Hom_R(-,-)$ 为从 $\vphantom{R}{}_R\mathsf{Mods}$ 和 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Abs}$ 的对第一变元反变、第二变元协变的双函子;\ednote{原书将第一变元的范畴写为 $\mathsf{Mods}_R$, 若 $R$ 非交换, 通常 $\Hom_R(-,-)$ 的两个变元均取同一侧的 $R$-模.} $\Hom_R(-,-)$ 也表示双模的类似双函子.
+
+双函子与函子的关系同二元函数与一元函数的关系一样, 读者将证明:
+\proposition{XVI:2.4}{设 $F$ 为从 $\mathcal A$ 和 $\mathcal B$ 到 $\mathcal C$ 的双函子. 对 $\mathcal A$ 的每个对象 $A$, $F(A,-)$ 是从 $\mathcal B$ 到 $\mathcal C$ 的函子. 对 $\mathcal A$ 的每个态射 $\alpha:A\longrightarrow A'$, $F(\alpha,-)$ 为从 $F(A,-)$ 到 $F(A',-)$ 的自然变换. 此外, $F(1_A,-)=1_{F(A,-)}$, 且每当 $\alpha\alpha'$ 有定义, $F(\alpha\alpha',-)=F(\alpha,-)\circ F(\alpha',-)$.
+
+反之, 为 $\mathcal A$ 的每个对象 $A$ 指定一个从 $\mathcal B$ 到 $\mathcal C$ 的函子 $F_A$; 为 $\mathcal A$ 的每个态射 $\alpha:A\longrightarrow A'$ 指定从 $F_A$ 到 $F_{A'}$ 的自然变换 $F_\alpha$; 假定 $F_{1_A}=1_{F_A}$ 且每当 $\alpha\alpha'$ 有定义时, $F_{\alpha\alpha'}=F_\alpha\circ F_{\alpha'}$. 此时存在唯一从 $\mathcal A$ 和 $\mathcal B$ 到 $\mathcal C$ 的双函子 $F$, 使得对所有 $A$ 与 $\alpha$, $F_A=F(A,-)$, $F_\alpha=F(\alpha,-)$.\ednote{原书第二段首句将 $\mathcal A$ 误写为 $\mathcal C$.}}
+特别地, 若 $\mathcal B$ 小, 则命题 \ref{XVI:2.4} 给出从 $\mathcal A$ 和 $\mathcal B$ 到 $\mathcal C$ 的双函子与从 $\mathcal A$ 到 $\mathsf{Func}(\mathcal B,\mathcal C)$ 的函子之间的一一对应. 若 $\mathcal A$ 小, 则从 $\mathcal A$ 和 $\mathcal B$ 到 $\mathcal C$ 的双函子与从 $\mathcal B$ 到 $\mathsf{Func}(\mathcal A,\mathcal C)$ 的函子之间有类似的一一对应.
+\paragraph{Hom.} 双函子 $\Hom(-,-)$ 可以在许多范畴中定义. 若 $A,B$ 为范畴 $\mathcal C$ 的对象, 则 $\Hom_\mathcal C(A,B)$ 表示 $\mathcal C$ 中从 $A$ 到 $B$ 的所有态射的类 (也记为 $\mathcal C(A,B)$).
+\begin{definition}
+范畴 $\mathcal C$ \bilingualterm[ju bu xiao 555de92a]{局部小}{locally small}, 是指对 $\mathcal C$ 的所有对象 $A,B$, $\Hom_\mathcal C(A,B)$ 为集合.
+\end{definition}
+例如, $\mathsf{Sets}$、$\mathsf{Grps}$、$\mathsf{Rings}$、$\vphantom{R}{}_R\mathsf{Mods}$ 为局部小范畴. 每个小范畴局部小.
+
+若 $\mathcal C$ 局部小, 则有从 $\mathcal C^{\mathrm{op}}$ 和 $\mathcal C$ 到 $\mathsf{Sets}$ 的双函子 $\Hom_\mathcal C(-,-)$. 对 $\mathcal C$ 的每对对象 $A,C$, $\Hom_\mathcal C(A,C)$ 为 $\mathcal C$ 中所有态射 $A\longrightarrow C$ 的集合. 对每对态射 $\alpha:A\longrightarrow B$, $\gamma:C\longrightarrow D$, $\Hom_\mathcal C(\alpha,\gamma):\Hom_\mathcal C(B,C)\longrightarrow\Hom_\mathcal C(A,D)$ 将 $\beta:B\longrightarrow C$ 映为 $\gamma\beta\alpha$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ B\arrow[r,"\beta"]&C\arrow[d,"\gamma"]\\
+ A\arrow[u,"\alpha"]\arrow[r,"\gamma\beta\alpha"',dashed]&D
+\end{tikzcd}
+\]
+读者将验证 $\Hom_\mathcal C(-,-)$ 确为双函子.
+
+若 $\mathcal C$ 局部小, 则命题 \ref{XVI:2.4} 对 $\mathcal C$ 的每个对象 $A$ 给出从 $\mathcal C$ 到 $\mathsf{Sets}$ 的函子 $\Hom_\mathcal C(A,-)$, 且对 $\mathcal C$ 的每个态射 $\alpha:A\longrightarrow B$ 给出自然变换 $\Hom_\mathcal C(\alpha,-):\Hom_\mathcal C(B,-)\longrightarrow\Hom_\mathcal C(A,-)$.
+\sourcepage{602}
+命题 \ref{XVI:2.4} 也对 $\mathcal C$ 的每个对象 $C$ 给出反变函子 $\Hom_\mathcal C(-,C)$, 且对 $\mathcal C$ 的每个态射 $\gamma:C\longrightarrow D$ 给出自然变换 $\Hom_\mathcal C(-,\gamma):\Hom_\mathcal C(-,C)\longrightarrow\Hom_\mathcal C(-,D)$.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明范畴的等价关系是自反的、对称的、传递的.
+
+在以下三个问题中, 范畴 $\mathcal C$ 的\bilingualterm[gu jia c098adae]{骨架}{skeleton}是范畴 $\mathcal S$, 使得: (i) $\mathcal S$ 的每个对象为 $\mathcal C$ 的对象; (ii) $\mathcal C$ 的每个对象同构于 $\mathcal S$ 的唯一对象; (iii) 当 $S,T$ 为 $\mathcal S$ 的对象时, $\mathcal S$ 与 $\mathcal C$ 中从 $S$ 到 $T$ 的态射相同. (现在骨架总算从橱柜里出来了.)
+\item 证明范畴与其任意骨架等价.
+\item 设 $\mathcal S$ 为 $\mathcal A$ 的骨架, $\mathcal T$ 为 $\mathcal B$ 的骨架. 证明 $\mathcal A,\mathcal B$ 等价当且仅当 $\mathcal S,\mathcal T$ 同构.
+\item 证明每个预序集 (作为范畴) 等价于一个偏序集.
+\item 设 $\mathcal B$ 为范畴, $\mathcal A$ 为小范畴. 证明求值 $(A,F)\longmapsto F(A)$ 为从 $\mathcal A$ 与 $\mathsf{Func}(\mathcal A,\mathcal B)$ 到 $\mathcal B$ 的双函子.
+\item 证明从 $\mathcal A$ 和 $\mathcal B$ 到 $\mathcal C$ 的双函子与如 \ref{XVI:2.4} 所述的对 $\mathcal A$ 的对象作从 $\mathcal B$ 到 $\mathcal C$ 的函子的“函子性”指定之间存在一一对应.
+\item 直接证明从 $\mathcal A$ 和 $\mathcal B$ 到 $\mathcal C$ 的双函子与对 $\mathcal B$ 的对象及态射作从 $\mathcal A$ 到 $\mathcal C$ 的函子的“函子性”指定之间存在一一对应.
+\item 证明 Yoneda 引理: 若 $\mathcal C$ 局部小且 $F$ 为从 $\mathcal C$ 到 $\mathsf{Sets}$ 的函子, 则对 $\mathcal C$ 的每个对象 $C$, $F(C)$ 的元素与从 $\Hom_\mathcal C(C,-)$ 到 $F$ 的自然变换之间存在一一对应. (当 $\tau:\Hom_\mathcal C(C,-)\longrightarrow F$ 为自然变换时, 可以利用 $\tau_C(1_C)\in F(C)$.)
+\end{enumerate}
+\section{极限与余极限}
+极限与余极限推广了此前各章中的许多构造: 直积、直和、拉回、核、正向极限以及其他构造.
+\paragraph{图表.} 极限适用于图表, 形式定义如下.
+\begin{definition}
+范畴 $\mathcal C$ 中在 [小] 图 $\mathcal G$ 上的\bilingualterm[tu biao 8cb443ab]{图表}{diagram}为两个映射的有序对, 一个为 $\mathcal G$ 的每个顶点 $i$ 指定 $\mathcal C$ 的一个对象 $D_i$, 另一个为 $\mathcal G$ 的每条边 $a:i\longrightarrow j$ 指定 $\mathcal C$ 的一个态射 $D_a:D_i\longrightarrow D_j$.
+\end{definition}
+例如, 左 $R$-模的正向系特别是在视为图的预序集上的 $\vphantom{R}{}_R\mathsf{Mods}$ 中的图表. 范畴 $\mathcal C$ 中的方形或三角形是在方形图或三角形图上的 $\mathcal C$ 中的图表:
+\[
+\begin{tikzcd}[row sep=1.5em,column sep=1.8em]
+ \bullet\arrow[r]\arrow[d]&\bullet\arrow[d]&&\bullet\arrow[r]\arrow[d]&\bullet\arrow[dl]\\
+ \bullet\arrow[r]&\bullet&&\bullet&
+\end{tikzcd}
+\]
+\sourcepage{603}
+图表是适当范畴的对象:
+\begin{definition}
+设 $D,E$ 为范畴 $\mathcal C$ 中图 $\mathcal G$ 上的图表. 从 $D$ 到 $E$ 的\bilingualterm[tu biao tai she 76b31f42]{态射}{morphism of diagrams}为映射 $\varphi$, 为 $\mathcal G$ 的每个顶点 $i$ 指定 $\mathcal C$ 的态射 $\varphi_i:D_i\longrightarrow E_i$, 使得对 $\mathcal G$ 的每条边 $a:i\longrightarrow j$, $E_a\varphi_i=\varphi_jD_a$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ D_i\arrow[r,"\varphi_i"]\arrow[d,"D_a"']&E_i\arrow[d,"E_a"]\\
+ D_j\arrow[r,"\varphi_j"']&E_j
+\end{tikzcd}
+\]
+\end{definition}
+图表的态射可以复合: 若 $\varphi:D\longrightarrow E$, $\psi:E\longrightarrow F$ 为 $\mathcal G$ 上 (在同一范畴中) 图表的态射, 则 $\psi\varphi:D\longrightarrow F$ 亦然, 它为 $\mathcal G$ 的每个顶点 $i$ 指定 $\psi_i\varphi_i:D_i\longrightarrow F_i$. 此外, 对每个图表 $D$ 存在恒等态射 $1_D:D\longrightarrow D$, 它为 $\mathcal G$ 的每个顶点 $i$ 指定 $1_{D_i}:D_i\longrightarrow D_i$. 现在得到一个范畴:
+\proposition{XVI:3.1}{设 $\mathcal C$ 为范畴, $\mathcal G$ 为 [小] 图. $\mathcal C$ 中 $\mathcal G$ 上的图表及其态射是范畴 $\mathsf{Diag}(\mathcal G,\mathcal C)$ 的对象与态射.}
+范畴 $\mathsf{Diag}(\mathcal G,\mathcal C)$ 类似于函子范畴, 实际上与一个函子范畴同构:
+\proposition{XVI:3.2}{设 $\mathcal C$ 为范畴, $\mathcal G$ 为 [小] 图. 每个图表 $D:\mathcal G\longrightarrow\mathcal C$ 唯一地延拓为函子 $\overline D:\overline{\mathcal G}\longrightarrow\mathcal C$; 每个 $\mathcal G$ 上图表的态射 $D\longrightarrow E$ 是自然变换 $\overline D\longrightarrow\overline E$; 从而范畴 $\mathsf{Diag}(\mathcal G,\mathcal C)$ 与 $\mathsf{Func}(\overline{\mathcal G},\mathcal C)$ 同构.}
+\begin{proof}
+$\overline{\mathcal G}$ 的对象为 $\mathcal G$ 的顶点, 态射为空路径 $(i,i)$ 及所有非空路径 $(i,a_1,\allowbreak\dots,a_n,j)$. 后者是 $\overline{\mathcal G}$ 中的复合:
+\[
+ (i,a_1,\dots,a_n,j)=(\bullet,a_n,j)\cdots(\bullet,a_2,\bullet)(i,a_1,\bullet).
+\] 延拓 $D$ 的唯一函子 $\overline D$ 由 $\overline D(i)=D_i$, $\overline D(i,i)=1_{D_i}$ 及 $\overline D(i,a_1,\dots,a_n,j)=D_{a_n}\cdots D_{a_2}D_{a_1}$ 给出. 其余部分同样显然.
+\end{proof}
+$\overline D$ 的构造给出交换图表的精确定义: 当每两条有相同定义域与余域的非空路径 $p,q:i\longrightarrow j$ 都满足 $\overline D(p)=\overline D(q)$ 时, $D$ 为\bilingualterm[jiao huan tu biao 771e44a3]{交换图表}{commutative diagram}.
+
+极限是直积、拉回与逆向极限的推广.
+\begin{definition}
+设 $A$ 为范畴 $\mathcal C$ 的对象, $D$ 为 $\mathcal C$ 中图 $\mathcal G$ 上的图表. 从 $A$ 到 $D$ 的锥 $\varphi$ 为 $\mathcal G$ 的每个顶点 $i$ 指定态射 $\varphi_i:A\longrightarrow D_i$, 使得对 $\mathcal G$ 的每条边 $a:i\longrightarrow j$, $D_a\varphi_i=\varphi_j$.
+\end{definition}
+\sourcepage{604}
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ A\arrow[r,"\varphi_i"]\arrow[dr,"\varphi_j"']&D_i\arrow[d,"D_a"]\\
+ &D_j
+\end{tikzcd}
+\]
+等价地, 从 $A$ 到 $D$ 的锥为从 $C(A)$ 到 $D$ 的态射, 其中 $C(A)$ 为常值图表, 它将 $A$ 指定给每个顶点, 将 $1_A$ 指定给每条边. 因为图表的态射可以复合, 以下成立: 若 $\varphi:A\longrightarrow D$ 为锥, $\psi:D\longrightarrow E$ 为图表的态射, 则 $\psi\varphi:A\longrightarrow E$ 为锥; 若 $\varphi:B\longrightarrow D$ 为锥, $\psi:A\longrightarrow B$ 为态射, 则 $\varphi\psi:A\longrightarrow D$ 为锥.
+\begin{definition}
+设 $D$ 为范畴 $\mathcal C$ 中 [小] 图 $\mathcal G$ 上的图表. $D$ 的\bilingualrepeat[ji xian zhui c4e5bca2]{极限锥}{limit cone}为锥 $\lambda:L\longrightarrow D$, 使得对每个锥 $\varphi:A\longrightarrow D$, 存在唯一态射 $\overline\varphi:A\longrightarrow L$, 使得 $\varphi=\lambda\overline\varphi$ (对 $\mathcal G$ 的每个顶点 $i$, $\varphi_i=\lambda_i\overline\varphi$):
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ L\arrow[r,"\lambda_i"]&D_i\\
+ A\arrow[u,"\overline\varphi",dashed]\arrow[ur,"\varphi_i"']&
+\end{tikzcd}
+\]
+此时对象 $L$ 为图表 $D$ 的\bilingualterm[ji xian aaf1b274]{极限}{limit}.
+\end{definition}
+读者可容易地建立下述性质:
+\proposition{XVI:3.3}{若 $\lambda:L\longrightarrow D$ 与 $\lambda':L'\longrightarrow D$ 为 $D$ 的极限锥, 则存在同构 $\theta:L'\longrightarrow L$, 使得 $\lambda'=\lambda\theta$. 反之, 若 $\lambda:L\longrightarrow D$ 为 $D$ 的极限锥且 $\theta:L'\longrightarrow L$ 为同构, 则 $\lambda\theta:L'\longrightarrow D$ 为 $D$ 的极限锥.}
+\paragraph{例子.} 极限包含前面各章中的许多构造. 逆向极限是最明显的例子. 我们定义一些一般类型.
+\begin{definition}
+在范畴 $\mathcal C$ 中, $\mathcal C$ 的对象族 $(D_i)_{i\in I}$ 的\bilingualterm[ji ba4582d8]{积}{product}由对象 $P=\prod_{i\in I}D_i$ 与投影 $\pi_i:P\longrightarrow D_i$ 的族 $(\pi_i)_{i\in I}$ 组成, 使得对每个对象 $A$ 和态射 $\varphi_i:A\longrightarrow D_i$ 的族 $(\varphi_i)_{i\in I}$, 存在唯一态射 $\overline\varphi:A\longrightarrow P$, 使得对每个 $i\in I$, $\varphi_i=\pi_i\overline\varphi$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ P\arrow[r,"\pi_i"]&D_i\\
+ A\arrow[u,"\overline\varphi",dashed]\arrow[ur,"\varphi_i"']&
+\end{tikzcd}
+\]
+对象 $P$ 也称为对象 $(D_i)_{i\in I}$ 的积.
+\end{definition}
+例如, 每族集合在 $\mathsf{Sets}$ 中均有积, 即它们的笛卡尔积及通常的投影; 对于 $\mathsf{Grps}$、$\vphantom{R}{}_R\mathsf{Mods}$ 等也类似. 有限族 $D_1,\dots,D_n$ 的积记为 $D_1\times\cdots\times D_n$.
+
+积是在某些图上的图表的极限. 离散图为不含边的图, 可以与其顶点集 $I$ 等同.
+\sourcepage{605}
+离散图 $I$ 上的图表 $D$ 为对象族 $(D_i)_{i\in I}$; 锥 $\varphi:A\longrightarrow D$ 为态射 $\varphi_i:A\longrightarrow D_i$ 的族 $(\varphi_i)_{i\in I}$. 从而对象 $P$ 与投影 $\pi_i:P\longrightarrow D_i$ 构成 $(D_i)_{i\in I}$ 的积当且仅当 $\pi:P\longrightarrow D$ 为 $D$ 的极限锥.
+
+读者将验证积满足结合律: 若 $I=\bigcup_{j\in J}I_j$ 为 $I$ 的划分, 则有自然同构 $\prod_{i\in I}D_i\cong\prod_{j\in J}(\prod_{i\in I_j}D_i)$ (当这些积存在时).\ednote{原书内层积的 $D_i$ 印为 $D_j$.} 例如, $A\times B\times C$ 自然同构于 $(A\times B)\times C$ 与 $A\times(B\times C)$.
+\begin{definition}
+在范畴 $\mathcal C$ 中, 两个态射 $\alpha,\beta:A\longrightarrow B$ 的\bilingualterm[deng hua zi e46d1f67]{等化子}{equalizer}为态射 $\varepsilon:E\longrightarrow A$, 使得 (i) $\alpha\varepsilon=\beta\varepsilon$, 且 (ii) 每个使 $\alpha\varphi=\beta\varphi$ 的态射 $\varphi$ 唯一地通过 $\varepsilon$ 分解:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ E\arrow[r,"\varepsilon"]&A\arrow[r,shift left=.65ex,"\alpha"]\arrow[r,shift right=.65ex,"\beta"']&B\\
+ C\arrow[u,dashed]\arrow[ur,"\varphi"']&&
+\end{tikzcd}
+\]
+\end{definition}
+例如, 在 $\vphantom{R}{}_R\mathsf{Mods}$ 中, $\alpha:M\longrightarrow N$ 与 $0$ 的等化子为包含同态 $\Ker\alpha\longrightarrow M$. 习题给出其他例子.
+
+一般而言, $A\mathrel{\substack{\xrightarrow{\alpha}\\[-.7ex]\xrightarrow[\beta]{}}}B$ 为图 $\bullet\rightrightarrows\bullet$ 上的图表 $D$. 到 $D$ 的锥由使 $\psi=\alpha\varphi=\beta\varphi$ 的态射 $\varphi:C\longrightarrow A$, $\psi:C\longrightarrow B$ 组成, 且由 $\varphi$ 唯一确定. 因而 $(\varepsilon,\eta)$ 为 $D$ 的极限锥当且仅当 $\varepsilon$ 为 $\alpha$ 与 $\beta$ 的等化子且 $\eta=\alpha\varepsilon=\beta\varepsilon$.
+
+更一般地, 从 $A$ 到 $B$ 的态射的集合 $S$ 的等化子为态射 $\varepsilon:E\longrightarrow A$, 使得 (i) 对所有 $\sigma,\tau\in S$, $\sigma\varepsilon=\tau\varepsilon$, 且 (ii) 每个具有此性质的态射 $\varphi$ 唯一地通过 $\varepsilon$ 分解. 每个等化子 $\varepsilon$ 为单态射, 因为通过 $\varepsilon$ 的分解唯一.
+
+范畴 $\mathcal C$ 中的\bilingualrepeat[la hui 142d2a01]{拉回}{pullback}为交换方形 $\alpha\beta'=\beta\alpha'$, 使得对每个交换方形 $\alpha\psi=\beta\varphi$, 存在唯一态射 $\chi$, 使 $\varphi=\alpha'\chi$, $\psi=\beta'\chi$; $\vphantom{R}{}_R\mathsf{Mods}$ 中的拉回是一个例子. 拉回 $\alpha\beta'=\beta\alpha'$ 由下列图表的极限及极限锥的一部分组成:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ &A\arrow[d,"\alpha"]\\
+ B\arrow[r,"\beta"']&C
+\end{tikzcd}
+\]
+事实上, 到 $D$ 的锥由态射 $\varphi:X\longrightarrow A$, $\psi:X\longrightarrow B$, $\xi:X\longrightarrow C$ 组成, 使得 $\alpha\varphi=\beta\psi=\xi$, 并由 $\varphi$ 与 $\psi$ 唯一确定. 于是 $(\varphi,\psi,\xi)$ 为 $D$ 的极限锥当且仅当 $\alpha\varphi=\beta\psi$ 为拉回 (即 $\varphi,\psi$ 分别取上面定义中的 $\beta',\alpha'$).
+\paragraph{余极限.} $\mathcal C$ 中 $\mathcal G$ 上的图表也是 $\mathcal C^{\mathrm{op}}$ 中 $\mathcal G^{\mathrm{op}}$ 上的图表.
+\begin{definition}
+范畴 $\mathcal C$ 中图表 $D$ 的\bilingualterm[yu ji xian fe29cb3a]{余极限}{colimit}与\bilingualterm[yu ji xian zhui 5803d317]{余极限锥}{colimit cone}为 $D$ 在 $\mathcal C^{\mathrm{op}}$ 中的极限与极限锥.
+\end{definition}
+\sourcepage{606}
+因此极限与余极限为对偶概念. 我们给出更详细的定义.
+\begin{definition}
+设 $A$ 为范畴 $\mathcal C$ 的对象, $D$ 为 $\mathcal C$ 中图 $\mathcal G$ 上的图表. 从 $D$ 到 $A$ 的\bilingualterm[yu zhui 4114acd8]{锥}{cone (cocone)} $\varphi$ 为 $\mathcal G$ 的每个顶点 $i$ 指定态射 $\varphi_i:D_i\longrightarrow A$, 使得对 $\mathcal G$ 的每条边 $a:i\longrightarrow j$, $\varphi_jD_a=\varphi_i$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ D_i\arrow[r,"\varphi_i"]\arrow[d,"D_a"']&A\\
+ D_j\arrow[ur,"\varphi_j"']&
+\end{tikzcd}
+\]
+\end{definition}
+等价地, 从 $D$ 到 $A$ 的锥是从 $D$ 到常值图表 $C(A)$ 的图表态射. (似乎没有人鼓起勇气使用适当的名称“余锥”.) 因而 $D$ 的余极限锥为锥 $\lambda:D\longrightarrow L$, 使得对每个锥 $\varphi:D\longrightarrow A$, 存在唯一态射 $\overline\varphi:L\longrightarrow A$, 使得 $\varphi=\overline\varphi\lambda$ (对 $\mathcal G$ 的每个顶点 $i$, $\varphi_i=\overline\varphi\lambda_i$):
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ D_i\arrow[r,"\lambda_i"]\arrow[dr,"\varphi_i"']&L\arrow[d,"\overline\varphi",dashed]\\
+ &A
+\end{tikzcd}
+\]
+则对象 $L$ 与锥 $\lambda$ 构成 $D$ 的余极限; 对象 $L$ 也称为 $D$ 的余极限.
+\proposition{XVI:3.4}{若 $\lambda:D\longrightarrow L$ 与 $\lambda':D\longrightarrow L'$ 为 $D$ 的余极限锥, 则存在同构 $\theta:L\longrightarrow L'$, 使得 $\lambda'=\theta\lambda$. 反之, 若 $\lambda:D\longrightarrow L$ 为 $D$ 的余极限锥, 且 $\theta:L\longrightarrow L'$ 为同构, 则 $\theta\lambda:D\longrightarrow L'$ 为 $D$ 的余极限锥.}
+\paragraph{例子.} 模的正向极限和直和为余极限的例子. 一般而言, $\mathcal C$ 中对象族的余积为它们在 $\mathcal C^{\mathrm{op}}$ 中的积:
+\begin{definition}
+在范畴 $\mathcal C$ 中, $\mathcal C$ 的对象族 $(D_i)_{i\in I}$ 的\bilingualterm[yu ji 98312c1e]{余积}{coproduct}由对象 $P=\coprod_{i\in I}D_i$ 与注入 $\iota_i:D_i\longrightarrow P$ 的族 $(\iota_i)_{i\in I}$ 组成, 使得对每个对象 $A$ 和态射 $\varphi_i:D_i\longrightarrow A$ 的族 $(\varphi_i)_{i\in I}$, 存在唯一态射 $\overline\varphi:P\longrightarrow A$, 使得对每个 $i\in I$, $\varphi_i=\overline\varphi\iota_i$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ D_i\arrow[r,"\iota_i"]\arrow[dr,"\varphi_i"']&P\arrow[d,"\overline\varphi",dashed]\\
+ &A
+\end{tikzcd}
+\]
+对象 $P$ 也称为 $(D_i)_{i\in I}$ 的余积.
+\end{definition}
+例如, 群族的自由积是其在 $\mathsf{Grps}$ 中的余积; 左 $R$-模族的直和是其在 $\vphantom{R}{}_R\mathsf{Mods}$ 中的余积. 在交换 $R$-代数范畴中, 张量积为余积.
+
+我们将有限族 $D_1,\dots,D_n$ 的余积记为 $D_1\amalg\cdots\amalg D_n$ (尚有其他若干符号用于余积). 余积满足结合律: 若 $I=\bigcup_{j\in J}I_j$ 为 $I$ 的划分, 则有自然同构
+\sourcepage{607}
+$\coprod_{i\in I}D_i\cong\coprod_{j\in J}(\coprod_{i\in I_j}D_i)$ (当这些余积存在时). 例如, $A\amalg B\amalg C$ 自然同构于 $(A\amalg B)\amalg C$ 与 $A\amalg(B\amalg C)$.
+
+$\mathcal C$ 中两个同定义域同余域的态射的余等化子为它们在 $\mathcal C^{\mathrm{op}}$ 中的等化子, 必为 $\mathcal C$ 的满态射. 详细说来:
+\begin{definition}
+在范畴 $\mathcal C$ 中, 两个态射 $\alpha,\beta:A\longrightarrow B$ 的\bilingualterm[yu deng hua zi 5208e961]{余等化子}{coequalizer}为态射 $\gamma:B\longrightarrow C$, 使得 (i) $\gamma\alpha=\gamma\beta$, 且 (ii) 每个使 $\varphi\alpha=\varphi\beta$ 的态射 $\varphi$ 唯一地通过 $\gamma$ 分解:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ A\arrow[r,shift left=.65ex,"\alpha"]\arrow[r,shift right=.65ex,"\beta"']&B\arrow[r,"\gamma"]\arrow[dr,"\varphi"']&C\arrow[d,dashed]\\
+ &&X
+\end{tikzcd}
+\]
+\end{definition}
+例如, 在 $\vphantom{R}{}_R\mathsf{Mods}$ 中, $\alpha:M\longrightarrow N$ 与 $0$ 的余等化子为投影 $N\longrightarrow\operatorname{Coker}\alpha$. 习题给出其他例子.
+
+范畴 $\mathcal C$ 中的\bilingualrepeat[tui chu 42639e47]{推出}{pushout}为交换方形 $\alpha'\beta=\beta'\alpha$, 使得对每个交换方形 $\psi\alpha=\varphi\beta$, 存在唯一态射 $\chi$, 使 $\varphi=\chi\alpha'$ 且 $\psi=\chi\beta'$. $\vphantom{R}{}_R\mathsf{Mods}$ 中的推出是一个例子. 推出 $\alpha'\beta=\beta'\alpha$ 由图表的余极限及余极限锥的一部分组成:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ C\arrow[r,"\alpha"]\arrow[d,"\beta"']&A\\
+ B&
+\end{tikzcd}
+\]
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明预序集中的每个图表交换, 且预序集是具有该性质的仅有的范畴.
+\item 设 $I$ 为预序集. $I$ 的元素族的积是什么?
+\item 设 $I$ 为预序集. 证明 $I$ 中图表的极限为此图表的对象的积.
+\item 证明积的下列结合性质: 若 $I=\bigcup_{j\in J}I_j$ 为 $I$ 的划分, 则有自然同构 $\prod_{i\in I}D_i\cong\prod_{j\in J}(\prod_{i\in I_j}D_i)$ (当这些积存在时).
+\item 描述 (i) $\mathsf{Sets}$; (ii) $\mathsf{Grps}$; (iii) $\mathsf{Rings}$; (iv) $\vphantom{R}{}_R\mathsf{Mods}$ 中的等化子.
+\item 证明 $\mathsf{Grps}$ 的每个单态射是两个同态的等化子.
+\item 证明 $\vphantom{R}{}_R\mathsf{Mods}$ 的每个单态射是两个同态的等化子.
+\item 找到 $\mathsf{Rings}$ 的一个不是两个同态的等化子的单态射.
+\item 描述 $\mathsf{Sets}$ 中的余积.
+\item 设 $I$ 为预序集. $I$ 的元素族的余积是什么? 证明 $I$ 中图表的余极限为此图表的对象的余积.
+\item 构造 $\mathsf{Sets}$ 中的余等化子.
+\sourcepage{608}
+\item 构造 $\mathsf{Grps}$ 中的余等化子.
+\item 证明 $\mathsf{Grps}$ 的每个满态射是两个同态的余等化子.
+\item 描述 $\vphantom{R}{}_R\mathsf{Mods}$ 中的余等化子. $\vphantom{R}{}_R\mathsf{Mods}$ 的每个满态射都是两个同态的余等化子吗?
+\item 构造 $\mathsf{Rings}$ 中的余等化子. $\mathsf{Rings}$ 的每个满态射都是两个同态的余等化子吗?
+\end{enumerate}
+\section{完备性}
+本节包括极限与余极限的构造及有关其存在性的结果. 特别地, 在 $\mathsf{Sets}$、$\mathsf{Grps}$、$\vphantom{R}{}_R\mathsf{Mods}$ 等中, 每个图表均有极限及余极限.
+\begin{definition}
+范畴 $\mathcal C$ 为\bilingualterm[wan bei fan chou ecd55c17]{完备范畴}{complete category}或具有极限, 是指 $\mathcal C$ 中的每个 [小] 图表具有极限.
+\end{definition}
+许多应用需要更强的、在许多范畴中成立的性质, 即可以为 $\mathcal C$ 中的每个图表指定一个极限; 更确切地说, 对每个 [小] 图 $\mathcal G$, 存在一个类函数, 为 $\mathcal C$ 中 $\mathcal G$ 上的每个图表指定一个极限锥. 若 $\mathcal C$ 小, 则由选择公理, 此性质与完备性等价.
+\proposition{XVI:4.1}{范畴 $\mathsf{Sets}$ 完备; 实际上, 在 $\mathsf{Sets}$ 中可以为每个图表指定一个极限.}
+\begin{proof}
+设 $D$ 为 $\mathsf{Sets}$ 中图 $\mathcal G$ 上的图表. 设 $P=\prod_{i\in\mathcal G}D_i$ 为笛卡尔积 (其中“$i\in\mathcal G$”为“$i$ 是 $\mathcal G$ 的顶点”的简写), 带有投影 $\pi_i:P\longrightarrow D_i$. 我们证明
+\[
+ L=\{(x_i)_{i\in\mathcal G}\in P\mid\text{每当 }a:i\longrightarrow j,\ D_a(x_i)=x_j\}
+\]
+是 $D$ 的一个极限, 带有极限锥 $\lambda_i=\pi_i|_L:L\longrightarrow D_i$. 事实上由 $L$ 的定义, $\lambda:L\longrightarrow D$ 为锥. 若 $\varphi:A\longrightarrow D$ 为锥, 则对每条边 $a:i\longrightarrow j$ 与 $x\in A$, $D_a(\varphi_i(x))=\varphi_j(x)$. 故对所有 $x\in A$, $\overline\varphi(x)=(\varphi_i(x))_{i\in\mathcal G}\in L$. 这定义了映射 $\overline\varphi:A\longrightarrow L$, 使得对所有 $i\in\mathcal G$, $\lambda_i\circ\overline\varphi=\varphi_i$, 且 $\overline\varphi$ 为具有此性质的唯一映射.
+\end{proof}
+我们称上述构造的极限为 $D$ 的标准极限.
+
+标准极限也延及邻近的范畴. 设 $D$ 为 $\mathsf{Grps}$ 中图 $\mathcal G$ 上的图表. 设 $P=\prod_{i\in\mathcal G}D_i$ 为笛卡尔积, 且令
+\[
+ L=\{(x_i)_{i\in\mathcal G}\in P\mid\text{每当 }a:i\longrightarrow j,\ D_a(x_i)=x_j\}
+\]
+为 $D$ 在 $\mathsf{Sets}$ 中的标准极限, 带极限锥 $\lambda:L\longrightarrow D$. 因每个 $D_a$ 为同态, $L$ 为 $P$ 的子群; 此时每个 $\lambda_i$ 为同态. 若 $\varphi:A\longrightarrow D$ 为 $\mathsf{Grps}$ 中的锥, 则每个 $\varphi_i$ 为同态, 从而唯一映射 $\overline\varphi(x)=(\varphi_i(x))_{i\in\mathcal G}$ 也是同态, 且 $\lambda_i\circ\overline\varphi=\varphi_i$ 对所有
+\sourcepage{609}
+$i\in\mathcal G$ 成立; 故 $\overline\varphi$ 为使得对所有 $i\in\mathcal G$, $\lambda_i\circ\overline\varphi=\varphi_i$ 的唯一同态. 因而 $\mathsf{Sets}$ 中的标准极限给出 $\mathsf{Grps}$ 中的极限.
+
+命题 \ref{XVI:3.3} 给出另一个性质: 若 $\lambda':L'\longrightarrow D$ 为 $\mathsf{Grps}$ 中另一极限锥, 则存在同构 $\theta:L'\longrightarrow L$, 使 $\lambda'=\lambda\theta$, 从而 $\lambda':L'\longrightarrow D$ 为 $\mathsf{Sets}$ 中 $D$ 的极限锥.
+\begin{definition}
+函子 $F:\mathcal A\longrightarrow\mathcal B$ \bilingualterm[bao chi ji xian c262dbc9]{保持}{preserves limits}图 $\mathcal G$ 上图表的极限, 是指对 $\mathcal A$ 中每个具有极限锥 $\lambda=(\lambda_i)_{i\in\mathcal G}$ 的 $\mathcal G$ 上图表 $D$, $F(\lambda)=(F(\lambda_i))_{i\in\mathcal G}$ 是 $\mathcal B$ 中 $F(D)$ 的极限锥.
+\end{definition}
+我们已经证明了以下命题:
+\proposition{XVI:4.2}{范畴 $\mathsf{Grps}$ 完备; 实际上, 在 $\mathsf{Grps}$ 中可为每个图表指定一个极限. 此外, 从 $\mathsf{Grps}$ 到 $\mathsf{Sets}$ 的遗忘函子保持一切极限.}
+范畴 $\mathsf{Rings}$、$\vphantom{R}{}_R\mathsf{Mods}$、$R\text{-}\mathsf{Algs}$ 等有类似的性质. 关于这方面的一个一般结果在第 10 节证明.
+
+读者可以证明 Hom 函子保持极限:
+\proposition{XVI:4.3}{设 $\mathcal C$ 为局部小范畴. 对 $\mathcal C$ 的每个对象 $A$, 函子 $\Hom_\mathcal C(A,-)$ 保持一切存在的极限. 实际上, $\lambda$ 为 $\mathcal C$ 中图表 $D$ 的极限锥当且仅当对 $\mathcal C$ 的每个对象 $A$, $\Hom_\mathcal C(A,\lambda)$ 为图表 $\Hom_\mathcal C(A,D)$ 的极限锥.}
+对偶地, $\Hom_\mathcal C(-,A)$ 将余极限锥变为极限锥, 将余极限变为极限. 对 $R$-模, 性质
+\[
+\begin{aligned}
+ \Hom_R\Bigl(A,\prod_{i\in I}B_i\Bigr)&\cong\prod_{i\in I}\Hom_R(A,B_i),\\
+ \Hom_R\Bigl(\bigoplus_{i\in I}A_i,B\Bigr)&\cong\prod_{i\in I}\Hom_R(A_i,B)
+\end{aligned}
+\]
+为命题 \ref{XVI:4.3} 及其对偶命题的特例.
+\paragraph{用积和等化子构造极限.} 我们的下一个结果基于极限的一般构造.
+\proposition{XVI:4.4}{有积与等化子的范畴完备. 若在范畴 $\mathcal C$ 中可以为 $\mathcal C$ 的每个对象族指定一个积, 并可为 $\mathcal C$ 的每对同定义域同余域的态射指定一个等化子, 则可为 $\mathcal C$ 中的每个图表指定一个极限.}
+\begin{proof}
+设 $\mathcal G$ 为图, $E$ 为其边的集合, $o,d$ 为 $\mathcal G$ 的起点与终点映射, 从而对每条边 $a$, $a:o(a)\longrightarrow d(a)$. 设 $D$ 为 $\mathcal G$ 上的图表. 设 $P=\prod_{i\in\mathcal G}D_i$, $Q=\prod_{a\in E}D_{d(a)}$, 带有投影 $\pi_i:P\longrightarrow D_i$, $\rho_a:Q\longrightarrow D_{d(a)}$, 为 $\mathcal C$ 中的积 (或为 $\mathcal C$ 中指定的积及投影). $Q$ 的泛性质给出唯一态射 $\alpha,\beta:P\longrightarrow Q$, 使得对所有 $a\in E$, $\rho_a\alpha=\pi_{d(a)}$, $\rho_a\beta=D_a\pi_{o(a)}$. 设 $\varepsilon:L\longrightarrow P$ 为 $\mathcal C$ 中 $\alpha$ 与 $\beta$ 的等化子 (或它们的指定等化子), 且令 $\lambda_i=\pi_i\varepsilon$:
+\sourcepage{610}
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ A\arrow[r,"\varphi_i"]\arrow[d,"\overline\varphi"',dashed]\arrow[dr,"\psi"]&
+ D_i&
+ D_{d(a)}\\
+ L\arrow[r,"\varepsilon"']&
+ P\arrow[u,"\pi_i"']\arrow[ur,"\pi_{d(a)}"]\arrow[d,"\pi_{o(a)}"']\arrow[r,shift left=.65ex,"\alpha"]\arrow[r,shift right=.65ex,"\beta"']&
+ Q\arrow[u,"\rho_a"']\arrow[d,"\rho_a"]\\
+ &D_{o(a)}\arrow[r,"D_a"']&D_{d(a)}
+\end{tikzcd}
+\]
+我们证明 $\lambda=(\lambda_i)_{i\in\mathcal G}$ 为 $D$ 的极限锥. (命题 \ref{XVI:4.1} 中的标准极限与其极限锥正是以这种方式构造的.) 若 $a:i\longrightarrow j$, 则 $o(a)=i$, $d(a)=j$, $\rho_a\alpha=\pi_j$, $\rho_a\beta=D_a\pi_i$, 且
+\[
+ D_a\lambda_i=D_a\pi_i\varepsilon=\rho_a\beta\varepsilon
+ =\rho_a\alpha\varepsilon=\pi_j\varepsilon=\lambda_j.
+\]
+故 $\lambda$ 为从 $L$ 到 $D$ 的锥. 现设 $\varphi:A\longrightarrow D$ 为任意锥. 设 $\psi:A\longrightarrow P$ 为使得对所有 $i$, $\pi_i\psi=\varphi_i$ 的唯一态射. 因为 $\varphi$ 是锥, 对每条边 $a:i\longrightarrow j$,
+\[
+ \rho_a\alpha\psi=\pi_j\psi=\varphi_j=D_a\varphi_i
+ =D_a\pi_i\psi=\rho_a\beta\psi.
+\]
+因此 $\alpha\psi=\beta\psi$, 且存在唯一态射 $\overline\varphi:A\longrightarrow L$, 使 $\psi=\varepsilon\overline\varphi$. 此时 $\overline\varphi$ 为使 $\varphi_i=\lambda_i\overline\varphi$ 的唯一态射.
+\end{proof}
+有限图是具有有限多个顶点及有限多条边的图. 有限极限是有限图上的图表的极限.
+\statement{推论}{XVI:4.5}{有等化子与有限积的范畴具有有限极限.}
+\paragraph{余完备性.} 范畴为余完备的, 是指其反范畴完备:
+\begin{definition}
+范畴 $\mathcal C$ 为\bilingualterm[yu wan bei fan chou 163c1374]{余完备范畴}{cocomplete category}或具有余极限, 是指 $\mathcal C$ 中的每个 [小] 图表均有余极限.
+\end{definition}
+许多应用要求更强的性质, 即可以为 $\mathcal C$ 中的每个图表指定一个余极限; 更确切地说, 对每个 [小] 图 $\mathcal G$, 存在为 $\mathcal C$ 中 $\mathcal G$ 上的每个图表指定一个余极限锥的类函数. 由选择公理, 在 $\mathcal C$ 小时此性质与余完备性等价.
+\proposition{XVI:4.6}{范畴 $\vphantom{R}{}_R\mathsf{Mods}$ 余完备; 实际上, 在 $\vphantom{R}{}_R\mathsf{Mods}$ 中可为每个图表指定一个余极限.}
+\begin{proof}
+设 $D$ 为 $\vphantom{R}{}_R\mathsf{Mods}$ 中图 $\mathcal G$ 上的图表. 设 $S=\bigoplus_{i\in\mathcal G}D_i$ 为直和, $\iota_i:D_i\longrightarrow S$ 为注入. 设 $K$ 为 $S$ 中由所有 $\iota_j(D_a(x))-\iota_i(x)$ (其中 $a:i\longrightarrow j$, $x\in D_i$) 生成的子模. 设 $L=S/K$, $\pi:S\longrightarrow L$ 为投影, 且令 $\lambda_i=\pi\circ\iota_i$. 我们证明 $\lambda=(\lambda_i)_{i\in\mathcal G}$ 为 $D$ 的余极限锥.
+
+锥 $\varphi:D\longrightarrow A$ 诱导唯一同态 $\psi:S\longrightarrow A$, 使得对所有 $i$, $\psi\circ\iota_i=\varphi_i$. 因为 $\varphi$ 为锥, 对所有 $a:i\longrightarrow j$ 与 $x\in D_i$, $\varphi_j(D_a(x))-\varphi_i(x)=0$; 故 $\Ker\psi$ 包含 $K$ 的每个生成元, $\Ker\psi$ 包含 $K$, 且存在唯一同态 $\overline\varphi$, 使得 $\psi=\overline\varphi\circ\pi$ (见下页图表). 此时 $\overline\varphi$ 为唯一使得对所有 $i$, $\overline\varphi\circ\pi\circ\iota_i=\psi\circ\iota_i=\varphi_i$ 的同态.
+\end{proof}
+\sourcepage{611}
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ D_i\arrow[r,"\varphi_i"]\arrow[d,"\iota_i"']&A\\
+ S\arrow[ur,"\psi"]\arrow[r,"\pi"']&L\arrow[u,"\overline\varphi"',dashed]
+\end{tikzcd}
+\]
+读者将利用余积建立类似的论证, 以证明 $\mathsf{Sets}$、$\mathsf{Grps}$ 等余完备. 余积的情形表明到 $\mathsf{Sets}$ 的遗忘函子虽在其他方面有许多优点, 一般却不保持余极限.
+\paragraph{极限函子.} 设 $\lambda:L\longrightarrow D$ 与 $\lambda':L'\longrightarrow D'$ 为同一图 $\mathcal G$ 上图表的极限锥. 若 $\alpha:D\longrightarrow D'$ 为图表的态射, 则 $\alpha\lambda$ 是到 $D'$ 的锥, 且存在唯一态射 $\lim\alpha:L\longrightarrow L'$, 使得对所有 $i$, $\alpha_i\lambda_i=\lambda'_i(\lim\alpha)$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ L\arrow[r,"\lambda_i"]\arrow[d,"\lim\alpha"',dashed]&D_i\arrow[d,"\alpha_i"]\\
+ L'\arrow[r,"\lambda'_i"']&D'_i
+\end{tikzcd}
+\]
+例如, 若 $\prod_{i\in I}A_i$ 和 $\prod_{i\in I}B_i$ 存在, 则每个态射族 $\alpha_i:A_i\longrightarrow B_i$ 诱导唯一态射 $\overline\alpha=\prod_{i\in I}\alpha_i:\prod_{i\in I}A_i\longrightarrow\prod_{i\in I}B_i$, 使得对所有 $i$, $\rho_i\overline\alpha=\alpha_i\pi_i$, 其中 $\pi_i:\prod_{i\in I}A_i\longrightarrow A_i$ 与 $\rho_i:\prod_{i\in I}B_i\longrightarrow B_i$ 为投影.
+
+一般而言, 显然 $\lim1_D=1_{\lim D}$, 且 $\lim(\alpha\beta)=(\lim\alpha)(\lim\beta)$. 因此现在有一个函子:
+\proposition{XVI:4.7}{设 $\mathcal G$ 为图, $\mathcal C$ 为可为每个 $\mathcal G$ 上的图表指定一个极限的范畴. 存在从 $\mathsf{Diag}(\mathcal G,\mathcal C)$ 到 $\mathcal C$ 的\bilingualterm[ji xian han zi 213dceb4]{极限函子}{limit functor}, 它为 $\mathcal G$ 上的每个图表 $D$ 指定其指定的极限 $\lim D$, 为 $\mathcal G$ 上图表的每个态射 $\alpha:D\longrightarrow D'$ 指定诱导态射 $\lim\alpha:\lim D\longrightarrow\lim D'$.}
+对偶地, 若可以为 $\mathcal G$ 上每个图表指定一个余极限, 则有余极限函子 $\mathsf{Diag}(\mathcal G,\mathcal C)\longrightarrow\mathcal C$.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明 $\vphantom{R}{}_R\mathsf{Mods}$ 完备; 实际上, 可以为 $\vphantom{R}{}_R\mathsf{Mods}$ 中每个图表指定一个极限, 且从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Sets}$ 的遗忘函子保持极限.
+\item 证明从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Abs}$ 的遗忘函子保持极限.
+\item 证明从 $\mathsf{Grps}$ 到 $\mathsf{Sets}$ 的遗忘函子 $F$ 创生极限: 若 $D:\mathcal G\longrightarrow\mathsf{Grps}$ 为图表, 且 $\mu:M\longrightarrow F(D)$ 为 $\mathsf{Sets}$ 中 $F(D)$ 的极限锥, 则存在唯一使 $F(\lambda)=\mu$ 的锥 $\lambda:L\longrightarrow D$, 且它为 $\mathsf{Grps}$ 中 $D$ 的极限锥.
+\item 证明从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Sets}$ 的遗忘函子创生极限.
+\item 证明范畴完备当且仅当其有积与拉回.
+\item 证明 $\mathsf{Sets}$ 余完备; 实际上, 可为 $\mathsf{Sets}$ 中每个图表指定一个余极限.
+\sourcepage{612}
+\item 证明 $\mathsf{Grps}$ 余完备; 实际上, 可为 $\mathsf{Grps}$ 中每个图表指定一个余极限.
+\item 设 $\mathcal A$ 为小范畴, $\mathcal C$ 为可为每个图表指定一个极限的范畴. 证明 $\mathsf{Func}(\mathcal A,\mathcal C)$ 完备; 实际上, 可为 $\mathsf{Func}(\mathcal A,\mathcal C)$ 中的每个图表指定一个“逐点”极限.
+\item 设 $\mathcal C$ 为局部小范畴. 证明对 $\mathcal C$ 的每个对象 $A$, 函子 $\Hom_\mathcal C(A,-)$ 保持一切存在的极限; 实际上, $\lambda$ 为 $\mathcal C$ 中图表 $D$ 的极限锥当且仅当对 $\mathcal C$ 的每个对象 $A$, $\Hom_\mathcal C(A,\lambda)$ 为图表 $\Hom_\mathcal C(A,D)$ 的极限锥.
+\item 设 $D$ 为局部小范畴 $\mathcal C$ 中的图表. 证明 $\lambda:D\longrightarrow L$ 为 $D$ 的余极限锥当且仅当对 $\mathcal C$ 的每个对象 $A$, $\Hom_\mathcal C(\lambda,A)$ 为 $\Hom_\mathcal C(D,A)$ 的极限锥.
+\item 证明每个极限函子保持积.
+\item 证明每个极限函子保持等化子.
+\end{enumerate}
+\section{* 加性范畴}
+加性范畴和 Abel 范畴兼有 $\mathsf{Abs}$ 和 $\vphantom{R}{}_R\mathsf{Mods}$ 的某些特殊性质. 本节包含定义与基本性质; 在首次阅读时可以跳过.
+\begin{definition}
+\bilingualterm[jia xing fan chou 165e4a5e]{加性范畴}{additive category}为局部小范畴 $\mathcal A$, 每个 $\Hom_\mathcal A(A,B)$ 上有 Abel 群运算, 使得复合双加性: 每当和与复合均有定义, $(\alpha+\beta)\gamma=\alpha\gamma+\beta\gamma$, $\alpha(\gamma+\delta)=\alpha\gamma+\alpha\delta$.
+\end{definition}
+加性范畴的某些定义还要求有限积; 其他定义则略去局部小的要求. 按上述定义, $\mathsf{Abs}$、$\vphantom{R}{}_R\mathsf{Mods}$ 和 $\vphantom{R}{}_R\mathsf{Bims}_S$ 为加性范畴; 读者将验证环 [有单位元] 恰相当于只有一个对象的加性范畴.
+
+在加性范畴 $\mathcal A$ 中, 零态射 $0:A\longrightarrow B$ 为 $\Hom_\mathcal A(A,B)$ 的零元素 (对每个 $\alpha:A\longrightarrow B$, 满足 $0+\alpha=\alpha=\alpha+0$ 的态射 $0$). 若 $0\beta$ 有定义, 则 $0\beta=(0+0)\beta=0\beta+0\beta$, 且 $0\beta=0$ ($0\beta$ 为零态射). 类似地, 每当 $\gamma0$ 有定义, $\gamma0=0$.
+
+在加性范畴 $\mathcal A$ 中, \bilingualterm[ling dui xiang 8775703f]{零对象}{zero object}为 $\mathcal A$ 的对象 $Z$, 使得对每个对象 $A$, $\Hom_\mathcal A(A,Z)=\{0\}$, $\Hom_\mathcal A(Z,A)=\{0\}$; 或等价地, 对每个对象 $A$ 恰有一个态射 $A\longrightarrow Z$ 及一个态射 $Z\longrightarrow A$. 此时 $\alpha:A\longrightarrow B$ 为零态射当且仅当 $\alpha$ 通过 $Z$ 分解. 若零对象存在, 则在同构意义下唯一, 通常记为 $0$.
+
+加性范畴的定义自对偶: 若 $\mathcal A$ 为加性范畴, 则在每个
+\[
+ \Hom_{\mathcal A^{\mathrm{op}}}(A,B)=\Hom_\mathcal A(B,A)
+\]
+上赋予相同的加法, $\mathcal A^{\mathrm{op}}$ 也是加性范畴.
+\sourcepage{613}
+我们看到 $\mathcal A$ 和 $\mathcal A^{\mathrm{op}}$ 具有相同的零对象与相同的零态射.
+\paragraph{双积.} 在加性范畴中, 有限积 (有限多个对象的积) 与有限余积一致.
+\proposition{XVI:5.1}{对于加性范畴的对象 $A,B,P$, 下列条件等价:
+\begin{enumerate}
+\item 存在态射 $\pi:P\longrightarrow A$ 与 $\rho:P\longrightarrow B$, 使得 $P$ 为 $A$ 与 $B$ 的积, 投影为 $\pi,\rho$.
+\item 存在态射 $\iota:A\longrightarrow P$ 与 $\kappa:B\longrightarrow P$, 使得 $P$ 为 $A$ 与 $B$ 的余积, 注入为 $\iota,\kappa$.
+\item 存在态射 $\pi:P\longrightarrow A$, $\rho:P\longrightarrow B$, $\iota:A\longrightarrow P$, $\kappa:B\longrightarrow P$, 使得 $\pi\iota=1_A$, $\rho\kappa=1_B$, $\pi\kappa=0$, $\rho\iota=0$, 且 $\iota\pi+\kappa\rho=1_P$.
+\end{enumerate}
+\ednote{原书 (1), (3) 中 $\rho$ 的余域均印为 $A$, 应为 $B$.}}
+\begin{proof}
+(1) 蕴含 (3). 积的泛性质给出态射 $\iota:A\longrightarrow P$, $\kappa:B\longrightarrow P$, 使得 $\pi\iota=1_A$, $\rho\iota=0$, $\pi\kappa=0$, 且 $\rho\kappa=1_B$. 则 $\pi(\iota\pi+\kappa\rho)=\pi$, $\rho(\iota\pi+\kappa\rho)=\rho$, 且 $\iota\pi+\kappa\rho=1_P$.
+
+(3) 蕴含 (1). 设 $\alpha:C\longrightarrow A$ 与 $\beta:C\longrightarrow B$ 为态射. 则 $\gamma=\iota\alpha+\kappa\beta:C\longrightarrow P$ 满足 $\pi\gamma=\alpha$ 与 $\rho\gamma=\beta$. 反之, 若 $\pi\delta=\alpha$ 与 $\rho\delta=\beta$, 则 $\delta=(\iota\pi+\kappa\rho)\delta=\iota\alpha+\kappa\beta=\gamma$.
+
+对偶地, (2) 与 (3) 等价.
+\end{proof}
+\begin{definition}
+两个对象 $A,B$ 的\bilingualterm[shuang ji 3457ce12]{双积}{biproduct}为同时是 $A$ 与 $B$ 的积和余积的对象 $A\oplus B$. 范畴 $\mathcal C$ 具有双积, 是指 $\mathcal C$ 的每两个对象在 $\mathcal C$ 中有双积.
+\end{definition}
+例如, 两个左 $R$-模的 (外) 直和是 $\vphantom{R}{}_R\mathsf{Mods}$ 中的双积 (也是命题 \ref{XVI:5.1} 的一个副产品).
+
+我们已看到态射 $\alpha:A\longrightarrow C$ 与 $\beta:B\longrightarrow D$ 诱导态射 $\alpha\times\beta:A\times B\longrightarrow C\times D$ 与 $\alpha\amalg\beta:A\amalg B\longrightarrow C\amalg D$ (若积及余积存在). 若双积 $A\oplus B$ 与 $C\oplus D$ 存在, 则 $\alpha\times\beta$ 与 $\alpha\amalg\beta$ 相同 (见习题), 且将 $\alpha\times\beta=\alpha\amalg\beta$ 记为 $\alpha\oplus\beta$.
+
+具有投影 $\pi,\rho$ 与注入 $\iota,\kappa$ 的双积 $A\oplus A$ 有对角态射 $\Delta_A:A\longrightarrow A\oplus A$, 使得 $\pi\Delta_A=\rho\Delta_A=1_A$, 且有余对角态射 $\nabla_A:A\oplus A\longrightarrow A$, 使得 $\nabla_A\iota=\nabla_A\kappa=1_A$. 若双积存在, 则这些映射确定 $\Hom_\mathcal A(A,B)$ 上的加法:
+\proposition{XVI:5.2}{若 $\alpha,\beta:A\longrightarrow B$ 为加性范畴的态射, 且双积 $A\oplus A$ 与 $B\oplus B$ 存在, 则 $\alpha+\beta=\nabla_B(\alpha\oplus\beta)\Delta_A$.}
+\begin{proof}
+设 $\pi,\rho:A\oplus A\longrightarrow A$ 与 $\pi',\rho':B\oplus B\longrightarrow B$ 为投影, $\iota',\kappa':B\longrightarrow B\oplus B$ 为注入. 由 \ref{XVI:5.1}, $\iota'\pi'+\kappa'\rho'=1_{B\oplus B}$. 故
+\[
+\begin{aligned}
+ \nabla_B(\alpha\oplus\beta)\Delta_A
+ &=\nabla_B(\iota'\pi'+\kappa'\rho')(\alpha\times\beta)\Delta_A\\
+ &=\pi'(\alpha\times\beta)\Delta_A+\rho'(\alpha\times\beta)\Delta_A\\
+ &=\alpha\pi\Delta_A+\beta\rho\Delta_A=\alpha+\beta.
+\end{aligned}
+\]
+\end{proof}
+\sourcepage{614}
+核与余核在任一加性范畴中定义如下.
+\begin{definition}
+在加性范畴中, 态射 $\alpha$ 的\bilingualrepeat[he e90ae9b5]{核}{kernel}为 $\alpha$ 与 $0$ 的等化子; 态射 $\alpha$ 的\bilingualrepeat[yu he b1bf429c]{余核}{cokernel}为 $\alpha$ 与 $0$ 的余等化子.
+\end{definition}
+因而 $\kappa:K\longrightarrow A$ 为 $\alpha:A\longrightarrow B$ 的核当且仅当 $\alpha\kappa=0$, 且每个使 $\alpha\varphi=0$ 的态射 $\varphi$ 唯一地通过 $\kappa$ 分解:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ K\arrow[r,"\kappa"]&A\arrow[r,"\alpha"]&B\\
+ X\arrow[u,dashed]\arrow[ur,"\varphi"']&&
+\end{tikzcd}
+\]
+此时 $\kappa$ 为单态射且在同构意义下唯一. 对象 $K$ 也称为 $\alpha$ 的核. 对偶地, $\gamma:B\longrightarrow C$ 为 $\alpha:A\longrightarrow B$ 的余核当且仅当 $\gamma\alpha=0$, 且每个使 $\varphi\alpha=0$ 的态射 $\varphi$ 唯一地通过 $\gamma$ 分解:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ A\arrow[r,"\alpha"]&B\arrow[r,"\gamma"]\arrow[dr,"\varphi"']&C\arrow[d,dashed]\\
+ &&X
+\end{tikzcd}
+\]
+此时 $\gamma$ 为满态射且在同构意义下唯一. 对象 $C$ 也称为 $\alpha$ 的余核.
+\paragraph{Abel 范畴.} Abel 范畴具有在 $\mathsf{Abs}$、$\vphantom{R}{}_R\mathsf{Mods}$、$\vphantom{R}{}_R\mathsf{Bims}_S$ 中成立而并非在每个加性范畴中成立的额外性质.
+\begin{definition}
+\bilingualterm[abel fan chou 73c4ad6b]{Abel 范畴}{abelian category}是具有零对象、双积、核与余核的加性范畴, 其中每个单态射均为核, 每个满态射均为余核.
+\end{definition}
+某些应用 (此处不包括在内) 需要更强的性质, 即可以为每对对象指定一个双积, 并可为每个态射指定一个核与余核. 具有此较强性质的 Abel 范畴包括 $\mathsf{Abs}$、$\vphantom{R}{}_R\mathsf{Mods}$ 及 $\vphantom{R}{}_R\mathsf{Bims}_S$. 反之, $\mathsf{Abs}$、$\vphantom{R}{}_R\mathsf{Mods}$ 与 $\vphantom{R}{}_R\mathsf{Bims}_S$ 的某些基本性质在每个 Abel 范畴中都成立.
+\proposition{XVI:5.3}{Abel 范畴具有有限极限及余极限.}
+\begin{proof}
+在 Abel 范畴中, 每个非空有限族 $A_1,\dots,A_n$ 具有积 $(\cdots((A_1\times A_2)\times A_3)\times\cdots)\times A_n$. 空序列也有积, 即零对象. 故 Abel 范畴具有有限积. 任意两个同定义域同余域的态射 $\alpha$ 和 $\beta$ 也有等化子, 即 $\alpha-\beta$ 的任意核. 由 \ref{XVI:4.5}, 每个有限图表均有极限. 对偶地, Abel 范畴具有有限余积、余等化子及有限余极限.
+\end{proof}
+\statement{引理}{XVI:5.4}{设 $\mu$ 为单态射, $\sigma$ 为满态射. 在 Abel 范畴中, $\mu$ 为 $\sigma$ 的核当且仅当 $\sigma$ 为 $\mu$ 的余核.}
+\begin{proof}
+首先, $\sigma$ 为某个 $\alpha$ 的余核. 假定 $\mu$ 为 $\sigma$ 的核. 则 $\sigma\mu=0$, 且 $\alpha$ 通过 $\mu$ 分解: $\alpha=\mu\xi$, 因为 $\sigma\alpha=0$.
+\sourcepage{615}
+若 $\varphi\mu=0$, 则 $\varphi\alpha=0$ 且 $\varphi$ 唯一地通过 $\sigma$ 分解. 因而 $\sigma$ 为 $\mu$ 的余核. 逆向蕴含为其对偶.
+\end{proof}
+\proposition{XVI:5.5}{Abel 范畴的态射为单态射当且仅当它有一个为零态射的核; 为满态射当且仅当它有一个为零态射的余核; 为同构当且仅当它既是单态射又是满态射.}
+\begin{proof}
+我们证明最后一部分, 将前两部分留作习题. 在任意范畴中, 同构既是单态射又是满态射. 反之, 设 $\alpha:A\longrightarrow B$ 为 Abel 范畴中既是单态射又是满态射的态射. 设 $\gamma$ 为 $\alpha$ 的余核. 则 $\gamma\alpha=0=0\alpha$, 且因 $\alpha$ 为满态射, $\gamma=0$. 由 \ref{XVI:5.4}, $\alpha$ 为 $\gamma$ 的核; 故 $\gamma1_B=0$ 蕴含对某个 $\beta:B\longrightarrow A$, $1_B=\alpha\beta$. 此时 $\alpha\beta\alpha=\alpha=\alpha1_A$, 且 $\beta\alpha=1_A$.
+\end{proof}
+\begin{definition}
+设 $\alpha$ 为 Abel 范畴的态射. $\alpha$ 的\bilingualrepeat[xiang cf8cedd5]{像}{image}为 $\alpha$ 的一个余核的核. $\alpha$ 的\bilingualterm[yu xiang 9e1df72f]{余像}{coimage}为 $\alpha$ 的一个核的余核.
+\end{definition}
+与核和余核一样, 态射的像与余像在同构意义下唯一.
+
+若 $\varphi:A\longrightarrow B$ 为 Abel 群或模的同态, 则投影 $B\longrightarrow B/\Img\varphi$ 为 $\varphi$ 的余核; 因此包含同态 $\Img\varphi\longrightarrow B$ 与其定义域 $\Img\varphi$ 是如上所定义的 $\varphi$ 的像; 包含同态 $\Ker\varphi\longrightarrow A$ 为 $\varphi$ 的核; 故投影 $A\longrightarrow A/\Ker\varphi$ 与其余域 $A/\Ker\varphi$ 为 $\varphi$ 的余像.\ednote{原书将核的包含同态余域误写为 $B$.} 在 $\mathsf{Abs}$ 与 $\vphantom{R}{}_R\mathsf{Mods}$ 中, 同态定理蕴含态射的像与余像同构. 这在每个 Abel 范畴中成立.
+\proposition{XVI:5.6}{(同态定理) 设 $\alpha$ 为 Abel 范畴的态射, $\iota$ 为 $\alpha$ 的像, $\rho$ 为 $\alpha$ 的余像. 存在唯一同构 $\theta$, 使得 $\alpha=\iota\theta\rho$.}
+若未给 $\alpha$ 指定一个具体的像, 则 $\iota\theta$ 与 $\iota$ 一样是像, 且 $\alpha$ 为像与余像的复合.
+\begin{proof}
+构造以下图表:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ &&D\\
+ K\arrow[r,"\kappa"]&A\arrow[r,"\alpha"]\arrow[d,"\rho"']\arrow[dr,"\beta"]&
+ B\arrow[r,"\gamma"]\arrow[u,"\delta"]&C\arrow[ul,"\xi"']\\
+ &Q\arrow[r,"\theta"]\arrow[dr,"\zeta"']&I\arrow[u,"\iota"']\arrow[r,"\varphi"]\arrow[d,shift left=.65ex,"\eta",dashed]&X\\
+ &&L\arrow[u,shift left=.65ex,"\lambda"']&[-1em]
+\end{tikzcd}
+\]
+设 $\kappa:K\longrightarrow A$ 与 $\gamma:B\longrightarrow C$ 为 $\alpha:A\longrightarrow B$ 的核与余核. 设 $\iota:I\longrightarrow B$ 为 $\gamma$ 的核, $\rho:A\longrightarrow Q$ 为 $\kappa$ 的余核.
+\sourcepage{616}
+因 $\gamma\alpha=0$, 对某个 $\beta:A\longrightarrow I$, $\alpha=\iota\beta$. 此时 $\beta\kappa=0$, 因为 $\iota\beta\kappa=\alpha\kappa=0$, 且对某个 $\theta:Q\longrightarrow I$, $\beta=\theta\rho$. 现在 $\alpha=\iota\theta\rho$; 因为 $\iota$ 为单态射且 $\rho$ 为满态射, $\theta$ 是具有此性质的唯一态射. 尚需证明 $\theta$ 为同构.
+
+假定 $\varphi\theta=0$. 设 $\lambda$ 为 $\varphi$ 的核, $\delta$ 为 $\iota\lambda$ 的余核. 因 $\varphi\theta=0$, 对某个 $\zeta$ 有 $\theta=\lambda\zeta$. 则 $\delta\alpha=\delta\iota\theta\rho=\delta\iota\lambda\zeta\rho=0$, 且对某个 $\xi$, $\delta=\xi\gamma$. 故 $\delta\iota=\xi\gamma\iota=0$. 由 \ref{XVI:5.4}, $\iota\lambda$ 为 $\delta$ 的核; 因此对某个 $\eta$, $\iota=\iota\lambda\eta$. 则 $\lambda\eta=1_I$, 且 $\varphi=\varphi\lambda\eta=0$. 由 \ref{XVI:5.5}, $\theta$ 为满态射. 对偶地, $\theta$ 为单态射, 故由 \ref{XVI:5.5} 为同构.
+\end{proof}
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明加性范畴 $\mathcal A$ 的对象 $Z$ 为零对象当且仅当 $1_Z=0$, 当且仅当 $\Hom_\mathcal A(Z,Z)=0$.
+\item 设 $\mathcal A,\mathcal B$ 为加性范畴. 函子 $F:\mathcal A\longrightarrow\mathcal B$ 为加性的, 是指每当 $\alpha+\beta$ 有定义, $F(\alpha+\beta)=F(\alpha)+F(\beta)$. 若 $\mathcal A$ 有双积, 证明从 $\mathcal A$ 到 $\mathcal B$ 的函子为加性当且仅当它保持双积.
+\item 将命题 \ref{XVI:5.1} 推广至所有非空有限对象族.
+\item 假定双积 $A\oplus B$ 与 $C\oplus D$ 存在. 证明对所有 $\alpha:A\longrightarrow C$, $\beta:B\longrightarrow D$, $\alpha\times\beta$ 与 $\alpha\amalg\beta$ 相同.
+\item 证明 Abel 范畴的态射为单态射当且仅当它有一个为零态射的核.
+\item 设 $\alpha$ 为 Abel 范畴的态射. 证明: 若 $\alpha=\mu\sigma$, 其中 $\mu$ 为单态射且 $\sigma$ 为满态射, 则 $\mu$ 为 $\alpha$ 的一个像, $\sigma$ 为 $\alpha$ 的一个余像.
+\item 设 $\alpha\beta'=\beta\alpha'$ 为 Abel 范畴中的拉回. 证明: 若 $\alpha$ 为单态射, 则 $\alpha'$ 为单态射.
+\item 将 $\vphantom{R}{}_R\mathsf{Mods}$ 中拉回的构造推广到所有 Abel 范畴.
+\item 在任意 Abel 范畴中定义正合列及分裂正合列.
+\item 设 $\mathcal A$ 为小范畴, $\mathcal B$ 为可为每个有限图表指定一个极限及余极限的 Abel 范畴. 证明 $\mathsf{Func}(\mathcal A,\mathcal B)$ 为 Abel 范畴.
+\item 设 $\mathcal A$ 为小范畴, $\mathcal B$ 为可为每个有限图表指定一个极限及余极限的 Abel 范畴. $\mathsf{Func}(\mathcal A,\mathcal B)$ 中的序列何时正合?
+\end{enumerate}
+\section{伴随函子}
+极限与余极限并未涵盖此前各章所遇到的一切泛性质. 自由群、自由模、张量积具有另一类泛性质; 它们为伴随函子的特例.
+\paragraph{定义.} 自由群的泛性质的精确陈述需要两个范畴 $\mathsf{Grps}$ 与 $\mathsf{Sets}$, 从 $\mathsf{Sets}$ 到 $\mathsf{Grps}$ 的自由群函子 $F$, 以及从 $\mathsf{Grps}$ 到 $\mathsf{Sets}$ 的遗忘函子 $S$.
+\sourcepage{617}
+注入 $\iota_X:X\longrightarrow FX$ 为从 $X$ 到 $S(FX)$ 的态射, 且由 $F$ 的定义关于 $X$ 自然. $FX$ 的泛性质为: 对每个 (在 $\mathsf{Sets}$ 中) 的态射 $f:X\longrightarrow S(G)$, 存在唯一 (在 $\mathsf{Grps}$ 中) 的态射 $\varphi:FX\longrightarrow G$, 使得 $S(\varphi)\circ\iota_X=f$. 伴随函子由非常类似的性质及其对偶性质定义.
+\proposition{XVI:6.1}{对于两个函子 $F:\mathcal A\longrightarrow\mathcal C$ 与 $G:\mathcal C\longrightarrow\mathcal A$, 下列条件等价:
+\begin{enumerate}
+\item 存在自然变换 $\eta:1_\mathcal A\longrightarrow G\circ F$, 使得对 $\mathcal A$ 的每个态射 $\alpha:A\longrightarrow G(C)$, 存在 $\mathcal C$ 的唯一态射 $\gamma:F(A)\longrightarrow C$, 使得 $\alpha=G(\gamma)\eta_A$:
+\[
+\begin{tikzcd}[ampersand replacement=\&,row sep=large,column sep=large]
+ A\arrow[r,"\eta_A"]\arrow[dr,"\alpha"']\&G(F(A))\arrow[d,"G(\gamma)",dashed]\& F(A)\arrow[d,"\gamma",dashed]\\
+ \&G(C)\&C
+\end{tikzcd}
+\]
+\item 存在自然变换 $\varepsilon:F\circ G\longrightarrow1_\mathcal C$, 使得对 $\mathcal C$ 的每个态射 $\gamma:F(A)\longrightarrow C$, 存在 $\mathcal A$ 的唯一态射 $\alpha:A\longrightarrow G(C)$, 使得 $\gamma=\varepsilon_CF(\alpha)$:
+\[
+\begin{tikzcd}[ampersand replacement=\&,row sep=large,column sep=large]
+ F(G(C))\arrow[r,"\varepsilon_C"]\&C\&G(C)\\
+ F(A)\arrow[u,"F(\alpha)",dashed]\arrow[ur,"\gamma"']\&\&A\arrow[u,"\alpha",dashed]
+\end{tikzcd}
+\]
+\end{enumerate}}
+\begin{proof}
+(1) 蕴含 (2). 将 (1) 应用于 $1_{G(C)}:G(C)\longrightarrow G(C)$, 得到唯一使下式成立的态射 $\varepsilon_C:F(G(C))\longrightarrow C$:
+\[
+ G(\varepsilon_C)\eta_{G(C)}=1_{G(C)}.
+\]
+我们证明 $\varepsilon_C$ 关于 $C$ 自然. 每个 $\gamma:C\longrightarrow D$ 诱导一个图表
+\[
+ \includegraphics[width=.93\linewidth]{figures/p617-adjunction-naturality.pdf}
+\]
+其中边上的两个三角形由 $\varepsilon$ 的定义而交换, 后面交换, 且因为 $\eta$ 是自然变换, 上面也交换. 故
+\[
+ G(\varepsilon_D)G(F(G(\gamma)))\eta_{G(C)}
+ =G(\gamma)=G(\gamma)G(\varepsilon_C)\eta_{G(C)}
+\]
+且 (1) 中的唯一性给出 $\varepsilon_DF(G(\gamma))=\gamma\varepsilon_C$. 因此 $\varepsilon:F\circ G\longrightarrow1_\mathcal C$ 为自然变换.
+\sourcepage{618}
+现设 $\gamma:F(A)\longrightarrow C$ 为 $\mathcal C$ 中的态射. 若 $\alpha:A\longrightarrow G(C)$ 且 $\varepsilon_CF(\alpha)=\gamma$, 则
+\[
+ \alpha=G(\varepsilon_C)\eta_{G(C)}\alpha
+ =G(\varepsilon_C)G(F(\alpha))\eta_A=G(\gamma)\eta_A,
+\]
+因为 $\eta$ 是自然变换. 故 $\alpha$ 唯一. 反之, 若 $\alpha=G(\gamma)\eta_A:A\longrightarrow G(C)$, 则 $G(\varepsilon_C)G(F(\alpha))\eta_A=G(\varepsilon_C)\eta_{G(C)}\alpha=\alpha=G(\gamma)\eta_A$, 且 (1) 中的唯一性给出 $\varepsilon_CF(\alpha)=\gamma$. 因而 (2) 成立.
+
+特别地, 若 $\gamma=1_{F(A)}$, 则 $\alpha=\eta_A$, 且 $\varepsilon_CF(\alpha)=\gamma$ 化为:
+\[
+ \varepsilon_{F(A)}F(\eta_A)=1_{F(A)}.
+\]
+
+(2) 蕴含 (1). 反转所有箭头及复合, 并互换 $\mathcal A$ 与 $\mathcal C$、$F$ 与 $G$、$\varepsilon$ 与 $\eta$, 也使 (1) 与 (2) 互换. 因此 (2) 蕴含 (1) 由 (1) 蕴含 (2) 得出.
+\end{proof}
+\begin{definition}
+若命题 \ref{XVI:6.1} 中的等价条件成立, 则 $F$ 与 $G$ 为一对相互\bilingualterm[ban sui han zi 72ba5d90]{伴随函子}{adjoint functors}; $F$ 为 $G$ 的\bilingualterm[zuo ban sui df4009cc]{左伴随}{left adjoint} (函子); $G$ 为 $F$ 的\bilingualterm[you ban sui 68379dc2]{右伴随}{right adjoint} (函子); 且 $(F,G,\eta,\varepsilon)$ 为从 $\mathcal A$ 到 $\mathcal C$ 的\bilingualterm[ban sui 0fc3f061]{伴随}{adjunction}.
+\end{definition}
+术语“左伴随”和“右伴随”来自下述命题 \ref{XVI:6.4} 中的同构
+\[
+ \Hom_\mathcal C(F(A),C)\cong\Hom_\mathcal A(A,G(C)),
+\]
+它类似于伴随线性变换的定义 $\langle Fx,y\rangle=\langle x,Gy\rangle$.
+
+如所预料的, 从 $\mathsf{Sets}$ 到 $\mathsf{Grps}$ 的自由群函子为从 $\mathsf{Grps}$ 到 $\mathsf{Sets}$ 的遗忘函子的左伴随. 从 $\mathsf{Sets}$ 到 $\vphantom{R}{}_R\mathsf{Mods}$ 的自由左 $R$-模函子为从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Sets}$ 的遗忘函子的左伴随.
+
+极限函子是右伴随. 设 $\mathcal C$ 为可为某个图 $\mathcal G$ 上的每个图表指定一个极限的范畴, 因而存在从 $\mathsf{Diag}(\mathcal G,\mathcal C)$ 到 $\mathcal C$ 的极限函子. 设 $C:\mathcal C\longrightarrow\mathsf{Diag}(\mathcal G,\mathcal C)$ 为常值图表函子. $D$ 的极限锥 $\lambda_D:C(\lim D)\longrightarrow D$ 关于 $D$ 自然, 且极限的泛性质断言, 对 $\mathsf{Diag}(\mathcal G,\mathcal C)$ 的每个态射 $\varphi:C(A)\longrightarrow D$, 存在唯一态射 $\overline\varphi:A\longrightarrow\lim D$, 使得 $\varphi=\lambda_D C(\overline\varphi)$. 因而 $\lim$ 为 $C$ 的右伴随. 对偶地, 余极限函子是常值图表函子的左伴随.
+\paragraph{性质.} 我们注意到定义的两个容易的推论.
+\proposition{XVI:6.2}{同一函子的任意两个左伴随自然同构. 同一函子的任意两个右伴随自然同构.}
+这由泛性质得出. 还有一个容易的存在性条件 (在下一节用于更深刻的存在性结果):
+\proposition{XVI:6.3}{函子 $G:\mathcal C\longrightarrow\mathcal A$ 有左伴随, 当且仅当可为 $\mathcal A$ 的每个对象 $A$ 指定 $\mathcal C$ 的对象 $F(A)$ 和 $\mathcal A$ 的态射 $\eta_A:A\longrightarrow G(F(A))$, 使得对 $\mathcal A$ 的每个态射 $\alpha:A\longrightarrow G(C)$, 存在 $\mathcal C$ 的唯一态射 $\gamma:F(A)\longrightarrow C$, 使得 $\alpha=G(\gamma)\eta_A$.}
+在局部小范畴中, 命题 \ref{XVI:6.1} 可以扩展如下:
+\sourcepage{619}
+\proposition{XVI:6.4}{若 $\mathcal A,\mathcal C$ 局部小, 则 $F:\mathcal A\longrightarrow\mathcal C$ 与 $G:\mathcal C\longrightarrow\mathcal A$ 为相互伴随的函子, 当且仅当存在关于 $A$ 与 $C$ 自然的双射
+\[
+ \theta_{A,C}:\Hom_\mathcal C(F(A),C)\longrightarrow\Hom_\mathcal A(A,G(C)).
+\]}
+当 $\mathcal A$ 和 $\mathcal C$ 局部小时, 从 $\mathcal A$ 到 $\mathcal C$ 的伴随一般由 $F,G$ 及 $\eta,\varepsilon,\theta$ 中至少一个组成.
+\begin{proof}
+设 $F,G$ 为相互伴随的函子. 由命题 \ref{XVI:6.1} 中的 (1), $\theta_{A,C}(\gamma)=G(\gamma)\eta_A$ 为 $\Hom_\mathcal C(F(A),C)$ 到 $\Hom_\mathcal A(A,G(C))$ 上的双射. 设 $\beta:A\longrightarrow B$ 且 $\delta:C\longrightarrow D$. 因为 $\eta$ 为自然变换, $G(F(\beta))\eta_A=\eta_B\beta$. 故对每个 $\gamma:F(B)\longrightarrow C$,
+\[
+\begin{aligned}
+ \theta_{A,D}(\Hom_\mathcal C(F(\beta),\delta)(\gamma))
+ &=\theta_{A,D}(\delta\gamma F(\beta))\\
+ &=G(\delta)G(\gamma)G(F(\beta))\eta_A\\
+ &=G(\delta)G(\gamma)\eta_B\beta\\
+ &=\Hom_\mathcal A(\beta,G(\delta))(\theta_{B,C}(\gamma)).
+\end{aligned}
+\]
+因此下方的方形交换, 且 $\theta$ 为自然变换.
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ \Hom_\mathcal C(F(B),C)\arrow[r,"\theta_{B,C}"]\arrow[d,"{\Hom_\mathcal C(F(\beta),\delta)}"']&
+ \Hom_\mathcal A(B,G(C))\arrow[d,"{\Hom_\mathcal A(\beta,G(\delta))}"]\\
+ \Hom_\mathcal C(F(A),D)\arrow[r,"\theta_{A,D}"']&\Hom_\mathcal A(A,G(D))
+\end{tikzcd}
+\]
+反之, 假定 $\theta:\Hom_\mathcal C(F(-),-)\longrightarrow\Hom_\mathcal A(-,G(-))$ 为自然双射. 对所有 $\beta:A\longrightarrow B$, $\delta:C\longrightarrow D$ 及 $\gamma:F(B)\longrightarrow C$,
+\begin{equation}\tag{$*$}\label{XVI:6:star}
+\begin{aligned}
+ \theta_{A,D}(\delta\gamma F(\beta))
+ &=\theta_{A,D}(\Hom_\mathcal C(F(\beta),\delta)(\gamma))\\
+ &=\Hom_\mathcal A(\beta,G(\delta))(\theta_{B,C}(\gamma))\\
+ &=G(\delta)\theta_{B,C}(\gamma)\beta.
+\end{aligned}
+\end{equation}
+令 $\eta_A=\theta_{A,F(A)}(1_{F(A)}):A\longrightarrow G(F(A))$. 取 $A=B$, $C=F(A)=F(B)$, $\beta=1_A$, $\gamma=1_{F(A)}$, \eqref{XVI:6:star} 化为
+\[
+ \theta_{A,D}(\delta)=G(\delta)\eta_A,\quad\text{对所有 }\delta:F(A)\longrightarrow D.
+\]
+取 $C=D=F(B)$ 且 $\gamma=\delta=1_{F(B)}$, \eqref{XVI:6:star} 此时给出
+\[
+ G(F(\beta))\eta_A=\theta_{A,F(B)}(F(\beta))=\eta_B\beta,\quad\text{对所有 }\beta:A\longrightarrow B;
+\]
+故 $\eta$ 为自然变换.\ednote{原书中 $\theta_{A,F(B)}(\beta)$ 的自变量应为 $F(\beta)$.} 此时命题 \ref{XVI:6.1} 中的 (1) 成立, 因为 $\theta_{A,C}$ 为双射.
+\end{proof}
+例如,\hspace{-.6pt} 张量积的伴随结合律\hspace{-.6pt} $\Hom_\mathbb Z(A\otimes_R B,C)\allowbreak\cong\Hom_R(A,\Hom_\mathbb Z(B,C))$ 表明对每个左 $R$-模 $B$, $-\otimes_R B$ 为从 $\mathsf{Abs}$ 到 $\mathsf{Mods}_R$ 的函子 $\Hom_\mathbb Z(B,-)$ 的左伴随.
+
+若 $\alpha:A\longrightarrow G(C)$ 与 $\gamma:F(A)\longrightarrow C$, 我们在命题 \ref{XVI:6.1} 的证明中已经看到 $\alpha=G(\gamma)\eta_A$ 蕴含 $\varepsilon_CF(\alpha)=\gamma$. 因而上面的等式 $\theta_{A,C}(\gamma)=G(\gamma)\eta_A$ 蕴含 $\theta_{A,C}^{-1}(\alpha)=\varepsilon_CF(\alpha)$. 下一个引理中的其余性质已在证明命题 \ref{XVI:6.1} 时顺便证明了:
+\sourcepage{620}
+\statement{引理}{XVI:6.5}{若 $(F,G,\eta,\varepsilon)$ 为从 $\mathcal A$ 到 $\mathcal C$ 的伴随, 则对 $\mathcal A$ 的所有对象 $A$ 及 $\mathcal C$ 的所有对象 $C$,
+\[
+ G(\varepsilon_C)\eta_{G(C)}=1_{G(C)},\qquad
+ \varepsilon_{F(A)}F(\eta_A)=1_{F(A)}.
+\]
+若 $\mathcal A,\mathcal C$ 局部小, 且 $(F,G,\eta,\varepsilon,\theta)$ 为从 $\mathcal A$ 到 $\mathcal C$ 的伴随, 则对 $\mathcal A$ 的所有对象 $A$ 与 $\mathcal C$ 的所有对象 $C$,
+\[
+ \theta_{A,C}(\gamma)=G(\gamma)\eta_A,\qquad
+ \theta_{A,C}^{-1}(\alpha)=\varepsilon_CF(\alpha).
+\]}
+\proposition{XVI:6.6}{每个右伴随函子保持极限. 每个左伴随函子保持余极限.}
+\begin{proof}
+设 $F:\mathcal A\longrightarrow\mathcal C$ 为 $G:\mathcal C\longrightarrow\mathcal A$ 的左伴随, 且 $\lambda:L\longrightarrow D$ 为 $\mathcal C$ 中某个图 $\mathcal G$ 上的图表 $D$ 的极限锥. 我们欲证明 $G(\lambda):G(L)\longrightarrow G(D)$ 为 $G(D)$ 的极限锥. 首先, $G(\lambda)$ 是到 $G(D)$ 的锥. 设 $\alpha:A\longrightarrow G(D)$ 为到 $G(D)$ 的任意锥. 对 $\mathcal G$ 的每个顶点 $i$, 存在唯一态射 $\gamma_i:F(A)\longrightarrow D_i$, 使得 $\alpha_i=G(\gamma_i)\eta_A$, 即 $\gamma_i=\varepsilon_{D_i}F(\alpha_i)$. 若 $a:i\longrightarrow j$ 为 $\mathcal G$ 的边, 则 $\alpha_j=G(D_a)\alpha_i$ 且
+\[
+ G(\gamma_j)\eta_A=\alpha_j=G(D_a)\alpha_i=G(D_a\gamma_i)\eta_A;
+\]
+因此 $\gamma_j=D_a\gamma_i$. 故 $\gamma$ 是到 $D$ 的锥. 因而存在唯一态射 $\overline\gamma:F(A)\longrightarrow L$, 使得对所有 $i$, $\gamma_i=\lambda_i\overline\gamma$. 则 $\overline\alpha=G(\overline\gamma)\eta_A$ 对所有 $i$ 满足
+\[
+ \alpha_i=G(\gamma_i)\eta_A=G(\lambda_i)G(\overline\gamma)\eta_A
+ =G(\lambda_i)\overline\alpha.
+\]
+此外 $\overline\alpha$ 为具有此性质的唯一态射: 若对所有 $i$, $\alpha_i=G(\lambda_i)\beta$, 则对所有 $i$,
+\[
+ \lambda_i\varepsilon_LF(\beta)=\varepsilon_{D_i}F(G(\lambda_i))F(\beta)
+ =\varepsilon_{D_i}F(\alpha_i)=\gamma_i=\lambda_i\overline\gamma;
+\]
+这蕴含 $\varepsilon_LF(\beta)=\overline\gamma$ 且 $\beta=G(\overline\gamma)\eta_A=\overline\alpha$.
+\end{proof}
+命题 \ref{XVI:6.6} 一举蕴含极限函子保持极限, 从 $\mathsf{Grps}$ 到 $\mathsf{Sets}$ 与从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Sets}$ 的遗忘函子保持极限, 且 $-\otimes_R B$ 保持余极限.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 证明 $R\otimes_\mathbb Z-$ 为从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Abs}$ 的遗忘函子的左伴随.
+\item 证明对每个集合 $B$, $-\times B$ 为从 $\mathsf{Sets}$ 到 $\mathsf{Sets}$ 的函子 $\Hom(B,-)$ 的左伴随.
+\item 证明范畴的等价给出一个伴随.
+\item 给出本节或此前习题中尚未提及的伴随函子的例子.
+\item 证明同一函子的任意两个左伴随自然同构.
+\item 证明 $(F,G,\eta,\varepsilon)$ 为从 $\mathcal A$ 到 $\mathcal C$ 的伴随当且仅当对 $\mathcal A$ 的所有对象 $A$ 及 $\mathcal C$ 的所有对象 $C$, $G(\varepsilon_C)\eta_{G(C)}=1_{G(C)}$ 且 $\varepsilon_{F(A)}F(\eta_A)=1_{F(A)}$.
+\item 设 $\mathcal A,\mathcal C$ 局部小. 由 \ref{XVI:6.5} 与 \ref{XVI:4.3} 推得命题 \ref{XVI:6.6}.
+\sourcepage{621}
+\item 设 $F,G$ 为 Abel 范畴间相互伴随的函子. 证明 $F,G$ 为加性函子.
+\item 设 $(F,G,\theta)$ 为 Abel 范畴间的伴随. 证明 $\theta$ 为 Abel 群的同构.
+\end{enumerate}
+\section{伴随函子定理}
+伴随函子定理给出左伴随函子存在的充分条件. 其现在的表述主要归功于 Freyd \cite{freyd1964}. 我们依 MacLane \cite{maclane1971} 从更一般的结果以及从最一般的泛性质观点推导此定理.
+\paragraph{始对象与终对象.} 首先给出一个定义:
+\begin{definition}
+范畴 $\mathcal C$ 的\bilingualterm[shi dui xiang 9b0f1f7a]{始对象}{initial object}为对象 $C$, 使得对 $\mathcal C$ 的每个对象 $A$, 恰有一个从 $C$ 到 $A$ 的态射. 范畴 $\mathcal C$ 的\bilingualterm[zhong dui xiang 82fdcd5c]{终对象}{terminal object}为对象 $C$, 使得对 $\mathcal C$ 的每个对象 $A$, 恰有一个从 $A$ 到 $C$ 的态射.
+\end{definition}
+例如, 在范畴 $\mathsf{Sets}$ 中, $\varnothing$ 为始对象, 每个单元素集为终对象. 在加性范畴中, 零对象既为始对象又为终对象. 习题给出其他例子.
+
+空对象族的积若存在即是终对象. 故每个完备范畴有终对象. 对偶地, 每个余完备范畴有始对象.
+\proposition{XVI:7.1}{在每个范畴中, 任意两个始对象同构, 任意两个终对象同构.}
+\begin{proof}
+设 $A,B$ 为始对象. 存在态射 $\alpha:A\longrightarrow B$ 与态射 $\beta:B\longrightarrow A$. 此时 $1_A$ 与 $\beta\alpha$ 为从 $A$ 到 $A$ 的态射; 因为 $A$ 为始对象, $\beta\alpha=1_A$. 类似地, $\alpha\beta=1_B$. 故 $A,B$ 同构. 对偶地, 任意两个终对象同构.
+\end{proof}
+读者将认出此证明是具有泛性质的对象的标准唯一性论证. 实际上, 我们遇到的每个泛性质均等价于适当范畴中始对象的存在:
+
+设 $D$ 为范畴 $\mathcal A$ 中图 $\mathcal G$ 上的图表. 从 $D$ 出发的锥是锥范畴 $\mathcal C$ 的对象, 在其中从 $\varphi:D\longrightarrow A$ 到 $\psi:D\longrightarrow B$ 的态射是满足 $\alpha\varphi=\psi$ (对 $\mathcal G$ 的每个顶点 $i$, $\alpha\varphi_i=\psi_i$) 的态射 $\alpha:A\longrightarrow B$. $D$ 的余极限锥恰为 $\mathcal C$ 的始对象. 对偶地, $D$ 的极限锥为到 $D$ 的锥的范畴中的终对象.
+
+设 $(F,G,\eta)$ 为从 $\mathcal A$ 到 $\mathcal C$ 的伴随. $\eta_A:A\longrightarrow G(F(A))$ 的泛性质断言, 对每个 $\alpha:A\longrightarrow G(C)$, 存在唯一 $\gamma:F(A)\longrightarrow C$, 使得 $\alpha=G(\gamma)\eta_A$.
+\sourcepage{622}
+设 $\mathcal C_A$ 为下述范畴. $\mathcal C_A$ 的对象为有序对 $(\alpha,C)$, 其中 $C$ 为 $\mathcal C$ 的对象, $\alpha$ 为 $\mathcal A$ 中从 $A$ 到 $G(C)$ 的态射. $\mathcal C_A$ 中从 $(\alpha,C)$ 到 $(\beta,D)$ 的态射为使 $\beta=G(\gamma)\alpha$ 的 $\mathcal C$ 的态射 $\gamma:C\longrightarrow D$. $\eta_A$ 的泛性质恰断言 $(\eta_A,F(A))$ 为 $\mathcal C_A$ 的始对象.
+\paragraph{存在性.} 由于最后这个例子, 始对象的存在性结果给出伴随函子的存在性结果.
+\proposition{XVI:7.2}{局部小的完备范畴 $\mathcal C$ 有始对象当且仅当它满足\bilingualterm[jie ji tiao jian 95341f44]{解集条件}{solution set condition}:
+
+存在 $\mathcal C$ 的对象的集合 $\mathcal S$, 使得对 $\mathcal C$ 的每个对象 $A$, 至少有一个从某个 $S\in\mathcal S$ 到 $A$ 的态射.}
+\begin{proof}
+若 $\mathcal C$ 有始对象 $C$, 则 $\{C\}$ 为解集. 反之, 设 $\mathcal C$ 有解集 $\mathcal S$. 因为 $\mathcal C$ 完备, $\mathcal S$ 在 $\mathcal C$ 中有积 $P$. 此时 $\{P\}$ 为解集: 对 $\mathcal C$ 的每个对象 $A$, 至少有一个态射 $P\longrightarrow S\longrightarrow A$. 因 $\mathcal C$ 局部小, $\Hom_\mathcal C(P,P)$ 为从 $P$ 到 $P$ 的态射的集合, 且有等化子 $\varepsilon:E\longrightarrow P$. 对 $\mathcal C$ 的每个对象 $A$, 至少有一个态射 $\alpha:E\longrightarrow P\longrightarrow A$. 我们证明 $\alpha$ 唯一.
+
+设 $\alpha,\beta:E\longrightarrow A$. 此时 $\alpha$ 与 $\beta$ 有等化子 $\zeta:F\longrightarrow E$. 由上述存在态射 $\varphi:P\longrightarrow F$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ F\arrow[r,"\zeta"]&E\arrow[r,shift left=.65ex,"\alpha"]\arrow[r,shift right=.65ex,"\beta"']\arrow[d,"\varepsilon"]&A\\
+ &P\arrow[ul,"\varphi"']&
+\end{tikzcd}
+\]
+于是 $\varepsilon\zeta\varphi:P\longrightarrow P$, $\varepsilon\zeta\varphi\varepsilon=1_P\varepsilon=\varepsilon1_E$, $\zeta\varphi\varepsilon=1_E$, 且 $\alpha\zeta=\beta\zeta$ 给出 $\alpha=\alpha\zeta\varphi\varepsilon=\beta\zeta\varphi\varepsilon=\beta$.
+\end{proof}
+在命题 \ref{XVI:7.2} 中, 若可为每个图表指定一个极限, 则该证明构造了一个特定的始对象.
+\paragraph{伴随函子定理.} 如所预料的, 命题 \ref{XVI:7.2} 给出伴随存在的充分条件:
+\statement{定理}{XVI:7.3}{(伴随函子定理) 设 $\mathcal A$ 为范畴, $\mathcal C$ 为可为每个图表指定一个极限的局部小范畴. 函子 $G:\mathcal C\longrightarrow\mathcal A$ 有左伴随当且仅当它保持极限并满足解集条件:
+
+可以为 $\mathcal A$ 的每个对象 $A$ 指定态射 $\sigma:A\longrightarrow G(C_\sigma)$ 的集合 $\mathcal S$, 使每个态射 $\alpha:A\longrightarrow G(C)$ 为对某个 $\sigma\in\mathcal S$ 与同态 $\gamma:C_\sigma\longrightarrow C$ 的复合 $\alpha=G(\gamma)\sigma$.}
+在证明定理 \ref{XVI:7.3} 之前, 我们说明它如何蕴含自由群的存在性. 我们知道 $\mathsf{Grps}$ 局部小, 可以为群及其同态的每个图表指定一个极限, 且遗忘函子 $G:\mathsf{Grps}\longrightarrow\mathsf{Sets}$ 保持极限. 此时自由群的存在性可由为每个集合 $X$ 指定一个解集得出. 我们如下构造解集.
+\sourcepage{623}
+设 $X$ 为集合. $X$ 到群 $G$ 中的每个映射 $f$ 通过 $G$ 的由 $Y=f(X)$ 生成的子群 $H$ 分解. 而 $H$ 的每个元素是 $Z=Y\cup Y^{-1}$ 的有限多个元素的积. 若 $Z$ 有限, 则 $H$ 有限或可数. 若 $Z$ 无穷, 则由 A.5.10, $Z$ 的元素的有限序列有 $|Z|$ 个, 且 $|H|\leqq|Z|$. 在两种情形下, $|Z|\leqq|X|+|X|$, 且 $|H|\leqq\lambda$, 其中 $\lambda=\max(|X|,\aleph_0)$ 仅依赖于 $X$.
+
+对每个基数 $\kappa\leqq\lambda$, 我们可以选取一个基数为 $\kappa$ 的集合 $T$ (例如 $\kappa$ 本身), 并在 $T$ 上赋予所有可能的群运算 $T\times T\longrightarrow T$. 其结果为群的集合 $\mathcal T$, 使得每个基数 $|H|\leqq\lambda$ 的群 $H$ 同构于某个 $T\in\mathcal T$. 此时 $X$ 到群的每个映射 $f$ 通过某个 $T\in\mathcal T$ 分解. 映射 $X\longrightarrow T\in\mathcal T$ 只构成一个集合 $\mathcal S$; 因此 $\mathcal S$ 为可指定给 $X$ 的解集.
+\paragraph{逗号范畴.} 为证明伴随函子定理, 我们将命题 \ref{XVI:7.2} 应用于下述\bilingualterm[dou hao fan chou 880fd282]{逗号范畴}{comma category} $(A\downarrow G)$ (前面记为 $\mathcal C_A$): 给定函子 $G:\mathcal C\longrightarrow\mathcal A$ 与 $\mathcal A$ 的对象 $A$, $(A\downarrow G)$ 的对象为有序对 $(\alpha,C)$, 其中 $C$ 为 $\mathcal C$ 的对象, $\alpha$ 为 $\mathcal A$ 中从 $A$ 到 $G(C)$ 的态射; $(A\downarrow G)$ 中从 $(\alpha,C)$ 到 $(\beta,D)$ 的态射为满足 $\beta=G(\gamma)\alpha$ 的 $\mathcal C$ 的态射 $\gamma:C\longrightarrow D$.
+
+$(A\downarrow G)$ 中的复合为 $\mathcal C$ 中的复合. 显然 $(A\downarrow G)$ 为范畴. 存在从 $(A\downarrow G)$ 到 $\mathcal C$ 的投影函子, 它为 $(A\downarrow G)$ 的每个对象 $(\alpha,C)$ 指定 $\mathcal C$ 的对象 $C$, 为 $(A\downarrow G)$ 的每个态射 $\gamma:(\alpha,C)\longrightarrow(\beta,D)$ 指定 $\mathcal C$ 的态射 $\gamma:C\longrightarrow D$.
+\statement{引理}{XVI:7.4}{设 $\mathcal C$ 为可为每个图表指定一个极限的局部小范畴, $G:\mathcal C\longrightarrow\mathcal A$ 为函子, $A$ 为 $\mathcal A$ 的对象. 若 $G$ 保持极限, 则可以为 $(A\downarrow G)$ 中的每个图表指定一个极限, 且投影函子 $(A\downarrow G)\longrightarrow\mathcal C$ 保持极限.}
+\begin{proof}
+设 $\Delta$ 为 $(A\downarrow G)$ 中图 $\mathcal G$ 上的图表. 对 $\mathcal G$ 的每个顶点 $i$, $\Delta_i=(\delta_i,D_i)$, 其中 $\delta_i:A\longrightarrow G(D_i)$; 对每条边 $a:i\longrightarrow j$, $\Delta_a=D_a:D_i\longrightarrow D_j$, 且 $\delta_j=G(D_a)\delta_i$. 此时 $D$ 为 $\mathcal C$ 中的图表, $\delta$ 为从 $A$ 到 $G(D)$ 的锥. 设 $\lambda:L\longrightarrow D$ 为指定给 $D$ 的极限锥. 则 $G(\lambda):G(L)\longrightarrow G(D)$ 为 $G(D)$ 的极限锥, 且有唯一态射 $\overline\delta:A\longrightarrow G(L)$, 使得对所有 $i$, $\delta_i=G(\lambda_i)\overline\delta$. 我们证明 $(\overline\delta,L)$ 为 $\Delta$ 的极限, 带有极限锥 $\lambda$.
+
+首先, $\lambda_i:(\overline\delta,L)\longrightarrow(\delta_i,D_i)$ 为 $(A\downarrow G)$ 的态射, 且当 $a:i\longrightarrow j$ 时 $\Delta_a\lambda_i=D_a\lambda_i=\lambda_j$. 因而 $\lambda:(\overline\delta,L)\longrightarrow\Delta$ 为到 $\Delta$ 的锥. 设 $\varphi:(\alpha,C)\longrightarrow\Delta$ 为到 $\Delta$ 的任意锥. 此时 $\varphi$ [的投影] 为从 $C$ 到 $D$ 的锥, 且有唯一态射 $\overline\varphi$, 使得对所有 $i$, $\varphi_i=\lambda_i\overline\varphi$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ A\arrow[r,"\alpha"]\arrow[d,"\overline\delta"']&G(C)\arrow[d,"G(\varphi_i)"]\arrow[dl,"G(\overline\varphi)"',dashed]&&C\arrow[d,"\varphi_i"]\arrow[dl,"\overline\varphi"',dashed]\\
+ G(L)\arrow[r,"G(\lambda_i)"'] &G(D_i)&L\arrow[r,"\lambda_i"']&D_i
+\end{tikzcd}
+\]
+\sourcepage{624}
+因 $\lambda_i:(\overline\delta,L)\longrightarrow(\delta_i,D_i)$ 与 $\varphi_i:(\alpha,C)\longrightarrow(\delta_i,D_i)$ 为 $(A\downarrow G)$ 的态射, 对所有 $i$ 有
+\[
+ G(\lambda_i)G(\overline\varphi)\alpha=G(\varphi_i)\alpha=\delta_i
+ =G(\lambda_i)\overline\delta;
+\]
+因 $G(\lambda)$ 为 $G(D)$ 的极限锥, 这蕴含 $G(\overline\varphi)\alpha=\overline\delta$. 因此 $\overline\varphi:(\alpha,C)\longrightarrow(\overline\delta,L)$ 为 $(A\downarrow G)$ 的态射, 且为使得对所有 $i$, $\varphi_i=\lambda_i\overline\varphi$ 的 $(A\downarrow G)$ 的唯一态射.
+\end{proof}
+现在证明定理 \ref{XVI:7.3}. 设 $\mathcal C$ 为可为每个图表指定一个极限的局部小范畴, 且 $G:\mathcal C\longrightarrow\mathcal A$ 为函子. 若存在伴随 $(F,G,\eta)$, 则由 \ref{XVI:6.6}, $G$ 保持极限, 且 $\mathcal A$ 的每个对象 $A$ 有解集 $\{\eta_A\}$. 反之, 假定 $G$ 保持极限, 且可以为 $\mathcal A$ 的每个对象 $A$ 指定态射 $\sigma:A\longrightarrow G(C_\sigma)$ 的解集 $\mathcal S$, 使得每个态射 $\alpha:A\longrightarrow G(C)$ 为由某个 $\sigma\in\mathcal S$ 与 $\gamma:C_\sigma\longrightarrow C$ 给出的复合 $\alpha=G(\gamma)\sigma$. 此时由 \ref{XVI:7.4}, $(A\downarrow G)$ 完备, 并因其态射集是 $\mathcal C$ 中相应态射集的子集而局部小, 且 $\{(\sigma,C_\sigma)\mid\sigma\in\mathcal S\}$ 为 $(A\downarrow G)$ 中的解集; 因此由 \ref{XVI:7.2}, $(A\downarrow G)$ 有始对象. 实际上, 因可为 $(A\downarrow G)$ 中的每个图表指定一个极限, 可以在 $(A\downarrow G)$ 中选取一个特定的始对象 $(\eta_A,F(A))$. 此时由 \ref{XVI:6.3}, $G$ 有左伴随. \hfill$\square$
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 找出下列范畴中所有的始对象与终对象: $\mathsf{Grps}$; $\mathsf{Rings}$; $\vphantom{R}{}_R\mathsf{Mods}$; 偏序集 $I$.
+\item 直接证明图表的极限锥为适当锥范畴的终对象.
+\item 利用伴随函子定理证明从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Sets}$ 的遗忘函子有左伴随.
+\item 利用伴随函子定理证明从 $\mathsf{Rings}$ 到 $\mathsf{Sets}$ 的遗忘函子有左伴随.
+\item 设 $G:\mathcal C\longrightarrow\mathcal A$ 保持极限. 证明投影函子 $(A\downarrow G)\longrightarrow\mathcal C$ 创生极限.
+
+在以下习题中, $\mathcal C$ 为局部小范畴. 函子 $F:\mathcal C\longrightarrow\mathsf{Sets}$ 为\bilingualterm[ke biao han zi cb0885fa]{可表函子}{representable functor}, 是指对 $\mathcal C$ 的某个对象 $C$, 它自然同构于 $\Hom_\mathcal C(C,-)$. 可表函子为处理泛性质提供了另一种方法.
+\item 设 $F\cong\Hom_\mathcal C(C,-)$ 可表. 为对象 $C$ 表述一个泛性质, 并证明 $C$ 在同构意义下唯一.
+\item 证明 $\mathcal C$ 有始对象当且仅当常值函子 $X\longmapsto\{1\}$ 可表.
+\item 设 $D$ 为 $\mathcal C$ 中的图表. 定义函子 $F:\mathcal C\longrightarrow\mathsf{Sets}$, 使得 $F(A)$ 为从 $D$ 到 $A$ 的所有锥的集合. 证明 $D$ 在 $\mathcal C$ 中有余极限当且仅当 $F$ 可表.
+\item 设 $G:\mathcal C\longrightarrow\mathcal A$ 为函子, 其中 $\mathcal A$ 局部小. 证明 $G$ 有左伴随当且仅当对 $\mathcal A$ 的每个对象 $A$, $\Hom_\mathcal A(A,G(-))$ 可表.
+\item 设 $\mathcal C$ 中可为每个小图表指定极限. 证明 $F:\mathcal C\longrightarrow\mathsf{Sets}$ 可表当且仅当它保持极限且满足解集条件:\ednote{原书习题漏写完备性及选取极限的假设, 这里沿用定理 \ref{XVI:7.3} 的假设.} 存在对象的集合 $\mathcal S$, 使得对 $\mathcal C$ 的每个对象 $A$ 和每个 $x\in F(A)$, 存在 $S\in\mathcal S$, $y\in F(S)$ 与 $\alpha:S\longrightarrow A$, 使得 $F(\alpha)(y)=x$.
+\end{enumerate}
+\sourcepage{625}
+\section{三元组}
+三元组利用一个函子和两个自然变换, 给出大多数代数系统的统一描述. 这一构造在 Eilenberg 和 Moore \cite{eilenberg1965} 的一篇论文中最终定型.
+\paragraph{定义.} 我们的伴随 $(F,G,\eta,\varepsilon)$ 的例子强调了 $\eta$, 而忽略了 $\varepsilon$. 为纠正这一不公平, 当 $F$ 为自由左 $R$-模函子且 $G$ 为从左 $R$-模到集合的遗忘函子时, 我们考察 $\varepsilon$. 对每个集合 $X$ 及模 $M$, 自然双射
+\[
+ \theta_{X,M}:\Hom_{\vphantom{R}{}_R\mathsf{Mods}}(F(X),M)\longrightarrow
+ \Hom_{\mathsf{Sets}}(X,G(M))
+\]
+将同态 $F(X)\longrightarrow M$ 映为其在 $X$ 上的限制. 由 \ref{XVI:6.5}, $\varepsilon_M=\theta^{-1}_{G(M),M}(1_{G(M)})$ 为延拓 $M$ 上恒等映射的同态 $F(G(M))\longrightarrow M$. 因而 $\varepsilon_M$ 取 $F(G(M))$ 的一个元素, 它唯一地写成 $M$ 的元素的系数属于 $R$ 的线性组合 $\sum_i r_i m_i$, 并将其映为在 $M$ 中计算的 $\sum_i r_i m_i\in M$. 特别地, $M$ 上的加法及 $R$ 的作用在范畴 $\mathsf{Sets}$ 内完全由集合 $G(M)$ 及映射 $G(\varepsilon_M):G(F(G(M)))\longrightarrow G(M)$ 确定.
+
+为避免难看的括号堆积, 以下将函子写作左算子 (用 $FA$ 代替 $F(A)$). 从 $\mathcal A$ 到 $\mathcal C$ 的每个伴随 $(F,G,\eta,\varepsilon)$ 确定函子 $GF:\mathcal A\longrightarrow\mathcal A$ 及自然变换 $\eta:1_\mathcal A\longrightarrow GF$ 与 $G\varepsilon F:GFGF\longrightarrow GF$, 其基本性质如下.
+\proposition{XVI:8.1}{设 $(F,G,\eta,\varepsilon)$ 为从 $\mathcal A$ 到 $\mathcal C$ 的伴随. 设 $T=GF$ 且 $\mu=G\varepsilon F:TT\longrightarrow T$. 下列图表交换:
+\[
+\begin{tikzcd}[ampersand replacement=\&,row sep=large,column sep=large]
+ TTT\arrow[r,"\mu T"]\arrow[d,"T\mu"']\&TT\arrow[d,"\mu"]\&\&T\arrow[r,"\eta T"]\arrow[dr,"1"']\&TT\arrow[d,"\mu"]\&T\arrow[l,"T\eta"']\arrow[dl,"1"]\\
+ TT\arrow[r,"\mu"']\&T\&\&\&T\&
+\end{tikzcd}
+\]}
+\begin{proof}
+因 $\varepsilon$ 为自然变换, 对 $\mathcal C$ 的每个对象 $C$, 下左方形交换:
+\[
+\includegraphics[width=.95\linewidth]{figures/p625-triple-associativity.pdf}
+\]
+若 $C=FA$, 应用 $G$ 得到右侧方形; 因而对 $\mathcal A$ 的每个对象 $A$, $\mu_A\mu_{TA}=\mu_A(T\mu_A)$. 由 \ref{XVI:6.5}, $\mu_A\eta_{TA}=(G\varepsilon_{FA})\eta_{GFA}=1_{GFA}$, 且 $\mu_A(T\eta_A)=(G\varepsilon_{FA})(GF\eta_A)=G1_{FA}=1_{GFA}$.
+\end{proof}
+\begin{definition}
+范畴 $\mathcal A$ 上的\bilingualterm[san yuan zu 4bc5e773]{三元组}{triple} $(T,\eta,\mu)$ 是一个函子 $T:\mathcal A\longrightarrow\mathcal A$, 带有两个自然变换 $\eta:1_\mathcal A\longrightarrow T$ 与 $\mu:TT\longrightarrow T$, 使得下列图表交换.
+\end{definition}
+\sourcepage{626}
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ TTT\arrow[r,"\mu T"]\arrow[d,"T\mu"']&TT\arrow[d,"\mu"]&&T\arrow[r,"\eta T"]\arrow[dr,"1"']&TT\arrow[d,"\mu"]&T\arrow[l,"T\eta"']\arrow[dl,"1"]\\
+ TT\arrow[r,"\mu"']&T&&&T&
+\end{tikzcd}
+\]
+三元组亦称为\bilingualterm[dan zi 05ced0bb]{单子}{monad}, 在较早的文献中也称作标准构造. 单子在形式上类似于幺半群, 后者也具有乘法 $M\times M\longrightarrow M$ 和单位元 $\{1\}\longrightarrow M$, 它们具有类似的性质.
+\paragraph{$T$-代数.} 由 \ref{XVI:8.1}, 从 $\mathcal A$ 到 $\mathcal C$ 的每个伴随诱导 $\mathcal A$ 上的三元组. 我们反过来证明, 每个三元组均由一个伴随诱导.
+\begin{definition}
+设 $(T,\eta,\mu)$ 为范畴 $\mathcal A$ 上的三元组. \bilingualterm[t dai shu 2b3fd5e3]{$T$-代数}{T-algebra}为 $\mathcal A$ 的对象 $A$ 与态射 $\varphi:TA\longrightarrow A$ 的对 $(A,\varphi)$, 使得以下图表交换:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ TTA\arrow[r,"T\varphi"]\arrow[d,"\mu_A"']&TA\arrow[d,"\varphi"]&&A\arrow[r,"\eta_A"]\arrow[dr,"1"']&TA\arrow[d,"\varphi"]\\
+ TA\arrow[r,"\varphi"']&A&&&A
+\end{tikzcd}
+\]
+$T$-代数的态射或同态 $\alpha:(A,\varphi)\longrightarrow(B,\psi)$ 为使得 $\alpha\varphi=\psi(T\alpha)$ 的态射 $\alpha:A\longrightarrow B$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ TA\arrow[r,"T\alpha"]\arrow[d,"\varphi"']&TB\arrow[d,"\psi"]\\
+ A\arrow[r,"\alpha"']&B
+\end{tikzcd}
+\]
+\end{definition}
+例如, 设 $(T,\eta,\mu)$ 为从 $\mathsf{Sets}$ 到 $\vphantom{R}{}_R\mathsf{Mods}$ 的伴随 $(F,G,\eta,\varepsilon)$ 在 $\mathsf{Sets}$ 上诱导的三元组. 若 $M$ 为左 $R$-模, 则由下述 \ref{XVI:8.2}, $(GM,G\varepsilon_M)$ 为 $T$-代数. 我们已经看到 $G\varepsilon_M:GFGM\longrightarrow GM$ 确定 $M$ 上的运算; 因而每个左 $R$-模“是”一个 $T$-代数. 下一节将证明一个逆命题.
+\proposition{XVI:8.2}{设 $(F,G,\eta,\varepsilon)$ 为从 $\mathcal A$ 到 $\mathcal C$ 的伴随, $(T,\eta,\mu)=(GF,\eta,G\varepsilon F)$ 为它在 $\mathcal A$ 上诱导的三元组. 对 $\mathcal C$ 的每个对象 $C$, $(GC,G\varepsilon_C)$ 为 $T$-代数. 若 $\gamma:C\longrightarrow D$ 为 $\mathcal C$ 的态射, 则 $G\gamma:(GC,G\varepsilon_C)\longrightarrow(GD,G\varepsilon_D)$ 为 $T$-代数同态.}
+\begin{proof}
+下列图表交换, 第一个是因为 $\varepsilon$ 为自然变换, 第二个由 \ref{XVI:6.5}; 因而 $(GC,G\varepsilon_C)$ 为 $T$-代数.
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ GFGFGC\arrow[r,"GFG\varepsilon_C"]\arrow[d,"G\varepsilon_{FGC}"']&GFGC\arrow[d,"G\varepsilon_C"]&&GC\arrow[r,"\eta_{GC}"]\arrow[dr,"1"']&GFGC\arrow[d,"G\varepsilon_C"]\\
+ GFGC\arrow[r,"G\varepsilon_C"']&GC&&&GC
+\end{tikzcd}
+\]
+若 $\gamma:C\longrightarrow D$ 为 $\mathcal C$ 的态射, 则因为 $\varepsilon$ 为自然变换, 下方形交换; 故 $G\gamma$ 为 $T$-代数同态.
+\end{proof}
+\sourcepage{627}
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ GFGC\arrow[r,"GFG\gamma"]\arrow[d,"G\varepsilon_C"']&GFGD\arrow[d,"G\varepsilon_D"]\\
+ GC\arrow[r,"G\gamma"']&GD
+\end{tikzcd}
+\]
+\proposition{XVI:8.3}{若 $(T,\eta,\mu)$ 为范畴 $\mathcal A$ 上的三元组, 则 $T$-代数及其同态为范畴 $\mathcal A^T$ 的对象与态射; 此外, 存在从 $\mathcal A$ 到 $\mathcal A^T$ 的伴随 $(F^T,G^T,\eta^T,\varepsilon^T)$, 它在 $\mathcal A$ 上诱导给定的三元组, 由下式给出:
+\[
+ G^T(A,\varphi)=A,\quad F^TA=(TA,\mu_A),\quad
+ \eta^T_A=\eta_A,\quad\varepsilon^T_{(A,\varphi)}=\varphi.
+\]}
+\begin{proof}
+显然 $T$-代数及其同态构成范畴 $\mathcal A^T$, 带有遗忘函子 $G^T:\mathcal A^T\longrightarrow\mathcal A$. 三元组的定义表明 $F^TA=(TA,\mu_A)$ 为 $T$-代数. 若 $\alpha:A\longrightarrow B$ 为 $\mathcal A$ 的态射, 则因 $\mu$ 为自然变换, $F^T\alpha=T\alpha:(TA,\mu_A)\longrightarrow(TB,\mu_B)$ 为 $T$-代数同态. 由此构造函子 $F^T:\mathcal A\longrightarrow\mathcal A^T$. 有 $G^TF^T=T$, 从而 $\eta:1_{\mathcal A}\longrightarrow G^TF^T$.
+
+我们证明, 对 $\mathcal A$ 的每个态射 $\alpha:A\longrightarrow C=G^T(C,\psi)$, 存在唯一同态 $\gamma:F^TA=(TA,\mu_A)\longrightarrow(C,\psi)$, 使 $\gamma\eta_A=(G^T\gamma)\eta_A=\alpha$. 必有 $\gamma\mu_A=\psi(T\gamma)$, 且
+\[
+ \gamma=\gamma\mu_A(T\eta_A)=\psi(T\gamma)(T\eta_A)=\psi(T\alpha);
+\]
+故 $\gamma$ 唯一. 反之, 令 $\gamma=\psi(T\alpha)$. 因 $\mu$ 为自然变换, 且 $(C,\psi)$ 为 $T$-代数,
+\[
+ \gamma\mu_A=\psi(T\alpha)\mu_A=\psi\mu_C(TT\alpha)
+ =\psi(T\psi)(TT\alpha)=\psi(T\gamma);
+\]
+故 $\gamma$ 为从 $(TA,\mu_A)$ 到 $(C,\psi)$ 的同态.\ednote{原书此计算的左端误印为 $\gamma\eta_A$, 应为 $\gamma\mu_A$.} 此外, $\gamma\eta_A=\psi(T\alpha)\eta_A=\psi\eta_C\alpha=\alpha$, 因 $\eta$ 自然且 $(C,\psi)$ 为 $T$-代数.
+
+现在得到伴随 $(F^T,G^T,\eta^T,\varepsilon^T)$, 其中 $\eta^T=\eta$. 由 \ref{XVI:6.5}, $\varepsilon^T_{(A,\varphi)}$ 为从 $F^TG^T(A,\varphi)=F^TA=(TA,\mu_A)$ 到 $(A,\varphi)$ 的同态, 使得
+\[
+ G^T(\varepsilon^T_{(A,\varphi)})\eta^T_{G^T(A,\varphi)}=1_{G^T(A,\varphi)},
+\]
+或等价地, $\varepsilon^T_{(A,\varphi)}\eta_A=1_A$. 但 $\varphi$ 具有这些性质, 因 $(A,\varphi)$ 为 $T$-代数. 故 $\varepsilon^T_{(A,\varphi)}=\varphi$.
+\end{proof}
+在下述意义下, $T$-代数的范畴 $\mathcal A^T$ 是具有从 $\mathcal A$ 出发的诱导 $T$ 的伴随的“最大”范畴.
+\proposition{XVI:8.4}{设 $(F,G,\eta,\varepsilon)$ 为从 $\mathcal A$ 到 $\mathcal C$ 的伴随, $(T,\eta,\mu)=(GF,\eta,G\varepsilon F)$ 为它在 $\mathcal A$ 上诱导的三元组. 存在唯一函子 $Q:\mathcal C\longrightarrow\mathcal A^T$, 使得 $F^T=QF$ 且 $G^TQ=G$, 它由下式给出:
+\[
+ QC=(GC,G\varepsilon_C),\quad Q\gamma=G\gamma.
+\]}
+\begin{proof}
+由 \ref{XVI:8.2}, 对 $\mathcal C$ 的每个对象 $C$, $(GC,G\varepsilon_C)$ 为 $T$-代数; 若 $\gamma:C\longrightarrow D$ 为 $\mathcal C$ 的态射, 则 $G\gamma:(GC,G\varepsilon_C)\longrightarrow(GD,G\varepsilon_D)$ 为 $T$-代数同态. 因此等式 $QC=(GC,G\varepsilon_C)$, $Q\gamma=G\gamma$ 定义从 $\mathcal C$ 到 $\mathcal A^T$ 的函子 $Q$. 此外, $QF=F^T$, $G^TQ=G$.
+\sourcepage{628}
+反之, 设 $Q:\mathcal C\longrightarrow\mathcal A^T$ 为满足 $F^T=QF$, $G^TQ=G$ 的函子. 对 $\mathcal C$ 的每个对象 $C$, $Q\varepsilon_C=\varepsilon^T_{QC}$, 因为 $Q\varepsilon_C$ 与 $\varepsilon^T_{QC}$ 都满足
+\[
+\begin{aligned}
+ G^T(\varepsilon^T_{QC})\eta^T_{G^TQC}&=1_{G^TQC},\\
+ G^T(Q\varepsilon_C)\eta^T_{G^TQC}&=(G\varepsilon_C)\eta_{GC}
+ =1_{GC}=1_{G^TQC}.
+\end{aligned}
+\]
+由 $G^TQ=G$, 有 $QC=(GC,\varphi)$, 其中 $\varphi:GFGC\longrightarrow GC$. 将 $T$-代数同态与其底态射作通常的等同, 由 \ref{XVI:8.3},
+\[
+ \varphi=\varepsilon^T_{QC}=Q\varepsilon_C=G^TQ\varepsilon_C=G\varepsilon_C.
+\]
+故对 $\mathcal C$ 的每个对象 $C$, $QC=(GC,G\varepsilon_C)$. 此外对 $\mathcal C$ 的每个态射 $\gamma$, $G\gamma=G^TQ\gamma=Q\gamma$. 因而 $Q$ 唯一.
+\end{proof}
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 描述从 $\mathsf{Sets}$ 到 $\mathsf{Grps}$ 的自由群函子及其遗忘右伴随在 $\mathsf{Sets}$ 上诱导的三元组.
+\item 描述从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Abs}$ 的遗忘函子及其左伴随在 $\mathsf{Abs}$ 上诱导的三元组.
+\item 描述从交换环到 $\mathsf{Abs}$ 的遗忘函子及其左伴随在 $\mathsf{Abs}$ 上诱导的三元组.
+\item 设 $I$ 为预序集, 视为范畴. $I$ 上的三元组是什么? $T$-代数是什么?
+\item 设 $G$ 为群. 证明 $\mathsf{Sets}$ 上一个三元组 $(T,\eta,\mu)$ 由 $TX=G\times X$, $\eta_X:x\longmapsto(1,x)$ 及 $\mu_X:(g,(h,x))\longmapsto(gh,x)$ 定义. 证明 $T$-代数恰为 $G$ 的群作用.
+\item 设 $F$ 与 $F'$ 为 $G$ 的两个左伴随. 关于 $(F,G)$ 与 $(F',G)$ 诱导的三元组, 你能说些什么?
+\item 证明 $G^T$ 创生极限.
+\end{enumerate}
+\section{单子性}
+本节证明 Beck 定理 \cite{beck1966}, 它刻画 $T$-代数范畴, 并蕴含对于适当的三元组 $T$, $\mathsf{Grps}$、$\mathsf{Rings}$、$\vphantom{R}{}_R\mathsf{Mods}$ 等同构于 $T$-代数范畴.
+\begin{definition}
+函子 $G:\mathcal C\longrightarrow\mathcal A$ 是\bilingualterm[dan zi de 467ff978]{单子的}{tripleable}, 是指它有左伴随, 且命题 \ref{XVI:8.4} 中的函子 $Q$ 为范畴的同构.
+\end{definition}
+类似地, $\mathcal C$ 在 $\mathcal A$ 上是单子的, 是指存在典范函子 $G:\mathcal C\longrightarrow\mathcal A$ (通常是遗忘函子) 是单子的.
+
+Beck 定理蕴含 $\mathsf{Grps}$、$\mathsf{Rings}$、$\vphantom{R}{}_R\mathsf{Mods}$ 等在 $\mathsf{Sets}$ 上是单子的. 但不是每个范畴在 $\mathsf{Sets}$ 上都是单子的. 例如, 设 $\mathsf{POS}$ 为偏序集及保序映射的范畴. 从 $\mathsf{POS}$ 到 $\mathsf{Sets}$ 的遗忘函子 $G$ 有左伴随, 它为每个集合 $X$ 指定 $X$ 上的离散偏序集 $FX$, 其中 $x\leqq y$ 当且仅当 $x=y$: 事实上, 从 $X$ 到偏序集 $S$ 中的每个映射唯一地“延拓”为从 $FX$ 到 $S$ 的保序映射.
+\sourcepage{629}
+诱导的三元组 $(T,\eta,\mu)$ 对每个集合 $X$ 满足 $TX=X$ 且 $\eta_X=\mu_X=1_X$. 故 $T$-代数“是”集合, 即 $G^T$ 为范畴同构. 但 $G^TQ=G$ 不是同构, 故 $Q$ 不是同构. 读者将为拓扑空间及连续映射的范畴 $\mathsf{Tops}$ 建立类似论证. 由此可见, 单子性为具有运算的集合的性质, 一般的其他数学结构不具有这一性质.
+\paragraph{分裂余等化子.} Beck 定理要求 $T$-代数及其遗忘函子 $G^T$ 的特有性质. Beck 注意到在 $T$-代数 $(A,\varphi)$ 中, 态射 $\varphi:TA\longrightarrow A$ 为 $\mu_A$ 与 $T\varphi$ 的余等化子. 事实上, $\varphi\mu_A=\varphi(T\varphi)$ 且 $\varphi\eta_A=1_A$, 因为 $(A,\varphi)$ 为 $T$-代数; $\mu_A\eta_{TA}=1_{TA}$, 因为 $(T,\eta,\mu)$ 为三元组; 且 $(T\varphi)\eta_{TA}=\eta_A\varphi$, 因为 $\eta$ 是自然变换. 若现在 $\psi\mu_A=\psi(T\varphi)$, 则
+\[
+ \psi=\psi\mu_A\eta_{TA}=\psi(T\varphi)\eta_{TA}=\psi\eta_A\varphi
+\]
+通过 $\varphi$ 分解; 此分解唯一, 因为 $\varphi\eta_A=1_A$. 故 $\varphi$ 是余等化子, 因为 $\eta_A$ 与 $\eta_{TA}$ 具有某些性质.
+\begin{definition}
+设 $\alpha,\beta:A\longrightarrow B$. $\alpha$ 与 $\beta$ 的\bilingualterm[fen lie yu deng hua zi a9c76f48]{分裂余等化子}{split coequalizer}为态射 $\sigma:B\longrightarrow C$, 使 $\sigma\alpha=\sigma\beta$, 且存在态射 $\kappa:B\longrightarrow A$ 和 $\nu:C\longrightarrow B$, 使得 $\alpha\kappa=1_B$, $\sigma\nu=1_C$, 且 $\beta\kappa=\nu\sigma$.
+\end{definition}
+\proposition{XVI:9.1}{\begin{enumerate}
+\item 若 $(A,\varphi)$ 为 $T$-代数, 则 $\varphi$ 为 $\mu_A$ 与 $T\varphi$ 的分裂余等化子.
+\item $\alpha$ 与 $\beta$ 的分裂余等化子为 $\alpha$ 与 $\beta$ 的余等化子.
+\item 每个函子保持分裂余等化子.
+\end{enumerate}}
+\begin{proof}
+(1). 我们已看到 $\varphi$ 为 $\alpha=\mu_A$ 与 $\beta=T\varphi$ 的分裂余等化子, 其中 $\nu=\eta_A$, $\kappa=\eta_{TA}$.
+
+(2). 假定 $\sigma\alpha=\sigma\beta$, $\alpha\kappa=1$, $\sigma\nu=1$, $\beta\kappa=\nu\sigma$. 若 $\varphi\alpha=\varphi\beta$, 则 $\varphi=\varphi\alpha\kappa=\varphi\beta\kappa=\varphi\nu\sigma$ 通过 $\sigma$ 分解; 此分解唯一, 因 $\sigma\nu=1$.
+
+(3) 显然.
+\end{proof}
+\begin{definition}
+设 $\gamma,\delta:C\longrightarrow D$ 为 $\mathcal C$ 的态射. 函子 $G:\mathcal C\longrightarrow\mathcal A$ \bilingualterm[chuang sheng aa0b1e16]{创生}{creates} $\gamma$ 与 $\delta$ 的余等化子, 是指 $\mathcal A$ 中 $G\gamma$ 与 $G\delta$ 的每个余等化子为 $\mathcal C$ 中唯一态射 $\sigma:D\longrightarrow K$ 在 $G$ 下的像, 且 $\sigma$ 为 $\gamma$ 与 $\delta$ 的余等化子.
+\end{definition}
+\proposition{XVI:9.2}{函子 $G^T$ 创生在 $\mathcal A$ 中有分裂余等化子的态射对 $\alpha,\beta$ 的余等化子.}
+\begin{proof}
+设 $\alpha,\beta:(A,\varphi)\longrightarrow(B,\psi)$ 为 $T$-代数同态, 它们在 $\mathcal A$ 中有分裂余等化子 $\sigma:B\longrightarrow C$. 我们需要证明存在唯一的 $T$-代数 $(C,\chi)$, 使 $\sigma$ 为同态:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ TA\arrow[r,shift left=.65ex,"T\alpha"]\arrow[r,shift right=.65ex,"T\beta"']\arrow[d,"\varphi"']&TB\arrow[r,"T\sigma"]\arrow[d,"\psi"]&TC\arrow[d,"\chi",dashed]\\
+ A\arrow[r,shift left=.65ex,"\alpha"]\arrow[r,shift right=.65ex,"\beta"']&B\arrow[r,"\sigma"']&C
+\end{tikzcd}
+\]
+我们还需证明此时 $\sigma$ 为 $\mathcal A^T$ 中的余等化子 (不必分裂). 由 \ref{XVI:9.1}, $T\sigma$ 为 $T\alpha$ 与 $T\beta$ 的分裂余等化子.
+\sourcepage{630}
+由于 $\sigma\psi(T\alpha)=\sigma\alpha\varphi=\sigma\beta\varphi=\sigma\psi(T\beta)$, 存在唯一态射 $\chi:TC\longrightarrow C$, 使得 $\sigma\psi=\chi(T\sigma)$. 我们证明 $(C,\chi)$ 为 $T$-代数.
+
+因为 $\eta$ 为自然变换, 有交换图:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ B\arrow[r,"\eta_B"]\arrow[d,"\sigma"']&TB\arrow[r,"\psi"]\arrow[d,"T\sigma"]&B\arrow[d,"\sigma"]\\
+ C\arrow[r,"\eta_C"']&TC\arrow[r,"\chi"']&C
+\end{tikzcd}
+\]
+因 $(B,\psi)$ 为 $T$-代数, 有 $\chi\eta_C\sigma=\sigma\psi\eta_B=\sigma=1_C\sigma$; 故 $\chi\eta_C=1_C$.\ednote{原书此处 $(B,\varphi)$ 的结构映射应为 $\psi$.} 类似地, 在下图中
+\[
+\includegraphics[width=.73\linewidth]{figures/p630-split-coequalizer-cube.pdf}
+\]
+上面交换, 因 $(B,\psi)$ 为 $T$-代数, 且由 $\chi$ 的定义和 $\mu$ 的自然性, 四个侧面交换. 故底面交换: 利用其他面, $\chi(T\chi)(TT\sigma)=\chi\mu_C(TT\sigma)$, 从而 $\chi(T\chi)=\chi\mu_C$, 因 $TT\sigma$ 为分裂余等化子, 从而为满态射.
+
+最后, 若 $\tau:(B,\psi)\longrightarrow(D,\xi)$ 为满足 $\tau\alpha=\tau\beta$ 的 $T$-代数同态, 则在 $\mathcal A$ 中有唯一态射 $h:C\longrightarrow D$ 使 $\tau=h\sigma$. 由
+\[
+ h\chi(T\sigma)=h\sigma\psi=\tau\psi
+ =\xi(T\tau)=\xi(Th)(T\sigma)
+\]
+及 $T\sigma$ 为满态射, 有 $h\chi=\xi(Th)$. 故 $h$ 为 $T$-代数同态, $\sigma$ 确为 $\mathcal A^T$ 中的余等化子.\ednote{原书称提升后仍为分裂余等化子, 但分裂数据在 $\mathcal A$ 中不必提升为 $T$-代数同态. 这里补证所需的余等化子泛性质.}
+\end{proof}
+Beck 定理为 \ref{XVI:9.2} 的逆命题:
+\statement{定理}{XVI:9.3}{(Beck) 有左伴随的函子 $G:\mathcal C\longrightarrow\mathcal A$ 为单子的, 当且仅当它创生那些使 $G\alpha,G\beta$ 在 $\mathcal A$ 中有分裂余等化子的态射对 $\alpha,\beta$ 的余等化子.}
+定理 \ref{XVI:9.3} 由命题 \ref{XVI:9.2} 与类似于命题 \ref{XVI:8.4} 的结果得出:
+\statement{引理}{XVI:9.4}{设 $(F,G,\eta,\varepsilon):\mathcal A\longrightarrow\mathcal C$ 与 $(F',G',\eta',\varepsilon'):\mathcal A\longrightarrow\mathcal C'$ 为在 $\mathcal A$ 上诱导同一三元组
+\[
+ (T,\eta,\mu)=(GF,\eta,G\varepsilon F)=(G'F',\eta',G'\varepsilon'F')
+\]
+的伴随. 若 $G'$ 创生那些使 $G'\alpha,G'\beta$ 在 $\mathcal A$ 中有分裂余等化子的态射对 $\alpha,\beta$ 的余等化子, 则存在唯一函子 $R:\mathcal C\longrightarrow\mathcal C'$, 使得 $F'=RF$ 且 $G'R=G$.}
+\begin{proof}
+存在性. 设 $C$ 为 $\mathcal C$ 的对象. 由 \ref{XVI:8.2}, \ref{XVI:9.1}, $(GC,G\varepsilon_C)$ 为 $T$-代数, 且 $G\varepsilon_C$ 为 $G'\varepsilon'_{F'GC}=\mu_{GC}$ 与 $G'F'G\varepsilon_C=TG\varepsilon_C$ 的分裂余等化子. 此时 $G\varepsilon_C$ 为唯一态射 $\rho'_C:F'GC\longrightarrow RC$ 在 $G'$ 下的像, 该态射为 $\varepsilon'_{F'GC}$ 与 $F'G\varepsilon_C:F'G'F'GC\longrightarrow F'GC$ 的余等化子. 这定义 $R$ 在对象上的取值. 特别地, $G'\rho'_C=G\varepsilon_C$ 且 $G'RC=GC$.
+\sourcepage{631}
+对 $\mathcal C$ 的每个态射 $\gamma:C\longrightarrow D$, 有图表
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ F'G'F'GC\arrow[r,shift left=.7ex,"\varepsilon'_{F'GC}"]\arrow[r,shift right=.7ex,"F'G\varepsilon_C"']\arrow[d,"F'G'F'G\gamma"']&F'GC\arrow[r,"\rho'_C"]\arrow[d,"F'G\gamma"]&RC\arrow[d,"R\gamma",dashed]\\
+ F'G'F'GD\arrow[r,shift left=.7ex,"\varepsilon'_{F'GD}"]\arrow[r,shift right=.7ex,"F'G\varepsilon_D"']&F'GD\arrow[r,"\rho'_D"']&RD
+\end{tikzcd}
+\]
+其中, 因 $\varepsilon'$ 为自然变换,
+\[
+\begin{aligned}
+ \rho'_D(F'G\gamma)\varepsilon'_{F'GC}
+ &=\rho'_D\varepsilon'_{F'GD}(F'G'F'G\gamma)\\
+ &=\rho'_D(F'G\varepsilon_D)(F'G'F'G\gamma)\\
+ &=\rho'_D(F'G\gamma)F'G\varepsilon_C.
+\end{aligned}
+\]
+因此对某个唯一的 $R\gamma:RC\longrightarrow RD$, $\rho'_D(F'G\gamma)=(R\gamma)\rho'_C$. 此分解的唯一性容易推出 $R$ 为函子.
+
+我们已看到 $GC=G'RC$. 在上述等式中, 因 $\varepsilon$ 为自然变换,
+\[
+\begin{aligned}
+ (G'R\gamma)(G\varepsilon_C)&=(G'R\gamma)(G'\rho'_C)\\
+ &=(G'\rho'_D)(G'F'G\gamma)=(G\varepsilon_D)(GFG\gamma)\\
+ &=(G\gamma)(G\varepsilon_C).
+\end{aligned}
+\]
+因 $(G\varepsilon_C)\eta_{GC}=1_{GC}$, 这蕴含 $G'R\gamma=G\gamma$. 故 $G'R=G$.
+
+若 $A$ 为 $\mathcal A$ 的对象, 则 $G'\varepsilon'_{F'A}=G\varepsilon_{FA}$; 因此 $\rho'_{FA}=\varepsilon'_{F'A}$, 且 $RFA=F'A$. 若 $\alpha:A\longrightarrow B$ 为 $\mathcal A$ 的态射, 则因 $\varepsilon'$ 自然,
+\[
+\begin{aligned}
+ (RF\alpha)\rho'_{FA}&=\rho'_{FB}(F'GF\alpha)\\
+ &=\varepsilon'_{F'B}(F'GF\alpha)\\
+ &=(F'\alpha)\varepsilon'_{F'A}=(F'\alpha)\rho'_{FA},
+\end{aligned}
+\]
+所以 $RF\alpha=F'\alpha$. 故 $RF=F'$.\ednote{原书这一计算最后两个 $F\alpha$ 少了撇号, 应为 $F'\alpha$.}
+
+唯一性. 设 $S:\mathcal C\longrightarrow\mathcal C'$ 为满足 $F'=SF$ 且 $G'S=G$ 的函子. 对 $\mathcal C$ 的每个对象 $C$, $S\varepsilon_C=\varepsilon'_{SC}$, 因为
+\[
+\begin{aligned}
+ G'(\varepsilon'_{SC})\eta'_{G'SC}&=1_{G'SC},\\
+ (G'S\varepsilon_C)\eta'_{G'SC}&=(G\varepsilon_C)\eta_{GC}=1_{GC}=1_{G'SC}.
+\end{aligned}
+\]
+设 $C$ 为 $\mathcal C$ 的对象. 同上, $G\varepsilon_C$ 为 $G'\varepsilon'_{F'GC}=\mu_{GC}$ 与 $G'F'G\varepsilon_C=TG\varepsilon_C$ 的分裂余等化子, 从而 $G\varepsilon_C$ 为 $G'$ 下唯一态射的像, 即满态射 $\rho'_C:F'GC\longrightarrow RC$ 的像. 因 $G'\varepsilon'_{SC}=G'S\varepsilon_C=G\varepsilon_C$, 可得 $\varepsilon'_{SC}=\rho'_C$. 特别地, $SC=RC$.
+
+设 $\gamma:C\longrightarrow D$ 为 $\mathcal C$ 的态射. 因 $\varepsilon'$ 为自然变换, $(S\gamma)\varepsilon'_{SC}=\varepsilon'_{SD}(F'G'S\gamma)$, 或等价地, $(S\gamma)\rho'_C=\rho'_D(F'G\gamma)$. 因 $(R\gamma)\rho'_C=\rho'_D(F'G\gamma)$, 可得 $S\gamma=R\gamma$. 故 $S=R$.
+\end{proof}
+我们现在证明定理 \ref{XVI:9.3}. 由 \ref{XVI:8.3}, \ref{XVI:9.2}, $G^T$ 有左伴随, 且创生那些使 $G^T\alpha,G^T\beta$ 在 $\mathcal A$ 中有分裂余等化子的态射对 $\alpha,\beta$ 的余等化子. 当 $Q$ 为范畴同构时 $G^TQ$ 继承这些性质, 每个单子的函子 $G$ 也继承它们.
+
+反之, 设 $G:\mathcal C\longrightarrow\mathcal A$ 有左伴随且创生那些使 $G\alpha,G\beta$ 在 $\mathcal A$ 中有分裂余等化子的态射对 $\alpha,\beta$ 的余等化子. 设 $(F,G,\eta,\varepsilon)$ 为伴随, $(T,\eta,\mu)=(GF,\eta,G\varepsilon F)$ 为它在 $\mathcal A$ 上诱导的三元组.
+\sourcepage{632}
+设 $Q:\mathcal C\longrightarrow\mathcal A^T$ 为 \ref{XVI:8.4} 中唯一使 $F^T=QF$ 与 $G^TQ=G$ 的函子: 对 $\mathcal C$ 中每个 $C$ 和 $\gamma$, $QC=(GC,G\varepsilon_C)$, $Q\gamma=G\gamma$.
+
+因 $G$ 创生那些使 $G\alpha,G\beta$ 在 $\mathcal A$ 中有分裂余等化子的态射对 $\alpha,\beta$ 的余等化子, 由 \ref{XVI:9.4}, 存在函子 $R:\mathcal A^T\longrightarrow\mathcal C$, 使 $F=RF^T$ 且 $GR=G^T$. 则 $F^T=QRF^T$ 且 $G^TQR=G^T$; 由 \ref{XVI:9.4} 中的唯一性, $QR=1_{\mathcal A^T}$. 类似地, $F=RQF$ 且 $GRQ=G$; 由 \ref{XVI:9.4} 中的唯一性, $RQ=1_\mathcal C$. 因而 $Q$ 为同构. \hfill$\square$
+\paragraph{例子.} 我们利用 Beck 定理证明下述命题:
+\proposition{XVI:9.5}{从 $\mathsf{Grps}$ 到 $\mathsf{Sets}$ 的遗忘函子为单子的.}
+\begin{proof}
+我们证明此函子创生那些在 $\mathsf{Sets}$ 中有分裂余等化子 $\sigma:H\longrightarrow K$ 的群同态对 $\alpha,\beta:G\longrightarrow H$ 的余等化子.
+
+设 $m_G:G\times G\longrightarrow G$, $m_H:H\times H\longrightarrow H$ 为 $G,H$ 上的群运算. 因 $\alpha,\beta$ 为同态, 有 $\alpha\circ m_G=m_H\circ(\alpha\times\alpha)$ 与 $\beta\circ m_G=m_H\circ(\beta\times\beta)$. 故 $\sigma\circ m_H\circ(\alpha\times\alpha)=\sigma\circ m_H\circ(\beta\times\beta)$. 由 \ref{XVI:9.1}, $\sigma\times\sigma$ 为 $\alpha\times\alpha$ 与 $\beta\times\beta$ 的分裂余等化子; 因而存在唯一映射 $m_K:K\times K\longrightarrow K$, 使 $\sigma\circ m_H=m_K\circ(\sigma\times\sigma)$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ G\times G\arrow[r,shift left=.7ex,"\alpha\times\alpha"]\arrow[r,shift right=.7ex,"\beta\times\beta"']\arrow[d,"m_G"']&
+ H\times H\arrow[r,"\sigma\times\sigma"]\arrow[d,"m_H"]&
+ K\times K\arrow[d,"m_K",dashed]\\
+ G\arrow[r,shift left=.7ex,"\alpha"]\arrow[r,shift right=.7ex,"\beta"']&H\arrow[r,"\sigma"']&K
+\end{tikzcd}
+\]
+因 $\sigma$ 满射, $m_K$ 从 $m_H$ 继承结合律、单位元与逆元. 故集合 $K$ 上存在唯一使 $\sigma$ 为同态的群运算. 尚需证明 $\sigma$ 为 $\mathsf{Grps}$ 中的余等化子.
+
+设 $\varphi:H\longrightarrow L$ 为满足 $\varphi\circ\alpha=\varphi\circ\beta$ 的群同态. 因 $\sigma$ 为 $\mathsf{Sets}$ 中的余等化子, 存在唯一映射 $\psi:K\longrightarrow L$, 使 $\varphi=\psi\circ\sigma$. 因 $\varphi$ 与 $\sigma$ 为同态,
+\[
+ \psi(\sigma(x)\sigma(y))=\psi(\sigma(xy))=\varphi(xy)=\varphi(x)\varphi(y)
+ =\psi(\sigma(x))\psi(\sigma(y));
+\]
+故 $\psi$ 为同态.
+\end{proof}
+读者将对 $\mathsf{Rings}$、$\vphantom{R}{}_R\mathsf{Mods}$ 等证明类似结果. 这些也可由下一节的一个定理得出.
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 拓扑空间及连续映射为范畴 $\mathsf{Tops}$ 的对象与态射. 证明从 $\mathsf{Tops}$ 到 $\mathsf{Sets}$ 的遗忘函子有左伴随但不是单子的. (不过参见下面的习题 6.)
+\item 证明从 $\mathsf{Rings}$ 到 $\mathsf{Sets}$ 的遗忘函子是单子的.
+\item 证明从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Sets}$ 的遗忘函子是单子的.
+\item 证明从 $\mathsf{Rings}$ 到 $\mathsf{Abs}$ 的遗忘函子是单子的.
+\item 证明从 $\vphantom{R}{}_R\mathsf{Mods}$ 到 $\mathsf{Abs}$ 的遗忘函子是单子的.
+\sourcepage{633}
+\item[*6.] 对懂一些拓扑学的读者: 证明从紧 Hausdorff 空间到集合的遗忘函子是单子的.
+\item[*7.] 两个态射 $\alpha,\beta$ 的余等化子 $\sigma$ 为\bilingualterm[jue dui yu deng hua zi 564cd022]{绝对余等化子}{absolute coequalizer}, 是指对每个函子 $F$, $F(\sigma)$ 为 $F(\alpha),F(\beta)$ 的余等化子. 例如, 分裂余等化子为绝对余等化子. 证明: 有左伴随的函子 $G:\mathcal C\longrightarrow\mathcal A$ 为单子的当且仅当它创生那些使 $G\alpha,G\beta$ 在 $\mathcal A$ 中有绝对余等化子的态射对 $\alpha,\beta$ 的余等化子.
+\end{enumerate}
+\section{簇}
+本节汇集簇的范畴性质: 完备性、余完备性、自由代数的存在性及单子性. 关于例子及基本性质, 读者可参阅第 XV 章第 3 节.
+
+每个簇, 更一般地, 每个同型代数的类 $\mathcal C$, 确定一个范畴, 其对象的类为 $\mathcal C$, 态射为从 $\mathcal C$ 的一个成员到另一个成员的所有同态. 此范畴带有到 $\mathsf{Sets}$ 的遗忘函子, 它将 $\mathcal C$ 的每个成员映为其底集.
+\proposition{XVI:10.1}{若 $\mathcal C$ 为型 $T$ 的泛代数的类, 对积与子代数封闭 (例如一个簇), 则 $\mathcal C$ 完备; 实际上可以为 $\mathcal C$ 中的每个图表指定一个极限, 且从 $\mathcal C$ 到 $\mathsf{Sets}$ 的遗忘函子保持极限.}
+\begin{proof}
+设 $D$ 为 $\mathcal C$ 中图 $\mathcal G$ 上的图表. 设 $P=\prod_{i\in\mathcal G}D_i$ 为直积, 带有投影 $\pi_i:P\longrightarrow D_i$ 和按分量定义的运算
+\[
+ \omega((x_{1i})_{i\in\mathcal G},\dots,(x_{ni})_{i\in\mathcal G})
+ =(\omega(x_{1i},\dots,x_{ni}))_{i\in\mathcal G}
+\]
+其中 $\omega\in T$ 的元数为 $n$, $x_1,\dots,x_n\in P$, $x_k=(x_{ki})_{i\in\mathcal G}$. 在 $\mathsf{Sets}$ 中, [底] 图表 $D$ 有标准极限
+\[
+ L=\{(x_i)_{i\in\mathcal G}\in P\mid\text{每当 }a:i\longrightarrow j,\ D_a(x_i)=x_j\},
+\]
+带有极限锥 $\lambda=(\lambda_i)_{i\in\mathcal G}$, 其中 $\lambda_i=\pi_i|_L:L\longrightarrow D_i$. 此时 $L$ 为 $P$ 的子代数: 若 $\omega\in T$ 的元数为 $n$, $x_1,\dots,x_n\in L$, 且 $a:i\longrightarrow j$, 则 $D_a$ 将 $\omega(x_1,\dots,x_n)$ 的第 $i$ 分量 $\omega(x_{1i},\dots,x_{ni})$ 映为
+\[
+\begin{aligned}
+ D_a(\omega(x_{1i},\dots,x_{ni}))
+ &=\omega(D_a(x_{1i}),\dots,D_a(x_{ni}))\\
+ &=\omega(x_{1j},\dots,x_{nj}),
+\end{aligned}
+\]
+这是 $\omega(x_1,\dots,x_n)$ 的第 $j$ 分量; 因而 $\omega(x_1,\dots,x_n)\in L$. 由假设, $L\in\mathcal C$. 此外, 每个 $\lambda_i$ 为同态, 且 $\lambda:L\longrightarrow D$ 为 $\mathcal C$ 中的锥. 则 $\lambda$ 为 $\mathcal C$ 中的极限锥: 若 $\varphi=(\varphi_i)_{i\in\mathcal G}:A\longrightarrow D$ 为 $\mathcal C$ 中另一个锥, 则 $\varphi$ 是 $\mathsf{Sets}$ 中的锥, 存在唯一映射 $\overline\varphi:A\longrightarrow L$, 使得对所有 $i$, $\varphi_i=\lambda_i\circ\overline\varphi$, 即 $\overline\varphi(x)=(\varphi_i(x))_{i\in\mathcal G}$; 因 $L$ 上的运算按分量定义, $\overline\varphi$ 为同态, 且为使得对所有 $i$, $\varphi_i=\lambda_i\circ\overline\varphi$ 的唯一同态.
+\end{proof}
+\sourcepage{634}
+命题 \ref{XVI:10.1} 与伴随函子定理给出定理 \ref{XV:3.3} 的一个更好的证明:
+\statement{定理}{XVI:10.2}{设 $\mathcal C$ 为同型泛代数的类, 对同构、直积与子代数封闭 (例如一个簇). 从 $\mathcal C$ 到 $\mathsf{Sets}$ 的遗忘函子有左伴随. 因而对每个集合 $X$, 存在 $\mathcal C$ 中 $X$ 上的自由泛代数; 实际上, 可以为每个集合 $X$ 指定一个 $\mathcal C$ 中 $X$ 上的自由泛代数.}
+\begin{proof}
+我们证明遗忘函子 $G:\mathcal C\longrightarrow\mathsf{Sets}$ 有左伴随 $F$; 此时 $F$ 为每个集合 $X$ 指定类 $\mathcal C$ 中 $X$ 上的自由代数 $FX\in\mathcal C$: 对 $X$ 到泛代数 $A\in\mathcal C$ 中的每个映射 $f$, 存在唯一同态 $\varphi:FX\longrightarrow A$, 使得 $\varphi\circ\eta=f$.
+
+由 \ref{XVI:10.1}, $\mathcal C$ 为局部小范畴, 可以为每个图表指定一个极限, 且 $G$ 保持极限. 这只剩下解集条件:
+
+可以为每个集合 $X$ 指定从 $X$ 到代数 $C_s\in\mathcal C$ 中的映射 $s:X\longrightarrow C_s$ 的集合 $\mathcal S$, 使得 $X$ 到代数 $C\in\mathcal C$ 中的每个映射 $f$ 为对某个 $s\in\mathcal S$ 和 $\gamma:C_s\longrightarrow C$ 的复合 $f=\gamma\circ s$.
+
+设 $\mathcal S$ 为所有映射 $s_E:X\longrightarrow W_X^T\longrightarrow W_X^T/E$ 的集合, 其中 $E$ 为字代数 $W_X^T$ 上的同余关系且 $W_X^T/E\in\mathcal C$. $X$ 到代数 $C\in\mathcal C$ 中的每个映射 $f$ 延拓为同态 $\varphi:W_X^T\longrightarrow C$; 此时 $E=\ker\varphi$ 为 $W_X^T$ 上的同余关系, 且 $W_X^T/E\in\mathcal C$, 因为 $W_X^T/E\cong\Img\varphi\subseteq C\in\mathcal C$. 因 $\ker\varphi=E$, $\varphi$ 通过投影 $\pi:W_X^T\longrightarrow W_X^T/E$ 分解: 对某个同态 $\psi:W_X^T/E\longrightarrow C$, $\varphi=\psi\circ\pi$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ X\arrow[r,hook,"\subseteq"]\arrow[dr,"f"']&W_X^T\arrow[r,"\pi"]\arrow[d,"\varphi"]&W_X^T/E\arrow[dl,"\psi",dashed]\\
+ &C&
+\end{tikzcd}
+\]
+于是 $f=\psi\circ s_E$. 故 $\mathcal S$ 为解集.
+\end{proof}
+\proposition{XVI:10.3}{每个簇 $\mathcal V$ 余完备; 实际上, 可以为 $\mathcal V$ 中每个图表指定一个余极限.}
+\begin{proof}
+设 $\mathcal V$ 为型 $T$ 的簇, 且 $D$ 为 $\mathcal V$ 中图 $\mathcal G$ 上的图表. 设 $X=\bigcup_{i\in\mathcal G}(D_i\times\{i\})$ 为底集 $D_i$ 的无交并. 由 \ref{XVI:10.2}, 可以为 $X$ 指定一个在 $X$ 上自由的代数 $F\in\mathcal V$. 将 $\eta:X\longrightarrow F$ 与包含映射 $\iota_i:D_i\longrightarrow X$ 复合得到映射 $\eta\circ\iota_i:D_i\longrightarrow F$. 因为 $F$ 上同余关系的每个交为 $F$ 上的同余关系, 存在 $F$ 上满足下列条件的最小同余关系 $E$:
+\begin{enumerate}
+\item 对所有 $i\in\mathcal G$, $n\geqq0$, 元数为 $n$ 的 $\omega\in T$ 及 $x_1,\dots,x_n\in D_i$,
+\[
+ \eta(\iota_i(\omega(x_1,\dots,x_n)))E\omega(\eta(\iota_i(x_1)),\dots,\eta(\iota_i(x_n)));
+\]
+\item 对所有 $a:i\longrightarrow j$ 及 $x\in D_i$,
+\[
+ \eta(\iota_i(x))E\eta(\iota_j(D_a(x))).
+\]
+\end{enumerate}
+\sourcepage{635}
+令 $L=F/E$, $\pi:F\longrightarrow L$ 为投影. 我们证明 $L$ 为 $D$ 的余极限, 带有余极限锥 $\lambda=(\lambda_i)_{i\in\mathcal G}$, 其中 $\lambda_i=\pi\circ\eta\circ\iota_i$.
+
+首先, $\lambda$ 为 $\mathcal V$ 中从 $D$ 到 $L$ 的锥: $L=F/E\in\mathcal V$, 因 $\mathcal V$ 为簇; 每个 $\lambda_i$ 为同态, 因为 $\pi$ 为同态且 (1) 成立; 当 $a:i\longrightarrow j$ 时, $\lambda_i=\lambda_j\circ D_a$, 因为 (2) 成立.
+
+设 $\varphi:D\longrightarrow A$ 为 $\mathcal V$ 中的锥. 映射 $\varphi_i:D_i\longrightarrow A$ 诱导映射 $g:X\longrightarrow A$, 使对所有 $i$, $g\circ\iota_i=\varphi_i$, 并诱导同态 $\psi:F\longrightarrow A$, 使得 $\psi\circ\eta=g$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ X\arrow[r,"\eta"]\arrow[dr,"g"']&F\arrow[r,"\pi"]\arrow[d,"\psi"]&L\arrow[dl,"\overline\varphi",dashed]\\
+ D_i\arrow[u,"\iota_i"]\arrow[r,"\varphi_i"']&A&
+\end{tikzcd}
+\]
+此时对所有 $i$, $\psi\circ\eta\circ\iota_i=\varphi_i$, 且 $\ker\psi$ 满足 (1) 与 (2): 对所有 $i\in\mathcal G$, 元数为 $n$ 的 $\omega\in T$ 及 $x_1,\dots,x_n\in D_i$,
+\[
+\begin{aligned}
+ \psi(\eta(\iota_i(\omega(x_1,\dots,x_n))))
+ &=\omega(\psi(\eta(\iota_i(x_1))),\dots,\psi(\eta(\iota_i(x_n))))\\
+ &=\psi(\omega(\eta(\iota_i(x_1)),\dots,\eta(\iota_i(x_n)))),
+\end{aligned}
+\]
+因 $\varphi_i$ 与 $\psi$ 为同态; 对所有 $a:i\longrightarrow j$ 与 $x\in D_i$, $\psi(\eta(\iota_i(x)))=\psi(\eta(\iota_j(D_a(x))))$, 因为 $\varphi_i=\varphi_j\circ D_a$. 故 $\ker\psi\supseteq E=\ker\pi$, 且 $\psi$ 通过 $\pi$ 分解: 对某个同态 $\overline\varphi:L\longrightarrow A$, $\psi=\overline\varphi\circ\pi$. 此时对所有 $i$, $\overline\varphi\circ\lambda_i=\varphi_i$; $\overline\varphi$ 是具有此性质的唯一同态, 因为由 \ref{XV:3.2}, $F$ 由 $\eta(X)$ 生成, 故 $L$ 由 $\bigcup_{i\in\mathcal G}\lambda_i(D_i)$ 生成.
+\end{proof}
+\statement{定理}{XVI:10.4}{对每个簇 $\mathcal V$, 从 $\mathcal V$ 到 $\mathsf{Sets}$ 的遗忘函子为单子的.}
+\begin{proof}
+我们运用 Beck 定理. 设 $\mathcal V$ 为型 $T$ 的簇. 由 \ref{XVI:10.2}, 从 $\mathcal V$ 到 $\mathsf{Sets}$ 的遗忘函子有左伴随; 我们证明它创生那些在 $\mathsf{Sets}$ 中有分裂余等化子 $\sigma:B\longrightarrow C$ 的代数 $A,B\in\mathcal V$ 的同态对 $\alpha,\beta:A\longrightarrow B$ 的余等化子.
+
+设 $\alpha,\beta:A\longrightarrow B$ 为代数 $A,B\in\mathcal V$ 的同态, 在 $\mathsf{Sets}$ 中有分裂余等化子 $\sigma:B\longrightarrow C$. 设 $\omega\in T$ 的元数为 $n$. 因 $\alpha,\beta$ 为同态, $\alpha\circ\omega_A=\omega_B\circ\alpha^n$, $\beta\circ\omega_A=\omega_B\circ\beta^n$;\ednote{原书后一式左端的 $\omega_B$ 应为 $\omega_A$.} 故 $\sigma\circ\omega_B\circ\alpha^n=\sigma\circ\omega_B\circ\beta^n$. 由 \ref{XVI:9.1}, $\sigma^n$ 为 $\alpha^n$ 与 $\beta^n$ 的分裂余等化子; 故存在唯一运算 $\omega_C:C^n\longrightarrow C$, 使 $\sigma\circ\omega_B=\omega_C\circ\sigma^n$:
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+ A^n\arrow[r,shift left=.7ex,"\alpha^n"]\arrow[r,shift right=.7ex,"\beta^n"']\arrow[d,"\omega_A"']&
+ B^n\arrow[r,"\sigma^n"]\arrow[d,"\omega_B"]&C^n\arrow[d,"\omega_C",dashed]\\
+ A\arrow[r,shift left=.7ex,"\alpha"]\arrow[r,shift right=.7ex,"\beta"']&B\arrow[r,"\sigma"']&C
+\end{tikzcd}
+\]
+这样 $C$ 成为型 $T$ 的代数, 且 $\sigma$ 成为同态. 此时 $C\in\mathcal V$, 因为 $\sigma$ 满射, 且 $C$ 为集合 $C$ 上使 $\sigma$ 成为同态的唯一代数.
+\sourcepage{636}
+尚需证明 $\sigma$ 为 $\mathcal V$ 中的余等化子. 设 $X\in\mathcal V$, $\varphi:B\longrightarrow X$ 为满足 $\varphi\circ\alpha=\varphi\circ\beta$ 的同态. 因 $\sigma$ 为 $\mathsf{Sets}$ 中的余等化子, 存在唯一映射 $\psi:C\longrightarrow X$, 使 $\varphi=\psi\circ\sigma$. 若 $\omega\in T$ 的元数为 $n$, 且 $x_1,\dots,x_n\in B$, 则
+\[
+\begin{aligned}
+ \psi(\omega(\sigma(x_1),\dots,\sigma(x_n)))
+ &=\psi(\sigma(\omega(x_1,\dots,x_n)))\\
+ &=\omega(\psi(\sigma(x_1)),\dots,\psi(\sigma(x_n))),
+\end{aligned}
+\]
+因为 $\sigma$ 与 $\varphi$ 为同态; 故 $\psi$ 为同态.
+\end{proof}
+\exercises
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item 设 $\mathcal C$ 为型 $T$ 的泛代数的类, 对积与子代数封闭 (例如一个簇). 假定 $\mathcal C$ 也对同构封闭, 证明从 $\mathcal C$ 到 $\mathsf{Sets}$ 的遗忘函子创生极限.\ednote{为使任意底集极限锥都能提升为类 $\mathcal C$ 中的对象, 需有同构封闭性.}
+\item 设 $\mathcal V$ 为簇. 证明 $\mathcal V$ 有正向极限; 实际上可以为 $\mathcal V$ 中的每个正向系指定一个正向极限, 且从 $\mathcal V$ 到 $\mathsf{Sets}$ 的遗忘函子保持正向极限.
+\item 设 $\mathcal V$ 为簇. 证明从 $\mathcal V$ 到 $\mathsf{Sets}$ 的遗忘函子创生正向极限.
+\item 直接证明从格到集合的遗忘函子为单子的.
+\item 证明 Boolean 格构成簇 (为具有两个二元运算、两个常值运算 $0,1$ 与一个一元补运算的代数的簇). 描述有限集 $X$ 上的自由 Boolean 格: 描述其元素与运算, 并证明你的猜想正确.
+\item 证明分配格构成簇 (为具有两个二元运算的代数的簇). 描述三元素集 $\{a,b,c\}$ 上的自由分配格: 列出其元素, 画一个图表, 并证明你的猜想正确. (提示: 它有 18 个元素.)
+\item[*7.] 证明模格构成簇 (为具有两个二元运算的代数的簇). 描述三元素集 $\{a,b,c\}$ 上的自由模格: 列出其元素, 画一个图表, 并证明你的猜想正确. (提示: 它有 28 个元素.)
+\end{enumerate}

@@ -1,6 +1,6 @@
 # 数学著作中文译本
 
-本仓库收录 36 个项目。点击书名查看书目信息、内容简介和编译方法，点击 PDF 阅读成品。多册讲义按册列出。
+本仓库收录 37 个项目。点击书名查看书目信息、内容简介和编译方法，点击 PDF 阅读成品。多册讲义按册列出。
 
 [查看原文重排](https://github.com/VesperaZephyr/latex-remake)
 
@@ -26,6 +26,7 @@
 | [Riemann 面讲义 / Lectures on Riemann Surfaces](forster-riemann-surfaces-gtm81/README.md) | Otto Forster，Bruce Gilligan 英译 | [PDF](forster-riemann-surfaces-gtm81/forster-riemann-surfaces-gtm81-cn.pdf) |
 | [分形集的几何 / The Geometry of Fractal Sets](fractal-sets-falconer/README.md) | K. J. Falconer | [PDF](fractal-sets-falconer/fractal-sets-falconer-cn.pdf) |
 | [交叉理论（相交理论） / Intersection Theory](fulton-intersection-theory/README.md) | William Fulton | [PDF](fulton-intersection-theory/fulton-intersection-theory-cn.pdf) |
+| [抽象代数（第二版） / Abstract Algebra](grillet-abstract-algebra/README.md) | Pierre Antoine Grillet | [PDF](grillet-abstract-algebra/grillet-abstract-algebra-cn.pdf) |
 | [Étale 代数与 Galois 理论 / Algèbres étales et théorie de Galois](grothendieck-etale-galois/README.md) | Alexander Grothendieck | [PDF](grothendieck-etale-galois/grothendieck-etale-galois-cn.pdf) |
 | [调和分析入门——为深入理解函数的性质 / 調和解析への招待：関数の性質を深く理解するために](harmonic-analysis-intro-zeno/README.md) | 澤野嘉宏 | [PDF](harmonic-analysis-intro-zeno/harmonic-analysis-intro-zeno-cn.pdf) |
 | [微局部分析导论 / An Introduction to Microlocal Analysis](hintz-microlocal-analysis/README.md) | Peter Hintz | [PDF](hintz-microlocal-analysis/hintz-microlocal-analysis-cn.pdf) |
@@ -354,6 +355,25 @@
 从代数圈及有理等价构造 Chow 群，通过法锥形变定义精细相交积。陈类、过剩相交公式和 Riemann–Roch 定理将构造用于具体几何计算。
 
 [项目说明](fulton-intersection-theory/README.md)
+
+</details>
+
+<details>
+<summary>抽象代数（第二版） / Abstract Algebra</summary>
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 抽象代数（第二版） / Abstract Algebra |
+| 作者 | Pierre Antoine Grillet |
+| 出版社 | Springer |
+| 版次与年份 | 2007 年第 2 版 |
+| 丛书与卷次 | Graduate Texts in Mathematics (GTM) 242 |
+| ISBN | 978-0-387-71567-4（纸本）、978-0-387-71568-1（电子版） |
+| 印次 | 未注明 |
+
+从群、环、域及 Galois 理论出发，进入交换环、模、半单性、投射与内射模、Ext 与 Tor，最后讨论格、泛代数与范畴。译本保留原书章节、习题、交叉引用和双语术语索引，以原书版式与 MathTime 数学字体排版。
+
+[项目说明](grillet-abstract-algebra/README.md) · [中文译本 PDF](grillet-abstract-algebra/grillet-abstract-algebra-cn.pdf)
 
 </details>
 
